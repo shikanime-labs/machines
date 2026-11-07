@@ -2,9 +2,18 @@
   pkgs,
   lib,
   hermes-agent,
+  plugins ? { },
   ...
 }:
 
+let
+  # Directory plugins live under $HERMES_HOME/plugins on a host, where the
+  # NixOS module symlinks them at activation time. A container has no
+  # activation step, so the image bakes the same trees into its own home.
+  pluginCopies = lib.concatStringsSep "\n" (
+    lib.mapAttrsToList (name: src: "cp -r ${src}/. /var/lib/hermes/plugins/${name}") plugins
+  );
+in
 pkgs.dockerTools.buildLayeredImage {
   name = "hermes-agent";
   tag = "latest";
@@ -20,8 +29,9 @@ pkgs.dockerTools.buildLayeredImage {
     ${pkgs.dockerTools.shadowSetup}
     groupadd -g 65532 hermes
     useradd -u 65532 -g 65532 -d /var/lib/hermes hermes
-    mkdir -p /var/lib/hermes
-    chown hermes:hermes /var/lib/hermes
+    mkdir -p /var/lib/hermes/plugins
+    ${pluginCopies}
+    chown -R hermes:hermes /var/lib/hermes
   '';
   enableFakechroot = true;
 

@@ -140,7 +140,6 @@ let
   advancedDelegationPlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-advanced-delegation { };
   mcpServePlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-mcp-serve { };
 
-  honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../../pkgs/honcho-ai { };
   mkA2aAgent =
     {
       name,
@@ -283,7 +282,6 @@ in
         advancedDelegationPlugin
         mcpServePlugin
       ];
-      extraPythonPackages = [ honchoAi ];
       hermesHomeFiles."honcho.json" = builtins.toJSON {
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
@@ -437,14 +435,6 @@ in
         tts.provider = "piper";
         vault.key_storage = "file";
       };
-      extraDependencyGroups = [
-        "anthropic"
-        "computer-use"
-        "matrix"
-        "messaging"
-        "piper"
-        "voice"
-      ];
       backend = {
         mode = "dashboard";
         sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;

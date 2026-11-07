@@ -15,6 +15,12 @@
           hermes-agent = pkgs.callPackage ../../pkgs/hermes-agent/default.nix {
             hermes-agent = inputs'.hermes-agent.packages.default;
           };
+          hermesPlugins = {
+            honcho = pkgs.callPackage ../../pkgs/hermes-plugin-honcho { };
+            hermes-security = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-security { };
+            advanced-delegation = pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation { };
+            mcp-serve = pkgs.callPackage ../../pkgs/hermes-plugin-mcp-serve { };
+          };
         in
         {
           huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {
@@ -26,6 +32,7 @@
           inherit hermes-agent;
           hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
             inherit pkgs system hermes-agent;
+            plugins = hermesPlugins;
           };
         }
         // lib.optionalAttrs (system == "aarch64-linux") (

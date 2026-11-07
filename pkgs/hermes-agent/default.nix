@@ -10,8 +10,26 @@ let
   hermesPluginLcm = pkgs.callPackage ../hermes-plugin-lcm { };
   hermesPluginMemoryWiki = pkgs.callPackage ../hermes-plugin-memory-wiki { };
   hermesPluginPonytail = pkgs.callPackage ../hermes-plugin-ponytail { };
+
+  python = hermes-agent.python.pkgs;
+
+  # `default` is `minimal.override { extraDependencyGroups = …; }` and the venv
+  # takes the list verbatim (`[ "all" ] ++ extraDependencyGroups`), so this is
+  # the complete set the fleet gets — not an addition to the shipped groups.
+  extraDependencyGroups = [
+    "anthropic"
+    "computer-use"
+    "matrix"
+    "messaging"
+    "piper"
+    "voice"
+  ];
+
+  extraPythonPackages = [
+    (python.callPackage ../honcho-ai { })
+  ];
 in
-hermes-agent.overrideAttrs (
+(hermes-agent.override { inherit extraDependencyGroups extraPythonPackages; }).overrideAttrs (
   _finalAttrs: previousAttrs: {
     # $out/share/hermes-agent/plugins is a read-only store symlink; replace the
     # link with the fleet copy from the input package (installed at
