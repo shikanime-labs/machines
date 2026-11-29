@@ -29,6 +29,7 @@
     kernel.sysctl = {
       "net.core.busy_poll" = 50;
       "net.core.busy_read" = 50;
+      "vm.compact_unevictable_allowed" = 0;
     };
 
     loader = {
