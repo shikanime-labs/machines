@@ -90,6 +90,7 @@ let
         "nvidia"
         "k8s-leader"
       ];
+      url = "https://nixtar.taila659a.ts.net:9900";
     }
     {
       name = "telsha";
@@ -97,6 +98,13 @@ let
         "command"
         "workstation"
         "darwin"
+      ];
+    }
+    {
+      name = "ishtar";
+      capabilities = [
+        "command"
+        "workstation"
       ];
     }
   ];
@@ -113,6 +121,10 @@ let
   ];
 
   fleetPeers = mkSelfExcludedPeers hubPeers;
+
+  meshPeers = mkSelfExcludedPeers (
+    builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers
+  );
 
   hermesHonchoPlugin =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-plugin-honcho
@@ -170,7 +182,7 @@ let
   mkA2aPeerToken =
     peer: "${peer.name}:${config.sops.placeholder."hermes-agent-a2a-token-${peer.name}"}";
 
-  mkA2aPeerTokens = peers: lib.concatStringsSep "," (map mkA2aPeerToken peers);
+  mkA2aPeerTokens = peers: lib.concatStringsSep "," (map mkA2aPeerToken (lib.unique peers));
 
   mkA2aTokenSecretName = peer: "hermes-agent-a2a-token-${peer}";
 
@@ -183,7 +195,7 @@ let
       ) peers
     );
 
-  mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) peers);
+  mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) (lib.unique peers));
 
   mkBotPeers =
     peers:
@@ -318,7 +330,7 @@ in
 
       platforms.a2a.enabled = true;
 
-      a2a_agents = mkA2aAgents fleetPeers;
+      a2a_agents = mkA2aAgents (meshPeers ++ fleetPeers);
 
       bot_peers = mkBotPeers fleetPeers;
 
@@ -424,10 +436,10 @@ in
         A2A_PORT=9900
         A2A_AGENT_NAME=${osConfig.networking.hostName}
         A2A_OWN_TOKEN=${config.sops.placeholder."${mkA2aTokenSecretName osConfig.networking.hostName}"}
-        A2A_PEER_TOKENS=${mkA2aPeerTokens fleetPeers}
-        A2A_TRUSTED_PEERS=${mkA2aTrustedPeers fleetPeers}
+        A2A_PEER_TOKENS=${mkA2aPeerTokens (meshPeers ++ fleetPeers)}
+        A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (meshPeers ++ fleetPeers)}
       '';
-      hermes-agent-peer-keys-env.content = toString (mkPeerKeyEnvs fleetPeers);
+      hermes-agent-peer-keys-env.content = toString (mkPeerKeyEnvs (meshPeers ++ fleetPeers));
     };
   };
 }
