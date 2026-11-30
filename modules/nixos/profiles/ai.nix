@@ -65,13 +65,6 @@ let
       ];
     }
     {
-      name = "nishir";
-      capabilities = [
-        "build-x86"
-        "k8s-leader"
-      ];
-    }
-    {
       name = "sashina";
       capabilities = [
         "build-x86"
