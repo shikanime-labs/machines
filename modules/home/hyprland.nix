@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ ... }:
 
 {
   imports = [ ./graphical.nix ];
@@ -26,17 +26,5 @@
     extraLuaFiles.bindings = ./hyprland-binds.lua;
   };
 
-  # Polkit agent, carried over from the retired niri module.
-  systemd.user.services.hyprpolkitagent = {
-    Unit = {
-      Description = "Hyprland polkit authentication agent";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-    Service = {
-      ExecStart = "${lib.getExe pkgs.hyprpolkitagent}";
-      Restart = "on-failure";
-    };
-  };
+  services.hyprpolkitagent.enable = true;
 }
