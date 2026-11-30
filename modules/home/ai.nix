@@ -294,25 +294,12 @@ in
       };
 
       providers = {
-        shikanime-anthropic = {
-          api = "https://inference.i.shikanime.studio/anthropic";
-          transport = "anthropic_messages";
-          key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
-          default_model = "z-ai/glm-5.3";
-          models = [
-            "z-ai/glm-5.3"
-            "z-ai/glm-5.3-flash"
-            "qwen/qwen3.8-flash"
-          ];
-        };
-        shikanime-openai = {
+        shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
           transport = "chat_completions";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-sks-session-id";
           default_model = "qwen/qwen3.8-flash";
-          models = [ "qwen/qwen3.8-flash" ];
         };
       };
 
@@ -321,9 +308,9 @@ in
       sessions.auto_prune = true;
 
       model = {
-        default = "z-ai/glm-5.3";
-        provider = "custom:shikanime-anthropic";
-        base_url = "https://inference.i.shikanime.studio/anthropic";
+        default = "z-ai/glm-5.3-flash";
+        provider = "custom:shikanime";
+        base_url = "https://inference.i.shikanime.studio/v1";
       };
 
       display = {
@@ -377,20 +364,20 @@ in
           broad = {
             reference_models = [
               {
-                provider = "shikanime-openai";
+                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
               }
               {
-                provider = "shikanime-anthropic";
-                model = "z-ai/glm-5.3";
+                provider = "shikanime";
+                model = "z-ai/glm-5.3-flash";
               }
               {
-                provider = "shikanime-openai";
+                provider = "shikanime";
                 model = "openai/gpt-6-luna";
               }
             ];
             aggregator = {
-              provider = "shikanime-anthropic";
+              provider = "shikanime";
               model = "z-ai/glm-5.3-flash";
             };
             enabled = true;
@@ -398,20 +385,20 @@ in
           default = {
             reference_models = [
               {
-                provider = "shikanime-anthropic";
-                model = "z-ai/glm-5.3";
+                provider = "shikanime";
+                model = "z-ai/glm-5.3-flash";
               }
               {
-                provider = "shikanime-openai";
+                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
               }
               {
-                provider = "shikanime-openai";
+                provider = "shikanime";
                 model = "openai/gpt-6-luna";
               }
             ];
             aggregator = {
-              provider = "shikanime-openai";
+              provider = "shikanime";
               model = "openai/gpt-6-luna";
             };
             enabled = true;
