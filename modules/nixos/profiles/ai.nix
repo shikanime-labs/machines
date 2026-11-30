@@ -374,7 +374,7 @@ in
               ];
               aggregator = {
                 provider = "shikanime";
-                model = "z-ai/glm-5.3-flash";
+                model = "z-ai/glm-5.4";
               };
               enabled = true;
             };
@@ -395,7 +395,7 @@ in
               ];
               aggregator = {
                 provider = "shikanime";
-                model = "openai/gpt-6-luna";
+                model = "z-ai/glm-5.4";
               };
               enabled = true;
               fanout = "user_turn";
