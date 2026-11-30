@@ -511,4 +511,23 @@ in
       };
     };
   };
+
+  systemd.services.tailscale-serve-a2a = lib.optionalAttrs (!isClusterPeer && !isHub) {
+    description = "Expose Hermes A2A agent via Tailscale serve";
+    after = [
+      "tailscaled.service"
+      "tailscale-serve.service"
+    ];
+    wants = [ "tailscaled.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = "5s";
+    };
+    script = ''
+      ${getExe pkgs.tailscale} serve --yes --bg --https=9900 http://127.0.0.1:9900
+    '';
+  };
 }
