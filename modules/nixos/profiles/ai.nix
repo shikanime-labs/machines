@@ -89,6 +89,7 @@ let
         "nvidia"
         "k8s-leader"
       ];
+      url = "https://nixtar.taila659a.ts.net:9900";
     }
     {
       name = "telsha";
@@ -96,6 +97,13 @@ let
         "command"
         "workstation"
         "darwin"
+      ];
+    }
+    {
+      name = "ishtar";
+      capabilities = [
+        "command"
+        "workstation"
       ];
     }
   ];
@@ -112,6 +120,9 @@ let
   ];
 
   clusterMesh = mkSelfExcludedPeers clusterPeers;
+  meshPeers = mkSelfExcludedPeers (
+    builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers
+  );
   isClusterPeer = builtins.any (p: p.name == config.networking.hostName) clusterPeers;
   isHub = builtins.any (p: p.name == config.networking.hostName) hubPeers;
   hubUplink = if isHub then mkSelfExcludedPeers hubPeers else hubPeers;
@@ -121,7 +132,7 @@ let
     else if isHub then
       clusterPeers ++ hubUplink
     else
-      mkSelfExcludedPeers hubPeers;
+      meshPeers ++ mkSelfExcludedPeers hubPeers;
   hubTrust = lib.optionals isHub (mkSelfExcludedPeers workstationPeers);
 
   hermesHonchoPlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-honcho { };
@@ -147,7 +158,7 @@ let
   mkA2aPeerToken =
     peer: "${peer.name}:${config.sops.placeholder."hermes-agent-a2a-token-${peer.name}"}";
 
-  mkA2aPeerTokens = peers: lib.concatStringsSep "," (map mkA2aPeerToken peers);
+  mkA2aPeerTokens = peers: lib.concatStringsSep "," (map mkA2aPeerToken (lib.unique peers));
 
   mkA2aTokenSecretName = peer: "hermes-agent-a2a-token-${peer}";
 
@@ -164,7 +175,7 @@ let
         }
       ) peers
     );
-  mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) peers);
+  mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) (lib.unique peers));
 
   mkBotPeers =
     peers:
