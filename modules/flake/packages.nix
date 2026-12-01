@@ -31,11 +31,15 @@
         // lib.optionalAttrs (system == "aarch64-linux") (
           let
             mkSdImage = host: self.nixosConfigurations.${host}.config.system.build.sdImage;
+            mkToplevel = host: self.nixosConfigurations.${host}.config.system.build.toplevel;
           in
           {
             fushi-sd-image = mkSdImage "fushi";
             minish-sd-image = mkSdImage "minish";
             nemishi-sd-image = mkSdImage "nemishi";
+            fushi-toplevel = mkToplevel "fushi";
+            minish-toplevel = mkToplevel "minish";
+            nemishi-toplevel = mkToplevel "nemishi";
           }
         )
         // lib.optionalAttrs (system == "x86_64-linux") (
