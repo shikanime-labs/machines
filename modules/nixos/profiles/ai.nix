@@ -8,6 +8,8 @@
 with lib;
 
 let
+  operator = config.machine.hermes.operator;
+
   clusterPeers = [
     {
       name = "ashira";
@@ -173,8 +175,7 @@ let
         lib.nameValuePair (mkA2aTokenSecretName peer.name) {
           sopsFile = ../../../secrets/machine.enc.yaml;
           group = "hermes";
-          owner = "hermes";
-          restartUnits = [ "hermes-agent.service" ];
+          owner = operator;
         }
       ) peers
     );
@@ -196,8 +197,7 @@ let
         lib.nameValuePair (mkPeerApiServerKeyName peer.name) {
           sopsFile = ../../../secrets/machine.enc.yaml;
           group = "hermes";
-          owner = "hermes";
-          restartUnits = [ "hermes-agent.service" ];
+          owner = operator;
         }
       ) peers
     );
@@ -222,86 +222,92 @@ let
 
 in
 {
-  networking.firewall.allowedTCPPorts = [
-    9119
-    9900
-    8642
-  ];
-
-  programs.nix-ld = {
-    enable = true;
-    libraries = [
-      pkgs.stdenv.cc.cc.lib
-      pkgs.zlib
-    ];
+  options.machine.hermes.operator = mkOption {
+    type = types.str;
+    description = "System user that runs this host's hermes-agent units.";
   };
 
-  services = {
-    cua-driver.enable = true;
+  config = {
+    networking.firewall.allowedTCPPorts = [
+      9119
+      9900
+      8642
+    ];
 
-    hermes-agent = {
+    programs.nix-ld = {
       enable = true;
-      workingDirectory = "/var/lib/hermes";
-      addToSystemPackages = true;
-      environment.XDG_DATA_DIRS = "/etc/profiles/per-user/hermes/share";
-      environmentFiles = [
-        config.sops.templates.hermes-agent-env.path
-        config.sops.templates.hermes-agent-matrix-env.path
-        config.sops.templates.hermes-agent-a2a-env.path
-        config.sops.templates.hermes-agent-peer-keys-env.path
-        config.sops.templates.hermes-agent-providers-env.path
+      libraries = [
+        pkgs.stdenv.cc.cc.lib
+        pkgs.zlib
       ];
-      extraPackages = with pkgs; [
-        agent-browser
-        curl
-        ffmpeg
-        gh
-        git
-        kubectl
-        nodejs
-        yarn
-        tigervnc
-        xfwm4
-        xfce4-panel
-        xfdesktop
-        xfce4-settings
-        xfce4-terminal
-        dbus
-        setxkbmap
-        xauth
-        xdpyinfo
-        xprop
-        xset
-        xsetroot
-        gnome-themes-extra
-        papirus-icon-theme
-        dejavu_fonts.minimal
-      ];
-      extraPlugins = [
-        hermesHonchoPlugin
-        hermesSecurityPlugin
-        advancedDelegationPlugin
-        mcpServePlugin
-      ];
-      extraPythonPackages = [ honchoAi ];
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          peerName = config.networking.hostName;
-          aiPeer = "hermes";
-          workspace = "hermes";
-          observationMode = "directional";
-          writeFrequency = "async";
-          recallMode = "hybrid";
-          dialecticCadence = 3;
-          sessionStrategy = "per-session";
-          enabled = true;
-          saveMessages = true;
-          dialecticReasoningLevel = "low";
-          pinPeerName = false;
+    };
+
+    services = {
+      cua-driver.enable = true;
+
+      hermes-agent = {
+        enable = true;
+        workingDirectory = "/var/lib/hermes";
+        addToSystemPackages = true;
+        environment.XDG_DATA_DIRS = "/etc/profiles/per-user/hermes/share";
+        environmentFiles = [
+          config.sops.templates.hermes-agent-env.path
+          config.sops.templates.hermes-agent-matrix-env.path
+          config.sops.templates.hermes-agent-a2a-env.path
+          config.sops.templates.hermes-agent-peer-keys-env.path
+          config.sops.templates.hermes-agent-providers-env.path
+        ];
+        extraPackages = with pkgs; [
+          agent-browser
+          curl
+          ffmpeg
+          gh
+          git
+          kubectl
+          nodejs
+          yarn
+          tigervnc
+          xfwm4
+          xfce4-panel
+          xfdesktop
+          xfce4-settings
+          xfce4-terminal
+          dbus
+          setxkbmap
+          xauth
+          xdpyinfo
+          xprop
+          xset
+          xsetroot
+          gnome-themes-extra
+          papirus-icon-theme
+          dejavu_fonts.minimal
+        ];
+        extraPlugins = [
+          hermesHonchoPlugin
+          hermesSecurityPlugin
+          advancedDelegationPlugin
+          mcpServePlugin
+        ];
+        extraPythonPackages = [ honchoAi ];
+        hermesHomeFiles."honcho.json" = builtins.toJSON {
+          baseUrl = "https://honcho.i.shikanime.studio";
+          hosts.hermes = {
+            peerName = config.networking.hostName;
+            aiPeer = "hermes";
+            workspace = "hermes";
+            observationMode = "directional";
+            writeFrequency = "async";
+            recallMode = "hybrid";
+            dialecticCadence = 3;
+            sessionStrategy = "per-session";
+            enabled = true;
+            saveMessages = true;
+            dialecticReasoningLevel = "low";
+            pinPeerName = false;
+          };
         };
-      };
-      settings = {
+        settings = {
         browser = {
           executable_path = "${pkgs.chromium}/bin/chromium";
           chromium_args = [
@@ -309,233 +315,224 @@ in
             "--disable-gpu"
           ];
         };
-        bot_desktop.auto_start = true;
-        context.engine = "lcm";
-        dashboard.oauth.self_hosted = {
-          client_id = "hermes-agent";
-          issuer = "https://accounts.i.shikanime.studio";
-          scopes = "openid profile email offline_access";
-        };
-        providers = {
-          shikanime = {
-            api = "https://inference.i.shikanime.studio/v1";
-            transport = "chat_completions";
-            key_env = "SKS_API_KEY";
-            session_affinity_header = "x-sks-session-id";
-            default_model = "qwen/qwen3.8-flash";
+          bot_desktop.auto_start = true;
+          context.engine = "lcm";
+          dashboard.oauth.self_hosted = {
+            client_id = "hermes-agent";
+            issuer = "https://accounts.i.shikanime.studio";
+            scopes = "openid profile email offline_access";
           };
-        };
-        matrix = {
-          allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
-          allowed_users = [
-            "@admin:matrix.taila659a.ts.net"
-            "@shikanime:matrix.taila659a.ts.net"
+          providers = {
+            shikanime = {
+              api = "https://inference.i.shikanime.studio/v1";
+              transport = "chat_completions";
+              key_env = "SKS_API_KEY";
+              session_affinity_header = "x-sks-session-id";
+              default_model = "qwen/qwen3.8-flash";
+            };
+          };
+          matrix = {
+            allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+            allowed_users = [
+              "@admin:matrix.taila659a.ts.net"
+              "@shikanime:matrix.taila659a.ts.net"
+            ];
+          };
+          memory.provider = "honcho";
+          sessions.auto_prune = true;
+          model = {
+            default = "qwen/qwen3.8-flash";
+            provider = "custom:shikanime";
+            base_url = "https://inference.i.shikanime.studio/v1";
+          };
+          display = {
+            bell_on_complete = true;
+            bell_on_prompt = true;
+            busy_input_mode = "steer";
+            interface = "tui";
+            show_cost = true;
+            show_reasoning = true;
+            streaming = true;
+          };
+          platforms.a2a.enabled = true;
+          a2a_agents = mkA2aAgents a2aTargets;
+          bot_peers = mkBotPeers otherPeers;
+          platform_toolsets = {
+            cli = [
+              "hermes-cli"
+              "a2a"
+              "kanban"
+            ];
+            matrix = [
+              "hermes-matrix"
+              "a2a"
+              "kanban"
+            ];
+            api_server = [
+              "hermes-api-server"
+              "a2a"
+              "kanban"
+            ];
+          };
+          plugins.enabled = [
+            "advanced-delegation"
+            "disk-cleanup"
+            "hermes-lcm"
+            "hermes-security"
+            "honcho"
+            "mcp-serve"
+            "memory-wiki"
+            "platforms/a2a-platform"
+            "ponytail"
+            "platforms/matrix"
+            "security-guidance"
           ];
+          moa = {
+            default_preset = "default";
+            presets = {
+              broad = {
+                reference_models = [
+                  {
+                    provider = "shikanime";
+                    model = "deepseek/deepseek-flash-latest";
+                  }
+                  {
+                    provider = "shikanime";
+                    model = "z-ai/glm-5.3-flash";
+                  }
+                  {
+                    provider = "shikanime";
+                    model = "openai/gpt-6-luna";
+                  }
+                  {
+                    provider = "shikanime";
+                    model = "openai/gpt-5.5-mini";
+                  }
+                ];
+                aggregator = {
+                  provider = "shikanime";
+                  model = "z-ai/glm-5.4";
+                };
+                enabled = true;
+              };
+              default = {
+                reference_models = [
+                  {
+                    provider = "shikanime";
+                    model = "z-ai/glm-5.3-flash";
+                  }
+                  {
+                    provider = "shikanime";
+                    model = "deepseek/deepseek-flash-latest";
+                  }
+                  {
+                    provider = "shikanime";
+                    model = "openai/gpt-6-luna";
+                  }
+                ];
+                aggregator = {
+                  provider = "shikanime";
+                  model = "z-ai/glm-5.4";
+                };
+                enabled = true;
+                fanout = "user_turn";
+              };
+            };
+          };
+          stt.local.model = "medium";
+          tts.provider = "piper";
         };
-        memory.provider = "honcho";
-        sessions.auto_prune = true;
-        model = {
-          default = "qwen/qwen3.8-flash";
-          provider = "custom:shikanime";
-          base_url = "https://inference.i.shikanime.studio/v1";
-        };
-        display = {
-          bell_on_complete = true;
-          bell_on_prompt = true;
-          busy_input_mode = "steer";
-          interface = "tui";
-          show_cost = true;
-          show_reasoning = true;
-          streaming = true;
-        };
-        platforms.a2a.enabled = true;
-        a2a_agents = mkA2aAgents a2aTargets;
-        bot_peers = mkBotPeers otherPeers;
-        platform_toolsets = {
-          cli = [
-            "hermes-cli"
-            "a2a"
-            "kanban"
-          ];
-          matrix = [
-            "hermes-matrix"
-            "a2a"
-            "kanban"
-          ];
-          api_server = [
-            "hermes-api-server"
-            "a2a"
-            "kanban"
-          ];
-        };
-        plugins.enabled = [
-          "advanced-delegation"
-          "disk-cleanup"
-          "hermes-lcm"
-          "hermes-security"
-          "honcho"
-          "mcp-serve"
-          "memory-wiki"
-          "platforms/a2a-platform"
-          "ponytail"
-          "platforms/matrix"
-          "security-guidance"
+        extraDependencyGroups = [
+          "anthropic"
+          "computer-use"
+          "matrix"
+          "messaging"
+          "piper"
+          "voice"
         ];
-        moa = {
-          default_preset = "default";
-          presets = {
-            broad = {
-              reference_models = [
-                {
-                  provider = "shikanime";
-                  model = "deepseek/deepseek-flash-latest";
-                }
-                {
-                  provider = "shikanime";
-                  model = "z-ai/glm-5.3-flash";
-                }
-                {
-                  provider = "shikanime";
-                  model = "openai/gpt-6-luna";
-                }
-                {
-                  provider = "shikanime";
-                  model = "openai/gpt-5.5-mini";
-                }
-              ];
-              aggregator = {
-                provider = "shikanime";
-                model = "z-ai/glm-5.4";
-              };
-              enabled = true;
-            };
-            default = {
-              reference_models = [
-                {
-                  provider = "shikanime";
-                  model = "z-ai/glm-5.3-flash";
-                }
-                {
-                  provider = "shikanime";
-                  model = "deepseek/deepseek-flash-latest";
-                }
-                {
-                  provider = "shikanime";
-                  model = "openai/gpt-6-luna";
-                }
-              ];
-              aggregator = {
-                provider = "shikanime";
-                model = "z-ai/glm-5.4";
-              };
-              enabled = true;
-              fanout = "user_turn";
-            };
-          };
+        backend = {
+          mode = "dashboard";
+          sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;
         };
-        stt.local.model = "medium";
-        tts.provider = "piper";
-      };
-      extraDependencyGroups = [
-        "anthropic"
-        "computer-use"
-        "matrix"
-        "messaging"
-        "piper"
-        "voice"
-      ];
-      backend = {
-        mode = "dashboard";
-        sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;
       };
     };
-  };
 
-  sops = {
-    secrets = {
-      hermes-agent-a2a-token-automata = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-api-server-key-automata = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-desktop-token = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-backend.service" ];
-      };
-      hermes-agent-matrix-access-token = {
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-matrix-recovery-key = {
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-agent.service" ];
-        mode = "0600";
-      };
-      hermes-agent-sks-api-key = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-github-token = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
-        group = "hermes";
-        owner = "hermes";
-        restartUnits = [ "hermes-agent.service" ];
-      };
-    }
-    // (mkA2aTokenSecrets peers)
-    // (mkPeerApiServerKeySecrets peers);
-    templates = {
-      hermes-agent-env = {
-        content = ''
-          API_SERVER_ENABLED=true
-          API_SERVER_KEY=${config.sops.placeholder."${mkPeerApiServerKeyName config.networking.hostName}"}
-        '';
-      };
-      hermes-agent-peer-keys-env = {
-        content = toString (mkPeerKeyEnvs otherPeers);
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-matrix-env = {
-        content = ''
-          MATRIX_HOMESERVER=https://matrix.taila659a.ts.net/
-          MATRIX_ACCESS_TOKEN=${config.sops.placeholder.hermes-agent-matrix-access-token}
-          MATRIX_DEVICE_ID=AUTOMATA6O
-          MATRIX_E2EE_MODE=required
-          MATRIX_HOME_ROOM=#automata:matrix.taila659a.ts.net
-          MATRIX_RECOVERY_KEY=${config.sops.placeholder.hermes-agent-matrix-recovery-key}
-        '';
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-providers-env = {
-        content = ''
-          SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
-          GITHUB_TOKEN=${config.sops.placeholder.hermes-agent-github-token}
-        '';
-        restartUnits = [ "hermes-agent.service" ];
-      };
-      hermes-agent-a2a-env = {
-        content = ''
-          A2A_PORT=9900
-          A2A_AGENT_NAME=${config.networking.hostName}
-          A2A_OWN_TOKEN=${config.sops.placeholder."${mkA2aTokenSecretName config.networking.hostName}"}
-          A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
-          A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
-        '';
-        restartUnits = [ "hermes-agent.service" ];
+    sops = {
+      secrets = {
+        hermes-agent-a2a-token-automata = {
+          sopsFile = ../../../secrets/machine.enc.yaml;
+          group = "hermes";
+          owner = operator;
+        };
+        hermes-agent-api-server-key-automata = {
+          sopsFile = ../../../secrets/machine.enc.yaml;
+          group = "hermes";
+          owner = operator;
+        };
+        hermes-agent-desktop-token = {
+          sopsFile = ../../../secrets/machine.enc.yaml;
+          group = "hermes";
+          owner = operator;
+        };
+        hermes-agent-matrix-access-token = {
+          group = "hermes";
+          owner = operator;
+        };
+        hermes-agent-matrix-recovery-key = {
+          group = "hermes";
+          owner = operator;
+          mode = "0600";
+        };
+        hermes-agent-sks-api-key = {
+          sopsFile = ../../../secrets/machine.enc.yaml;
+          group = "hermes";
+          owner = operator;
+        };
+        hermes-agent-github-token = {
+          sopsFile = ../../../secrets/machine.enc.yaml;
+          group = "hermes";
+          owner = operator;
+        };
+      }
+      // (mkA2aTokenSecrets peers)
+      // (mkPeerApiServerKeySecrets peers);
+      templates = {
+        hermes-agent-env = {
+          content = ''
+            API_SERVER_ENABLED=true
+            API_SERVER_KEY=${config.sops.placeholder."${mkPeerApiServerKeyName config.networking.hostName}"}
+          '';
+        };
+        hermes-agent-peer-keys-env = {
+          content = toString (mkPeerKeyEnvs otherPeers);
+        };
+        hermes-agent-matrix-env = {
+          content = ''
+            MATRIX_HOMESERVER=https://matrix.taila659a.ts.net/
+            MATRIX_ACCESS_TOKEN=${config.sops.placeholder.hermes-agent-matrix-access-token}
+            MATRIX_DEVICE_ID=AUTOMATA6O
+            MATRIX_E2EE_MODE=required
+            MATRIX_HOME_ROOM=#automata:matrix.taila659a.ts.net
+            MATRIX_RECOVERY_KEY=${config.sops.placeholder.hermes-agent-matrix-recovery-key}
+          '';
+        };
+        hermes-agent-providers-env = {
+          content = ''
+            SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
+            GITHUB_TOKEN=${config.sops.placeholder.hermes-agent-github-token}
+          '';
+        };
+        hermes-agent-a2a-env = {
+          content = ''
+            A2A_PORT=9900
+            A2A_AGENT_NAME=${config.networking.hostName}
+            A2A_OWN_TOKEN=${config.sops.placeholder."${mkA2aTokenSecretName config.networking.hostName}"}
+            A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
+            A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
+          '';
+        };
       };
     };
+    users.groups.hermes = { };
   };
 }
