@@ -221,6 +221,37 @@ in
                   "skills"
                 ];
               };
+              github-pr-landed = {
+                deliver = "log";
+                events = [ "pull_request" ];
+                filters = [
+                  {
+                    field = "action";
+                    equals = "closed";
+                  }
+                  {
+                    field = "pull_request.merged";
+                    equals = true;
+                  }
+                  {
+                    field = "sender.login";
+                    "in" = [
+                      "shikanime"
+                      "yorha-operator"
+                    ];
+                  }
+                ];
+                prompt = ''
+                  Pull request #{pull_request.number} landed in {repository.full_name}. Requalify the issue it closed: trail comment, close as completed, card to Done.
+                '';
+                skills = [ "sks-issue-triage" ];
+                toolsets = [
+                  "terminal"
+                  "file"
+                  "web"
+                  "skills"
+                ];
+              };
               github-refine = {
                 deliver = "log";
                 events = [ "issues" ];
