@@ -308,8 +308,8 @@ with lib;
 
     comin = {
       enable = lib.mkDefault true;
-      buildTimeout = lib.mkDefault 10800;
-      evalTimeout = lib.mkDefault 3600;
+      buildTimeout = 10800;
+      evalTimeout = 3600;
       # Node exporter listens on localhost only — vmagent scrapes from 127.0.0.1.
       exporter.listen_address = "127.0.0.1";
       remotes = [
