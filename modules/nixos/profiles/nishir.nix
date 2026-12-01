@@ -298,12 +298,32 @@ with lib;
         ];
       };
 
+      canal = {
+        backend = "host-gw";
+        extraConfig.flannel.resources.requests = {
+          cpu = "100m";
+          memory = "64Mi";
+        };
+      };
+
       # Bridge interface — flannel, firewall, and sysctl rules all target br0.
       # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
       interface = "br0";
 
-      # Use host-gw for flannel overlay — zero encapsulation overhead on same-LAN clusters
-      canal.backend = "host-gw";
+      manifests.rke2-snapshot-controller-config.content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-snapshot-controller";
+          namespace = "kube-system";
+        };
+        spec.valuesContent = builtins.toJSON {
+          controller.resources.requests = {
+            cpu = "10m";
+            memory = "64Mi";
+          };
+        };
+      };
     };
 
     comin = {
