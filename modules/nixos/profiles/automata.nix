@@ -482,8 +482,19 @@ in
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
       };
+      hermes-vaultwarden-master-password = {
+        group = "hermes";
+        owner = "hermes";
+        restartUnits = [ "hermes-vaultwarden-unlock.service" ];
+      };
     };
     templates = {
+      hermes-vaultwarden-env = {
+        content = ''
+          BW_PASSWORD=${config.sops.placeholder.hermes-vaultwarden-master-password}
+        '';
+        restartUnits = [ "hermes-vaultwarden-unlock.service" ];
+      };
       hermes-agent-discord-env = {
         content = ''
           DISCORD_BOT_TOKEN=${config.sops.placeholder.hermes-agent-discord-bot-token}
@@ -512,6 +523,47 @@ in
         '';
         restartUnits = [ "hermes-agent.service" ];
       };
+    };
+  };
+
+  systemd.services = {
+    hermes-browser-shim = {
+      description = "Point the agent browser tool's chromium at the Nix chromium";
+      wantedBy = [ "multi-user.target" ];
+      before = [ "hermes-agent.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "hermes";
+        Group = "hermes";
+        UMask = "0077";
+      };
+      script = ''
+        for d in /var/lib/hermes/.hermes/tools/chromium-*/chrome-linux64; do
+          [ -f "$d/chrome" ] || continue
+          if [ "$(head -c 4 "$d/chrome" | od -An -tx1 | tr -d ' \\n')" = "7f454c46" ]; then
+            mv "$d/chrome" "$d/chrome.real"
+            printf '#!/bin/sh\\nexec "${pkgs.chromium}/bin/chromium" "$@"\\n' > "$d/chrome"
+            chmod +x "$d/chrome"
+          fi
+        done
+      '';
+    };
+    hermes-vaultwarden-unlock = {
+      description = "Unlock the Bitwarden CLI against the cluster Vaultwarden";
+      wantedBy = [ "multi-user.target" ];
+      before = [ "hermes-agent.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "hermes";
+        Group = "hermes";
+        UMask = "0077";
+        EnvironmentFile = [ config.sops.templates.hermes-vaultwarden-env.path ];
+      };
+      script = ''
+        ${pkgs.bitwarden-cli}/bin/bw config server https://vaultwarden.i.shikanime.studio > /dev/null 2>&1
+        ${pkgs.bitwarden-cli}/bin/bw unlock --passwordenv BW_PASSWORD --raw > /var/lib/hermes/.hermes/vaultwarden-bw.session
+        chmod 600 /var/lib/hermes/.hermes/vaultwarden-bw.session
+      '';
     };
   };
 
