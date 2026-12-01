@@ -188,19 +188,50 @@ in
             routes = {
               github-issue = {
                 deliver = "log";
-                events = [ "issues" ];
+                events = [
+                  "issues"
+                  "pull_request"
+                ];
                 filters = [
                   {
-                    field = "action";
-                    "in" = [
-                      "opened"
-                      "reopened"
-                      "edited"
+                    "any" = [
+                      {
+                        "all" = [
+                          {
+                            field = "issue";
+                            exists = true;
+                          }
+                          {
+                            field = "action";
+                            "in" = [
+                              "opened"
+                              "reopened"
+                              "edited"
+                            ];
+                          }
+                          {
+                            field = "issue.pull_request";
+                            missing = true;
+                          }
+                        ];
+                      }
+                      {
+                        "all" = [
+                          {
+                            field = "pull_request";
+                            exists = true;
+                          }
+                          {
+                            field = "action";
+                            equals = "closed";
+                          }
+                          {
+                            field = "pull_request.merged";
+                            equals = true;
+                          }
+                        ];
+                      }
                     ];
-                  }
-                  {
-                    field = "issue.pull_request";
-                    missing = true;
                   }
                   {
                     field = "sender.login";
@@ -211,9 +242,13 @@ in
                   }
                 ];
                 prompt = ''
-                  Triage GitHub issue #{issue.number} in {repository.full_name}.
+                  Triage the GitHub item in {repository.full_name} this event describes:
+                  a new or edited issue gets its metadata filled; a merged pull
+                  request gets its linked issue verified against its acceptance
+                  criteria, closed as completed and its card moved to Done.
+                  {__raw__}
                 '';
-                skills = [ "sks-triage" ];
+                skills = [ "sks-issue-triage" ];
                 toolsets = [
                   "terminal"
                   "file"
