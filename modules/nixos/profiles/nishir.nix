@@ -308,11 +308,6 @@ with lib;
 
     comin = {
       enable = lib.mkDefault true;
-      # The hermes-agent python closure builds from source on the x86_64 nishir
-      # hosts, where cache.nixos.org carries none of it, and needs more than the
-      # 30-minute default; a build killed at the cap is retried forever and blocks
-      # every newer commit. RPi hosts override with a higher plain value in
-      # hardware/rpi.nix.
       buildTimeout = lib.mkDefault 10800;
       evalTimeout = lib.mkDefault 3600;
       # Node exporter listens on localhost only — vmagent scrapes from 127.0.0.1.
