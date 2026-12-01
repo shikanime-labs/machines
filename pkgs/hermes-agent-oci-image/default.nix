@@ -1,4 +1,9 @@
-{ pkgs, lib, system, hermes-agent, ... }:
+{
+  pkgs,
+  lib,
+  hermes-agent,
+  ...
+}:
 
 pkgs.dockerTools.buildLayeredImage {
   name = "hermes-agent";
@@ -23,14 +28,22 @@ pkgs.dockerTools.buildLayeredImage {
   # No User: the gateway binds the privileged webhook port (8644); the
   # hermes user is kept for a future securityContext + NET_BIND_SERVICE.
   config = {
-    Entrypoint = [ "hermes" "gateway" ];
+    Entrypoint = [
+      "hermes"
+      "gateway"
+    ];
     Env = [ "HERMES_HOME=/var/lib/hermes" ];
-    ExposedPorts = { "8644/tcp" = { }; };
+    ExposedPorts = {
+      "8644/tcp" = { };
+    };
     WorkingDir = "/var/lib/hermes";
   };
 
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
   };
 }

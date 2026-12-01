@@ -46,7 +46,6 @@ full directory layout.
   fix or close broken ones) instead of commenting and waiting.
 - One logical change per commit/PR.
 
-
 ## Gotchas
 
 - `nix flake check` needs `--accept-flake-config --no-pure-eval` (CI uses
