@@ -25,7 +25,7 @@ NixOS generates `/etc/subuid` and `/etc/subgid` exclusively from
 created by the upstream hermes-agent NixOS module, which declares no subid
 ranges, so both files rendered empty and the per-user unit failed:
 
-```
+```text
 docker.service for the hermes user: No subuid ranges found for user 997 (hermes)
 ```
 
@@ -49,7 +49,7 @@ The module is imported by `mkAutomataContainerdisk` in
 `modules/flake/nixos.nix` (and by the nixtar host), so the ranges land in the
 containerdisk image. Verify on a booted guest with:
 
-```
+```text
 getent subuid hermes
 systemctl --user -M hermes@ status docker
 ```
