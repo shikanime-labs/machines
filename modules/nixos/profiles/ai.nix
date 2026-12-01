@@ -230,6 +230,14 @@ in
 
   networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 9119 ];
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = [
+      pkgs.stdenv.cc.cc.lib
+      pkgs.zlib
+    ];
+  };
+
   services = {
     cua-driver.enable = true;
 
@@ -296,6 +304,13 @@ in
         };
       };
       settings = {
+        browser = {
+          executable_path = "${pkgs.chromium}/bin/chromium";
+          chromium_args = [
+            "--no-sandbox"
+            "--disable-gpu"
+          ];
+        };
         bot_desktop.auto_start = true;
         context.engine = "lcm";
         dashboard.oauth.self_hosted = {

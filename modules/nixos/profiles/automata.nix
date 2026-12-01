@@ -45,14 +45,6 @@ in
     };
   };
 
-  programs.nix-ld = {
-    enable = true;
-    libraries = [
-      pkgs.stdenv.cc.cc.lib
-      pkgs.zlib
-    ];
-  };
-
   security.sudo.wheelNeedsPassword = false;
 
   networking = {
@@ -68,8 +60,6 @@ in
         A2A_HOST = "0.0.0.0";
         A2A_PUBLIC_URL = "https://a2a.automata.i.shikanime.studio";
         API_SERVER_HOST = "0.0.0.0";
-        AGENT_BROWSER_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
-        AGENT_BROWSER_ARGS = "--no-sandbox,--disable-gpu";
         KUBECONFIG = "/var/lib/hermes/.hermes/kubeconfig";
       };
       environmentFiles = [
