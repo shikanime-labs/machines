@@ -7,8 +7,18 @@
     home = "/var/lib/hermes";
     createHome = true;
     linger = true;
-    subUidRanges = [ { startUid = 196608; count = 65536; } ];
-    subGidRanges = [ { startGid = 196608; count = 65536; } ];
+    subUidRanges = [
+      {
+        startUid = 196608;
+        count = 65536;
+      }
+    ];
+    subGidRanges = [
+      {
+        startGid = 196608;
+        count = 65536;
+      }
+    ];
     extraGroups = [
       "adm"
       "systemd-journal"

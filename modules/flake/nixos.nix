@@ -113,7 +113,7 @@ let
       };
       modules = [
         ../../modules/nixos/profiles/automata.nix
-        ../../modules/nixos/users/hermes.nix
+        ../../modules/nixos/users/operator-6o.nix
       ]
       ++ (mkWorkstationsModules system);
     }).config.system.build.containerdiskImage;
