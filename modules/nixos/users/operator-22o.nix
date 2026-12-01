@@ -2,10 +2,7 @@
   machine.hermes.operator = "operator-22o";
 
   users.users.operator-22o = {
-    isSystemUser = true;
-    group = "hermes";
-    home = "/var/lib/hermes";
-    createHome = true;
+    isNormalUser = true;
     linger = true;
     extraGroups = [
       "adm"
@@ -14,6 +11,21 @@
   };
 
   home-manager.users.operator-22o = {
+    home.stateVersion = "26.05";
+
+    # The identities module renders git config from sops templates; the
+    # home-manager sops instance decrypts with the node's age key.
+    sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+    programs.git.enable = true;
+
+    identities = {
+      enable = true;
+      automata = {
+        enable = true;
+        git.enable = true;
+      };
+    };
+
     imports = [ ../../home/ai.nix ];
 
     services.hermes-agent.hermesHomeFiles."SOUL.md" = ''
