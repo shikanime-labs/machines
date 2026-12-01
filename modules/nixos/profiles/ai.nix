@@ -228,8 +228,6 @@ in
     8642
   ];
 
-  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 9119 ];
-
   programs.nix-ld = {
     enable = true;
     libraries = [
