@@ -235,20 +235,6 @@ let
   powershellEditorServices = pkgs.powershell-editor-services;
 in
 {
-  home.stateVersion = "26.05";
-
-  # The identities module renders git config from sops templates; the
-  # home-manager sops instance decrypts with the node's age key.
-  programs.git.enable = true;
-
-  identities = {
-    enable = true;
-    automata = {
-      enable = true;
-      git.enable = true;
-    };
-  };
-
   services.hermes-agent = {
     enable = true;
 
@@ -431,8 +417,6 @@ in
   };
 
   sops = {
-    age.keyFile = "/var/lib/sops-nix/key.txt";
-
     secrets = {
       hermes-agent-desktop-token.sopsFile = ../../secrets/machine.enc.yaml;
       hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
