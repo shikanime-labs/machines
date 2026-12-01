@@ -334,14 +334,17 @@ in
           cli = [
             "hermes-cli"
             "a2a"
+            "kanban"
           ];
           matrix = [
             "hermes-matrix"
             "a2a"
+            "kanban"
           ];
           api_server = [
             "hermes-api-server"
             "a2a"
+            "kanban"
           ];
         };
         plugins.enabled = [
