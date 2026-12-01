@@ -515,6 +515,10 @@ in
     };
   };
 
+  systemd.tmpfiles.rules = [
+    "L+ /var/lib/hermes/.hermes/tools/chromium-1208/chrome-linux64/chrome - - - - ${pkgs.chromium}/bin/chromium"
+  ];
+
   virtualisation = {
     diskSize = 32768;
     docker = {
