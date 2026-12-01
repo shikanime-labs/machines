@@ -482,8 +482,19 @@ in
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
       };
+      hermes-vaultwarden-master-password = {
+        group = "hermes";
+        owner = "hermes";
+        restartUnits = [ "hermes-vaultwarden-unlock.service" ];
+      };
     };
     templates = {
+      hermes-vaultwarden-env = {
+        content = ''
+          BW_PASSWORD=${config.sops.placeholder.hermes-vaultwarden-master-password}
+        '';
+        restartUnits = [ "hermes-vaultwarden-unlock.service" ];
+      };
       hermes-agent-discord-env = {
         content = ''
           DISCORD_BOT_TOKEN=${config.sops.placeholder.hermes-agent-discord-bot-token}
@@ -512,6 +523,27 @@ in
         '';
         restartUnits = [ "hermes-agent.service" ];
       };
+    };
+  };
+
+  systemd.services = {
+    hermes-vaultwarden-unlock = {
+      description = "Unlock the Bitwarden CLI against the cluster Vaultwarden";
+      wantedBy = [ "multi-user.target" ];
+      before = [ "hermes-agent.service" ];
+      serviceConfig = {
+        Type = "oneshot";
+        User = "hermes";
+        Group = "hermes";
+        UMask = "0077";
+        EnvironmentFile = [ config.sops.templates.hermes-vaultwarden-env.path ];
+      };
+      script = ''
+        ${pkgs.bitwarden-cli}/bin/bw config server https://vaultwarden.i.shikanime.studio > /dev/null 2>&1
+        session=$(${pkgs.bitwarden-cli}/bin/bw unlock --passwordenv BW_PASSWORD --raw)
+        printf 'BW_SESSION=%s\n' "$session" > /var/lib/hermes/.hermes/vaultwarden-bw.env
+        chmod 600 /var/lib/hermes/.hermes/vaultwarden-bw.env
+      '';
     };
   };
 
