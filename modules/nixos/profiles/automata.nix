@@ -221,6 +221,37 @@ in
                   "skills"
                 ];
               };
+              github-issue-landed = {
+                deliver = "log";
+                events = [ "pull_request" ];
+                filters = [
+                  {
+                    field = "action";
+                    equals = "closed";
+                  }
+                  {
+                    field = "pull_request.merged";
+                    equals = true;
+                  }
+                  {
+                    field = "sender.login";
+                    "in" = [
+                      "shikanime"
+                      "yorha-operator"
+                    ];
+                  }
+                ];
+                prompt = ''
+                  Requalify the issue linked to merged pull request #{pull_request.number} in {repository.full_name}.
+                '';
+                skills = [ "sks-triage" ];
+                toolsets = [
+                  "terminal"
+                  "file"
+                  "web"
+                  "skills"
+                ];
+              };
               github-refine = {
                 deliver = "log";
                 events = [ "issues" ];
