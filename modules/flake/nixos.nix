@@ -125,7 +125,10 @@ let
         inherit system;
         config.allowUnfree = true;
       };
-      modules = [ ../../modules/nixos/hosts/ashira/configuration.nix ] ++ (mkBeelinkClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/ashira/configuration.nix
+      ]
+      ++ (mkBeelinkClusterModules system);
     };
 
   mkFushiNixosConfiguration =
@@ -162,7 +165,10 @@ let
         inherit system;
         config.allowUnfree = true;
       };
-      modules = [ ../../modules/nixos/hosts/manash/configuration.nix ] ++ (mkBeelinkClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/manash/configuration.nix
+      ]
+      ++ (mkBeelinkClusterModules system);
     };
 
   mkMinishNixosConfiguration =
@@ -212,7 +218,10 @@ let
         inherit system;
         config.allowUnfree = true;
       };
-      modules = [ ../../modules/nixos/hosts/nalsha/configuration.nix ] ++ (mkBeelinkClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/nalsha/configuration.nix
+      ]
+      ++ (mkBeelinkClusterModules system);
     };
 
   mkNemishiNixosConfiguration =
