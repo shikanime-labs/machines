@@ -328,6 +328,53 @@ with lib;
           };
         };
       };
+
+      manifests.audit-policy.content = {
+        apiVersion = "audit.k8s.io/v1";
+        kind = "Policy";
+        rules = [
+          {
+            level = "None";
+            verbs = [
+              "get"
+              "list"
+              "watch"
+            ];
+          }
+          {
+            level = "Metadata";
+            verbs = [
+              "create"
+              "update"
+              "patch"
+              "delete"
+              "deletecollection"
+            ];
+          }
+          {
+            level = "Metadata";
+            resources = [
+              {
+                group = "";
+                resources = [
+                  "secrets"
+                  "serviceaccounts/token"
+                ];
+              }
+              {
+                group = "rbac.authorization.k8s.io";
+                resources = [
+                  "clusterroles"
+                  "clusterrolebindings"
+                  "roles"
+                  "rolebindings"
+                ];
+              }
+            ];
+          }
+          { level = "None"; }
+        ];
+      };
     };
 
     comin = {
@@ -497,6 +544,10 @@ with lib;
       CapabilityBoundingSet = [ "CAP_DAC_READ_SEARCH" ];
       AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
     };
+
+    rke2-server.restartTriggers = mkIf (config.services.knix.role == "server") [
+      "${config.services.rke2.manifests."audit-policy".source}"
+    ];
 
     tailscale-serve-a2a = {
       description = "Expose Hermes A2A agent via Tailscale serve";
