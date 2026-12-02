@@ -288,14 +288,6 @@ with lib;
                 parameters = "cluster.local";
               }
               {
-                name = "rewrite";
-                parameters = "name matrix.taila659a.ts.net ts-matrix-egress-proxy-5gpfz.tailscale-system.svc.cluster.local";
-              }
-              {
-                name = "rewrite";
-                parameters = "name matrix-discord-media.taila659a.ts.net ts-matrix-discord-media-egress-proxy-6nlp8.tailscale-system.svc.cluster.local";
-              }
-              {
                 name = "forward";
                 parameters = ". 10.96.99.99";
                 configBlock = ''
