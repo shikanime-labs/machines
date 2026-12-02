@@ -141,6 +141,7 @@ let
   mcpServePlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-mcp-serve { };
 
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../../pkgs/honcho-ai { };
+  keyringPy = config.services.hermes-agent.package.python.pkgs.keyring;
   mkA2aAgent =
     {
       name,
@@ -283,7 +284,10 @@ in
         advancedDelegationPlugin
         mcpServePlugin
       ];
-      extraPythonPackages = [ honchoAi ];
+      extraPythonPackages = [
+        honchoAi
+        keyringPy
+      ];
       hermesHomeFiles."honcho.json" = builtins.toJSON {
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
