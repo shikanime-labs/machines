@@ -428,8 +428,6 @@ in
       settings.dashboard.public_url = "https://automata.i.shikanime.studio";
     };
 
-    gnome.gnome-keyring.enable = true;
-
     openssh = {
       enable = true;
       openFirewall = true;

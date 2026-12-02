@@ -439,7 +439,6 @@ in
       extraDependencyGroups = [
         "anthropic"
         "computer-use"
-        "keychain"
         "matrix"
         "messaging"
         "piper"
