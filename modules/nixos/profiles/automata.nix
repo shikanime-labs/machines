@@ -1,10 +1,5 @@
 { config, pkgs, ... }:
 
-let
-  hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
-  honchoAi = hermesPythonPkgs.callPackage ../../../pkgs/honcho-ai { };
-in
-
 {
   imports = [
     ../../nixos/virtualisation/containerdisk.nix
@@ -55,7 +50,6 @@ in
   services = {
     hermes-agent = {
       extraPackages = [ pkgs.bitwarden-cli ];
-      extraPythonPackages = [ honchoAi ];
       environment = {
         A2A_HOST = "0.0.0.0";
         A2A_PUBLIC_URL = "https://a2a.automata.i.shikanime.studio";

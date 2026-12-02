@@ -9,11 +9,8 @@
     sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
     identities = {
+      automata.enable = true;
       enable = true;
-      automata = {
-        enable = true;
-        git.enable = true;
-      };
     };
 
     # CLI mail beside the Hermes email gateway, which already owns the Gmail
