@@ -52,6 +52,53 @@ with lib;
         operator.extraConfig.web.configSecretName = "flux-operator-web";
       };
 
+      auditPolicy = {
+        apiVersion = "audit.k8s.io/v1";
+        kind = "Policy";
+        rules = [
+          {
+            level = "None";
+            verbs = [
+              "get"
+              "list"
+              "watch"
+            ];
+          }
+          {
+            level = "Metadata";
+            verbs = [
+              "create"
+              "update"
+              "patch"
+              "delete"
+              "deletecollection"
+            ];
+          }
+          {
+            level = "Metadata";
+            resources = [
+              {
+                group = "";
+                resources = [
+                  "secrets"
+                  "serviceaccounts/token"
+                ];
+              }
+              {
+                group = "rbac.authorization.k8s.io";
+                resources = [
+                  "clusterroles"
+                  "clusterrolebindings"
+                  "roles"
+                  "rolebindings"
+                ];
+              }
+            ];
+          }
+          { level = "None"; }
+        ];
+      };
+
       coredns.extraConfig = {
         nodelocal.extraClusterDomains = [
           "ts.net"
