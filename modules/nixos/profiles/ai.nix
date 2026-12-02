@@ -335,7 +335,7 @@ in
         memory.provider = "honcho";
         sessions.auto_prune = true;
         model = {
-          default = "z-ai/glm-5.3-flash";
+          default = "qwen/qwen3.8-flash";
           provider = "custom:shikanime";
           base_url = "https://inference.i.shikanime.studio/v1";
         };
