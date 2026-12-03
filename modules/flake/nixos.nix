@@ -27,9 +27,31 @@ let
     services.cua-driver.package = inputs.cua.packages.${system}.default;
   };
 
-  mkHermesAgentModule = system: { pkgs, ... }: {
-    services.hermes-agent.package = pkgs.callPackage ../../pkgs/hermes-agent/default.nix {
-      hermes-agent = inputs.hermes-agent.packages.${system}.default;
+  mkHermesAgentHomeModule = system: {
+    services.hermes-agent = {
+      extraPlugins = [
+        inputs.self.packages.${system}.hermes-plugin-honcho
+        inputs.self.packages.${system}.hermes-plugin-lcm
+        inputs.self.packages.${system}.hermes-plugin-memory-wiki
+        inputs.self.packages.${system}.hermes-plugin-ponytail
+      ];
+      package = inputs.self.packages.${system}.hermes-agent;
+    };
+  };
+
+  mkHermesAgentModule = system: {
+    home-manager.sharedModules = [ (mkHermesAgentHomeModule system) ];
+    services.hermes-agent = {
+      extraPlugins = [
+        inputs.self.packages.${system}.hermes-plugin-advanced-delegation
+        inputs.self.packages.${system}.hermes-plugin-honcho
+        inputs.self.packages.${system}.hermes-plugin-hermes-security
+        inputs.self.packages.${system}.hermes-plugin-lcm
+        inputs.self.packages.${system}.hermes-plugin-mcp-serve
+        inputs.self.packages.${system}.hermes-plugin-memory-wiki
+        inputs.self.packages.${system}.hermes-plugin-ponytail
+      ];
+      package = inputs.self.packages.${system}.hermes-agent;
     };
   };
 
