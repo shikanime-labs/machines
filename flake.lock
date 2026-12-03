@@ -728,11 +728,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796299501,
-        "narHash": "sha256-gBI7VE+VN6414UtNa6MxXN49hTHCxf3hpgC/KhtwsPA=",
+        "lastModified": 1796315103,
+        "narHash": "sha256-ipFGdC0aQ0Foo3thAvABPYv4ypoKgArCp5P6OvBJZ0o=",
         "owner": "shikanime-labs",
         "repo": "knix",
-        "rev": "2615835b4019b6416e245f0571217024d4b52107",
+        "rev": "785ea6ae7059fa10aec3074273d61bccd6022745",
         "type": "github"
       },
       "original": {
