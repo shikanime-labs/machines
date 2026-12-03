@@ -375,6 +375,11 @@ with lib;
           };
         };
       };
+
+      multus.extraConfig.pod.resources.requests = {
+        cpu = "50m";
+        memory = "16Mi";
+      };
     };
 
     comin = {
