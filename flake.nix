@@ -55,7 +55,7 @@
     };
 
     hermes-agent = {
-      url = "github:shikanime/hermes-agent/964ab4c67ff21be0981c5476457a9562a14a509a";
+      url = "github:NousResearch/hermes-agent/0329638c2bf0438552145589787e355bf23343fe";
       # Secrets-manager posture: Hermes' Bitwarden Secrets Manager source
       # (bws) ships disabled by default (secrets.bitwarden.enabled = false)
       # and stays that way — vaultwarden does not implement BSM, the fleet
