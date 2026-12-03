@@ -165,6 +165,7 @@ in
       settings.platform_toolsets.discord = [
         "hermes-discord"
         "a2a"
+        "kanban"
       ];
 
       settings.platforms = {
