@@ -302,6 +302,9 @@ in
         };
       };
       settings = {
+        a2a_agents = mkA2aAgents a2aTargets;
+        bot_desktop.auto_start = true;
+        bot_peers = mkBotPeers otherPeers;
         browser = {
           executable_path = "${pkgs.chromium}/bin/chromium";
           chromium_args = [
@@ -309,35 +312,11 @@ in
             "--disable-gpu"
           ];
         };
-        bot_desktop.auto_start = true;
         context.engine = "lcm";
         dashboard.oauth.self_hosted = {
           client_id = "hermes-agent";
           issuer = "https://accounts.i.shikanime.studio";
           scopes = "openid profile email offline_access";
-        };
-        providers = {
-          shikanime = {
-            api = "https://inference.i.shikanime.studio/v1";
-            transport = "chat_completions";
-            key_env = "SKS_API_KEY";
-            session_affinity_header = "x-sks-session-id";
-            default_model = "qwen/qwen3.8-flash";
-          };
-        };
-        matrix = {
-          allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
-          allowed_users = [
-            "@admin:matrix.taila659a.ts.net"
-            "@shikanime:matrix.taila659a.ts.net"
-          ];
-        };
-        memory.provider = "honcho";
-        sessions.auto_prune = true;
-        model = {
-          default = "qwen/qwen3.8-flash";
-          provider = "custom:shikanime";
-          base_url = "https://inference.i.shikanime.studio/v1";
         };
         display = {
           bell_on_complete = true;
@@ -348,39 +327,14 @@ in
           show_reasoning = true;
           streaming = true;
         };
-        platforms.a2a.enabled = true;
-        a2a_agents = mkA2aAgents a2aTargets;
-        bot_peers = mkBotPeers otherPeers;
-        platform_toolsets = {
-          cli = [
-            "hermes-cli"
-            "a2a"
-            "kanban"
-          ];
-          matrix = [
-            "hermes-matrix"
-            "a2a"
-            "kanban"
-          ];
-          api_server = [
-            "hermes-api-server"
-            "a2a"
-            "kanban"
+        matrix = {
+          allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+          allowed_users = [
+            "@admin:matrix.taila659a.ts.net"
+            "@shikanime:matrix.taila659a.ts.net"
           ];
         };
-        plugins.enabled = [
-          "advanced-delegation"
-          "disk-cleanup"
-          "hermes-lcm"
-          "hermes-security"
-          "honcho"
-          "mcp-serve"
-          "memory-wiki"
-          "platforms/a2a-platform"
-          "ponytail"
-          "platforms/matrix"
-          "security-guidance"
-        ];
+        memory.provider = "honcho";
         moa = {
           default_preset = "default";
           presets = {
@@ -433,8 +387,55 @@ in
             };
           };
         };
+        model = {
+          default = "qwen/qwen3.8-flash";
+          provider = "custom:shikanime";
+          base_url = "https://inference.i.shikanime.studio/v1";
+        };
+        platform_toolsets = {
+          cli = [
+            "hermes-cli"
+            "a2a"
+            "kanban"
+          ];
+          matrix = [
+            "hermes-matrix"
+            "a2a"
+            "kanban"
+          ];
+          api_server = [
+            "hermes-api-server"
+            "a2a"
+            "kanban"
+          ];
+        };
+        platforms.a2a.enabled = true;
+        plugins.enabled = [
+          "advanced-delegation"
+          "disk-cleanup"
+          "hermes-lcm"
+          "hermes-security"
+          "honcho"
+          "mcp-serve"
+          "memory-wiki"
+          "platforms/a2a-platform"
+          "ponytail"
+          "platforms/matrix"
+          "security-guidance"
+        ];
+        providers = {
+          shikanime = {
+            api = "https://inference.i.shikanime.studio/v1";
+            transport = "chat_completions";
+            key_env = "SKS_API_KEY";
+            session_affinity_header = "x-sks-session-id";
+            default_model = "qwen/qwen3.8-flash";
+          };
+        };
+        sessions.auto_prune = true;
         stt.local.model = "medium";
         tts.provider = "piper";
+        vault.key_storage = "file";
       };
       extraDependencyGroups = [
         "anthropic"
