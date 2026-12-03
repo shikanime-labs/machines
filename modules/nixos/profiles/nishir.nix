@@ -376,9 +376,12 @@ with lib;
         };
       };
 
-      multus.extraConfig.pod.resources.requests = {
-        cpu = "50m";
-        memory = "16Mi";
+      multus.extraConfig.pod.resources = {
+        enabled = true;
+        multus.requests = {
+          cpu = "50m";
+          memory = "16Mi";
+        };
       };
     };
 
