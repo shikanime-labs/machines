@@ -611,15 +611,16 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1796200272,
-        "narHash": "sha256-oseYwo2MQxcBGYm5CBTWq8RG6aRHrkdVb0vH4cYr2OM=",
-        "owner": "NousResearch",
+        "lastModified": 1796317179,
+        "narHash": "sha256-p03n8cpPDIdfBGE/02nPn8OMSOghM2ReXmOFL7fjQ4c=",
+        "owner": "shikanime",
         "repo": "hermes-agent",
-        "rev": "c93b0ae4e075bc6996e5bf714f97b6254edbb106",
+        "rev": "964ab4c67ff21be0981c5476457a9562a14a509a",
         "type": "github"
       },
       "original": {
-        "owner": "NousResearch",
+        "owner": "shikanime",
+        "ref": "fix-patchelf-0.19.3",
         "repo": "hermes-agent",
         "type": "github"
       }
