@@ -4,8 +4,8 @@
   # RKE2 kubelet reserves scaled to this hardware class; without them
   # allocatable equals physical RAM and a large pod can OOM system daemons.
   services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=1000m,memory=4Gi"
-    "system-reserved=cpu=500m,memory=2Gi"
+    "kube-reserved=cpu=1000m,memory=2Gi"
+    "system-reserved=cpu=500m,memory=1536Mi"
     "eviction-hard=memory.available<3Gi"
   ];
 
