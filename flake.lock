@@ -620,8 +620,8 @@
       },
       "original": {
         "owner": "shikanime",
-        "ref": "fix-patchelf-0.19.3",
         "repo": "hermes-agent",
+        "rev": "964ab4c67ff21be0981c5476457a9562a14a509a",
         "type": "github"
       }
     },
