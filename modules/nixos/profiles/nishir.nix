@@ -377,6 +377,8 @@ with lib;
       systemd.enable = true;
     };
 
+    knix.coredns.scrapeAddress = "10.101.208.197:9153";
+
     vmagent = {
       enable = true;
       extraArgs = [ "-enableTCP6" ];
