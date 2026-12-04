@@ -21,7 +21,8 @@
         "hermes-agent"
       ],
       "ignoreVersions": [
-        "e9e4349ab6af52fe6b9a01bf2dcd80ca934ce053"
+        "e9e4349ab6af52fe6b9a01bf2dcd80ca934ce053",
+        "13bed071c448c7b2d63a89cc1db1eae2005aaf35"
       ]
     }
   ]
