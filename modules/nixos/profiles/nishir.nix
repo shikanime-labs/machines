@@ -412,6 +412,9 @@ with lib;
       node = {
         enable = true;
         listenAddress = "127.0.0.1";
+        extraFlags = [
+          "--collector.textfile.directory=/var/lib/node_exporter/textfile_collector"
+        ];
         disabledCollectors = [
           "bcachefs"
           "fibrechannel"
@@ -556,6 +559,39 @@ with lib;
       AmbientCapabilities = [ "CAP_DAC_READ_SEARCH" ];
     };
 
+    node-dns-probe = {
+      description = "Live node resolver probe for node_exporter textfile";
+      after = [
+        "network-online.target"
+        "systemd-resolved.service"
+      ];
+      wants = [ "network-online.target" ];
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = toString (
+          pkgs.writeShellScript "node-dns-probe" ''
+            set -eu
+            dir=/var/lib/node_exporter/textfile_collector
+            tmp=$dir/node-dns-probe.prom.tmp
+            out=$dir/node-dns-probe.prom
+            start=$(date +%s%3N)
+            if resolvectl query registry.k8s.io --cache=no >/dev/null 2>&1; then
+              rc=1
+              ms=$(( $(date +%s%3N) - start ))
+            else
+              rc=0
+              ms=0
+            fi
+            {
+              printf 'node_dns_probe_success %d\n' "$rc"
+              printf 'node_dns_probe_duration_milliseconds %d\n' "$ms"
+            } > "$tmp"
+            mv "$tmp" "$out"
+          ''
+        );
+      };
+    };
+
     tailscale-serve-a2a = {
       description = "Expose Hermes A2A agent via Tailscale serve";
       after = [
@@ -592,6 +628,16 @@ with lib;
       script = ''
         ${getExe pkgs.tailscale} serve --yes --bg --https=8642 http://127.0.0.1:8642
       '';
+    };
+  };
+
+  systemd.timers.node-dns-probe = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "3min";
+      OnUnitActiveSec = "2min";
+      AccuracySec = "15s";
+      RandomizedDelaySec = "30s";
     };
   };
 }
