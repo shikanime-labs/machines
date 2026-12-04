@@ -186,17 +186,17 @@
         "nixpkgs-ffmpeg": "nixpkgs-ffmpeg"
       },
       "locked": {
-        "lastModified": 1796319906,
-        "narHash": "sha256-qLwTDupxqgZvbT+v/tl4LJP+p1cO9onSREbd032BpkA=",
+        "lastModified": 1796271799,
+        "narHash": "sha256-BAdO01ep5kdlg7HXNx4X/zSyj4/rxaEDzck+CRIVEcQ=",
         "owner": "yorha-operator",
         "repo": "cua",
-        "rev": "94efa83254d15a2d76ae364a0bdfd0dd72c95c06",
+        "rev": "3ba6c9dff63e38084324306f23fd27513381f1be",
         "type": "github"
       },
       "original": {
         "owner": "yorha-operator",
         "repo": "cua",
-        "rev": "94efa83254d15a2d76ae364a0bdfd0dd72c95c06",
+        "rev": "3ba6c9dff63e38084324306f23fd27513381f1be",
         "type": "github"
       }
     },

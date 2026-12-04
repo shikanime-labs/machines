@@ -25,7 +25,7 @@
     };
 
     cua = {
-      url = "github:yorha-operator/cua/94efa83254d15a2d76ae364a0bdfd0dd72c95c06";
+      url = "github:yorha-operator/cua/3ba6c9dff63e38084324306f23fd27513381f1be";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
