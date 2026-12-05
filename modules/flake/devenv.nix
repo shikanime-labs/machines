@@ -26,7 +26,6 @@
         identities = {
           enable = true;
           nixtar.enable = true;
-          telsha.enable = true;
         };
 
         github = {
@@ -80,7 +79,6 @@
               minish = [ "age1a4y27yc3tarlju7vg0lugnvs933wmk4hnw0udrn4499mts04qd0qvu7c3u" ];
               nalsha = [ "age1evzl6xw2n96l2xyy7jed3zlv6d4jpmytp47rpp39pjju08tep4mqqa2au5" ];
               nemishi = [ "age14c70j0haarha8e44zssrkd3rut0ygspqwnx42zfy0lv68he2pfms62h8a3" ];
-              telsha = [ "age1eak84xcr44yfqsg843rfu2xajxsyvjwh67a630htpnd0scy7yu5szjfh8d" ];
               sashina = [ "age1jlcz9e0gznqzc6a3l3x0cu76l7v9vmwjuf489lxwncvgll7g8v0sjwa50d" ];
               kushira = [ "age1c6g7vw6zn6mnjxxwyhpjl5usv5crwlj54fhe9djqgu2yzh5u2amsa6tu3v" ];
 
@@ -88,11 +86,10 @@
 
               nishir = ashira ++ fushi ++ manash ++ minish ++ nalsha ++ nemishi ++ sashina ++ kushira;
 
-              workstations = ishtar ++ nixtar ++ telsha;
+              workstations = ishtar ++ nixtar;
 
               identities =
-                config.devenv.shells.default.identities.nixtar.ageKeys
-                ++ config.devenv.shells.default.identities.telsha.ageKeys;
+                config.devenv.shells.default.identities.nixtar.ageKeys;
             in
             [
               {
@@ -150,10 +147,6 @@
               {
                 path_regex = "secrets/kushira.enc.yaml";
                 age = identities ++ kushira;
-              }
-              {
-                path_regex = "secrets/telsha.enc.yaml";
-                age = identities ++ telsha;
               }
               {
                 path_regex = "secrets/wifi.enc.yaml";

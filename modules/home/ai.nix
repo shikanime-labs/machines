@@ -93,14 +93,6 @@ let
       url = "https://nixtar.taila659a.ts.net:9900";
     }
     {
-      name = "telsha";
-      capabilities = [
-        "command"
-        "workstation"
-        "darwin"
-      ];
-    }
-    {
       name = "ishtar";
       capabilities = [
         "command"

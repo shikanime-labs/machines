@@ -144,7 +144,7 @@ in
         - Identity: 6O / Operator 6O / automata
         - Cluster: nishir (large fleet cluster)
         - A2A: enabled (client)
-        - Peers: ashira, fushi, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, nishir, telsha
+        - Peers: ashira, fushi, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, nishir
         - Channel: hermes-gateway (tailnet via LoadBalancer, 0.0.0.0:9900)
         - Announces on startup; responds to direct queries.
         - Allowed topics: status, patches, deployments, incidents.

@@ -72,7 +72,7 @@
       - Identity: 20O / Operator 20O / kushira
       - Cluster: nishir (large fleet cluster)
       - A2A: enabled
-      - Peers: ashira, fushi, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, telsha
+      - Peers: ashira, fushi, kushira, manash, minish, nalsha, nemishi, nixtar, sashina
       - Channel: hermes-gateway (tailnet, 0.0.0.0:9900)
       - Announces on startup; responds to direct queries.
       - Allowed topics: status, patches, deployments, incidents.
