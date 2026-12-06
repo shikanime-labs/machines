@@ -5,7 +5,8 @@
     ../../../../modules/nixos/profiles/agent.nix
     ../../../../modules/nixos/profiles/nishir.nix
     ../../../../modules/nixos/hardware/rpi5.nix
-    "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
+    "${modulesPath}/installer/sd-card/sd-image-aarch64.nix
+    ../../../../modules/nixos/hardware/sd-card-gc.nix"
   ];
 
   disko.devices.disk.data = {
