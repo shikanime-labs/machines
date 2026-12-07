@@ -12,9 +12,8 @@ in
       ../../../modules/home/cloud.nix
       ../../../modules/home/fontconfig.nix
       ../../../modules/home/ghostty.nix
-      ../../../modules/home/graphical.nix
       ../../../modules/home/helix.nix
-      ../../../modules/home/niri.nix
+      ../../../modules/home/hyprland.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/vcs.nix
       ../../../modules/home/workstation.nix
