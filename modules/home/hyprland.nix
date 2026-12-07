@@ -3,20 +3,26 @@
 let
   # Keys are named in Hyprland's xkb names. SUPER is the modifier, as in niri.
   dirs = {
-    left = "left"; down = "down"; up = "up"; right = "right";
-    h = "left"; j = "down"; k = "up"; l = "right";
+    left = "left";
+    down = "down";
+    up = "up";
+    right = "right";
+    h = "left";
+    j = "down";
+    k = "up";
+    l = "right";
   };
 
   # Focus and move in a direction. CTRL moves the window, SHIFT moves it and follows.
   navBinds = lib.concatMapStringsSep "\n" (key: ''
-    hl.bind("SUPER + ${key}", hl.focus { direction = "${dirs.${key}}" })
+    hl.bind("SUPER + ${key}", hl.dsp.focus { direction = "${dirs.${key}}" })
     hl.bind("SUPER + CTRL + ${key}", hl.dsp.window.move { direction = "${dirs.${key}}" })
     hl.bind("SUPER + SHIFT + ${key}", hl.dsp.window.move { direction = "${dirs.${key}}", follow = true })
   '') (builtins.attrNames dirs);
 
   # Number keys pick a workspace; with CTRL the window goes there and follows.
   wsBinds = lib.concatMapStringsSep "\n" (n: ''
-    hl.bind("SUPER + ${toString n}", hl.focus { workspace = "${toString n}" })
+    hl.bind("SUPER + ${toString n}", hl.dsp.focus { workspace = "${toString n}" })
     hl.bind("SUPER + CTRL + ${toString n}", hl.dsp.window.move { workspace = "${toString n}", follow = true })
   '') (lib.range 1 9);
 
@@ -38,9 +44,17 @@ let
   '') (builtins.attrNames media);
 
   # Monitors sit in a direction from the focused one.
-  monitorBinds = lib.concatMapStringsSep "\n" (key: ''
-    hl.bind("SUPER + ALT + ${key}", hl.focus { monitor = "${dirs.${key}}" })
-  '') [ "left" "down" "up" "right" ];
+  monitorBinds =
+    lib.concatMapStringsSep "\n"
+      (key: ''
+        hl.bind("SUPER + ALT + ${key}", hl.dsp.focus { monitor = "${dirs.${key}}" })
+      '')
+      [
+        "left"
+        "down"
+        "up"
+        "right"
+      ];
 in
 {
   imports = [ ./graphical.nix ];

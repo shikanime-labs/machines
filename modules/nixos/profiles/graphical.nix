@@ -204,11 +204,8 @@
     # GVfs: trash, removable-media mount, and network shares for nautilus.
     gvfs.enable = true;
 
-    # Let the compositor session own the lid-close action (lock-and-suspend)
-    # instead of logind's default suspend, which would race with session
-    # switch handling.
     logind.settings.Login = {
-      HandleLidSwitch = "ignore";
+      HandleLidSwitch = "suspend";
       HandleLidSwitchDocked = "ignore";
     };
 
