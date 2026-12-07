@@ -51,6 +51,8 @@
     };
   };
 
+  services.journald.settings.Journal.Storage = "persistent";
+
   systemd = {
     # XFS no longer panics on I/O errors: on USB-backed nodes a transient
     # enclosure I/O error was panicking the kernel and reboot-looping. Let XFS
