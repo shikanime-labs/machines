@@ -414,6 +414,7 @@ in
           "advanced-delegation"
           "disk-cleanup"
           "hermes-lcm"
+          "hermes-mobile-app-connector"
           "hermes-security"
           "honcho"
           "mcp-serve"
