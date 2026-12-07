@@ -334,7 +334,10 @@ in
             "@shikanime:matrix.taila659a.ts.net"
           ];
         };
+
         memory.provider = "honcho";
+        honcho.timeout = 330;
+
         moa = {
           default_preset = "default";
           presets = {
