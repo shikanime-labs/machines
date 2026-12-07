@@ -432,6 +432,7 @@ in
     openssh = {
       enable = true;
       openFirewall = true;
+      extraConfig = "KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com";
     };
   };
 

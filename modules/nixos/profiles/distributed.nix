@@ -71,6 +71,7 @@ in
 
   programs.ssh.extraConfig = ''
     Host *.taila659a.ts.net
+      KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com
       ServerAliveInterval 30
       ServerAliveCountMax 3
       ConnectTimeout 15
