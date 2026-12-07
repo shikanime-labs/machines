@@ -335,6 +335,7 @@ in
           ];
         };
         memory.provider = "honcho";
+        honcho.timeout = 330;
         moa = {
           default_preset = "default";
           presets = {

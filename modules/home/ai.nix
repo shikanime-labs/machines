@@ -309,6 +309,7 @@ in
       };
 
       memory.provider = "honcho";
+      honcho.timeout = 330;
 
       sessions.auto_prune = true;
 
