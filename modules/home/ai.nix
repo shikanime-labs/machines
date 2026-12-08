@@ -126,13 +126,6 @@ let
     builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers
   );
 
-  hermesHonchoPlugin =
-    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-plugin-honcho
-      { };
-
-  hermesLcmPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
-  hermesMobilePlugin = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
-  honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   lspBackends = with pkgs; [
     astro-language-server
     bash-language-server
@@ -162,7 +155,6 @@ let
     zls
   ];
 
-  memoryWikiPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-memory-wiki { };
   mkA2aAgent =
     {
       name,
@@ -172,8 +164,8 @@ let
     {
       inherit capabilities url;
       auth = {
-        token = "\${env:A2A_OWN_TOKEN}";
         type = "bearer";
+        token = "\${env:A2A_OWN_TOKEN}";
       };
     };
 
@@ -233,8 +225,6 @@ let
 
   peers = clusterPeers ++ workstationPeers;
 
-  ponytailPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
-
   powershellEditorServices = pkgs.powershell-editor-services;
 in
 {
@@ -246,21 +236,10 @@ in
       config.sops.templates.hermes-agent-a2a-env.path
       config.sops.templates.hermes-agent-peer-keys-env.path
       config.sops.templates.hermes-agent-providers-env.path
-      config.sops.templates.hermes-agent-desktop-token-env.path
     ];
 
     gateway.enable = true;
 
-    extraPlugins = [
-      hermesLcmPlugin
-      hermesMobilePlugin
-      memoryWikiPlugin
-      ponytailPlugin
-    ];
-    extraPythonPackages = [
-      honchoAi
-      hermesHonchoPlugin
-    ];
     extraPackages =
       with pkgs;
       [
@@ -279,7 +258,29 @@ in
       "messaging"
     ];
 
+    backend = {
+      mode = "dashboard";
+      sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;
+    };
+
     hermesHomeFiles = {
+      "honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "hermes";
+          dialecticCadence = 3;
+          dialecticReasoningLevel = "low";
+          enabled = true;
+          observationMode = "directional";
+          peerName = config.networking.hostName;
+          pinPeerName = false;
+          recallMode = "hybrid";
+          saveMessages = true;
+          sessionStrategy = "per-session";
+          workspace = "hermes";
+          writeFrequency = "async";
+        };
+      };
 
       "profiles/coder/SOUL.md" = ''
         # Coder
@@ -653,16 +654,21 @@ in
       agent.reasoning_effort = "max";
 
       context.engine = "lcm";
-      webapp.enabled = true;
       skills.auto_load = [ "sks-context" ];
       curator = {
         consolidate = true;
         prune_builtins = true;
       };
 
-      secrets.command = lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-        command = "security find-generic-password -a hermes-agent -s hermes-secrets -w | base64 -d";
+      # Secret manager posture: vaultwarden implements the Bitwarden Password
+      # Manager protocol (`bw`), not Secrets Manager (bws) — the bws source
+      # stays off. The generic command source is the supported substitute:
+      # a darwin-gated helper reading the base64-encoded KEY=VALUE blob from
+      # the login keychain.
+      secrets.bitwarden.enabled = false;
+      secrets.command = lib.optionalAttrs pkgs.stdenv.isDarwin {
         enabled = true;
+        command = "security find-generic-password -a hermes-agent -s hermes-secrets -w | base64 -d";
       };
 
       dashboard.oauth.self_hosted = {
@@ -680,10 +686,10 @@ in
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
-          default_model = "shikanime/auto";
+          transport = "chat_completions";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-sks-session-id";
-          transport = "chat_completions";
+          default_model = "shikanime/auto";
         };
       };
 
@@ -695,21 +701,10 @@ in
       };
 
       model = {
-        base_url = "https://inference.i.shikanime.studio/v1";
-        default = "z-ai/glm-5.4";
+        default = "shikanime/auto";
         provider = "custom:shikanime";
+        base_url = "https://inference.i.shikanime.studio/v1";
       };
-
-      fallback_providers = [
-        {
-          model = "z-ai/glm-5.3-flash";
-          provider = "shikanime";
-        }
-        {
-          model = "shikanime/auto";
-          provider = "shikanime";
-        }
-      ];
 
       display = {
         bell_on_complete = true;
@@ -757,6 +752,8 @@ in
         };
       };
 
+      webapp.enabled = true;
+
       lsp.servers.powershell.command = [ "${powershellEditorServices}/lib/powershell-editor-services" ];
 
       moa = {
@@ -765,42 +762,42 @@ in
           broad = {
             reference_models = [
               {
+                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
-                provider = "shikanime";
               }
               {
+                provider = "shikanime";
                 model = "z-ai/glm-5.3-flash";
-                provider = "shikanime";
               }
               {
-                model = "openai/gpt-6-luna";
                 provider = "shikanime";
+                model = "openai/gpt-6-luna";
               }
             ];
             aggregator = {
-              model = "z-ai/glm-5.4";
               provider = "shikanime";
+              model = "z-ai/glm-5.4";
             };
             enabled = true;
           };
           default = {
             reference_models = [
               {
+                provider = "shikanime";
                 model = "z-ai/glm-5.3-flash";
-                provider = "shikanime";
               }
               {
+                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
-                provider = "shikanime";
               }
               {
-                model = "openai/gpt-6-luna";
                 provider = "shikanime";
+                model = "openai/gpt-6-luna";
               }
             ];
             aggregator = {
-              model = "z-ai/glm-5.4";
               provider = "shikanime";
+              model = "z-ai/glm-5.4";
             };
             enabled = true;
             fanout = "user_turn";
@@ -810,11 +807,15 @@ in
     };
   };
 
+  sops.age.keyFile = lib.mkIf (
+    osConfig ? sops && (osConfig.sops.age.keyFile or null) != null
+  ) osConfig.sops.age.keyFile;
+
   sops = {
     secrets = {
       hermes-agent-desktop-token.sopsFile = ../../secrets/machine.enc.yaml;
-      hermes-agent-github-token.sopsFile = ../../secrets/machine.enc.yaml;
       hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
+      hermes-agent-github-token.sopsFile = ../../secrets/machine.enc.yaml;
     }
     // (mkA2aTokenSecrets peers)
     // (mkPeerApiServerKeySecrets peers);
@@ -827,9 +828,6 @@ in
       hermes-agent-providers-env.content = ''
         SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
         GITHUB_TOKEN=${config.sops.placeholder.hermes-agent-github-token}
-      '';
-      hermes-agent-desktop-token-env.content = ''
-        HERMES_DASHBOARD_SESSION_TOKEN=${config.sops.placeholder.hermes-agent-desktop-token}
       '';
       hermes-agent-a2a-env.content = ''
         A2A_PORT=9900

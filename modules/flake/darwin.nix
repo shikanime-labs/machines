@@ -2,6 +2,10 @@
 
 { inputs, ... }:
 
+let
+  mkHermesAgentHomeModule = import ./hermes-agent.nix inputs;
+in
+
 {
   flake = {
     darwinConfigurations.telsha = inputs.nix-darwin.lib.darwinSystem {
@@ -23,6 +27,7 @@
             inputs.identities.homeModules.default
             inputs.sops-nix.homeModules.default
             inputs.skills.homeModules.skills
+            (mkHermesAgentHomeModule "aarch64-darwin")
           ];
         }
       ];

@@ -38,14 +38,6 @@ in
         ];
       };
 
-      automata = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
-        ];
-      };
-
       shikanime.enable = true;
     };
 
