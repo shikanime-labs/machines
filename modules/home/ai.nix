@@ -126,12 +126,6 @@ let
     builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers
   );
 
-  hermesHonchoPlugin =
-    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-plugin-honcho
-      { };
-
-  hermesLcmPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
-  honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   lspBackends = with pkgs; [
     astro-language-server
     bash-language-server
@@ -161,7 +155,6 @@ let
     zls
   ];
 
-  memoryWikiPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-memory-wiki { };
   mkA2aAgent =
     {
       name,
@@ -230,8 +223,6 @@ let
 
   peers = clusterPeers ++ workstationPeers;
 
-  ponytailPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
-
   powershellEditorServices = pkgs.powershell-editor-services;
 in
 {
@@ -247,15 +238,6 @@ in
 
     gateway.enable = true;
 
-    extraPlugins = [
-      hermesLcmPlugin
-      memoryWikiPlugin
-      ponytailPlugin
-    ];
-    extraPythonPackages = [
-      honchoAi
-      hermesHonchoPlugin
-    ];
     extraPackages =
       with pkgs;
       [
@@ -426,6 +408,10 @@ in
       };
     };
   };
+
+  sops.age.keyFile = lib.mkIf (
+    osConfig ? sops && (osConfig.sops.age.keyFile or null) != null
+  ) osConfig.sops.age.keyFile;
 
   sops = {
     secrets = {
