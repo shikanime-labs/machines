@@ -72,9 +72,9 @@ certificate SAN does not match; always use the `i.shikanime.studio` URL.
 Logins are saved ahead of time so the agent never handles raw values:
 
 ```console
-$ hermes vault add            # interactive; --kind {login,payment,address}
-$ hermes vault list           # metadata only, never values
-$ hermes vault rm <handle>    # remove by handle (full handle from add output)
+hermes vault add            # interactive; --kind {login,payment,address}
+hermes vault list           # metadata only, never values
+hermes vault rm <handle>    # remove by handle (full handle from add output)
 ```
 
 `vault add --kind login` prompt order (verified on this host):
@@ -109,7 +109,7 @@ vault as reference entries; `hermes vault rm` them when no longer wanted.
 ## Operator checklist after a roll
 
 ```console
-$ hermes vault list             # decrypts → key + database survived the roll
-$ hermes vault key              # still file mode, path above
-$ hermes vault sources          # Bitwarden still detected (or expected absent)
+hermes vault list             # decrypts → key + database survived the roll
+hermes vault key              # still file mode, path above
+hermes vault sources          # Bitwarden still detected (or expected absent)
 ```
