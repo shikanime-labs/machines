@@ -7,15 +7,6 @@
 
 with lib;
 
-let
-  tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
-    for i in $(seq 45); do
-      ${getExe pkgs.tailscale} status --json 2>/dev/null | grep -q '"BackendState": *"Running"' && exit 0
-      sleep 2
-    done
-    exit 1
-  '';
-in
 {
   imports = [
     ./ai.nix
@@ -578,7 +569,11 @@ in
         RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5s";
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = ''
+          until ${getExe pkgs.tailscale} status --peers=false 2>/dev/null; do
+            sleep 1
+          done
+        '';
       };
       script = ''
         ${getExe pkgs.tailscale} serve --yes --bg --https=9900 http://127.0.0.1:9900
@@ -598,7 +593,11 @@ in
         RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5s";
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = ''
+          until ${getExe pkgs.tailscale} status --peers=false 2>/dev/null; do
+            sleep 1
+          done
+        '';
       };
       script = ''
         ${getExe pkgs.tailscale} serve --yes --bg --https=8642 http://127.0.0.1:8642
