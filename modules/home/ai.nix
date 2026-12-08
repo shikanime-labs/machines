@@ -281,6 +281,10 @@ in
 
     settings = {
       context.engine = "lcm";
+      curator = {
+        consolidate = true;
+        prune_builtins = true;
+      };
 
       # Secret manager posture: vaultwarden implements the Bitwarden Password
       # Manager protocol (`bw`), not Secrets Manager (bws) — the bws source
@@ -297,6 +301,13 @@ in
         client_id = "hermes-agent";
         issuer = "https://accounts.i.shikanime.studio";
       };
+
+      discord = {
+        approval_mentions = true;
+        missed_message_backfill.enabled = true;
+      };
+
+      privacy.redact_pii = true;
 
       providers = {
         shikanime = {

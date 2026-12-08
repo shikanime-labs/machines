@@ -313,10 +313,18 @@ in
           ];
         };
         context.engine = "lcm";
+        curator = {
+          consolidate = true;
+          prune_builtins = true;
+        };
         dashboard.oauth.self_hosted = {
           client_id = "hermes-agent";
           issuer = "https://accounts.i.shikanime.studio";
           scopes = "openid profile email offline_access";
+        };
+        discord = {
+          approval_mentions = true;
+          missed_message_backfill.enabled = true;
         };
         display = {
           bell_on_complete = true;
@@ -425,6 +433,7 @@ in
           "platforms/matrix"
           "security-guidance"
         ];
+        privacy.redact_pii = true;
         providers = {
           shikanime = {
             api = "https://inference.i.shikanime.studio/v1";
