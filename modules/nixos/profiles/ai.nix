@@ -441,6 +441,7 @@ in
             key_env = "SKS_API_KEY";
             session_affinity_header = "x-sks-session-id";
             default_model = "qwen/qwen3.8-flash";
+            stale_timeout_seconds = 600;
           };
         };
         sessions.auto_prune = true;
