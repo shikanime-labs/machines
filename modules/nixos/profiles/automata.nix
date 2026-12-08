@@ -1,8 +1,48 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
   honchoAi = hermesPythonPkgs.callPackage ../../../pkgs/honcho-ai { };
+  catalogSkills = lib.head config.services.hermes-agent.settings.skills.external_dirs;
+  skillSets = {
+    coder = [
+      "devops"
+      "productivity"
+      "software-development"
+    ];
+    commander = [
+      "autonomous-ai-agents"
+      "devops"
+      "productivity"
+      "software-development"
+    ];
+    designer = [ ];
+    neuromancer = [
+      "autonomous-ai-agents"
+      "productivity"
+      "security"
+    ];
+  };
+  mkSkillsTree =
+    name: set:
+    let
+      missing = lib.filter (n: !(lib.pathExists "${catalogSkills}/${n}")) set;
+    in
+    if missing == [ ] then
+      pkgs.linkFarm "hermes-skills-${name}" (
+        map (n: {
+          name = n;
+          path = "${catalogSkills}/${n}";
+        }) set
+      )
+    else
+      throw "skills set ${name} names missing from catalog: ${lib.concatStringsSep ", " missing}";
+  hermesHome = "/var/lib/hermes/.hermes";
 in
 
 {
@@ -94,6 +134,12 @@ in
         ];
         current-context = "automata";
       };
+
+      hermesHomeFiles.".no-bundled-skills" = "";
+      hermesHomeFiles."profiles/coder/.no-bundled-skills" = "";
+      hermesHomeFiles."profiles/commander/.no-bundled-skills" = "";
+      hermesHomeFiles."profiles/designer/.no-bundled-skills" = "";
+      hermesHomeFiles."profiles/neuromancer/.no-bundled-skills" = "";
 
       hermesHomeFiles."SOUL.md" = ''
         # Operator 6O
@@ -534,6 +580,27 @@ in
         restartUnits = [ "hermes-agent.service" ];
       };
     };
+  };
+
+  system.activationScripts.hermesProfileSkills = {
+    text = lib.concatStringsSep "\n" (
+      lib.mapAttrsToList (
+        name: set:
+        let
+          tree = mkSkillsTree name set;
+          cfg = "${hermesHome}/profiles/${name}/config.yaml";
+          skillsDir = "${hermesHome}/profiles/${name}/skills";
+        in
+        ''
+          if [ -f ${cfg} ]; then
+            ${pkgs.yq-go}/bin/yq -i '.skills.external_dirs = ["${tree}"]' ${cfg}
+          fi
+          if [ -d ${skillsDir} ]; then
+            find -L ${tree} -mindepth 2 -maxdepth 2 -type d | while read -r d; do rm -rf "${skillsDir}/$(basename "$d")"; done
+          fi
+        ''
+      ) (lib.filterAttrs (_: s: s != [ ]) skillSets)
+    );
   };
 
   virtualisation = {
