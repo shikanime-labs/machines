@@ -179,6 +179,11 @@ in
             routes = {
               github-issue = {
                 deliver = "log";
+                coalesce = {
+                  key = "issue.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "issues" ];
                 filters = [
                   {
@@ -214,6 +219,11 @@ in
               };
               github-refine = {
                 deliver = "log";
+                coalesce = {
+                  key = "issue.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "issues" ];
                 filters = [
                   {
@@ -250,6 +260,11 @@ in
               };
               github-mention = {
                 deliver = "log";
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [
                   "issue_comment"
                   "pull_request_review_comment"
@@ -284,6 +299,11 @@ in
               };
               github-pr = {
                 deliver = "log";
+                coalesce = {
+                  key = "pull_request.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "pull_request" ];
                 filters = [
                   {
@@ -329,6 +349,11 @@ in
               };
               github-pr-land = {
                 deliver = "log";
+                coalesce = {
+                  key = "pull_request.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "pull_request_review" ];
                 filters = [
                   {
@@ -374,6 +399,11 @@ in
               };
               github-project = {
                 deliver = "log";
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "projects_v2_item" ];
                 filters = [
                   {
