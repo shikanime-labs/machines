@@ -167,6 +167,12 @@
             configFile = toml.generate "typos.toml" { default.extend-words.facter = "facter"; };
           in
           toString configFile;
+
+        treefmt.config.settings.global.excludes = [
+          ".github/renovate.json"
+          "docs/automata-vault.md"
+          "secrets/*.enc.yaml"
+        ];
       };
     };
 }
