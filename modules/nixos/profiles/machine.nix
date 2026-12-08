@@ -58,6 +58,10 @@
     oomd.enable = true;
   };
 
+  # Persistent journal: fushi's 2026-11-02 userspace hang died with its
+  # in-memory journal, leaving the freeze root cause permanently unknowable.
+  services.journald.settings.Journal.Storage = "persistent";
+
   # zram swap so the kernel OOM-killer isn't the first responder on small nodes.
   # PSI is enabled by default on NixOS std kernel; that also lets systemd-oomd run.
   zramSwap.enable = true;
