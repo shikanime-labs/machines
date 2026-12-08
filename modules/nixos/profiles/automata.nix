@@ -3,6 +3,15 @@
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
   honchoAi = hermesPythonPkgs.callPackage ../../../pkgs/honcho-ai { };
+  classifierPrompt = ''
+    The webhook burst for {repository.full_name} settled. Classify its staging cards, then stop.
+    1. Run: hermes kanban list --tenant webhook --status blocked --json. Keep only cards whose body names this repository.
+    2. Refetch live state per card with gh (pr view / issue view / api). Recompute priority: land after changes_requested 100, land after approved 85, other review events 65; PR opened/reopened 80, review_requested 70, synchronize 60, edited 40; issue assigned 70; mention 45; issue triage opened/reopened 50, otherwise 30.
+    3. hermes kanban edit --priority N <task-id> (and --title when the refetched state changed it). Reassign only when the kind changed: land -> commander, review/refine/dev -> coder, triage/mention -> default.
+    4. hermes kanban unblock <task-id> for every card you classified.
+    5. Unblock any remaining blocked card in the tenant older than 15 minutes, leaving its created priority.
+    End with one line: classified N, unblocked M, skipped K.
+  '';
 in
 
 {
@@ -204,6 +213,12 @@ in
                   }
                 ];
                 script = "webhook_to_kanban.py";
+                prompt = classifierPrompt;
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
               };
               github-refine = {
                 deliver = "log";
@@ -230,6 +245,12 @@ in
                   }
                 ];
                 script = "webhook_to_kanban.py";
+                prompt = classifierPrompt;
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
               };
               github-mention = {
                 deliver = "log";
@@ -255,6 +276,12 @@ in
                   }
                 ];
                 script = "webhook_to_kanban.py";
+                prompt = classifierPrompt;
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
               };
               github-pr = {
                 deliver = "log";
@@ -291,6 +318,12 @@ in
                   }
                 ];
                 script = "webhook_to_kanban.py";
+                prompt = classifierPrompt;
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
               };
               github-pr-land = {
                 deliver = "log";
@@ -326,6 +359,12 @@ in
                   }
                 ];
                 script = "webhook_to_kanban.py";
+                prompt = classifierPrompt;
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
               };
               github-project = {
                 deliver = "log";
@@ -357,6 +396,12 @@ in
                   }
                 ];
                 script = "webhook_to_kanban.py";
+                prompt = classifierPrompt;
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
               };
             };
           };
@@ -438,6 +483,7 @@ in
         content = ''
           WEBHOOK_ENABLED=true
           WEBHOOK_PORT=8644
+          WEBHOOK_KANBAN_STAGE=1
           WEBHOOK_SECRET=${config.sops.placeholder.hermes-agent-webhook-secret}
         '';
         restartUnits = [ "hermes-agent.service" ];
