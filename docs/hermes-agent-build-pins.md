@@ -15,22 +15,25 @@ every host toplevel that depends on the stack fails with it.
 
 The fix (PR #1866) pins the `hermes-agent` flake input to the last upstream
 revision before that broken `patchelf` overlay. The live pin lives in
-`flake.lock`; the negated `allowedVersions` rules in `.github/renovate.json`
-stop Renovate from proposing the known-broken revisions back:
+`flake.lock`. A rev-pinned input is a digest-only update for Renovate, so a
+version filter cannot hold it back; `.github/renovate.json` pauses the
+digest update instead:
 
 ```json
 {
+  "enabled": false,
   "matchDepNames": ["hermes-agent"],
-  "allowedVersions": "!/^(<rev with the broken patchelf overlay>|...)$/"
+  "matchUpdateTypes": ["digest"]
 }
 ```
 
-`cua` carries the same treatment: one broken revision is excluded through
-`allowedVersions` so Renovate never proposes it.
+`cua` is rev-pinned the same way. Its known-broken revision (#1868) is held
+back by that closed PR: Renovate does not recreate a closed PR for the same
+digest.
 
 Unpin criterion: once nixpkgs ships a `patchelf` new enough for the upstream
-patch context (or upstream drops the `fetchpatch`), bump the input past the
-ignored revs and delete the ignore entries.
+patch context (or upstream drops the `fetchpatch`), bump the input by hand
+and delete the pause rule.
 
 ## Fleet plugins without a fork
 
@@ -64,6 +67,6 @@ inputs restores the `.pc` lookup.
 ## References
 
 - PR #1866 — fix the hermes-agent and cua-driver builds without forks.
-- PRs #1870, #1872 — Renovate ignores for the known-broken input revs.
+- PRs #1870, #1872, #1890 — earlier Renovate rules for the broken input revs.
 - `pkgs/hermes-agent/default.nix` — the `overrideAttrs` wrapper.
-- `.github/renovate.json` — the `allowedVersions` exclusion rules.
+- `.github/renovate.json` — the `hermes-agent` digest pause rule.
