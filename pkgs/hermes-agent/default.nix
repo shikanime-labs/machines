@@ -1,5 +1,7 @@
 {
   hermes-agent,
+  extraPythonPackages ? [ ],
+  extraDependencyGroups ? [ ],
   lib,
   libopus,
   pkgs,
@@ -10,8 +12,9 @@ let
   hermesPluginLcm = pkgs.callPackage ../hermes-plugin-lcm { };
   hermesPluginMemoryWiki = pkgs.callPackage ../hermes-plugin-memory-wiki { };
   hermesPluginPonytail = pkgs.callPackage ../hermes-plugin-ponytail { };
+  base = hermes-agent.override { inherit extraPythonPackages extraDependencyGroups; };
 in
-hermes-agent.overrideAttrs (
+base.overrideAttrs (
   _finalAttrs: previousAttrs: {
     # $out/share/hermes-agent/plugins is a read-only store symlink; replace the
     # link with the fleet copy from the input package (installed at
