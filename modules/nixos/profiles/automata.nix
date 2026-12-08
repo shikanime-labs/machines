@@ -95,6 +95,8 @@ in
         current-context = "automata";
       };
 
+      hermesHomeFiles."scripts/webhook_to_kanban.py" = ./webhook_to_kanban.py;
+
       hermesHomeFiles."SOUL.md" = ''
         # Operator 6O
 
@@ -201,16 +203,7 @@ in
                     ];
                   }
                 ];
-                prompt = ''
-                  Triage GitHub issue #{issue.number} in {repository.full_name}.
-                '';
-                skills = [ "sks-triage" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                script = "webhook_to_kanban.py";
               };
               github-refine = {
                 deliver = "log";
@@ -236,17 +229,7 @@ in
                     ];
                   }
                 ];
-                prompt = ''
-                  Refine GitHub issue #{issue.number} in {repository.full_name}:
-                  converge the solution with all assignees before any development.
-                '';
-                skills = [ "sks-issue-refine" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                script = "webhook_to_kanban.py";
               };
               github-mention = {
                 deliver = "log";
@@ -271,16 +254,7 @@ in
                     "in" = [ "shikanime" ];
                   }
                 ];
-                prompt = ''
-                  Answer the mention in {comment.html_url}.
-                '';
-                skills = [ "sks-triage" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                script = "webhook_to_kanban.py";
               };
               github-pr = {
                 deliver = "log";
@@ -316,16 +290,7 @@ in
                     ];
                   }
                 ];
-                prompt = ''
-                  Review pull request #{number} in {repository.full_name}.
-                '';
-                skills = [ "sks-review" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                script = "webhook_to_kanban.py";
               };
               github-pr-land = {
                 deliver = "log";
@@ -360,17 +325,7 @@ in
                     ];
                   }
                 ];
-                prompt = ''
-                  Land pull request #{pull_request.number} in {repository.full_name} after
-                  review by {sender.login} ({review.state}).
-                '';
-                skills = [ "sks-land" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                script = "webhook_to_kanban.py";
               };
               github-project = {
                 deliver = "log";
@@ -401,23 +356,7 @@ in
                     "in" = [ "shikanime" ];
                   }
                 ];
-                prompt = ''
-                  Dispatch issue for project item {projects_v2_item.id}: resolve its
-                  number and repository with the GraphQL node API
-                  (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
-                  number, repository{name, owner{login}}) and implement it.
-
-                  Follow the dev loop. Cap the run: implement the issue, land the
-                  PR if it is small and fastlane-eligible; anything bigger stays
-                  a reviewed PR. Never write to the project board.
-                '';
-                skills = [ "sks-dev" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                script = "webhook_to_kanban.py";
               };
             };
           };
