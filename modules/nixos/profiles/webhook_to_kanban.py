@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -171,7 +172,7 @@ def _active_open(tenant):
         return 0
 
 
-def _create(card, tenant):
+def _build_args(card, tenant, stage=False):
     args = [
         _hermes_bin(), "kanban", "create", card["title"],
         "--body", card["body"],
@@ -183,9 +184,18 @@ def _create(card, tenant):
         "--skill", card["skill"],
         "--json",
     ]
-    if card["lane"] == "triage":
+    if stage:
+        args.append("--initial-status")
+        args.append("blocked")
+    elif card["lane"] == "triage":
         args.append("--triage")
-    return subprocess.run(args, capture_output=True, text=True, timeout=25, check=False)
+    return args
+
+
+def _create(card, tenant, stage=False):
+    return subprocess.run(
+        _build_args(card, tenant, stage), capture_output=True, text=True, timeout=25, check=False
+    )
 
 
 def _self_test():
@@ -260,6 +270,13 @@ def _self_test():
     card = d(issue_edit, 9)
     assert card["lane"] == "ready" and card["priority"] == 30, card
     assert d(issue_edit, 10)["lane"] == "triage"
+    ready_args = _build_args(d(opened_pr, 0), "webhook", stage=False)
+    assert "--initial-status" not in ready_args and "--triage" not in ready_args, ready_args
+    over_cap_args = _build_args(d(opened_pr, 50), "webhook", stage=False)
+    assert "--triage" in over_cap_args, over_cap_args
+    staged_args = _build_args(d(opened_pr, 50), "webhook", stage=True)
+    assert staged_args[staged_args.index("--initial-status") + 1] == "blocked", staged_args
+    assert "--triage" not in staged_args, staged_args
     print("self-test ok")
     return 0
 
@@ -275,6 +292,7 @@ def main():
         print(f"[webhook_to_kanban] bad payload: {exc}", file=sys.stderr)
         return 1
     tenant = os.environ.get("WEBHOOK_KANBAN_TENANT", "webhook")
+    stage = os.environ.get("WEBHOOK_KANBAN_STAGE") == "1"
     card = decide(payload, _active_open(tenant))
     if card is None:
         print("[SILENT]")
@@ -284,11 +302,25 @@ def main():
     if os.environ.get("WEBHOOK_KANBAN_DRY_RUN"):
         print("[SILENT]")
         return 0
-    result = _create(card, tenant)
+    result = _create(card, tenant, stage=stage)
     if result.returncode != 0:
         print(f"[webhook_to_kanban] create failed rc={result.returncode} out={result.stdout[:500]} err={result.stderr[:500]}", file=sys.stderr)
         return 1
-    print("[SILENT]")
+    if not stage:
+        print("[SILENT]")
+        return 0
+    task_id = ""
+    try:
+        created = json.loads(result.stdout[result.stdout.find("[") if result.stdout.find("[") >= 0 else result.stdout.find("{"):])
+        if isinstance(created, list) and created:
+            created = created[0]
+        task_id = str(created.get("id", "")) if isinstance(created, dict) else ""
+    except Exception:
+        task_id = ""
+    if not task_id:
+        match = re.search(r"t_[0-9a-f]+", result.stdout)
+        task_id = match.group(0) if match else ""
+    print(f"staged card {task_id or 'unknown'} kind={card['kind']} priority={card['priority']} key={card['idempotency_key']}")
     return 0
 
 
