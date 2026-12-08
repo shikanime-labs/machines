@@ -373,6 +373,12 @@ in
       # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
       interface = "br0";
 
+      extraConfig = mkIf (config.services.knix.role == "server") {
+        node-taint = [
+          "node-role.kubernetes.io/control-plane=true:NoSchedule"
+        ];
+      };
+
       manifests.rke2-snapshot-controller-config.content = {
         apiVersion = "helm.cattle.io/v1";
         kind = "HelmChartConfig";
