@@ -8,6 +8,7 @@ in
 {
   imports = [
     ../../nixos/virtualisation/containerdisk.nix
+    ./automata-cron.nix
     ./server.nix
     ./ai.nix
   ];
