@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
@@ -51,6 +56,8 @@ in
     firewall.allowedTCPPorts = [ 8644 ];
     hostName = "automata";
   };
+
+  nix.gc.dates = lib.mkForce "daily";
 
   services = {
     hermes-agent = {
