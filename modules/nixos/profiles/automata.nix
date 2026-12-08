@@ -52,6 +52,11 @@ in
     hostName = "automata";
   };
 
+  nix.settings = {
+    max-free = 9663676416;
+    min-free = 6442450944;
+  };
+
   services = {
     hermes-agent = {
       extraPackages = [ pkgs.bitwarden-cli ];
