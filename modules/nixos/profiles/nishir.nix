@@ -21,6 +21,7 @@ in
     ./ai.nix
     ./distributed.nix
     ./forgejo.nix
+    ./lan-resolver.nix
     ./server.nix
     ./wifi.nix
     ../users/builder.nix
