@@ -288,7 +288,7 @@ def main():
     if result.returncode != 0:
         print(f"[webhook_to_kanban] create failed rc={result.returncode} out={result.stdout[:500]} err={result.stderr[:500]}", file=sys.stderr)
         return 1
-    print("[SILENT]")
+    print(f"queued card kind={card['kind']} priority={card['priority']} key={card['idempotency_key']}")
     return 0
 
 
