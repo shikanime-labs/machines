@@ -1,24 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:best-practices",
-    "security:openssf-scorecard"
-  ],
-  "nix": {
-    "enabled": true
-  },
+  "extends": ["config:best-practices", "security:openssf-scorecard"],
+  "nix": { "enabled": true },
   "packageRules": [
     {
-      "matchDepNames": [
-        "cua"
-      ],
-      "allowedVersions": "!/^3ba6c9dff63e38084324306f23fd27513381f1be$/"
+      "allowedVersions": "!/^3ba6c9dff63e38084324306f23fd27513381f1be$/",
+      "matchDepNames": ["cua"]
     },
     {
-      "matchDepNames": [
-        "hermes-agent"
-      ],
-      "allowedVersions": "!/^(e9e4349ab6af52fe6b9a01bf2dcd80ca934ce053|13bed071c448c7b2d63a89cc1db1eae2005aaf35)$/"
+      "allowedVersions": "!/^(e9e4349ab6af52fe6b9a01bf2dcd80ca934ce053|13bed071c448c7b2d63a89cc1db1eae2005aaf35)$/",
+      "matchDepNames": ["hermes-agent"]
     }
   ]
 }
