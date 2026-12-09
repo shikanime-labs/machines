@@ -551,4 +551,9 @@ in
       };
     };
   };
+
+  systemd.services.hermes-agent.serviceConfig = {
+    RestartMaxDelaySec = 160;
+    RestartSteps = 5;
+  };
 }
