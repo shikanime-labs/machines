@@ -55,14 +55,8 @@
     };
 
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/0329638c2bf0438552145589787e355bf23343fe";
-      # Secrets-manager posture: Hermes' Bitwarden Secrets Manager source
-      # (bws) ships disabled by default (secrets.bitwarden.enabled = false)
-      # and stays that way — vaultwarden does not implement BSM, the fleet
-      # secret plane is sops-nix. The `bw` Password Manager protocol is
-      # vaultwarden-compatible and remains the desktop path.
+      url = "github:NousResearch/hermes-agent";
       inputs = {
-        nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
       };
     };

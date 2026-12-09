@@ -131,6 +131,7 @@ let
       { };
 
   hermesLcmPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
+  hermesMobilePlugin = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   lspBackends = with pkgs; [
     astro-language-server
@@ -249,6 +250,7 @@ in
 
     extraPlugins = [
       hermesLcmPlugin
+      hermesMobilePlugin
       memoryWikiPlugin
       ponytailPlugin
     ];
@@ -363,6 +365,7 @@ in
         enabled = [
           "disk-cleanup"
           "hermes-lcm"
+          "hermes-mobile-app-connector"
           "honcho"
           "memory-wiki"
           "platforms/a2a-platform"
