@@ -45,6 +45,11 @@ in
     };
   };
 
+  systemd.tmpfiles.rules = [
+    "a+ /var/run/secrets/kubernetes.io/serviceaccount/token - - - - u::rwx,u:hermes:r-x,g::r-x,o::---"
+    "a+ /var/run/secrets/kubernetes.io/serviceaccount/..data - - - - u:hermes:r-x"
+  ];
+
   security.sudo.wheelNeedsPassword = false;
 
   networking = {
