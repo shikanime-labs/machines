@@ -1,15 +1,5 @@
-let
-  mkTailscaleServe = name: port: {
-    command = "/Applications/Tailscale.app/Contents/MacOS/Tailscale serve --yes --bg --https=${toString port} http://127.0.0.1:${toString port}";
-    serviceConfig = {
-      KeepAlive.SuccessfulExit = false;
-      Label = "org.nixos.tailscale-serve-${name}";
-      RunAtLoad = true;
-      StandardErrorPath = "/var/log/tailscale-serve-${name}.log";
-      StandardOutPath = "/var/log/tailscale-serve-${name}.log";
-    };
-  };
-in
+{ pkgs, ... }:
+
 {
   imports = [ ./base.nix ];
 
@@ -68,5 +58,20 @@ in
     };
   };
 
-  launchd.daemons.tailscale-serve-a2a = mkTailscaleServe "a2a" 9900;
+  launchd.daemons.tailscale-serve-a2a = {
+    command = pkgs.writeScript "tailscale-serve-a2a" ''
+      #!/bin/sh
+      until /Applications/Tailscale.app/Contents/MacOS/Tailscale status --peers=false >/dev/null 2>&1; do
+        sleep 1
+      done
+      /Applications/Tailscale.app/Contents/MacOS/Tailscale serve --yes --bg --https=9900 http://127.0.0.1:9900
+    '';
+    serviceConfig = {
+      KeepAlive.SuccessfulExit = false;
+      Label = "org.nixos.tailscale-serve-a2a";
+      RunAtLoad = true;
+      StandardErrorPath = "/var/log/tailscale-serve-a2a.log";
+      StandardOutPath = "/var/log/tailscale-serve-a2a.log";
+    };
+  };
 }
