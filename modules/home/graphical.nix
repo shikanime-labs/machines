@@ -1,24 +1,29 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Vicinae replaces the Noctalia launcher, panels, clipboard history,
   # emoji picker, and calculator.
   programs.vicinae = {
-    enable = true;
+    enable = lib.mkDefault true;
     systemd.enable = true;
     settings.launcher_window.blur = true;
   };
 
   catppuccin = {
-    waybar.enable = true;
-    mako.enable = true;
-    vicinae.enable = true;
+    waybar.enable = lib.mkDefault true;
+    mako.enable = lib.mkDefault true;
+    vicinae.enable = lib.mkDefault true;
     hyprlock.enable = true;
   };
 
   # Waybar replaces the Noctalia bar.
   programs.waybar = {
-    enable = true;
+    enable = lib.mkDefault true;
     systemd = {
       enable = true;
       targets = [ "graphical-session.target" ];
@@ -80,7 +85,7 @@
 
   # Mako replaces Noctalia notifications.
   services.mako = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
       border-radius = 12;
       border-size = 2;
@@ -92,7 +97,7 @@
   };
 
   # Mako's HM module ships no systemd integration; run it as a session service.
-  systemd.user.services.mako = {
+  systemd.user.services.mako = lib.mkIf config.services.mako.enable {
     Unit = {
       Description = "mako notification daemon";
       PartOf = [ "graphical-session.target" ];

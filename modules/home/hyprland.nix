@@ -1,6 +1,8 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
+  shell = config.programs.quickshell.illogical-impulse;
+
   # Keys are named in Hyprland's xkb names. SUPER is the modifier, as in niri.
   dirs = {
     left = "left";
@@ -90,7 +92,10 @@ let
   '';
 in
 {
-  imports = [ ./graphical.nix ];
+  imports = [
+    ./graphical.nix
+    ./quickshell.nix
+  ];
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -124,8 +129,10 @@ in
       end
 
       hl.bind("SUPER + T", hl.dsp.exec_cmd("ghostty"))
-      hl.bind("SUPER + D", hl.dsp.exec_cmd("fuzzel"))
-      hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("vicinae toggle"))
+      ${lib.optionalString (!shell.enable) ''
+        hl.bind("SUPER + D", hl.dsp.exec_cmd("fuzzel"))
+        hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("vicinae toggle"))
+      ''}
       hl.bind("SUPER + ALT + L", hl.dsp.exec_cmd("hyprlock"))
       hl.bind("SUPER + Q", hl.dsp.window.close())
       hl.bind("SUPER + SHIFT + Q", hl.dsp.exit())

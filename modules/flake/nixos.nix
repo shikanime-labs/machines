@@ -2,6 +2,13 @@
 
 let
   baseHomeModule = {
+    home-manager.extraSpecialArgs = {
+      inherit (inputs)
+        dots-hyprland
+        rounded-polygon-qmljs
+        ;
+    };
+
     home-manager.sharedModules = [
       inputs.catppuccin.homeModules.default
       inputs.colemak.homeModules.default
