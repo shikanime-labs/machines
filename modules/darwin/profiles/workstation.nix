@@ -59,9 +59,8 @@
   };
 
   launchd.daemons.tailscale-serve-a2a = {
-    command = pkgs.writeScript "tailscale-serve-a2a" ''
-      #!/bin/sh
-      until /Applications/Tailscale.app/Contents/MacOS/Tailscale status --peers=false >/dev/null 2>&1; do
+    command = pkgs.writeShellScript "tailscale-serve-a2a" ''
+      until /Applications/Tailscale.app/Contents/MacOS/Tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
         sleep 1
       done
       /Applications/Tailscale.app/Contents/MacOS/Tailscale serve --yes --bg --https=9900 http://127.0.0.1:9900
