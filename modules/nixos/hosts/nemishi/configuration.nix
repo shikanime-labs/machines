@@ -29,13 +29,18 @@
       "/nix/var/log"
       "/nix/var/nix/builds"
       "/var/cache"
+      "/var/lib/cni"
       "/var/lib/comin"
       "/var/lib/kubelet"
       "/var/lib/rancher"
+      "/var/lib/systemd"
       "/var/lib/tailscale"
       "/var/lib/vlagent-data"
       "/var/log"
+      { directory = "/tmp"; mode = "1777"; }
+      { directory = "/var/tmp"; mode = "1777"; }
     ];
+    files = [ "/etc/machine-id" ];
   };
 
   fileSystems."/mnt/data".neededForBoot = true;
