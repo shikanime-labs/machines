@@ -235,6 +235,11 @@
       RemainAfterExit = true;
       Restart = "on-failure";
       RestartSec = "5s";
+      ExecStartPre = ''
+        until ${pkgs.tailscale}/bin/tailscale status --peers=false 2>/dev/null; do
+          sleep 1
+        done
+      '';
     };
     script = ''
       ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234
