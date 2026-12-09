@@ -1,0 +1,22 @@
+diff --git a/mount-file.bash b/mount-file.bash
+index 299c8d5..38dba9a 100755
+--- a/mount-file.bash
++++ b/mount-file.bash
+@@ -34,8 +34,15 @@ if [[ -L $mountPoint && $(readlink -f "$mountPoint") == "$targetFile" ]]; then
+ elif findmnt "$mountPoint" >/dev/null; then
+     trace "mount already exists at $mountPoint, ignoring"
+ elif [[ -s $mountPoint ]]; then
+-    echo "A file already exists at $mountPoint!" >&2
+-    exit 1
++    if [[ $method == "auto" && ! -e $targetFile ]]; then
++        cp -p "$mountPoint" "$targetFile"
++        mv "$mountPoint" "$mountPoint.pre-persist"
++        touch "$mountPoint"
++        mount -o bind "$targetFile" "$mountPoint"
++    else
++        echo "A file already exists at $mountPoint!" >&2
++        exit 1
++    fi
+ elif [[ $method == "auto" && -e $targetFile ]]; then
+     touch "$mountPoint"
+     mount -o bind "$targetFile" "$mountPoint"

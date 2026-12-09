@@ -70,11 +70,22 @@ let
     ++ baseModules
     ++ clusterModules;
 
+  mkImpermanenceModule =
+    system:
+    let
+      patched = inputs.nixpkgs.legacyPackages.${system}.applyPatches {
+        name = "impermanence-seeded";
+        src = inputs.impermanence;
+        patches = [ ./impermanence-seed-existing-file.patch ];
+      };
+    in
+    import "${patched}/nixos.nix";
+
   mkRpi4ClusterModules =
     system:
     [
       inputs.nixos-hardware.nixosModules.raspberry-pi-4
-      inputs.impermanence.nixosModules.default
+      (mkImpermanenceModule system)
     ]
     ++ (mkAiModules system)
     ++ baseModules
@@ -84,7 +95,7 @@ let
     system:
     [
       inputs.nixos-hardware.nixosModules.raspberry-pi-5
-      inputs.impermanence.nixosModules.default
+      (mkImpermanenceModule system)
     ]
     ++ (mkAiModules system)
     ++ baseModules
