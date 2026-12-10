@@ -327,10 +327,21 @@ in
       sessions.auto_prune = true;
 
       model = {
-        default = "z-ai/glm-5.3-flash";
+        default = "z-ai/glm-5.4";
         provider = "custom:shikanime";
         base_url = "https://inference.i.shikanime.studio/v1";
       };
+
+      fallback_providers = [
+        {
+          provider = "shikanime";
+          model = "z-ai/glm-5.3-flash";
+        }
+        {
+          provider = "shikanime";
+          model = "qwen/qwen3.8-flash";
+        }
+      ];
 
       display = {
         bell_on_complete = true;
