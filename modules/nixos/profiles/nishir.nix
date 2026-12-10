@@ -23,6 +23,11 @@ with lib;
 
     # Ingress filtering on the cluster bridge.
     firewall = {
+      # Cilium VXLAN overlay and per-node health checks arrive on cilium_vxlan,
+      # not br0, so the blanket br+ accepts below don't cover them.
+      allowedUDPPorts = [ 8472 ];
+      allowedTCPPorts = [ 4240 ];
+
       extraCommands = ''
         iptables -I INPUT -i br+ -j ACCEPT
         ip6tables -I INPUT -i br+ -j ACCEPT
@@ -302,8 +307,40 @@ with lib;
       # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
       interface = "br0";
 
-      # Use host-gw for flannel overlay — zero encapsulation overhead on same-LAN clusters
-      canal.backend = "host-gw";
+      # Cilium replaces Canal for pod networking. Cilium is installed by RKE2's
+      # bundled rke2-cilium chart (v1.20.400 on RKE2 v1.36.x) and configured via
+      # the HelmChartConfig below. Canal is disabled so RKE2 stops deploying it.
+      canal.enable = false;
+
+      extraConfig = mkIf (config.services.knix.role == "server") {
+        cni = [ "cilium" ];
+        # Full kube-proxy replacement — Cilium owns Service VIPs and
+        # hostPorts; kube-proxy static pods are not started on any node.
+        disable-kube-proxy = true;
+      };
+
+      manifests.rke2-cilium-config.content = mkIf (config.services.knix.role == "server") {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-cilium";
+          namespace = "kube-system";
+        };
+        spec.valuesContent = builtins.toJSON {
+          kubeProxyReplacement = true;
+          # kube-proxy is gone, so agents must be told where the API server
+          # lives (leader nodeIP — same address followers join through).
+          k8sServiceHost = "192.168.1.28";
+          k8sServicePort = 6443;
+          ipv6.enabled = true;
+          hubble = {
+            enabled = true;
+            relay.enabled = true;
+            ui.enabled = true;
+          };
+          operator.replicas = 1;
+        };
+      };
     };
 
     comin = {
