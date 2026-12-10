@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
@@ -451,7 +446,7 @@ in
         };
       };
 
-      backend.mode = lib.mkForce "none";
+      backend.port = 9120;
 
       settings.webapp = {
         enabled = true;

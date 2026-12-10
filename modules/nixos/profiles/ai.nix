@@ -486,8 +486,8 @@ in
         owner = "hermes";
         restartUnits = [
           "hermes-agent.service"
-        ]
-        ++ lib.optional (config.services.hermes-agent.backend.mode != "none") "hermes-backend.service";
+          "hermes-backend.service"
+        ];
       };
       hermes-agent-matrix-access-token = {
         group = "hermes";
