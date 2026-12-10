@@ -362,6 +362,23 @@
         "type": "github"
       }
     },
+    "dots-hyprland": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796554577,
+        "narHash": "sha256-LvKVWj++cLj0WfwpiyxLUKfC35j9L+7B0ZPZA7+bZwI=",
+        "owner": "end-4",
+        "repo": "dots-hyprland",
+        "rev": "cbd6bd02f80547431d0e68b095f1d3ae4aeab201",
+        "type": "github"
+      },
+      "original": {
+        "owner": "end-4",
+        "repo": "dots-hyprland",
+        "rev": "cbd6bd02f80547431d0e68b095f1d3ae4aeab201",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -1091,6 +1108,7 @@
         "devenv": "devenv",
         "devlib": "devlib",
         "disko": "disko",
+        "dots-hyprland": "dots-hyprland",
         "flake-parts": "flake-parts",
         "git-hooks": "git-hooks",
         "hermes-agent": "hermes-agent",
@@ -1102,10 +1120,28 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
         "noctalia-greeter": "noctalia-greeter",
+        "rounded-polygon-qmljs": "rounded-polygon-qmljs",
         "skills": "skills",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix_3",
         "wharf": "wharf"
+      }
+    },
+    "rounded-polygon-qmljs": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1771173575,
+        "narHash": "sha256-p1Ia0oQCWnik2saVMgv7IABkaJV43PoY7uuwXjXlc+Q=",
+        "owner": "end-4",
+        "repo": "rounded-polygon-qmljs",
+        "rev": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16",
+        "type": "github"
+      },
+      "original": {
+        "owner": "end-4",
+        "repo": "rounded-polygon-qmljs",
+        "rev": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16",
+        "type": "github"
       }
     },
     "rust-overlay": {
