@@ -325,6 +325,7 @@ in
       memory.provider = "honcho";
 
       sessions.auto_prune = true;
+      sessions.auto_archive = true;
 
       model = {
         default = "z-ai/glm-5.3-flash";

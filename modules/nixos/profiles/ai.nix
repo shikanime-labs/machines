@@ -446,6 +446,7 @@ in
           };
         };
         sessions.auto_prune = true;
+        sessions.auto_archive = true;
         stt.local.model = "medium";
         tts.provider = "piper";
         vault.key_storage = "file";
