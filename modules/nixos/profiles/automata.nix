@@ -44,38 +44,6 @@ in
     hostName = "automata";
   };
 
-  environment.etc."automata-kubeconfig".text = builtins.toJSON {
-    apiVersion = "v1";
-    kind = "Config";
-    clusters = [
-      {
-        name = "automata";
-        cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
-      }
-    ];
-    users = [
-      {
-        name = "tailscale-auth";
-        user.token = "whois";
-      }
-    ];
-    contexts = [
-      {
-        name = "automata";
-        context = {
-          cluster = "automata";
-          user = "tailscale-auth";
-          namespace = "shikanime";
-        };
-      }
-    ];
-    current-context = "automata";
-  };
-
-  systemd.tmpfiles.rules = [
-    "L+ /var/lib/hermes/.hermes/kubeconfig - - - - /etc/automata-kubeconfig"
-  ];
-
   services = {
     hermes-agent = {
       extraPackages = [ pkgs.bitwarden-cli ];
@@ -84,13 +52,41 @@ in
         A2A_HOST = "0.0.0.0";
         A2A_PUBLIC_URL = "https://a2a.automata.i.shikanime.studio";
         API_SERVER_HOST = "0.0.0.0";
-        KUBECONFIG = "/var/lib/hermes/.hermes/kubeconfig";
+        KUBECONFIG = "/var/lib/hermes/.hermes/kube/config";
       };
       environmentFiles = [
         config.sops.templates.hermes-agent-discord-env.path
         config.sops.templates.hermes-agent-email-env.path
         config.sops.templates.hermes-agent-webhook-env.path
       ];
+      hermesHomeFiles."kube/config" = builtins.toJSON {
+        apiVersion = "v1";
+        kind = "Config";
+        clusters = [
+          {
+            name = "automata";
+            cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
+          }
+        ];
+        users = [
+          {
+            name = "tailscale-auth";
+            user.token = "whois";
+          }
+        ];
+        contexts = [
+          {
+            name = "automata";
+            context = {
+              cluster = "automata";
+              user = "tailscale-auth";
+              namespace = "shikanime";
+            };
+          }
+        ];
+        current-context = "automata";
+      };
+
       hermesHomeFiles."SOUL.md" = ''
         # Operator 6O
 
