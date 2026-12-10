@@ -71,7 +71,7 @@ in
         users = [
           {
             name = "tailscale-auth";
-            user.token = "";
+            user.token = "whois";
           }
         ];
         contexts = [
