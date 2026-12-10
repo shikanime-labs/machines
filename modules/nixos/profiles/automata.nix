@@ -45,10 +45,26 @@ in
     };
   };
 
-  systemd.tmpfiles.rules = [
-    "a+ /var/run/secrets/kubernetes.io/serviceaccount/token - - - - u::rwx,u:hermes:r-x,g::r-x,o::---"
-    "a+ /var/run/secrets/kubernetes.io/serviceaccount/..data - - - - u:hermes:r-x"
-  ];
+  # The kubelet projects the serviceaccount token through a read-only virtiofs
+  # share, so its mode cannot be changed in-guest. Mirror it into a plain
+  # Hermes-readable file on a timer and point kubectl at the copy.
+  systemd.services.automata-token-copy = {
+    description = "Mirror the projected serviceaccount token for Hermes";
+    before = [ "multi-user.target" ];
+    script = ''
+      install -d -m 0750 -o root -g hermes /var/run/hermes-kubeconfig
+      install -m 0640 -o root -g hermes \
+        /var/run/secrets/kubernetes.io/serviceaccount/token \
+        /var/run/hermes-kubeconfig/token
+    '';
+  };
+  systemd.timers.automata-token-copy = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnBootSec = "1min";
+      OnUnitActiveSec = "5min";
+    };
+  };
 
   security.sudo.wheelNeedsPassword = false;
 
@@ -84,7 +100,7 @@ in
         users = [
           {
             name = "automata";
-            user.tokenFile = "/var/run/secrets/kubernetes.io/serviceaccount/token";
+            user.tokenFile = "/var/run/hermes-kubeconfig/token";
           }
         ];
         contexts = [
