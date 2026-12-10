@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
@@ -446,9 +451,14 @@ in
         };
       };
 
-      backend.host = "0.0.0.0";
+      backend.mode = lib.mkForce "none";
 
-      settings.dashboard.public_url = "https://automata.i.shikanime.studio";
+      settings.webapp = {
+        enabled = true;
+        host = "0.0.0.0";
+        port = 9119;
+        public_url = "https://automata.i.shikanime.studio";
+      };
     };
 
     openssh = {

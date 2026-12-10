@@ -250,6 +250,7 @@ in
         config.sops.templates.hermes-agent-a2a-env.path
         config.sops.templates.hermes-agent-peer-keys-env.path
         config.sops.templates.hermes-agent-providers-env.path
+        config.sops.secrets.hermes-agent-desktop-token.path
       ];
       extraPackages = with pkgs; [
         agent-browser
@@ -461,10 +462,7 @@ in
         "piper"
         "voice"
       ];
-      backend = {
-        mode = "dashboard";
-        sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;
-      };
+      backend.mode = "dashboard";
     };
   };
 
@@ -486,7 +484,10 @@ in
         sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
-        restartUnits = [ "hermes-backend.service" ];
+        restartUnits = [
+          "hermes-agent.service"
+        ]
+        ++ lib.optional (config.services.hermes-agent.backend.mode != "none") "hermes-backend.service";
       };
       hermes-agent-matrix-access-token = {
         group = "hermes";

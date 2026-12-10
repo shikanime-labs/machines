@@ -244,6 +244,7 @@ in
       config.sops.templates.hermes-agent-a2a-env.path
       config.sops.templates.hermes-agent-peer-keys-env.path
       config.sops.templates.hermes-agent-providers-env.path
+      config.sops.secrets.hermes-agent-desktop-token.path
     ];
 
     gateway.enable = true;
@@ -276,10 +277,7 @@ in
       "messaging"
     ];
 
-    backend = {
-      mode = "dashboard";
-      sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;
-    };
+    backend.mode = "dashboard";
 
     settings = {
       context.engine = "lcm";
