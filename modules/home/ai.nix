@@ -324,7 +324,10 @@ in
 
       memory.provider = "honcho";
 
-      sessions.auto_prune = true;
+      sessions = {
+        auto_archive = true;
+        auto_prune = true;
+      };
 
       model = {
         default = "z-ai/glm-5.4";
