@@ -445,7 +445,10 @@ in
             stale_timeout_seconds = 600;
           };
         };
-        sessions.auto_prune = true;
+        sessions = {
+          auto_archive = true;
+          auto_prune = true;
+        };
         stt.local.model = "medium";
         tts.provider = "piper";
         vault.key_storage = "file";
