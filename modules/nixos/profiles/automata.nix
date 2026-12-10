@@ -31,42 +31,13 @@ in
     "/var/lib/sops-nix" = {
       device = "sops-key";
       fsType = "virtiofs";
-      options = [ "ro" ];
-      neededForBoot = true;
-    };
-
-    "/var/run/secrets/kubernetes.io/serviceaccount" = {
-      device = "serviceaccount";
-      fsType = "virtiofs";
       options = [
         "ro"
         "nofail"
       ];
+      neededForBoot = true;
     };
   };
-
-  # The kubelet projects the serviceaccount token through a read-only virtiofs
-  # share, so its mode cannot be changed in-guest. Mirror it into a plain
-  # Hermes-readable file on a timer and point kubectl at the copy.
-  systemd.services.automata-token-copy = {
-    description = "Mirror the projected serviceaccount token for Hermes";
-    before = [ "multi-user.target" ];
-    script = ''
-      install -d -m 0750 -o root -g hermes /var/run/hermes-kubeconfig
-      install -m 0640 -o root -g hermes \
-        /var/run/secrets/kubernetes.io/serviceaccount/token \
-        /var/run/hermes-kubeconfig/token
-    '';
-  };
-  systemd.timers.automata-token-copy = {
-    wantedBy = [ "timers.target" ];
-    timerConfig = {
-      OnBootSec = "1min";
-      OnUnitActiveSec = "5min";
-    };
-  };
-
-  security.sudo.wheelNeedsPassword = false;
 
   networking = {
     firewall.allowedTCPPorts = [ 8644 ];
@@ -99,8 +70,8 @@ in
         ];
         users = [
           {
-            name = "automata";
-            user.tokenFile = "/var/run/hermes-kubeconfig/token";
+            name = "tailscale-auth";
+            user.token = "";
           }
         ];
         contexts = [
@@ -108,7 +79,7 @@ in
             name = "automata";
             context = {
               cluster = "automata";
-              user = "automata";
+              user = "tailscale-auth";
               namespace = "shikanime";
             };
           }
