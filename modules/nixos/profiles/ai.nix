@@ -250,7 +250,7 @@ in
         config.sops.templates.hermes-agent-a2a-env.path
         config.sops.templates.hermes-agent-peer-keys-env.path
         config.sops.templates.hermes-agent-providers-env.path
-        config.sops.secrets.hermes-agent-desktop-token.path
+        config.sops.templates.hermes-agent-desktop-token-env.path
       ];
       extraPackages = with pkgs; [
         agent-browser
@@ -484,10 +484,7 @@ in
         sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
-        restartUnits = [
-          "hermes-agent.service"
-          "hermes-backend.service"
-        ];
+        restartUnits = [ "hermes-backend.service" ];
       };
       hermes-agent-matrix-access-token = {
         group = "hermes";
@@ -541,6 +538,12 @@ in
         content = ''
           SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
           GITHUB_TOKEN=${config.sops.placeholder.hermes-agent-github-token}
+        '';
+        restartUnits = [ "hermes-agent.service" ];
+      };
+      hermes-agent-desktop-token-env = {
+        content = ''
+          HERMES_DASHBOARD_SESSION_TOKEN=${config.sops.placeholder.hermes-agent-desktop-token}
         '';
         restartUnits = [ "hermes-agent.service" ];
       };

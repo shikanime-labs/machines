@@ -244,7 +244,7 @@ in
       config.sops.templates.hermes-agent-a2a-env.path
       config.sops.templates.hermes-agent-peer-keys-env.path
       config.sops.templates.hermes-agent-providers-env.path
-      config.sops.secrets.hermes-agent-desktop-token.path
+      config.sops.templates.hermes-agent-desktop-token-env.path
     ];
 
     gateway.enable = true;
@@ -460,6 +460,9 @@ in
       hermes-agent-providers-env.content = ''
         SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
         GITHUB_TOKEN=${config.sops.placeholder.hermes-agent-github-token}
+      '';
+      hermes-agent-desktop-token-env.content = ''
+        HERMES_DASHBOARD_SESSION_TOKEN=${config.sops.placeholder.hermes-agent-desktop-token}
       '';
       hermes-agent-a2a-env.content = ''
         A2A_PORT=9900
