@@ -317,7 +317,7 @@ in
           transport = "chat_completions";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-sks-session-id";
-          default_model = "qwen/qwen3.8-flash";
+          default_model = "shikanime/auto";
           stale_timeout_seconds = 600;
         };
       };
@@ -342,7 +342,7 @@ in
         }
         {
           provider = "shikanime";
-          model = "qwen/qwen3.8-flash";
+          model = "shikanime/auto";
         }
       ];
 
