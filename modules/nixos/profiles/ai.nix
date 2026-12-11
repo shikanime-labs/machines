@@ -398,7 +398,7 @@ in
           };
         };
         model = {
-          default = "qwen/qwen3.8-flash";
+          default = "shikanime/auto";
           provider = "custom:shikanime";
           base_url = "https://inference.i.shikanime.studio/v1";
         };
@@ -441,7 +441,7 @@ in
             transport = "chat_completions";
             key_env = "SKS_API_KEY";
             session_affinity_header = "x-sks-session-id";
-            default_model = "qwen/qwen3.8-flash";
+            default_model = "shikanime/auto";
             stale_timeout_seconds = 600;
           };
         };
