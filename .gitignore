@@ -46,7 +46,7 @@ override.tofu.json
 terraform.rc
 
 ###---------------------------------------------------------------------###
-###  Repo: shikanime-studio/gitignore/refs/heads/main/Devenv.gitignore  ###
+###  Repo: shikanime-labs/gitignore/refs/heads/main/Devenv.gitignore  ###
 ###---------------------------------------------------------------------###
 
 .env

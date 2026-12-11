@@ -15,13 +15,13 @@
       "locked": {
         "lastModified": 1787514266,
         "narHash": "sha256-HHHMzsa4/qkOUTANn2tO06sEJCq2nPV9EpDhCGdR1Pg=",
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "automata",
         "rev": "c7bb96e0bb76ada063bb7d5e25c5cf0051d42a5c",
         "type": "github"
       },
       "original": {
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "automata",
         "type": "github"
       }
@@ -289,13 +289,13 @@
       "locked": {
         "lastModified": 1796143863,
         "narHash": "sha256-yj4EIkUm+hruJTA0vLitJGAWQcx3o95CB6ZZtooi0F8=",
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "devlib",
         "rev": "c544bf28862c2f0172d253a339b04d464e9aadae",
         "type": "github"
       },
       "original": {
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "devlib",
         "type": "github"
       }
@@ -331,13 +331,13 @@
       "locked": {
         "lastModified": 1767742964,
         "narHash": "sha256-JDjQouLz99JsUhSCSbSLlVYDwCQuYbIJuZd3D32GPAc=",
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "devlib",
         "rev": "55e3b9ed9fad5cd881f3e02ffbc046cfe33441b5",
         "type": "github"
       },
       "original": {
-        "owner": "shikanime-studio",
+        "owner": "shikanime-labs",
         "repo": "devlib",
         "type": "github"
       }
