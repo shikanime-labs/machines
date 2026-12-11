@@ -172,8 +172,8 @@ let
     {
       inherit capabilities url;
       auth = {
-        type = "bearer";
         token = "\${env:A2A_OWN_TOKEN}";
+        type = "bearer";
       };
     };
 
@@ -292,8 +292,8 @@ in
       # the login keychain.
       secrets.bitwarden.enabled = false;
       secrets.command = lib.optionalAttrs pkgs.stdenv.isDarwin {
-        enabled = true;
         command = "security find-generic-password -a hermes-agent -s hermes-secrets -w | base64 -d";
+        enabled = true;
       };
 
       dashboard.oauth.self_hosted = {
@@ -311,11 +311,11 @@ in
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
-          transport = "chat_completions";
+          default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-sks-session-id";
-          default_model = "shikanime/auto";
           stale_timeout_seconds = 600;
+          transport = "chat_completions";
         };
       };
 
@@ -327,19 +327,19 @@ in
       };
 
       model = {
+        base_url = "https://inference.i.shikanime.studio/v1";
         default = "z-ai/glm-5.4";
         provider = "custom:shikanime";
-        base_url = "https://inference.i.shikanime.studio/v1";
       };
 
       fallback_providers = [
         {
-          provider = "shikanime";
           model = "z-ai/glm-5.3-flash";
+          provider = "shikanime";
         }
         {
-          provider = "shikanime";
           model = "shikanime/auto";
+          provider = "shikanime";
         }
       ];
 
@@ -397,42 +397,42 @@ in
           broad = {
             reference_models = [
               {
-                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
+                provider = "shikanime";
               }
               {
-                provider = "shikanime";
                 model = "z-ai/glm-5.3-flash";
+                provider = "shikanime";
               }
               {
-                provider = "shikanime";
                 model = "openai/gpt-6-luna";
+                provider = "shikanime";
               }
             ];
             aggregator = {
-              provider = "shikanime";
               model = "z-ai/glm-5.4";
+              provider = "shikanime";
             };
             enabled = true;
           };
           default = {
             reference_models = [
               {
-                provider = "shikanime";
                 model = "z-ai/glm-5.3-flash";
+                provider = "shikanime";
               }
               {
-                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
+                provider = "shikanime";
               }
               {
-                provider = "shikanime";
                 model = "openai/gpt-6-luna";
+                provider = "shikanime";
               }
             ];
             aggregator = {
-              provider = "shikanime";
               model = "z-ai/glm-5.4";
+              provider = "shikanime";
             };
             enabled = true;
             fanout = "user_turn";
@@ -445,8 +445,8 @@ in
   sops = {
     secrets = {
       hermes-agent-desktop-token.sopsFile = ../../secrets/machine.enc.yaml;
-      hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
       hermes-agent-github-token.sopsFile = ../../secrets/machine.enc.yaml;
+      hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
     }
     // (mkA2aTokenSecrets peers)
     // (mkPeerApiServerKeySecrets peers);

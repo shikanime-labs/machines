@@ -15,9 +15,9 @@ in
   containerdisk = {
     name = "ghcr.io/shikanime-labs/machines/automata";
     settings.LABELS = {
-      "org.opencontainers.image.source" = "https://github.com/shikanime-labs/machines";
       "org.opencontainers.image.description" = "automata KubeVirt containerdisk";
       "org.opencontainers.image.licenses" = "AGPL-3.0-or-later";
+      "org.opencontainers.image.source" = "https://github.com/shikanime-labs/machines";
     };
   };
 
@@ -67,8 +67,8 @@ in
         kind = "Config";
         clusters = [
           {
-            name = "nishir-k8s-operator.taila659a.ts.net";
             cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
+            name = "nishir-k8s-operator.taila659a.ts.net";
           }
         ];
         users = [
@@ -82,8 +82,8 @@ in
             name = "nishir-k8s-operator.taila659a.ts.net";
             context = {
               cluster = "nishir-k8s-operator.taila659a.ts.net";
-              user = "tailscale-auth";
               namespace = "shikanime";
+              user = "tailscale-auth";
             };
           }
         ];
@@ -176,8 +176,8 @@ in
                 deliver = "log";
                 coalesce = {
                   key = "issue.number";
-                  window_seconds = 30;
                   max_wait_seconds = 300;
+                  window_seconds = 30;
                 };
                 events = [ "issues" ];
                 filters = [
@@ -216,22 +216,22 @@ in
                 deliver = "log";
                 coalesce = {
                   key = "issue.number";
-                  window_seconds = 30;
                   max_wait_seconds = 300;
+                  window_seconds = 30;
                 };
                 events = [ "issues" ];
                 filters = [
                   {
-                    field = "action";
                     equals = "assigned";
+                    field = "action";
                   }
                   {
                     field = "issue.pull_request";
                     missing = true;
                   }
                   {
-                    field = "assignee.login";
                     equals = "yorha-operator";
+                    field = "assignee.login";
                   }
                   {
                     field = "sender.login";
@@ -257,8 +257,8 @@ in
                 deliver = "log";
                 coalesce = {
                   key = "repository.full_name";
-                  window_seconds = 30;
                   max_wait_seconds = 300;
+                  window_seconds = 30;
                 };
                 events = [
                   "issue_comment"
@@ -273,12 +273,12 @@ in
                     ];
                   }
                   {
-                    field = "comment.body";
                     contains = "@yorha-operator";
+                    field = "comment.body";
                   }
                   {
-                    field = "sender.login";
                     "in" = [ "shikanime" ];
+                    field = "sender.login";
                   }
                 ];
                 prompt = ''
@@ -296,8 +296,8 @@ in
                 deliver = "log";
                 coalesce = {
                   key = "pull_request.number";
-                  window_seconds = 30;
                   max_wait_seconds = 300;
+                  window_seconds = 30;
                 };
                 events = [ "pull_request" ];
                 filters = [
@@ -346,14 +346,14 @@ in
                 deliver = "log";
                 coalesce = {
                   key = "pull_request.number";
-                  window_seconds = 30;
                   max_wait_seconds = 300;
+                  window_seconds = 30;
                 };
                 events = [ "pull_request_review" ];
                 filters = [
                   {
-                    field = "action";
                     "in" = [ "submitted" ];
+                    field = "action";
                   }
                   {
                     field = "review.state";
@@ -364,8 +364,8 @@ in
                     ];
                   }
                   {
-                    field = "pull_request.user.login";
                     equals = "yorha-operator";
+                    field = "pull_request.user.login";
                   }
                   {
                     field = "sender.login";
@@ -396,34 +396,34 @@ in
                 deliver = "log";
                 coalesce = {
                   key = "repository.full_name";
-                  window_seconds = 30;
                   max_wait_seconds = 300;
+                  window_seconds = 30;
                 };
                 events = [ "projects_v2_item" ];
                 filters = [
                   {
-                    field = "action";
                     equals = "edited";
+                    field = "action";
                   }
                   {
-                    field = "projects_v2_item.project_node_id";
                     equals = "PVT_kwDOEX1U4M4BoW9_";
+                    field = "projects_v2_item.project_node_id";
                   }
                   {
-                    field = "projects_v2_item.content_type";
                     equals = "Issue";
+                    field = "projects_v2_item.content_type";
                   }
                   {
-                    field = "changes.field_value.field_node_id";
                     equals = "PVTSSF_lADOEX1U4M4BoW9_zhm3c4U";
+                    field = "changes.field_value.field_node_id";
                   }
                   {
-                    field = "changes.field_value.to.name";
                     equals = "In Progress";
+                    field = "changes.field_value.to.name";
                   }
                   {
-                    field = "sender.login";
                     "in" = [ "shikanime" ];
+                    field = "sender.login";
                   }
                 ];
                 prompt = ''

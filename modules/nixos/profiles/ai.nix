@@ -150,8 +150,8 @@ let
     {
       inherit capabilities url;
       auth = {
-        type = "bearer";
         token = "\${env:A2A_OWN_TOKEN}";
+        type = "bearer";
       };
     };
 
@@ -171,10 +171,10 @@ let
       map (
         peer:
         lib.nameValuePair (mkA2aTokenSecretName peer.name) {
-          sopsFile = ../../../secrets/machine.enc.yaml;
           group = "hermes";
           owner = "hermes";
           restartUnits = [ "hermes-agent.service" ];
+          sopsFile = ../../../secrets/machine.enc.yaml;
         }
       ) peers
     );
@@ -194,10 +194,10 @@ let
       map (
         peer:
         lib.nameValuePair (mkPeerApiServerKeyName peer.name) {
-          sopsFile = ../../../secrets/machine.enc.yaml;
           group = "hermes";
           owner = "hermes";
           restartUnits = [ "hermes-agent.service" ];
+          sopsFile = ../../../secrets/machine.enc.yaml;
         }
       ) peers
     );
@@ -287,18 +287,18 @@ in
       hermesHomeFiles."honcho.json" = builtins.toJSON {
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
-          peerName = config.networking.hostName;
           aiPeer = "hermes";
-          workspace = "hermes";
-          observationMode = "directional";
-          writeFrequency = "async";
-          recallMode = "hybrid";
           dialecticCadence = 3;
-          sessionStrategy = "per-session";
-          enabled = true;
-          saveMessages = true;
           dialecticReasoningLevel = "low";
+          enabled = true;
+          observationMode = "directional";
+          peerName = config.networking.hostName;
           pinPeerName = false;
+          recallMode = "hybrid";
+          saveMessages = true;
+          sessionStrategy = "per-session";
+          workspace = "hermes";
+          writeFrequency = "async";
         };
       };
       settings = {
@@ -351,46 +351,46 @@ in
             broad = {
               reference_models = [
                 {
-                  provider = "shikanime";
                   model = "deepseek/deepseek-flash-latest";
+                  provider = "shikanime";
                 }
                 {
-                  provider = "shikanime";
                   model = "z-ai/glm-5.3-flash";
+                  provider = "shikanime";
                 }
                 {
-                  provider = "shikanime";
                   model = "openai/gpt-6-luna";
+                  provider = "shikanime";
                 }
                 {
-                  provider = "shikanime";
                   model = "openai/gpt-5.5-mini";
+                  provider = "shikanime";
                 }
               ];
               aggregator = {
-                provider = "shikanime";
                 model = "z-ai/glm-5.4";
+                provider = "shikanime";
               };
               enabled = true;
             };
             default = {
               reference_models = [
                 {
-                  provider = "shikanime";
                   model = "z-ai/glm-5.3-flash";
+                  provider = "shikanime";
                 }
                 {
-                  provider = "shikanime";
                   model = "deepseek/deepseek-flash-latest";
+                  provider = "shikanime";
                 }
                 {
-                  provider = "shikanime";
                   model = "openai/gpt-6-luna";
+                  provider = "shikanime";
                 }
               ];
               aggregator = {
-                provider = "shikanime";
                 model = "z-ai/glm-5.4";
+                provider = "shikanime";
               };
               enabled = true;
               fanout = "user_turn";
@@ -398,9 +398,9 @@ in
           };
         };
         model = {
+          base_url = "https://inference.i.shikanime.studio/v1";
           default = "shikanime/auto";
           provider = "custom:shikanime";
-          base_url = "https://inference.i.shikanime.studio/v1";
         };
         platform_toolsets = {
           cli = [
@@ -438,11 +438,11 @@ in
         providers = {
           shikanime = {
             api = "https://inference.i.shikanime.studio/v1";
-            transport = "chat_completions";
+            default_model = "shikanime/auto";
             key_env = "SKS_API_KEY";
             session_affinity_header = "x-sks-session-id";
-            default_model = "shikanime/auto";
             stale_timeout_seconds = 600;
+            transport = "chat_completions";
           };
         };
         sessions = {
@@ -468,22 +468,22 @@ in
   sops = {
     secrets = {
       hermes-agent-a2a-token-automata = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
       };
       hermes-agent-api-server-key-automata = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
       };
       hermes-agent-desktop-token = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
       };
       hermes-agent-matrix-access-token = {
         group = "hermes";
@@ -492,21 +492,21 @@ in
       };
       hermes-agent-matrix-recovery-key = {
         group = "hermes";
+        mode = "0600";
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
-        mode = "0600";
       };
       hermes-agent-sks-api-key = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
       };
       hermes-agent-github-token = {
-        sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
         restartUnits = [ "hermes-agent.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
       };
     }
     // (mkA2aTokenSecrets peers)
