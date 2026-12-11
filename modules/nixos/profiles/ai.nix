@@ -223,7 +223,6 @@ let
 in
 {
   networking.firewall.allowedTCPPorts = [
-    9119
     9900
     8642
   ];

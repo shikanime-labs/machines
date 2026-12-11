@@ -40,7 +40,10 @@ in
   };
 
   networking = {
-    firewall.allowedTCPPorts = [ 8644 ];
+    firewall.allowedTCPPorts = [
+      8644
+      9120
+    ];
     hostName = "automata";
   };
 
@@ -448,7 +451,6 @@ in
 
       settings.webapp = {
         host = "0.0.0.0";
-        port = 9119;
         public_url = "https://automata.i.shikanime.studio";
       };
     };
