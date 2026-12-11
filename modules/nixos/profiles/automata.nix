@@ -64,27 +64,27 @@ in
         kind = "Config";
         clusters = [
           {
-            name = "automata";
+            name = "nishir-k8s-operator.taila659a.ts.net";
             cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
           }
         ];
         users = [
           {
             name = "tailscale-auth";
-            user.token = "whois";
+            user.token = "unused";
           }
         ];
         contexts = [
           {
-            name = "automata";
+            name = "nishir-k8s-operator.taila659a.ts.net";
             context = {
-              cluster = "automata";
+              cluster = "nishir-k8s-operator.taila659a.ts.net";
               user = "tailscale-auth";
               namespace = "shikanime";
             };
           }
         ];
-        current-context = "automata";
+        current-context = "nishir-k8s-operator.taila659a.ts.net";
       };
 
       hermesHomeFiles."SOUL.md" = ''
