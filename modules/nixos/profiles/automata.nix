@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
@@ -451,11 +446,7 @@ in
         };
       };
 
-      # The Webapp replaces the deprecated dashboard backend, which the shared profile still runs.
-      backend.mode = lib.mkForce "none";
-
       settings.webapp = {
-        enabled = true;
         host = "0.0.0.0";
         port = 9119;
         public_url = "https://automata.i.shikanime.studio";

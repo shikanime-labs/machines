@@ -277,10 +277,9 @@ in
       "messaging"
     ];
 
-    backend.mode = "dashboard";
-
     settings = {
       context.engine = "lcm";
+      webapp.enabled = true;
       curator = {
         consolidate = true;
         prune_builtins = true;

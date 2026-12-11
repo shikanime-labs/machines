@@ -453,6 +453,7 @@ in
         stt.local.model = "medium";
         tts.provider = "piper";
         vault.key_storage = "file";
+        webapp.enabled = true;
       };
       extraDependencyGroups = [
         "anthropic"
@@ -462,7 +463,6 @@ in
         "piper"
         "voice"
       ];
-      backend.mode = "dashboard";
     };
   };
 
@@ -484,7 +484,7 @@ in
         sopsFile = ../../../secrets/machine.enc.yaml;
         group = "hermes";
         owner = "hermes";
-        restartUnits = [ "hermes-backend.service" ];
+        restartUnits = [ "hermes-agent.service" ];
       };
       hermes-agent-matrix-access-token = {
         group = "hermes";
