@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   hermesPythonPkgs = config.services.hermes-agent.package.python.pkgs;
@@ -446,7 +451,8 @@ in
         };
       };
 
-      backend.port = 9120;
+      # The Webapp replaces the deprecated dashboard backend, which the shared profile still runs.
+      backend.mode = lib.mkForce "none";
 
       settings.webapp = {
         enabled = true;
