@@ -1,5 +1,12 @@
 { config, pkgs, ... }:
 
+let
+  tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
+    until ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
+      sleep 1
+    done
+  '';
+in
 {
   imports = [
     ./machine.nix
@@ -235,6 +242,7 @@
       RemainAfterExit = true;
       Restart = "on-failure";
       RestartSec = "5s";
+      ExecStartPre = "+${tailscale-serve-wait}";
     };
     script = ''
       ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234

@@ -9,6 +9,7 @@
 let
   hermesPluginLcm = pkgs.callPackage ../hermes-plugin-lcm { };
   hermesPluginMemoryWiki = pkgs.callPackage ../hermes-plugin-memory-wiki { };
+  hermesPluginMobile = pkgs.callPackage ../hermes-plugin-hermes-mobile-app-connector { };
   hermesPluginPonytail = pkgs.callPackage ../hermes-plugin-ponytail { };
 in
 hermes-agent.overrideAttrs (
@@ -25,13 +26,15 @@ hermes-agent.overrideAttrs (
       cp --no-preserve=mode -r ${hermesPluginLcm} $out/share/hermes-agent/plugins/hermes-lcm
       cp --no-preserve=mode -r ${hermesPluginMemoryWiki} $out/share/hermes-agent/plugins/memory-wiki
       cp --no-preserve=mode -r ${hermesPluginPonytail} $out/share/hermes-agent/plugins/ponytail
+      cp --no-preserve=mode -r ${hermesPluginMobile} $out/share/hermes-agent/plugins/hermes-mobile-app-connector
       # The opus lookup moved from adapter.py to adapter_opus.py between
-      # hermes-agent revisions; patch whichever file the pinned rev ships.
+      # hermes-agent revisions; patch the first file that ships it (both
+      # exist at a6d0aa4b, and only adapter_opus.py carries the lookup).
       for adapter in adapter_opus.py adapter.py; do
         adapterPath=$out/share/hermes-agent/plugins/platforms/discord/$adapter
         if [ -f "$adapterPath" ]; then
           substituteInPlace "$adapterPath" \
-            --replace-fail 'opus_path = ctypes.util.find_library("opus")' 'opus_path = "${lib.getLib libopus}/lib/libopus.so.0"'
+            --replace-fail 'opus_path = ctypes.util.find_library("opus")' 'opus_path = "${lib.getLib libopus}/lib/libopus.so.0"' && break
         fi
       done
     '';

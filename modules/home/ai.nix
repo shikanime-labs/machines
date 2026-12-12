@@ -131,6 +131,7 @@ let
       { };
 
   hermesLcmPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
+  hermesMobilePlugin = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   lspBackends = with pkgs; [
     astro-language-server
@@ -249,6 +250,7 @@ in
 
     extraPlugins = [
       hermesLcmPlugin
+      hermesMobilePlugin
       memoryWikiPlugin
       ponytailPlugin
     ];
@@ -281,6 +283,10 @@ in
 
     settings = {
       context.engine = "lcm";
+      curator = {
+        consolidate = true;
+        prune_builtins = true;
+      };
 
       # Secret manager posture: vaultwarden implements the Bitwarden Password
       # Manager protocol (`bw`), not Secrets Manager (bws) — the bws source
@@ -298,25 +304,47 @@ in
         issuer = "https://accounts.i.shikanime.studio";
       };
 
+      discord = {
+        approval_mentions = true;
+        missed_message_backfill.enabled = true;
+      };
+
+      privacy.redact_pii = true;
+
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
           transport = "chat_completions";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-sks-session-id";
-          default_model = "qwen/qwen3.8-flash";
+          default_model = "shikanime/auto";
+          stale_timeout_seconds = 600;
         };
       };
 
       memory.provider = "honcho";
 
-      sessions.auto_prune = true;
+      sessions = {
+        auto_archive = true;
+        auto_prune = true;
+      };
 
       model = {
-        default = "z-ai/glm-5.3-flash";
+        default = "z-ai/glm-5.4";
         provider = "custom:shikanime";
         base_url = "https://inference.i.shikanime.studio/v1";
       };
+
+      fallback_providers = [
+        {
+          provider = "shikanime";
+          model = "z-ai/glm-5.3-flash";
+        }
+        {
+          provider = "shikanime";
+          model = "shikanime/auto";
+        }
+      ];
 
       display = {
         bell_on_complete = true;
@@ -351,6 +379,7 @@ in
         enabled = [
           "disk-cleanup"
           "hermes-lcm"
+          "hermes-mobile-app-connector"
           "honcho"
           "memory-wiki"
           "platforms/a2a-platform"

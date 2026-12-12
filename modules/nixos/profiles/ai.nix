@@ -313,10 +313,18 @@ in
           ];
         };
         context.engine = "lcm";
+        curator = {
+          consolidate = true;
+          prune_builtins = true;
+        };
         dashboard.oauth.self_hosted = {
           client_id = "hermes-agent";
           issuer = "https://accounts.i.shikanime.studio";
           scopes = "openid profile email offline_access";
+        };
+        discord = {
+          approval_mentions = true;
+          missed_message_backfill.enabled = true;
         };
         display = {
           bell_on_complete = true;
@@ -334,7 +342,9 @@ in
             "@shikanime:matrix.taila659a.ts.net"
           ];
         };
+
         memory.provider = "honcho";
+
         moa = {
           default_preset = "default";
           presets = {
@@ -388,7 +398,7 @@ in
           };
         };
         model = {
-          default = "qwen/qwen3.8-flash";
+          default = "shikanime/auto";
           provider = "custom:shikanime";
           base_url = "https://inference.i.shikanime.studio/v1";
         };
@@ -414,6 +424,7 @@ in
           "advanced-delegation"
           "disk-cleanup"
           "hermes-lcm"
+          "hermes-mobile-app-connector"
           "hermes-security"
           "honcho"
           "mcp-serve"
@@ -423,16 +434,21 @@ in
           "platforms/matrix"
           "security-guidance"
         ];
+        privacy.redact_pii = true;
         providers = {
           shikanime = {
             api = "https://inference.i.shikanime.studio/v1";
             transport = "chat_completions";
             key_env = "SKS_API_KEY";
             session_affinity_header = "x-sks-session-id";
-            default_model = "qwen/qwen3.8-flash";
+            default_model = "shikanime/auto";
+            stale_timeout_seconds = 600;
           };
         };
-        sessions.auto_prune = true;
+        sessions = {
+          auto_archive = true;
+          auto_prune = true;
+        };
         stt.local.model = "medium";
         tts.provider = "piper";
         vault.key_storage = "file";

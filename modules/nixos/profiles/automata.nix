@@ -31,21 +31,13 @@ in
     "/var/lib/sops-nix" = {
       device = "sops-key";
       fsType = "virtiofs";
-      options = [ "ro" ];
-      neededForBoot = true;
-    };
-
-    "/var/run/secrets/kubernetes.io/serviceaccount" = {
-      device = "serviceaccount";
-      fsType = "virtiofs";
       options = [
         "ro"
         "nofail"
       ];
+      neededForBoot = true;
     };
   };
-
-  security.sudo.wheelNeedsPassword = false;
 
   networking = {
     firewall.allowedTCPPorts = [ 8644 ];
@@ -60,39 +52,39 @@ in
         A2A_HOST = "0.0.0.0";
         A2A_PUBLIC_URL = "https://a2a.automata.i.shikanime.studio";
         API_SERVER_HOST = "0.0.0.0";
-        KUBECONFIG = "/var/lib/hermes/.hermes/kubeconfig";
+        KUBECONFIG = "/var/lib/hermes/.hermes/kube/config";
       };
       environmentFiles = [
         config.sops.templates.hermes-agent-discord-env.path
         config.sops.templates.hermes-agent-email-env.path
         config.sops.templates.hermes-agent-webhook-env.path
       ];
-      hermesHomeFiles."kubeconfig" = builtins.toJSON {
+      hermesHomeFiles."kube/config" = builtins.toJSON {
         apiVersion = "v1";
         kind = "Config";
         clusters = [
           {
-            name = "automata";
+            name = "nishir-k8s-operator.taila659a.ts.net";
             cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
           }
         ];
         users = [
           {
-            name = "automata";
-            user.tokenFile = "/var/run/secrets/kubernetes.io/serviceaccount/token";
+            name = "tailscale-auth";
+            user.token = "unused";
           }
         ];
         contexts = [
           {
-            name = "automata";
+            name = "nishir-k8s-operator.taila659a.ts.net";
             context = {
-              cluster = "automata";
-              user = "automata";
+              cluster = "nishir-k8s-operator.taila659a.ts.net";
+              user = "tailscale-auth";
               namespace = "shikanime";
             };
           }
         ];
-        current-context = "automata";
+        current-context = "nishir-k8s-operator.taila659a.ts.net";
       };
 
       hermesHomeFiles."SOUL.md" = ''
@@ -179,6 +171,11 @@ in
             routes = {
               github-issue = {
                 deliver = "log";
+                coalesce = {
+                  key = "issue.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "issues" ];
                 filters = [
                   {
@@ -214,6 +211,11 @@ in
               };
               github-refine = {
                 deliver = "log";
+                coalesce = {
+                  key = "issue.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "issues" ];
                 filters = [
                   {
@@ -250,6 +252,11 @@ in
               };
               github-mention = {
                 deliver = "log";
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [
                   "issue_comment"
                   "pull_request_review_comment"
@@ -284,6 +291,11 @@ in
               };
               github-pr = {
                 deliver = "log";
+                coalesce = {
+                  key = "pull_request.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "pull_request" ];
                 filters = [
                   {
@@ -329,6 +341,11 @@ in
               };
               github-pr-land = {
                 deliver = "log";
+                coalesce = {
+                  key = "pull_request.number";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "pull_request_review" ];
                 filters = [
                   {
@@ -374,6 +391,11 @@ in
               };
               github-project = {
                 deliver = "log";
+                coalesce = {
+                  key = "repository.full_name";
+                  window_seconds = 30;
+                  max_wait_seconds = 300;
+                };
                 events = [ "projects_v2_item" ];
                 filters = [
                   {
