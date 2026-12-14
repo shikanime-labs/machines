@@ -3,7 +3,7 @@ permissions:
   contents: read
 jobs:
   nix:
-    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false }}
+    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || github.event.pull_request.draft == false }}
     permissions:
       contents: read
       packages: write
@@ -14,7 +14,7 @@ jobs:
     with:
       cachix-name: shikanime-studio
   skaffold:
-    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || (github.event.pull_request.draft == false && github.event.pull_request.head.repo.fork == false) }}
+    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' }}
     needs:
       - nix
     permissions:
@@ -24,7 +24,21 @@ jobs:
       CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
       OPERATOR_PRIVATE_KEY: ${{ secrets.OPERATOR_PRIVATE_KEY }}
     uses: $/.github/workflows/skaffold.yaml
+  integration:
+    name: Integration
+    if: ${{ always() && github.event_name == 'merge_group' }}
+    runs-on: ubuntu-latest
+    needs:
+      - nix
+      - skaffold
+    env:
+      NEEDS_JSON: ${{ toJSON(needs) }}
+    steps:
+      - run: jq -e 'all(.result == "success")' <<< "$NEEDS_JSON"
 "on":
+  merge_group:
+    types:
+      - checks_requested
   pull_request:
     branches:
       - main

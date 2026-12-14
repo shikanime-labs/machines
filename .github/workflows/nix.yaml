@@ -117,6 +117,7 @@ jobs:
         uses: shikanime-labs/actions/nix/setup-checks-jobs@79011c55aa7cf01345d9289e3248a9d91d79ac9b
   setup-packages-jobs:
     name: Setup Packages Jobs
+    if: ${{ github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     needs:
       - checks
