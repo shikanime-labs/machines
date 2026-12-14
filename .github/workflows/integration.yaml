@@ -31,8 +31,10 @@ jobs:
     needs:
       - nix
       - skaffold
+    env:
+      NEEDS_JSON: ${{ toJSON(needs) }}
     steps:
-      - run: jq -e 'all(.result == "success")' <<< '${{ toJSON(needs) }}'
+      - run: jq -e 'all(.result == "success")' <<< "$NEEDS_JSON"
 "on":
   merge_group:
     types:
