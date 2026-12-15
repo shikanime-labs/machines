@@ -99,7 +99,7 @@ in
     })
     (mkSshKnownHost {
       hostName = "nemishi";
-      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMI8EVS3FKiS1aISQPsqZnU2ZiF21x0l0+393me+sFyU";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICBOdB8OJb/vSIqr00aI0m0Lg5ftQQKwby7VB9h+Rozh";
     })
   ];
 }
