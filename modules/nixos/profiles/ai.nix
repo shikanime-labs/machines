@@ -441,7 +441,6 @@ in
             default_model = "shikanime/auto";
             key_env = "SKS_API_KEY";
             session_affinity_header = "x-sks-session-id";
-            stale_timeout_seconds = 600;
             transport = "chat_completions";
           };
         };
