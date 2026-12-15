@@ -280,6 +280,7 @@ in
     settings = {
       context.engine = "lcm";
       webapp.enabled = true;
+      skills.auto_load = [ "sks-context" ];
       curator = {
         consolidate = true;
         prune_builtins = true;
