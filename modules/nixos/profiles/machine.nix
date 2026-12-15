@@ -17,10 +17,10 @@
       enable = true;
       nssmdns4 = true;
       nssmdns6 = true;
-      publish = {
-        addresses = true;
-        enable = true;
-        workstation = true;
+      settings.publish = {
+        disable-publishing = false;
+        publish-addresses = true;
+        publish-workstation = true;
       };
     };
 
