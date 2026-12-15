@@ -11,6 +11,7 @@
 
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
+    kernelParams = [ "usb-storage.quirks=152d:a578:u" ];
     loader = {
       efi.canTouchEfiVariables = true;
       systemd-boot.enable = true;
