@@ -7,7 +7,7 @@
     instances = {
       forgejo = {
         enable = true;
-        labels = [
+        settings.runner.labels = [
           "docker:docker://node:22-bookworm"
           "nixos-latest:docker://nixos/nix"
           "native:host"
@@ -20,7 +20,7 @@
       };
       codeberg = {
         enable = true;
-        labels = [
+        settings.runner.labels = [
           "docker:docker://node:22-bookworm"
           "nixos-latest:docker://nixos/nix"
           "native:host"

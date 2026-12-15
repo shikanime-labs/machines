@@ -33,6 +33,7 @@
       "/var/lib/cni"
       "/var/lib/comin"
       "/var/lib/kubelet"
+      "/var/lib/nixos"
       "/var/lib/rancher"
       "/var/lib/systemd"
       "/var/lib/tailscale"
@@ -49,6 +50,8 @@
     ];
     files = [ "/etc/machine-id" ];
   };
+
+  boot.zfs.forceImportRoot = false;
 
   fileSystems."/mnt/data".neededForBoot = true;
 
