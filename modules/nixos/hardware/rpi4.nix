@@ -12,7 +12,13 @@
 
   imports = [ ./rpi.nix ];
 
-  hardware.raspberry-pi."4".fkms-3d.enable = true;
+  hardware.raspberry-pi = {
+    "4".fkms-3d.enable = true;
+
+    # Without this the firmware partition gets no `kernel=` target and the image
+    # never boots: nixos-hardware made the U-Boot chainload opt-in.
+    firmware.uboot.enable = true;
+  };
 
   nixpkgs.overlays = [
     # Envoy's tcmalloc assumes 48-bit VA and aborts at startup on RPi4 nodes
