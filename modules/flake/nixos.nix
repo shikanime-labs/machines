@@ -3,6 +3,7 @@
 let
   baseHomeModule = {
     home-manager.sharedModules = [
+      ../../modules/home/sops-nix.nix
       inputs.catppuccin.homeModules.default
       inputs.colemak.homeModules.default
       inputs.hermes-agent.homeManagerModules.default
