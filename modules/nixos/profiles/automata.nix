@@ -146,312 +146,314 @@ in
         - Forbidden: credentials, plaintext-secrets.
       '';
 
-      settings.plugins.enabled = [
-        "disk-cleanup"
-        "hermes-lcm"
-        "honcho"
-        "platforms/a2a-platform"
-        "platforms/discord"
-        "platforms/email"
-        "platforms/matrix"
-        "security-guidance"
-      ];
+      settings = {
+        plugins.enabled = [
+          "disk-cleanup"
+          "hermes-lcm"
+          "honcho"
+          "platforms/a2a-platform"
+          "platforms/discord"
+          "platforms/email"
+          "platforms/matrix"
+          "security-guidance"
+        ];
 
-      settings.platform_toolsets.discord = [
-        "hermes-discord"
-        "a2a"
-        "kanban"
-      ];
+        platform_toolsets.discord = [
+          "hermes-discord"
+          "a2a"
+          "kanban"
+        ];
 
-      settings.platforms = {
-        discord.unauthorized_dm_behavior = "pair";
-        matrix.unauthorized_dm_behavior = "pair";
-        webhook = {
-          enabled = true;
-          extra = {
-            port = 8644;
-            rate_limit = 120;
-            routes = {
-              github-issue = {
-                deliver = "log";
-                coalesce = {
-                  key = "issue.number";
-                  max_wait_seconds = 300;
-                  window_seconds = 30;
+        platforms = {
+          discord.unauthorized_dm_behavior = "pair";
+          matrix.unauthorized_dm_behavior = "pair";
+          webhook = {
+            enabled = true;
+            extra = {
+              port = 8644;
+              rate_limit = 120;
+              routes = {
+                github-issue = {
+                  deliver = "log";
+                  coalesce = {
+                    key = "issue.number";
+                    max_wait_seconds = 300;
+                    window_seconds = 30;
+                  };
+                  events = [ "issues" ];
+                  filters = [
+                    {
+                      field = "action";
+                      "in" = [
+                        "opened"
+                        "reopened"
+                        "edited"
+                      ];
+                    }
+                    {
+                      field = "issue.pull_request";
+                      missing = true;
+                    }
+                    {
+                      field = "sender.login";
+                      "in" = [
+                        "shikanime"
+                        "yorha-operator"
+                      ];
+                    }
+                  ];
+                  prompt = ''
+                    Triage GitHub issue #{issue.number} in {repository.full_name}.
+                  '';
+                  skills = [ "sks-triage" ];
+                  toolsets = [
+                    "terminal"
+                    "file"
+                    "web"
+                    "skills"
+                  ];
                 };
-                events = [ "issues" ];
-                filters = [
-                  {
-                    field = "action";
-                    "in" = [
-                      "opened"
-                      "reopened"
-                      "edited"
-                    ];
-                  }
-                  {
-                    field = "issue.pull_request";
-                    missing = true;
-                  }
-                  {
-                    field = "sender.login";
-                    "in" = [
-                      "shikanime"
-                      "yorha-operator"
-                    ];
-                  }
-                ];
-                prompt = ''
-                  Triage GitHub issue #{issue.number} in {repository.full_name}.
-                '';
-                skills = [ "sks-triage" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
-              };
-              github-refine = {
-                deliver = "log";
-                coalesce = {
-                  key = "issue.number";
-                  max_wait_seconds = 300;
-                  window_seconds = 30;
+                github-refine = {
+                  deliver = "log";
+                  coalesce = {
+                    key = "issue.number";
+                    max_wait_seconds = 300;
+                    window_seconds = 30;
+                  };
+                  events = [ "issues" ];
+                  filters = [
+                    {
+                      equals = "assigned";
+                      field = "action";
+                    }
+                    {
+                      field = "issue.pull_request";
+                      missing = true;
+                    }
+                    {
+                      equals = "yorha-operator";
+                      field = "assignee.login";
+                    }
+                    {
+                      field = "sender.login";
+                      "in" = [
+                        "shikanime"
+                        "yorha-operator"
+                      ];
+                    }
+                  ];
+                  prompt = ''
+                    Refine GitHub issue #{issue.number} in {repository.full_name}:
+                    converge the solution with all assignees before any development.
+                  '';
+                  skills = [ "sks-issue-refine" ];
+                  toolsets = [
+                    "terminal"
+                    "file"
+                    "web"
+                    "skills"
+                  ];
                 };
-                events = [ "issues" ];
-                filters = [
-                  {
-                    equals = "assigned";
-                    field = "action";
-                  }
-                  {
-                    field = "issue.pull_request";
-                    missing = true;
-                  }
-                  {
-                    equals = "yorha-operator";
-                    field = "assignee.login";
-                  }
-                  {
-                    field = "sender.login";
-                    "in" = [
-                      "shikanime"
-                      "yorha-operator"
-                    ];
-                  }
-                ];
-                prompt = ''
-                  Refine GitHub issue #{issue.number} in {repository.full_name}:
-                  converge the solution with all assignees before any development.
-                '';
-                skills = [ "sks-issue-refine" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
-              };
-              github-mention = {
-                deliver = "log";
-                coalesce = {
-                  key = "repository.full_name";
-                  max_wait_seconds = 300;
-                  window_seconds = 30;
+                github-mention = {
+                  deliver = "log";
+                  coalesce = {
+                    key = "repository.full_name";
+                    max_wait_seconds = 300;
+                    window_seconds = 30;
+                  };
+                  events = [
+                    "issue_comment"
+                    "pull_request_review_comment"
+                  ];
+                  filters = [
+                    {
+                      field = "action";
+                      "in" = [
+                        "created"
+                        "edited"
+                      ];
+                    }
+                    {
+                      contains = "@yorha-operator";
+                      field = "comment.body";
+                    }
+                    {
+                      "in" = [ "shikanime" ];
+                      field = "sender.login";
+                    }
+                  ];
+                  prompt = ''
+                    Answer the mention in {comment.html_url}.
+                  '';
+                  skills = [ "sks-triage" ];
+                  toolsets = [
+                    "terminal"
+                    "file"
+                    "web"
+                    "skills"
+                  ];
                 };
-                events = [
-                  "issue_comment"
-                  "pull_request_review_comment"
-                ];
-                filters = [
-                  {
-                    field = "action";
-                    "in" = [
-                      "created"
-                      "edited"
-                    ];
-                  }
-                  {
-                    contains = "@yorha-operator";
-                    field = "comment.body";
-                  }
-                  {
-                    "in" = [ "shikanime" ];
-                    field = "sender.login";
-                  }
-                ];
-                prompt = ''
-                  Answer the mention in {comment.html_url}.
-                '';
-                skills = [ "sks-triage" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
-              };
-              github-pr = {
-                deliver = "log";
-                coalesce = {
-                  key = "pull_request.number";
-                  max_wait_seconds = 300;
-                  window_seconds = 30;
+                github-pr = {
+                  deliver = "log";
+                  coalesce = {
+                    key = "pull_request.number";
+                    max_wait_seconds = 300;
+                    window_seconds = 30;
+                  };
+                  events = [ "pull_request" ];
+                  filters = [
+                    {
+                      field = "action";
+                      "in" = [
+                        "opened"
+                        "reopened"
+                        "synchronize"
+                        "review_requested"
+                        "edited"
+                      ];
+                    }
+                    {
+                      field = "pull_request.draft";
+                      not_equals = true;
+                    }
+                    {
+                      field = "pull_request.mergeable";
+                      not_equals = false;
+                    }
+                    {
+                      field = "pull_request.requested_reviewers";
+                      regex = ''"login": "yorha-operator"'';
+                    }
+                    {
+                      field = "sender.login";
+                      "in" = [
+                        "shikanime"
+                        "yorha-operator"
+                      ];
+                    }
+                  ];
+                  prompt = ''
+                    Review pull request #{number} in {repository.full_name}.
+                  '';
+                  skills = [ "sks-review" ];
+                  toolsets = [
+                    "terminal"
+                    "file"
+                    "web"
+                    "skills"
+                  ];
                 };
-                events = [ "pull_request" ];
-                filters = [
-                  {
-                    field = "action";
-                    "in" = [
-                      "opened"
-                      "reopened"
-                      "synchronize"
-                      "review_requested"
-                      "edited"
-                    ];
-                  }
-                  {
-                    field = "pull_request.draft";
-                    not_equals = true;
-                  }
-                  {
-                    field = "pull_request.mergeable";
-                    not_equals = false;
-                  }
-                  {
-                    field = "pull_request.requested_reviewers";
-                    regex = ''"login": "yorha-operator"'';
-                  }
-                  {
-                    field = "sender.login";
-                    "in" = [
-                      "shikanime"
-                      "yorha-operator"
-                    ];
-                  }
-                ];
-                prompt = ''
-                  Review pull request #{number} in {repository.full_name}.
-                '';
-                skills = [ "sks-review" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
-              };
-              github-pr-land = {
-                deliver = "log";
-                coalesce = {
-                  key = "pull_request.number";
-                  max_wait_seconds = 300;
-                  window_seconds = 30;
+                github-pr-land = {
+                  deliver = "log";
+                  coalesce = {
+                    key = "pull_request.number";
+                    max_wait_seconds = 300;
+                    window_seconds = 30;
+                  };
+                  events = [ "pull_request_review" ];
+                  filters = [
+                    {
+                      "in" = [ "submitted" ];
+                      field = "action";
+                    }
+                    {
+                      field = "review.state";
+                      "in" = [
+                        "approved"
+                        "commented"
+                        "changes_requested"
+                      ];
+                    }
+                    {
+                      equals = "yorha-operator";
+                      field = "pull_request.user.login";
+                    }
+                    {
+                      field = "sender.login";
+                      not_equals = "yorha-operator";
+                    }
+                    {
+                      field = "review.author_association";
+                      "in" = [
+                        "COLLABORATOR"
+                        "MEMBER"
+                        "OWNER"
+                      ];
+                    }
+                  ];
+                  prompt = ''
+                    Land pull request #{pull_request.number} in {repository.full_name} after
+                    review by {sender.login} ({review.state}).
+                  '';
+                  skills = [ "sks-land" ];
+                  toolsets = [
+                    "terminal"
+                    "file"
+                    "web"
+                    "skills"
+                  ];
                 };
-                events = [ "pull_request_review" ];
-                filters = [
-                  {
-                    "in" = [ "submitted" ];
-                    field = "action";
-                  }
-                  {
-                    field = "review.state";
-                    "in" = [
-                      "approved"
-                      "commented"
-                      "changes_requested"
-                    ];
-                  }
-                  {
-                    equals = "yorha-operator";
-                    field = "pull_request.user.login";
-                  }
-                  {
-                    field = "sender.login";
-                    not_equals = "yorha-operator";
-                  }
-                  {
-                    field = "review.author_association";
-                    "in" = [
-                      "COLLABORATOR"
-                      "MEMBER"
-                      "OWNER"
-                    ];
-                  }
-                ];
-                prompt = ''
-                  Land pull request #{pull_request.number} in {repository.full_name} after
-                  review by {sender.login} ({review.state}).
-                '';
-                skills = [ "sks-land" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
-              };
-              github-project = {
-                deliver = "log";
-                coalesce = {
-                  key = "repository.full_name";
-                  max_wait_seconds = 300;
-                  window_seconds = 30;
-                };
-                events = [ "projects_v2_item" ];
-                filters = [
-                  {
-                    equals = "edited";
-                    field = "action";
-                  }
-                  {
-                    equals = "PVT_kwDOEX1U4M4BoW9_";
-                    field = "projects_v2_item.project_node_id";
-                  }
-                  {
-                    equals = "Issue";
-                    field = "projects_v2_item.content_type";
-                  }
-                  {
-                    equals = "PVTSSF_lADOEX1U4M4BoW9_zhm3c4U";
-                    field = "changes.field_value.field_node_id";
-                  }
-                  {
-                    equals = "In Progress";
-                    field = "changes.field_value.to.name";
-                  }
-                  {
-                    "in" = [ "shikanime" ];
-                    field = "sender.login";
-                  }
-                ];
-                prompt = ''
-                  Dispatch issue for project item {projects_v2_item.id}: resolve its
-                  number and repository with the GraphQL node API
-                  (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
-                  number, repository{name, owner{login}}) and implement it.
+                github-project = {
+                  deliver = "log";
+                  coalesce = {
+                    key = "repository.full_name";
+                    max_wait_seconds = 300;
+                    window_seconds = 30;
+                  };
+                  events = [ "projects_v2_item" ];
+                  filters = [
+                    {
+                      equals = "edited";
+                      field = "action";
+                    }
+                    {
+                      equals = "PVT_kwDOEX1U4M4BoW9_";
+                      field = "projects_v2_item.project_node_id";
+                    }
+                    {
+                      equals = "Issue";
+                      field = "projects_v2_item.content_type";
+                    }
+                    {
+                      equals = "PVTSSF_lADOEX1U4M4BoW9_zhm3c4U";
+                      field = "changes.field_value.field_node_id";
+                    }
+                    {
+                      equals = "In Progress";
+                      field = "changes.field_value.to.name";
+                    }
+                    {
+                      "in" = [ "shikanime" ];
+                      field = "sender.login";
+                    }
+                  ];
+                  prompt = ''
+                    Dispatch issue for project item {projects_v2_item.id}: resolve its
+                    number and repository with the GraphQL node API
+                    (node(id: "{projects_v2_item.content_node_id}"), fragment on Issue:
+                    number, repository{name, owner{login}}) and implement it.
 
-                  Follow the dev loop. Cap the run: implement the issue, land the
-                  PR if it is small and fastlane-eligible; anything bigger stays
-                  a reviewed PR. Never write to the project board.
-                '';
-                skills = [ "sks-dev" ];
-                toolsets = [
-                  "terminal"
-                  "file"
-                  "web"
-                  "skills"
-                ];
+                    Follow the dev loop. Cap the run: implement the issue, land the
+                    PR if it is small and fastlane-eligible; anything bigger stays
+                    a reviewed PR. Never write to the project board.
+                  '';
+                  skills = [ "sks-dev" ];
+                  toolsets = [
+                    "terminal"
+                    "file"
+                    "web"
+                    "skills"
+                  ];
+                };
               };
             };
           };
         };
-      };
 
-      settings.webapp = {
-        host = "0.0.0.0";
-        public_url = "https://automata.i.shikanime.studio";
+        webapp = {
+          host = "0.0.0.0";
+          public_url = "https://automata.i.shikanime.studio";
+        };
       };
     };
 
