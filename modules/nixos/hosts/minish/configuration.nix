@@ -84,7 +84,7 @@
       ## HOST CONTEXT
       minish — Raspberry Pi 4 Model B, aarch64. RKE2 worker node. SD-card image
       (`sd-image-aarch64.nix`). `/mnt/reimu` (XFS, /dev/disk/by-label/reimu).
-      Static IP `192.168.1.77/24` on `br0`; also `fd7a:115c:a1e0::bb3a:b57`.
+      Static IP `192.168.1.77/24` on `br0`; also `fd7a:115c:a1e0::962b:ed55`.
       Imports: `agent.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
       Advertises Tailscale routes `10.244.3.0/24,fd00::3:0/112`. Secrets from
       `../../../../secrets/minish.enc.yaml`; shared tokens from `nishir.enc.yaml`.
@@ -129,7 +129,7 @@
         "beta.kubernetes.io/instance-type" = "rpi4-model-b";
         "node.kubernetes.io/instance-type" = "rpi4-model-b";
       };
-      nodeIP = "192.168.1.77,fd7a:115c:a1e0::bb3a:b57";
+      nodeIP = "192.168.1.77,fd7a:115c:a1e0::962b:ed55";
     };
   };
 
