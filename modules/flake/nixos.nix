@@ -3,7 +3,6 @@
 let
   baseHomeModule = {
     home-manager.sharedModules = [
-      ../../modules/home/sops-nix.nix
       inputs.catppuccin.homeModules.default
       inputs.colemak.homeModules.default
       inputs.hermes-agent.homeManagerModules.default
@@ -17,6 +16,7 @@ let
     inputs.home-manager.nixosModules.default
     inputs.colemak.nixosModules.default
     baseHomeModule
+    ../../modules/nixos/profiles/home-manager-units-placed.nix
   ];
 
   clusterModules = [
