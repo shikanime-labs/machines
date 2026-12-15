@@ -81,7 +81,7 @@
       ## HOST CONTEXT
       fushi — Raspberry Pi 4 Model B, aarch64. RKE2 worker node. SD-card image
       (`sd-image-aarch64.nix`). `/mnt/marisa` (XFS, /dev/disk/by-label/marisa).
-      Static IP `192.168.1.80/24` on `br0`; also `fd7a:115c:a1e0::793a:a25d`.
+      Static IP `192.168.1.80/24` on `br0`; also `fd7a:115c:a1e0::272b:571d`.
       Imports: `agent.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
       Advertises Tailscale routes `10.244.4.0/24,fd00::4:0/112`. Secrets from
       `../../../../secrets/fushi.enc.yaml`; shared tokens from `nishir.enc.yaml`. Boot
@@ -126,7 +126,7 @@
         "beta.kubernetes.io/instance-type" = "rpi4-model-b";
         "node.kubernetes.io/instance-type" = "rpi4-model-b";
       };
-      nodeIP = "192.168.1.80,fd7a:115c:a1e0::793a:a25d";
+      nodeIP = "192.168.1.80,fd7a:115c:a1e0::272b:571d";
     };
   };
 
