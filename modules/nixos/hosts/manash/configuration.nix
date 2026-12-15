@@ -48,7 +48,7 @@
       ## HOST CONTEXT
       manash — Beelink EQ14, x86_64. RKE2 control-plane anchor. `/mnt/flandre`
       (XFS, /dev/disk/by-label/flandre). Static IP `192.168.1.28/24` on `br0`;
-      also `2a02:8424:7899:f201:94eb:8d1:325a:7181`. Imports: `beelink-eq.nix`,
+      also `2a02:8424:7899:f201:b826:88ff:fe22:8b20`. Imports: `beelink-eq.nix`,
       `builder.nix`, `distributed.nix`, `leader.nix`. Advertises Tailscale
       routes `10.244.0.0/24,fd00::/112`. Secrets from
       `../../../../secrets/manash.enc.yaml`; shared tokens from `nishir.enc.yaml`.
@@ -89,7 +89,7 @@
     '';
 
     knix = {
-      nodeIP = "192.168.1.28,2a02:8424:7899:f201:94eb:8d1:325a:7181";
+      nodeIP = "192.168.1.28,2a02:8424:7899:f201:b826:88ff:fe22:8b20";
       labels = {
         "beta.kubernetes.io/instance-type" = "beelink-eq14";
         "node.kubernetes.io/instance-type" = "beelink-eq14";
