@@ -26,6 +26,9 @@
   environment.persistence."/mnt/data" = {
     directories = [
       "/etc/cni/net.d"
+      # Longhorn iSCSI session nodes; without them every volume re-discovers
+      # on first attach after boot.
+      "/etc/iscsi"
       "/nix/var/log"
       "/nix/var/nix/builds"
       "/var/cache"
