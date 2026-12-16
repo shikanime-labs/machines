@@ -167,8 +167,6 @@
             configFile = toml.generate "typos.toml" { default.extend-words.facter = "facter"; };
           in
           toString configFile;
-
-        treefmt.config.settings.excludes = [ "*.enc.yaml" ];
       };
     };
 }
