@@ -130,7 +130,7 @@
         "beta.kubernetes.io/instance-type" = "rpi5";
         "node.kubernetes.io/instance-type" = "rpi5";
       };
-      nodeIP = "192.168.1.27,fd7a:115c:a1e0::c63a:f26a";
+      nodeIP = "192.168.1.27,fd7a:115c:a1e0::b22b:8042";
     };
   };
 
