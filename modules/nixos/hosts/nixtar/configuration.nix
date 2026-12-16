@@ -32,7 +32,7 @@
   services = {
     knix = {
       interface = "tailscale0";
-      nodeIP = "100.85.127.78,fd7a:115c:a1e0::d63a:7f4f";
+      nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
       labels = {
         "beta.kubernetes.io/instance-type" = "razer-blade-17";
         "node.kubernetes.io/instance-type" = "razer-blade-17";
