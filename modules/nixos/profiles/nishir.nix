@@ -13,6 +13,19 @@ let
       sleep 1
     done
   '';
+
+  tailscale-serve-sync = pkgs.writeShellScript "tailscale-serve-sync" ''
+    set -euo pipefail
+    port=$1
+    while true; do
+      name=$(${getExe pkgs.tailscale} status --self --json | grep -m1 '"DNSName"' | cut -d'"' -f4 || true)
+      name="''${name%.}"
+      if [ -n "$name" ] && ! ${getExe pkgs.tailscale} serve status | grep -q "^https://$name:$port "; then
+        ${getExe pkgs.tailscale} serve --yes --bg --https="$port" http://127.0.0.1:$port
+      fi
+      sleep 60
+    done
+  '';
 in
 
 {
@@ -573,15 +586,11 @@ in
       wants = [ "tailscaled.service" ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5s";
         ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStart = "${tailscale-serve-sync} 9900";
       };
-      script = ''
-        ${getExe pkgs.tailscale} serve --yes --bg --https=9900 http://127.0.0.1:9900
-      '';
     };
 
     tailscale-serve-api = {
@@ -593,15 +602,11 @@ in
       wants = [ "tailscaled.service" ];
       wantedBy = [ "multi-user.target" ];
       serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5s";
         ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStart = "${tailscale-serve-sync} 8642";
       };
-      script = ''
-        ${getExe pkgs.tailscale} serve --yes --bg --https=8642 http://127.0.0.1:8642
-      '';
     };
   };
 }
