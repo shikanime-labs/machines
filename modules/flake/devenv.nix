@@ -86,6 +86,8 @@
 
               automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
 
+              shikanime = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
+
               nishir = ashira ++ fushi ++ manash ++ minish ++ nalsha ++ nemishi ++ sashina ++ kushira;
 
               workstations = ishtar ++ nixtar ++ telsha;
@@ -141,7 +143,7 @@
               }
               {
                 path_regex = "secrets/shikanime.enc.yaml";
-                age = identities;
+                age = identities ++ shikanime;
               }
               {
                 path_regex = "secrets/sashina.enc.yaml";
