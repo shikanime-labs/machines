@@ -147,6 +147,19 @@ in
       '';
 
       settings = {
+        gateway = {
+          multiplex_profiles = true;
+          profile_routes = [
+            {
+              name = "coder";
+              platform = "discord";
+              profile = "coder";
+              chat_id = "1513171746587410442";
+              thread_id = "1582713551074754561";
+            }
+          ];
+        };
+
         plugins.enabled = [
           "disk-cleanup"
           "hermes-lcm"
