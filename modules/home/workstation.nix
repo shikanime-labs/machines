@@ -9,18 +9,19 @@ with lib;
 
 let
   mkSshHeadlessHost = user: {
-    User = user;
     SetEnv.TERM = "xterm-256color";
+    User = user;
   };
 
   mkSshWorkstationHost = user: {
     ForwardX11 = true;
-    User = user;
     SetEnv.TERM = "xterm-256color";
+    User = user;
   };
 in
 {
   catppuccin = {
+    autoEnable = true;
     enable = true;
     flavor = "latte";
   };
@@ -51,10 +52,10 @@ in
     dircolors.enable = true;
 
     direnv = {
+      config.global.load_dotenv = true;
       enable = true;
       mise.enable = true;
       nix-direnv.enable = true;
-      config.global.load_dotenv = true;
     };
 
     docker-cli.enable = true;
@@ -94,14 +95,15 @@ in
 
     ssh = {
       enable = true;
+      enableDefaultConfig = false;
       settings = {
         "ashira.taila659a.ts.net" = mkSshHeadlessHost "nishir";
         "automata.i.shikanime.studio" = mkSshHeadlessHost "shika";
         "fushi.taila659a.ts.net" = mkSshHeadlessHost "nishir";
         "kushira.taila659a.ts.net" = mkSshHeadlessHost "nishir";
         "manash.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "minish.taila659a.ts.net" = mkSshHeadlessHost "nishir";
         "nalsha.taila659a.ts.net" = mkSshHeadlessHost "nishir";
+        "minish.taila659a.ts.net" = mkSshHeadlessHost "nishir";
         "nemishi.taila659a.ts.net" = mkSshHeadlessHost "nishir";
         "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shika";
         "sashina.taila659a.ts.net" = mkSshHeadlessHost "nishir";
