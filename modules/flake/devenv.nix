@@ -21,8 +21,6 @@
           inputs.devlib.devenvModules.shikanime
           inputs.identities.devenvModules.default
         ];
-        env.SOPS_AGE_KEY = "\${{ secrets.SOPS_AGE_KEY }}";
-
         identities = {
           enable = true;
           nixtar.enable = true;
