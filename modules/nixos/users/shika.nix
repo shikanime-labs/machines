@@ -6,7 +6,7 @@ let
   toDhall = generators.toDhall { };
 in
 {
-  home-manager.users.shika = { config, ... }: {
+  home-manager.users.shika = { config, osConfig, ... }: {
     imports = [
       ../../../modules/home/base.nix
       ../../../modules/home/cloud.nix
@@ -61,7 +61,7 @@ in
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     sops = {
-      age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+      age.keyFile = osConfig.sops.secrets."users/shika/age-key".path;
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets.cachix-token = { };
@@ -77,6 +77,12 @@ in
 
     xdg.configFile."cachix/cachix.dhall".source =
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
+  };
+
+  sops.secrets."users/shika/age-key" = {
+    owner = "shika";
+    group = "users";
+    mode = "0400";
   };
 
   users.users.shika = {

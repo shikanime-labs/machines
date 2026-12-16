@@ -12,6 +12,11 @@
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     defaultSopsFile = ../../../../secrets/telsha.enc.yaml;
     defaultSopsFormat = "yaml";
+    secrets."users/shikanimedeva/age-key" = {
+      owner = "shikanimedeva";
+      group = "staff";
+      mode = "0400";
+    };
   };
 
   system.primaryUser = "shikanimedeva";

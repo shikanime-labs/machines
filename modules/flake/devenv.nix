@@ -141,7 +141,7 @@
               }
               {
                 path_regex = "secrets/shikanime.enc.yaml";
-                age = identities;
+                age = identities ++ [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
               }
               {
                 path_regex = "secrets/sashina.enc.yaml";
