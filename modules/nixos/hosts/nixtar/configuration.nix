@@ -1,3 +1,5 @@
+{ lib, ... }:
+
 {
   imports = [
     ../../../../modules/nixos/profiles/ai.nix
@@ -105,6 +107,15 @@
   # hits start-limit-hit at boot. Host-specific, so set it here rather than the
   # shared hardware module.
   hardware.openrazer.users = [ "shika" ];
+
+  # nixtar is untagged: tailscale refuses tag-based SSH into user-based
+  # devices — drop --ssh so the gateway reaches native sshd instead.
+  services.tailscale.extraUpFlags = lib.mkForce [ "--accept-routes" ];
+
+  # automata gateway client key for the native-sshd path above.
+  users.users.hermes.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEucscCOOnPHavW166CylUEFTdPq6eKsfkSEzY0ngRnJ hermes@automata-local"
+  ];
 
   system.stateVersion = "26.05";
 }
