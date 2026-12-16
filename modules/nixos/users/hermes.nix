@@ -1,12 +1,10 @@
 {
-  home-manager.users.hermes = {
+  home-manager.users.hermes = { config, ... }: {
     home.stateVersion = "26.05";
 
     programs.git.enable = true;
 
-    # The identities module renders git config from sops templates; the
-    # home-manager sops instance decrypts with the node's age key.
-    sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+    sops.age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
 
     identities = {
       enable = true;
