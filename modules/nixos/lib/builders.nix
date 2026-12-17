@@ -1,4 +1,4 @@
-let
+rec {
   mkHostname = name: "${name}.taila659a.ts.net";
 
   mkBeelinkBuildMachine = name: {
@@ -27,9 +27,6 @@ let
     supportedFeatures = [ "nixos-test" ];
     mandatoryFeatures = [ ];
   };
-in
-{
-  inherit mkHostname;
 
   mkBuildMachines =
     { hostName, beelinkHosts, rpiHosts, ... }:

@@ -1,4 +1,4 @@
-let
+rec {
   mkA2aTokenSecretName = peer: "hermes-agent-a2a-token-${peer}";
 
   mkPeerApiServerKeyName = peer: "hermes-agent-api-server-key-${peer}";
@@ -36,18 +36,6 @@ let
       mkSelfExcludedPeers { inherit hostName; peerList = hubPeers; }
     else
       hubPeers;
-in
-{
-  inherit
-    mkA2aTokenSecretName
-    mkPeerApiServerKeyName
-    mkSelfExcludedPeers
-    mkIsClusterPeer
-    mkIsHub
-    mkClusterMesh
-    mkMeshPeers
-    mkHubUplink
-    ;
 
   mkOtherPeers = { hostName, peers, ... }: mkSelfExcludedPeers { inherit hostName; peerList = peers; };
 
