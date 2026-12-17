@@ -26,6 +26,7 @@
   environment.persistence."/mnt/data" = {
     directories = [
       "/etc/cni/net.d"
+      "/etc/iscsi"
       "/etc/iscsi/nodes"
       "/etc/iscsi/send_targets"
       "/nix/var/log"
