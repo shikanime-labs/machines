@@ -85,6 +85,14 @@ jobs:
       - name: Report runner disk usage
         run: df -h / /nix /mnt || df -h
         shell: bash
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          sudo rm -rf /usr/share/swift /opt/hostedtoolcache /usr/share/az_* /opt/az \
+            /opt/pipx /usr/local/liquibase /usr/local/lib/node_modules
+          sudo docker image prune --all --force
+          df -h / /nix /mnt || df -h
+        shell: bash
       - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
