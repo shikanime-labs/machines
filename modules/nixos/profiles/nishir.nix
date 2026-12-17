@@ -78,24 +78,6 @@ in
         kind = "Policy";
         rules = [
           {
-            level = "None";
-            verbs = [
-              "get"
-              "list"
-              "watch"
-            ];
-          }
-          {
-            level = "Metadata";
-            verbs = [
-              "create"
-              "update"
-              "patch"
-              "delete"
-              "deletecollection"
-            ];
-          }
-          {
             level = "Metadata";
             resources = [
               {
@@ -114,6 +96,24 @@ in
                   "rolebindings"
                 ];
               }
+            ];
+          }
+          {
+            level = "Metadata";
+            verbs = [
+              "create"
+              "update"
+              "patch"
+              "delete"
+              "deletecollection"
+            ];
+          }
+          {
+            level = "None";
+            verbs = [
+              "get"
+              "list"
+              "watch"
             ];
           }
           { level = "None"; }
