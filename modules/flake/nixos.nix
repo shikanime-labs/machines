@@ -16,6 +16,7 @@ let
     inputs.home-manager.nixosModules.default
     inputs.colemak.nixosModules.default
     baseHomeModule
+    ../../modules/nixos/profiles/home-manager-units-placed.nix
   ];
 
   clusterModules = [
