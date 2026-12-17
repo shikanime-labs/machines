@@ -49,7 +49,7 @@ jobs:
       - id: direnv
         uses: shikanime-labs/actions/direnv@79011c55aa7cf01345d9289e3248a9d91d79ac9b
       - id: skaffold
-        uses: shikanime-labs/actions/skaffold/integration@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+        uses: shikanime-labs/actions/skaffold/integration@e5ea059ba9e6eb517dbb53dbd831335801303a66
         with:
           push: ${{ inputs.push }}
       - name: Save manifest
@@ -103,7 +103,7 @@ jobs:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
         uses: shikanime-labs/actions/direnv@79011c55aa7cf01345d9289e3248a9d91d79ac9b
-      - uses: shikanime-labs/actions/skaffold/integration@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/skaffold/integration@e5ea059ba9e6eb517dbb53dbd831335801303a66
         with:
           profile: ${{ matrix.name }}
           push: ${{ inputs.push }}
