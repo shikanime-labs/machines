@@ -500,6 +500,11 @@ in
     };
   };
 
+  # comin's gRPC socket is root:users 0770 (upstream services.comin.grpc
+  # defaults), so the hermes agent user must join `users` to dial it for
+  # `comin status` (#2006).
+  users.users.hermes.extraGroups = mkIf config.services.hermes-agent.enable [ "users" ];
+
   sops = {
     secrets.flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
       sopsFile = ../../../secrets/machine.enc.yaml;
