@@ -1,10 +1,3 @@
-# Fleet a2a peer mesh: shared topology and pure generators, nixpkgs-lib style.
-# Callers supply hostName and lib; content generators take the values they
-# render (sopsFile, placeholder) as explicit arguments.
-{
-  hostName,
-  lib,
-}:
 let
   clusterPeers = [
     {
@@ -119,28 +112,36 @@ let
 
   peers = clusterPeers ++ workstationPeers;
 
-  mkSelfExcludedPeers = peers: builtins.filter (p: p.name != hostName) peers;
+  mkSelfExcludedPeers = { hostName, peerList, ... }: builtins.filter (p: p.name != hostName) peerList;
 
-  clusterMesh = mkSelfExcludedPeers clusterPeers;
-  meshPeers = mkSelfExcludedPeers (
-    builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers
-  );
-  isClusterPeer = builtins.any (p: p.name == hostName) clusterPeers;
-  isHub = builtins.any (p: p.name == hostName) hubPeers;
-  hubUplink = if isHub then mkSelfExcludedPeers hubPeers else hubPeers;
+  mkIsClusterPeer = { hostName, ... }: builtins.any (p: p.name == hostName) clusterPeers;
+
+  mkIsHub = { hostName, ... }: builtins.any (p: p.name == hostName) hubPeers;
+
+  mkClusterMesh = { hostName, ... }: mkSelfExcludedPeers { inherit hostName; peerList = clusterPeers; };
+
+  mkMeshPeers =
+    { hostName, ... }:
+    mkSelfExcludedPeers {
+      inherit hostName;
+      peerList = builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers;
+    };
+
+  mkHubUplink =
+    { hostName, ... }:
+    if mkIsHub { inherit hostName; } then
+      mkSelfExcludedPeers { inherit hostName; peerList = hubPeers; }
+    else
+      hubPeers;
 
   mkA2aTokenSecretName = peer: "hermes-agent-a2a-token-${peer}";
 
   mkPeerApiServerKeyName = peer: "hermes-agent-api-server-key-${peer}";
 
-  mkA2aPeerToken = placeholder: peer: "${peer.name}:${placeholder.${mkA2aTokenSecretName peer.name}}";
+  mkA2aPeerToken = { placeholder, peer, ... }: "${peer.name}:${placeholder.${mkA2aTokenSecretName peer.name}}";
 
   mkA2aAgent =
-    {
-      name,
-      capabilities,
-      url ? "http://${name}.taila659a.ts.net:9900",
-    }:
+    { name, capabilities, url ? "http://${name}.taila659a.ts.net:9900", ... }:
     {
       inherit capabilities url;
       auth = {
@@ -149,7 +150,7 @@ let
       };
     };
 in
-rec {
+{
   inherit
     clusterPeers
     workstationPeers
@@ -159,36 +160,35 @@ rec {
     mkPeerApiServerKeyName
     ;
 
-  otherPeers = mkSelfExcludedPeers peers;
+  mkOtherPeers = { hostName, ... }: mkSelfExcludedPeers { inherit hostName; peerList = peers; };
 
-  a2aTargets =
-    if isClusterPeer then
-      clusterMesh ++ hubUplink
-    else if isHub then
-      clusterPeers ++ hubUplink
+  mkA2aTargets =
+    { hostName, ... }:
+    if mkIsClusterPeer { inherit hostName; } then
+      mkClusterMesh { inherit hostName; } ++ mkHubUplink { inherit hostName; }
+    else if mkIsHub { inherit hostName; } then
+      clusterPeers ++ mkHubUplink { inherit hostName; }
     else
-      meshPeers ++ mkSelfExcludedPeers hubPeers;
+      mkMeshPeers { inherit hostName; } ++ mkSelfExcludedPeers { inherit hostName; peerList = hubPeers; };
 
-  hubTrust = lib.optionals isHub (mkSelfExcludedPeers workstationPeers);
+  mkHubTrust =
+    { lib, hostName, ... }:
+    lib.optionals (mkIsHub { inherit hostName; }) (
+      mkSelfExcludedPeers { inherit hostName; peerList = workstationPeers; }
+    );
 
   mkA2aSecrets =
-    { sopsFile }:
+    { lib, sopsFile, ... }:
     builtins.listToAttrs (
       map (peer: lib.nameValuePair (mkA2aTokenSecretName peer.name) { inherit sopsFile; }) peers
       ++ map (peer: lib.nameValuePair (mkPeerApiServerKeyName peer.name) { inherit sopsFile; }) peers
     );
 
   mkA2aTemplates =
-    {
-      hostName,
-      placeholder,
-      otherPeers,
-      a2aTargets,
-      hubTrust,
-    }:
+    { lib, hostName, placeholder, otherPeers, a2aTargets, hubTrust, ... }:
     let
       mkA2aPeerTokens =
-        peers: lib.concatStringsSep "," (map (mkA2aPeerToken placeholder) (lib.unique peers));
+        peers: lib.concatStringsSep "," (map (peer: mkA2aPeerToken { inherit placeholder peer; }) (lib.unique peers));
       mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) (lib.unique peers));
       mkPeerKeyEnvs =
         peers:
@@ -220,10 +220,7 @@ rec {
     };
 
   mkA2aSettings =
-    {
-      a2aTargets,
-      otherPeers,
-    }:
+    { lib, a2aTargets, otherPeers, ... }:
     let
       mkA2aAgents =
         targets: builtins.listToAttrs (map (peer: lib.nameValuePair peer.name (mkA2aAgent peer)) targets);

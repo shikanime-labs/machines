@@ -1,9 +1,3 @@
-# Distributed-build fleet inventory: pure machine and known-host generators.
-# Callers supply hostName and lib; no module system.
-{
-  hostName,
-  lib,
-}:
 let
   mkHostname = name: "${name}.taila659a.ts.net";
 
@@ -51,17 +45,18 @@ let
     sashina = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIII1QSdrWGafRNTuyBxRhm8NNLG+37Zfk3+i42sUbEB3";
     nemishi = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICBOdB8OJb/vSIqr00aI0m0Lg5ftQQKwby7VB9h+Rozh";
   };
-
-  selfHostname = mkHostname hostName;
 in
 {
-  inherit mkHostname selfHostname;
+  inherit mkHostname;
 
-  buildMachines =
+  mkBuildMachines =
+    { hostName, ... }:
     let
       machines = map mkBeelinkBuildMachine beelinkHosts ++ map mkRpiBuildMachine rpiHosts;
     in
-    builtins.filter (m: selfHostname != m.hostName) machines;
+    builtins.filter (m: mkHostname hostName != m.hostName) machines;
 
-  knownHosts = lib.filterAttrs (name: _publicKey: selfHostname != mkHostname name) knownHosts;
+  mkKnownHosts =
+    { lib, hostName, ... }:
+    lib.filterAttrs (name: _publicKey: mkHostname hostName != mkHostname name) knownHosts;
 }
