@@ -807,9 +807,7 @@ in
     };
   };
 
-  sops.age.keyFile = lib.mkIf (
-    osConfig ? sops && (osConfig.sops.age.keyFile or null) != null
-  ) osConfig.sops.age.keyFile;
+  sops.age.keyFile = osConfig.sops.age.keyFile;
 
   sops = {
     secrets = {

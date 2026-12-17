@@ -18,30 +18,17 @@
           hermes-agent = pkgs.callPackage ../../pkgs/hermes-agent {
             hermes-agent = inputs'.hermes-agent.packages.default;
           };
-          hermes-plugin-advanced-delegation =
-            pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation
-              { };
-          hermes-plugin-hermes-mobile-app-connector =
-            pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
+        in
+        {
+          inherit hermes-agent;
+          hermes-plugin-advanced-delegation = pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation { };
+          hermes-plugin-hermes-mobile-app-connector = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
           hermes-plugin-hermes-security = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-security { };
           hermes-plugin-honcho = pkgs.callPackage ../../pkgs/hermes-plugin-honcho { };
           hermes-plugin-lcm = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
           hermes-plugin-mcp-serve = pkgs.callPackage ../../pkgs/hermes-plugin-mcp-serve { };
           hermes-plugin-memory-wiki = pkgs.callPackage ../../pkgs/hermes-plugin-memory-wiki { };
           hermes-plugin-ponytail = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
-        in
-        {
-          inherit
-            hermes-agent
-            hermes-plugin-advanced-delegation
-            hermes-plugin-hermes-mobile-app-connector
-            hermes-plugin-hermes-security
-            hermes-plugin-honcho
-            hermes-plugin-lcm
-            hermes-plugin-mcp-serve
-            hermes-plugin-memory-wiki
-            hermes-plugin-ponytail
-            ;
         }
         // lib.optionalAttrs isLinux {
           huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {

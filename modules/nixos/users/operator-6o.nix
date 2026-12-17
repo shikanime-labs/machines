@@ -7,19 +7,22 @@
 let
   peers = import ../lib/peers.nix;
   fleet = import ../lib/fleet.nix;
-  inherit (peers) mkA2aSecrets mkA2aSettings mkA2aTemplates mkOtherPeers mkA2aTargets mkHubTrust;
-  inherit (fleet) clusterPeers workstationPeers hubPeers;
-  otherPeers = mkOtherPeers {
+  otherPeers = peers.mkOtherPeers {
     inherit lib;
     peers = fleet.peers;
     hostName = config.networking.hostName;
   };
-  a2aTargets = mkA2aTargets {
-    inherit lib clusterPeers workstationPeers hubPeers;
+  a2aTargets = peers.mkA2aTargets {
+    inherit lib;
+    clusterPeers = fleet.clusterPeers;
+    workstationPeers = fleet.workstationPeers;
+    hubPeers = fleet.hubPeers;
     hostName = config.networking.hostName;
   };
-  hubTrust = mkHubTrust {
-    inherit lib hubPeers workstationPeers;
+  hubTrust = peers.mkHubTrust {
+    inherit lib;
+    hubPeers = fleet.hubPeers;
+    workstationPeers = fleet.workstationPeers;
     hostName = config.networking.hostName;
   };
 in
@@ -36,7 +39,7 @@ in
       hermes-agent-email-allowed-users = { };
       hermes-agent-webhook-secret = { };
     }
-    // mkA2aSecrets {
+    // peers.mkA2aSecrets {
       inherit lib;
       peers = fleet.peers;
       sopsFile = ../../../secrets/machine.enc.yaml;
@@ -62,7 +65,7 @@ in
         WEBHOOK_SECRET=${config.sops.placeholder.hermes-agent-webhook-secret}
       '';
     }
-    // mkA2aTemplates {
+    // peers.mkA2aTemplates {
       inherit lib otherPeers a2aTargets hubTrust;
       hostName = config.networking.hostName;
       placeholder = config.sops.placeholder;
@@ -822,7 +825,7 @@ in
 
   # A2A mesh identity: this host's peer tokens and a2a config, owned by the operator.
   services.hermes-agent = {
-    settings = mkA2aSettings {
+    settings = peers.mkA2aSettings {
       inherit lib a2aTargets otherPeers;
     };
     environmentFiles = [
