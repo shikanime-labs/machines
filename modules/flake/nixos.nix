@@ -10,13 +10,29 @@ let
     ];
   };
 
+  homeManagerUnitsPlaced =
+    { config, lib, ... }:
+    let
+      hmUsers = lib.attrNames config.home-manager.users;
+    in
+    {
+      config = lib.mkIf (hmUsers != [ ]) {
+        systemd.services = lib.listToAttrs (
+          map (name: {
+            name = "home-manager-${name}";
+            value.before = [ "user@.service" ];
+          }) hmUsers
+        );
+      };
+    };
+
   baseModules = [
     inputs.comin.nixosModules.comin
     inputs.sops-nix.nixosModules.default
     inputs.home-manager.nixosModules.default
     inputs.colemak.nixosModules.default
     baseHomeModule
-    ../../modules/nixos/profiles/home-manager-units-placed.nix
+    homeManagerUnitsPlaced
   ];
 
   clusterModules = [
