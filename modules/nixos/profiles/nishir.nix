@@ -609,4 +609,6 @@ in
       };
     };
   };
+
+  users.users.hermes.extraGroups = [ "users" ];
 }
