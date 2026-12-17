@@ -8,9 +8,10 @@ let
   inherit lib;
   hostName = config.networking.hostName;
   fleetPeers = import ../lib/peers.nix;
-  otherPeers = fleetPeers.mkOtherPeers { inherit lib hostName; };
-  a2aTargets = fleetPeers.mkA2aTargets { inherit lib hostName; };
-  hubTrust = fleetPeers.mkHubTrust { inherit lib hostName; };
+  inherit (fleetPeers) clusterPeers workstationPeers hubPeers peers;
+  otherPeers = fleetPeers.mkOtherPeers { inherit lib hostName peers; };
+  a2aTargets = fleetPeers.mkA2aTargets { inherit lib hostName clusterPeers workstationPeers hubPeers; };
+  hubTrust = fleetPeers.mkHubTrust { inherit lib hostName hubPeers workstationPeers; };
 in
 {
 
@@ -26,7 +27,7 @@ in
       hermes-agent-webhook-secret = { };
     }
     // fleetPeers.mkA2aSecrets {
-      inherit lib;
+      inherit lib peers;
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
     templates = {

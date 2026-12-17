@@ -11,7 +11,10 @@ let
 in
 {
   nix = {
-    buildMachines = builders.mkBuildMachines { inherit lib hostName; };
+    buildMachines = builders.mkBuildMachines {
+      inherit lib hostName;
+      inherit (builders) beelinkHosts rpiHosts;
+    };
 
     distributedBuilds = true;
 
@@ -31,5 +34,10 @@ in
 
   programs.ssh.knownHosts = builtins.mapAttrs (name: publicKey: {
     inherit publicKey;
-  }) (builders.mkKnownHosts { inherit lib hostName; });
+  }) (
+    builders.mkKnownHosts {
+      inherit lib hostName;
+      knownHosts = builders.knownHosts;
+    }
+  );
 }
