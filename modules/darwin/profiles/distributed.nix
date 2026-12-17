@@ -1,15 +1,14 @@
 { config, lib, ... }:
 
 let
-  builders = import ../../nixos/lib/builders.nix;
-  fleet = import ../../nixos/lib/fleet.nix;
+  inherit (import ../../nixos/lib/builders.nix) mkBuildMachines;
+  inherit (import ../../nixos/lib/fleet.nix) beelinkHosts;
 in
 {
   nix = {
-    buildMachines = builders.mkBuildMachines {
-      inherit lib;
+    buildMachines = mkBuildMachines {
+      inherit lib beelinkHosts;
       hostName = config.networking.hostName;
-      inherit (fleet) beelinkHosts;
       rpiHosts = [ ];
     };
 

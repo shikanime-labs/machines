@@ -4,19 +4,17 @@
   ...
 }:
 let
-  inherit lib;
-  fleetPeers = import ../lib/peers.nix;
-  fleet = import ../lib/fleet.nix;
-  inherit (fleet) clusterPeers workstationPeers hubPeers peers;
-  otherPeers = fleetPeers.mkOtherPeers {
+  inherit (import ../lib/peers.nix) mkA2aSecrets mkA2aSettings mkA2aTemplates mkOtherPeers mkA2aTargets mkHubTrust;
+  inherit (import ../lib/fleet.nix) clusterPeers workstationPeers hubPeers peers;
+  otherPeers = mkOtherPeers {
     inherit lib peers;
     hostName = config.networking.hostName;
   };
-  a2aTargets = fleetPeers.mkA2aTargets {
+  a2aTargets = mkA2aTargets {
     inherit lib clusterPeers workstationPeers hubPeers;
     hostName = config.networking.hostName;
   };
-  hubTrust = fleetPeers.mkHubTrust {
+  hubTrust = mkHubTrust {
     inherit lib hubPeers workstationPeers;
     hostName = config.networking.hostName;
   };
@@ -95,16 +93,16 @@ in
   };
 
   # A2A mesh identity: this host's peer tokens and a2a config, owned by the operator.
-  sops.secrets = fleetPeers.mkA2aSecrets {
+  sops.secrets = mkA2aSecrets {
     inherit lib peers;
     sopsFile = ../../../secrets/machine.enc.yaml;
   };
-  sops.templates = fleetPeers.mkA2aTemplates {
+  sops.templates = mkA2aTemplates {
     inherit lib otherPeers a2aTargets hubTrust;
     hostName = config.networking.hostName;
     placeholder = config.sops.placeholder;
   };
-  services.hermes-agent.settings = fleetPeers.mkA2aSettings {
+  services.hermes-agent.settings = mkA2aSettings {
     inherit lib a2aTargets otherPeers;
   };
 }
