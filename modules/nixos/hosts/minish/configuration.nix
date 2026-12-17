@@ -27,17 +27,33 @@
   environment.persistence."/mnt/reimu" = {
     directories = [
       "/etc/cni/net.d"
+      "/etc/iscsi/nodes"
+      "/etc/iscsi/send_targets"
       "/nix/var/log"
       "/nix/var/nix/builds"
       "/var/cache"
+      "/var/lib/cni"
       "/var/lib/comin"
       "/var/lib/kubelet"
+      "/var/lib/nixos"
       "/var/lib/rancher"
+      "/var/lib/systemd"
       "/var/lib/tailscale"
       "/var/lib/vlagent-data"
       "/var/log"
+      {
+        directory = "/tmp";
+        mode = "1777";
+      }
+      {
+        directory = "/var/tmp";
+        mode = "1777";
+      }
     ];
+    files = [ "/etc/machine-id" ];
   };
+
+  boot.zfs.forceImportRoot = false;
 
   fileSystems."/mnt/reimu".neededForBoot = true;
 
