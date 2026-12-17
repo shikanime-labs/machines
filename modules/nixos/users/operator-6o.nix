@@ -27,7 +27,6 @@ let
   };
 in
 {
-
   sops = {
     secrets = {
       hermes-agent-matrix-access-token = { };
@@ -97,14 +96,14 @@ in
   };
 
   home-manager.users.operator-6o = {
-    home.stateVersion = "26.05";
-
-    # The identities module renders git config from sops templates.
-    programs.git.enable = true;
-
     identities.automata.enable = true;
 
-    imports = [ ../../home/ai.nix ];
+    imports = [
+      ../../home/ai.nix
+      ../../home/base.nix
+      ../../home/vcs.nix
+      ../../home/workstation.nix
+    ];
 
     # Automata-specific hermes config: the platforms (discord, email, webhook),
     # the cron fleet, and the kubeconfig.
@@ -823,7 +822,6 @@ in
     };
   };
 
-  # A2A mesh identity: this host's peer tokens and a2a config, owned by the operator.
   services.hermes-agent = {
     settings = peers.mkA2aSettings {
       inherit lib a2aTargets otherPeers;

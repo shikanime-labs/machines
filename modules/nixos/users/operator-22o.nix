@@ -26,7 +26,6 @@ let
   };
 in
 {
-
   users.users.operator-22o = {
     isNormalUser = true;
     linger = true;
@@ -37,11 +36,6 @@ in
   };
 
   home-manager.users.operator-22o = {
-    home.stateVersion = "26.05";
-
-    # The identities module renders git config from sops templates.
-    programs.git.enable = true;
-
     identities = {
       enable = true;
       automata = {
@@ -50,7 +44,12 @@ in
       };
     };
 
-    imports = [ ../../home/ai.nix ];
+    imports = [
+      ../../home/ai.nix
+      ../../home/base.nix
+      ../../home/vcs.nix
+      ../../home/workstation.nix
+    ];
 
     services.hermes-agent.hermesHomeFiles."SOUL.md" = ''
       # Operator 22O
@@ -102,7 +101,6 @@ in
     '';
   };
 
-  # A2A mesh identity: this host's peer tokens and a2a config, owned by the operator.
   sops.secrets = peers.mkA2aSecrets {
     inherit lib;
     peers = fleet.peers;
