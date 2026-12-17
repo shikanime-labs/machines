@@ -92,6 +92,7 @@ in
       "adm"
       "qemu"
       "systemd-journal"
+      "wheel"
     ];
   };
 
