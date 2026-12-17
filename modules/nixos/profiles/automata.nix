@@ -4,7 +4,6 @@
   imports = [
     ../../nixos/virtualisation/containerdisk.nix
     ./server.nix
-    ./ai.nix
   ];
 
   containerdisk = {
@@ -44,11 +43,23 @@
 
   networking = {
     firewall.allowedTCPPorts = [
+      8642
       8644
       9120
+      9900
     ];
     hostName = "automata";
   };
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+    ];
+  };
+
+  services.cua-driver.enable = true;
 
   services = {
     openssh = {

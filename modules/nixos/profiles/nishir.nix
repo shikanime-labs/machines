@@ -30,7 +30,6 @@ in
 
 {
   imports = [
-    ./ai.nix
     ./distributed.nix
     ./forgejo.nix
     ./server.nix
@@ -58,6 +57,25 @@ in
       '';
     };
   };
+
+  # Host-level bits the shared AI profile (modules/nixos/profiles/ai.nix)
+  # used to provide before the hermes service moved into home-manager.
+  networking.firewall.allowedTCPPorts = [
+    9900
+    8642
+  ];
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+    ];
+  };
+
+  services.cua-driver.enable = true;
+
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   services = {
     knix = {

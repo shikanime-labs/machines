@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../../../modules/nixos/profiles/ai.nix
     ../../../../modules/nixos/profiles/leader.nix
     ../../../../modules/nixos/profiles/graphical.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
@@ -28,6 +27,20 @@
   };
 
   networking.hostName = "nixtar";
+
+  # The AI profile this host imported (modules/nixos/profiles/ai.nix) is gone
+  # with the system-level hermes service; these host-level bits stay.
+  networking.firewall.allowedTCPPorts = [
+    9900
+    8642
+  ];
+
+  programs.nix-ld.enable = true;
+
+  services.cua-driver.enable = true;
+
+  users.groups.hermes = { };
+
 
   services = {
     knix = {
