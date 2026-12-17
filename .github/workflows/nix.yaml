@@ -80,7 +80,7 @@ jobs:
           extra-config: |
             extra-system-features = kvm
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-          purge-level: cleave
+          purge-level: rampage
           compression: zstd:1
       - name: Report runner disk usage
         run: df -h / /nix /mnt || df -h
