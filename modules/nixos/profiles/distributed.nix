@@ -5,15 +5,14 @@
 }:
 
 let
-  inherit (import ../lib/builders.nix) mkBuildMachines mkKnownHosts;
-  inherit (import ../lib/fleet.nix) beelinkHosts rpiHosts knownHosts;
+  builders = import ../lib/builders.nix {
+    inherit (config.networking) hostName;
+    inherit lib;
+  };
 in
 {
   nix = {
-    buildMachines = mkBuildMachines {
-      inherit lib beelinkHosts rpiHosts;
-      hostName = config.networking.hostName;
-    };
+    inherit (builders) buildMachines;
 
     distributedBuilds = true;
 
@@ -33,10 +32,5 @@ in
 
   programs.ssh.knownHosts = builtins.mapAttrs (name: publicKey: {
     inherit publicKey;
-  }) (
-    mkKnownHosts {
-      inherit lib knownHosts;
-      hostName = config.networking.hostName;
-    }
-  );
+  }) builders.knownHosts;
 }

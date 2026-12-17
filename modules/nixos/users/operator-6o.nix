@@ -5,10 +5,13 @@
   ...
 }:
 let
-  inherit (import ../lib/peers.nix) mkA2aSecrets mkA2aSettings mkA2aTemplates mkOtherPeers mkA2aTargets mkHubTrust;
-  inherit (import ../lib/fleet.nix) clusterPeers workstationPeers hubPeers peers;
+  peers = import ../lib/peers.nix;
+  fleet = import ../lib/fleet.nix;
+  inherit (peers) mkA2aSecrets mkA2aSettings mkA2aTemplates mkOtherPeers mkA2aTargets mkHubTrust;
+  inherit (fleet) clusterPeers workstationPeers hubPeers;
   otherPeers = mkOtherPeers {
-    inherit lib peers;
+    inherit lib;
+    peers = fleet.peers;
     hostName = config.networking.hostName;
   };
   a2aTargets = mkA2aTargets {
@@ -34,7 +37,8 @@ in
       hermes-agent-webhook-secret = { };
     }
     // mkA2aSecrets {
-      inherit lib peers;
+      inherit lib;
+      peers = fleet.peers;
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
     templates = {
