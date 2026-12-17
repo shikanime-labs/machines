@@ -8,12 +8,13 @@ let
   inherit lib;
   hostName = config.networking.hostName;
   builders = import ../lib/builders.nix;
+  fleet = import ../fleet.nix;
 in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
       inherit lib hostName;
-      inherit (builders) beelinkHosts rpiHosts;
+      inherit (fleet) beelinkHosts rpiHosts;
     };
 
     distributedBuilds = true;
@@ -37,7 +38,7 @@ in
   }) (
     builders.mkKnownHosts {
       inherit lib hostName;
-      knownHosts = builders.knownHosts;
+      knownHosts = fleet.knownHosts;
     }
   );
 }

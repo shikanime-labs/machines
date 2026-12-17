@@ -14,122 +14,6 @@ let
         token = "\${env:A2A_OWN_TOKEN}";
       };
     };
-in
-rec {
-  clusterPeers = [
-    {
-      name = "ashira";
-      capabilities = [
-        "build"
-        "build-x86"
-        "k8s-follower"
-      ];
-    }
-    {
-      name = "fushi";
-      capabilities = [
-        "build"
-        "build-arm"
-        "k8s-node"
-      ];
-    }
-    {
-      name = "kushira";
-      capabilities = [
-        "build-x86"
-        "k8s-node"
-      ];
-    }
-    {
-      name = "manash";
-      capabilities = [
-        "build"
-        "build-x86"
-        "k8s-leader"
-      ];
-    }
-    {
-      name = "minish";
-      capabilities = [
-        "build"
-        "build-arm"
-        "k8s-node"
-      ];
-    }
-    {
-      name = "nalsha";
-      capabilities = [
-        "build"
-        "build-x86"
-        "k8s-follower"
-      ];
-    }
-    {
-      name = "nemishi";
-      capabilities = [
-        "build"
-        "build-arm"
-        "k8s-node"
-      ];
-    }
-    {
-      name = "sashina";
-      capabilities = [
-        "build-x86"
-        "k8s-node"
-      ];
-    }
-  ];
-
-  workstationPeers = [
-    {
-      name = "automata";
-      capabilities = [
-        "command"
-        "workstation"
-      ];
-    }
-    {
-      name = "nixtar";
-      capabilities = [
-        "graphical"
-        "media"
-        "nvidia"
-        "k8s-leader"
-      ];
-      url = "https://nixtar.taila659a.ts.net:9900";
-    }
-    {
-      name = "telsha";
-      capabilities = [
-        "command"
-        "workstation"
-        "darwin"
-      ];
-    }
-    {
-      name = "ishtar";
-      capabilities = [
-        "command"
-        "workstation"
-      ];
-    }
-  ];
-
-  hubPeers = [
-    {
-      name = "automata";
-      capabilities = [
-        "command"
-        "workstation"
-      ];
-      url = "https://a2a.automata.i.shikanime.studio";
-    }
-  ];
-
-  peers = clusterPeers ++ workstationPeers;
-
-  inherit mkA2aTokenSecretName mkPeerApiServerKeyName;
 
   mkSelfExcludedPeers = { hostName, peerList, ... }: builtins.filter (p: p.name != hostName) peerList;
 
@@ -152,6 +36,18 @@ rec {
       mkSelfExcludedPeers { inherit hostName; peerList = hubPeers; }
     else
       hubPeers;
+in
+{
+  inherit
+    mkA2aTokenSecretName
+    mkPeerApiServerKeyName
+    mkSelfExcludedPeers
+    mkIsClusterPeer
+    mkIsHub
+    mkClusterMesh
+    mkMeshPeers
+    mkHubUplink
+    ;
 
   mkOtherPeers = { hostName, peers, ... }: mkSelfExcludedPeers { inherit hostName; peerList = peers; };
 

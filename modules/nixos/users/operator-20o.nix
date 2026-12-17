@@ -7,7 +7,8 @@ let
   inherit lib;
   hostName = config.networking.hostName;
   fleetPeers = import ../lib/peers.nix;
-  inherit (fleetPeers) clusterPeers workstationPeers hubPeers peers;
+  fleet = import ../fleet.nix;
+  inherit (fleet) clusterPeers workstationPeers hubPeers peers;
   otherPeers = fleetPeers.mkOtherPeers { inherit lib hostName peers; };
   a2aTargets = fleetPeers.mkA2aTargets { inherit lib hostName clusterPeers workstationPeers hubPeers; };
   hubTrust = fleetPeers.mkHubTrust { inherit lib hostName hubPeers workstationPeers; };
