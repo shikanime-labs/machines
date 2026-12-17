@@ -145,7 +145,7 @@ let
     {
       name,
       capabilities,
-      url ? "http://${name}.taila659a.ts.net:9900",
+      url ? "https://${name}.taila659a.ts.net:9900",
     }:
     {
       inherit capabilities url;
