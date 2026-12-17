@@ -6,14 +6,14 @@
 
 let
   inherit lib;
-  hostName = config.networking.hostName;
   builders = import ../lib/builders.nix;
   fleet = import ../lib/fleet.nix;
 in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
-      inherit lib hostName;
+      inherit lib;
+      hostName = config.networking.hostName;
       inherit (fleet) beelinkHosts rpiHosts;
     };
 
@@ -37,7 +37,8 @@ in
     inherit publicKey;
   }) (
     builders.mkKnownHosts {
-      inherit lib hostName;
+      inherit lib;
+      hostName = config.networking.hostName;
       knownHosts = fleet.knownHosts;
     }
   );
