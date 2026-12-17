@@ -1,5 +1,8 @@
-{ config, ... }:
+{ config, lib, ... }:
 
+let
+  hmUsers = lib.attrNames config.home-manager.users;
+in
 {
   imports = [ ./minimal.nix ];
 
@@ -50,6 +53,15 @@
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
     '';
   };
+
+  systemd.services = lib.mkIf (hmUsers != [ ]) (
+    lib.listToAttrs (
+      map (name: {
+        name = "home-manager-${name}";
+        value.before = [ "user@.service" ];
+      }) hmUsers
+    )
+  );
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
