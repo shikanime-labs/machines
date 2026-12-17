@@ -2,7 +2,7 @@
 
 let
   builders = import ../../nixos/lib/builders.nix;
-  fleet = import ../../nixos/fleet.nix;
+  fleet = import ../../nixos/lib/fleet.nix;
   hostName = config.networking.hostName;
 in
 {

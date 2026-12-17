@@ -8,7 +8,7 @@ let
   inherit lib;
   hostName = config.networking.hostName;
   builders = import ../lib/builders.nix;
-  fleet = import ../fleet.nix;
+  fleet = import ../lib/fleet.nix;
 in
 {
   nix = {
