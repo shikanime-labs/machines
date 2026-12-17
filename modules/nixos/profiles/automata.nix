@@ -43,7 +43,10 @@
   security.sudo.wheelNeedsPassword = false;
 
   networking = {
-    firewall.allowedTCPPorts = [ 8644 ];
+    firewall.allowedTCPPorts = [
+      8644
+      9120
+    ];
     hostName = "automata";
   };
 

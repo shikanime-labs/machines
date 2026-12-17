@@ -236,6 +236,7 @@ in
       config.sops.templates.hermes-agent-a2a-env.path
       config.sops.templates.hermes-agent-peer-keys-env.path
       config.sops.templates.hermes-agent-providers-env.path
+      config.sops.templates.hermes-agent-desktop-token-env.path
     ];
 
     gateway.enable = true;
@@ -257,11 +258,6 @@ in
       "computer-use"
       "messaging"
     ];
-
-    backend = {
-      mode = "dashboard";
-      sessionTokenFile = config.sops.secrets.hermes-agent-desktop-token.path;
-    };
 
     hermesHomeFiles = {
       "honcho.json" = builtins.toJSON {
@@ -695,10 +691,21 @@ in
       };
 
       model = {
-        default = "shikanime/auto";
-        provider = "custom:shikanime";
         base_url = "https://inference.i.shikanime.studio/v1";
+        default = "z-ai/glm-5.4";
+        provider = "custom:shikanime";
       };
+
+      fallback_providers = [
+        {
+          model = "z-ai/glm-5.3-flash";
+          provider = "shikanime";
+        }
+        {
+          model = "shikanime/auto";
+          provider = "shikanime";
+        }
+      ];
 
       display = {
         bell_on_complete = true;
@@ -820,6 +827,9 @@ in
       hermes-agent-providers-env.content = ''
         SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
         GITHUB_TOKEN=${config.sops.placeholder.hermes-agent-github-token}
+      '';
+      hermes-agent-desktop-token-env.content = ''
+        HERMES_DASHBOARD_SESSION_TOKEN=${config.sops.placeholder.hermes-agent-desktop-token}
       '';
       hermes-agent-a2a-env.content = ''
         A2A_PORT=9900
