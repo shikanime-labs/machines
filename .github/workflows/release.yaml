@@ -47,13 +47,13 @@ jobs:
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/checkout@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/release@8144b45cf1aed7ee09337cbca6b7d94b4693ef5e # v9
+      - uses: shikanime-labs/actions/release@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
           ref: ${{ github.ref_name || github.event.inputs.ref_name }}
