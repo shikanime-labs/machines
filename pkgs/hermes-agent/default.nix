@@ -3,6 +3,8 @@
   lib,
   libopus,
   pkgs,
+  # Release identity of the hermes-agent input (see pin.nix).
+  pin ? import ./pin.nix,
   ...
 }:
 
@@ -12,7 +14,7 @@ let
   hermesPluginMobile = pkgs.callPackage ../hermes-plugin-hermes-mobile-app-connector { };
   hermesPluginPonytail = pkgs.callPackage ../hermes-plugin-ponytail { };
 in
-hermes-agent.overrideAttrs (
+(hermes-agent.override { inherit (pin) version distance; }).overrideAttrs (
   _finalAttrs: previousAttrs: {
     # $out/share/hermes-agent/plugins is a read-only store symlink; replace the
     # link with the fleet copy from the input package (installed at
@@ -21,6 +23,11 @@ hermes-agent.overrideAttrs (
     # point the discord adapter at an absolute libopus path (ldconfig is
     # absent on NixOS).
     postInstall = (previousAttrs.postInstall or "") + ''
+      # The release identity only holds for the revision it was counted at.
+      grep -q -F "\"commit\":\"${pin.rev}\"" $out/share/hermes-agent/install-stamp.json || {
+        echo "pkgs/hermes-agent: pin.rev ${pin.rev} is not the hermes-agent input's revision; recompute pin.version and pin.distance at the new pin" >&2
+        exit 1
+      }
       rm $out/share/hermes-agent/plugins
       cp --no-preserve=mode -rL ${hermes-agent}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
       cp --no-preserve=mode -r ${hermesPluginLcm} $out/share/hermes-agent/plugins/hermes-lcm
