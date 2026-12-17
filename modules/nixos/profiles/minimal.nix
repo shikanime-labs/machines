@@ -7,10 +7,9 @@
   };
 
   nix = {
-    # Cleanup disk weekly
     gc = {
       automatic = true;
-      dates = "weekly";
+      dates = "daily";
       options = "--delete-older-than 30d";
     };
 
