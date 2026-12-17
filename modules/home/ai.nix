@@ -201,7 +201,9 @@ let
   mkBotPeers =
     peers:
     builtins.listToAttrs (
-      map (peer: lib.nameValuePair peer.name { url = "http://${peer.name}.taila659a.ts.net:8642"; }) peers
+      map (
+        peer: lib.nameValuePair peer.name { url = "https://${peer.name}.taila659a.ts.net:8642"; }
+      ) peers
     );
 
   mkPeerApiServerKeyName = peer: "hermes-agent-api-server-key-${peer}";
