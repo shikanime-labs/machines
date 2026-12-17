@@ -64,6 +64,7 @@ in
     enable = true;
     # Node exporter listens on localhost only — vmagent scrapes from 127.0.0.1.
     exporter.listen_address = "127.0.0.1";
+    grpc.unix_socket_group = "admin";
     remotes = [
       {
         name = "github";
