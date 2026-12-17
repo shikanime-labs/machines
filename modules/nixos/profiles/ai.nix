@@ -220,8 +220,63 @@ let
 
   peers = clusterPeers ++ workstationPeers;
 
+  hermesHome = "${config.services.hermes-agent.stateDir}/.hermes";
+
+  json = pkgs.formats.json { };
+
+  declaredHermesPeers = json.generate "hermes-peers" {
+    a2a_agents = builtins.attrNames config.services.hermes-agent.settings.a2a_agents;
+    bot_peers = builtins.attrNames config.services.hermes-agent.settings.bot_peers;
+  };
+
+  hermesPeersPrune = pkgs.writeScript "hermes-peers-prune" ''
+    #!${pkgs.python3.withPackages (ps: [ ps.ruamel-yaml ])}/bin/python3
+    import json, os, stat, sys
+    from pathlib import Path
+    from ruamel.yaml import YAML
+
+    yaml = YAML(typ="safe", pure=True)
+    yaml.version = (1, 1)
+    yaml.default_flow_style = False
+    yaml.sort_base_mapping_type_on_output = False
+
+    declared_path, config_path = Path(sys.argv[1]), Path(sys.argv[2])
+    declared = json.loads(declared_path.read_text())
+
+    try:
+        existing = yaml.load(config_path.read_text()) or {}
+    except FileNotFoundError:
+        sys.exit(0)
+    if not isinstance(existing, dict):
+        sys.exit(0)
+
+    pruned = []
+    for section, names in declared.items():
+        peers = existing.get(section)
+        if not isinstance(peers, dict):
+            continue
+        stale = sorted(name for name in peers if name not in names)
+        for name in stale:
+            del peers[name]
+        pruned.extend(f"{section}.{name}" for name in stale)
+
+    if not pruned:
+        sys.exit(0)
+
+    st = config_path.stat()
+    tmp = config_path.with_name(config_path.name + ".prune-peers")
+    with open(tmp, "w") as f:
+        yaml.dump(existing, f)
+    os.chmod(tmp, stat.S_IMODE(st.st_mode))
+    os.chown(tmp, st.st_uid, st.st_gid)
+    os.replace(tmp, config_path)
+    print(f"hermes-agent: pruned undeclared peers: {', '.join(pruned)}")
+  '';
+
 in
 {
+  environment.etc."hermes/.env".source = config.sops.templates.hermes-agent-a2a-env.path;
+
   networking.firewall.allowedTCPPorts = [
     9900
     8642
@@ -925,8 +980,18 @@ in
           A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
           A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
         '';
+        group = "hermes";
+        mode = "0440";
         restartUnits = [ "hermes-agent.service" ];
       };
     };
   };
+
+  system.activationScripts.hermes-agent-prune-peers = lib.stringAfter [ "hermes-agent-setup" ] ''
+    ${hermesPeersPrune} ${declaredHermesPeers} ${hermesHome}/config.yaml
+  '';
+
+  systemd.services.hermes-agent.serviceConfig.EnvironmentFile = [
+    config.sops.templates.hermes-agent-a2a-env.path
+  ];
 }
