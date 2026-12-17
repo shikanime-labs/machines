@@ -929,6 +929,18 @@ in
         '';
         restartUnits = [ "hermes-agent.service" ];
       };
+      hermes-agent-managed-env = {
+        content = ''
+          SKS_API_KEY=${config.sops.placeholder.hermes-agent-sks-api-key}
+        '';
+        group = "hermes";
+        mode = "0640";
+        owner = "root";
+        path = "/etc/hermes/.env";
+        restartUnits = [ "hermes-agent.service" ];
+      };
     };
   };
+
+  systemd.tmpfiles.rules = [ "d /etc/hermes 0755 root root - -" ];
 }
