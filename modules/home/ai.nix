@@ -268,7 +268,7 @@ in
           dialecticReasoningLevel = "low";
           enabled = true;
           observationMode = "directional";
-          peerName = config.networking.hostName;
+          peerName = osConfig.networking.hostName;
           pinPeerName = false;
           recallMode = "hybrid";
           saveMessages = true;
