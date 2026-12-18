@@ -9,14 +9,11 @@ let
     hostName = config.networking.hostName;
   };
   a2aTargets = peers.mkA2aTargets {
-    inherit (fleet) clusterPeers;
-    inherit (fleet) workstationPeers;
-    inherit (fleet) hubPeers;
+    inherit (fleet) clusterPeers workstationPeers hubPeers;
     hostName = config.networking.hostName;
   };
   hubTrust = peers.mkHubTrust {
-    inherit (fleet) hubPeers;
-    inherit (fleet) workstationPeers;
+    inherit (fleet) hubPeers workstationPeers;
     hostName = config.networking.hostName;
   };
 in
