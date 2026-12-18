@@ -34,6 +34,13 @@ in
     // peers.mkA2aSecrets {
       inherit (fleet) peers;
       sopsFile = ../../../secrets/machine.enc.yaml;
+    }
+    // {
+      operator-6o-age-key = {
+        mode = "0400";
+        owner = "operator-6o";
+        sopsFile = ../../../secrets/machine.enc.yaml;
+      };
     };
     templates = {
       hermes-agent-discord-env = {
@@ -68,6 +75,7 @@ in
     // peers.mkA2aTemplates {
       inherit a2aTargets hubTrust otherPeers;
       hostName = config.networking.hostName;
+      owner = "operator-6o";
       placeholder = config.sops.placeholder;
     };
   };
@@ -96,7 +104,7 @@ in
     ];
   };
 
-  home-manager.users.operator-6o = {
+  home-manager.users.operator-6o = { osConfig, ... }: {
     identities.automata.enable = true;
 
     imports = [
@@ -219,6 +227,9 @@ in
         "/run/secrets/rendered/hermes-agent-discord-env"
         "/run/secrets/rendered/hermes-agent-email-env"
         "/run/secrets/rendered/hermes-agent-webhook-env"
+        osConfig.sops.templates.hermes-agent-env.path
+        osConfig.sops.templates.hermes-agent-peer-keys-env.path
+        osConfig.sops.templates.hermes-agent-a2a-env.path
       ];
       hermesHomeFiles."kube/config" = builtins.toJSON {
         apiVersion = "v1";
@@ -542,6 +553,10 @@ in
         ];
       };
 
+      settings.a2a_agents = peers.mkA2aAgents a2aTargets;
+
+      settings.bot_peers = peers.mkBotPeers otherPeers;
+
       settings.plugins.enabled = [
         "disk-cleanup"
         "hermes-lcm"
@@ -821,14 +836,5 @@ in
         public_url = "https://automata.i.shikanime.studio";
       };
     };
-  };
-
-  services.hermes-agent = {
-    settings = peers.mkA2aSettings { inherit a2aTargets otherPeers; };
-    environmentFiles = [
-      config.sops.templates.hermes-agent-env.path
-      config.sops.templates.hermes-agent-peer-keys-env.path
-      config.sops.templates.hermes-agent-a2a-env.path
-    ];
   };
 }

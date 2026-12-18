@@ -256,7 +256,10 @@ in
     extraDependencyGroups = [
       "anthropic"
       "computer-use"
+      "matrix"
       "messaging"
+      "piper"
+      "voice"
     ];
 
     hermesHomeFiles = {
@@ -649,6 +652,8 @@ in
     settings = {
       agent.reasoning_effort = "max";
 
+      bot_desktop.auto_start = true;
+
       context.engine = "lcm";
       skills.auto_load = [ "sks-context" ];
       curator = {
@@ -669,6 +674,14 @@ in
       discord = {
         approval_mentions = true;
         missed_message_backfill.enabled = true;
+      };
+
+      matrix = {
+        allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+        allowed_users = [
+          "@admin:matrix.taila659a.ts.net"
+          "@shikanime:matrix.taila659a.ts.net"
+        ];
       };
 
       privacy.redact_pii = true;
@@ -753,6 +766,10 @@ in
         };
       };
 
+      stt.local.model = "medium";
+      tts.provider = "piper";
+      vault.key_storage = "file";
+
       webapp.enabled = true;
 
       lsp.servers.powershell.command = [ "${powershellEditorServices}/lib/powershell-editor-services" ];
@@ -809,7 +826,17 @@ in
   };
 
   sops = {
-    age.keyFile = osConfig.sops.age.keyFile;
+    age.keyFile =
+      let
+        user = config.home.username;
+        secrets = osConfig.sops.secrets;
+      in
+      if (secrets ? "${user}-age-key") then
+        secrets."${user}-age-key".path
+      else if (secrets ? shikanime-age-keys) then
+        secrets.shikanime-age-keys.path
+      else
+        osConfig.sops.age.keyFile;
 
     secrets = {
       hermes-agent-desktop-token.sopsFile = ../../secrets/machine.enc.yaml;

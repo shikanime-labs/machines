@@ -49,7 +49,19 @@
     hostName = "automata";
   };
 
-  security.sudo.wheelNeedsPassword = false;
+  # PR #2074 gives operator-6o passwordless sudo; keep it scoped to the agent
+  # user instead of the blanket wheel exemption on this internet-facing VM.
+  security.sudo.extraRules = [
+    {
+      users = [ "operator-6o" ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 
   services = {
     openssh = {
