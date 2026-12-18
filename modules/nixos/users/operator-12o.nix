@@ -100,15 +100,22 @@ in
     '';
   };
 
-  sops.secrets = peers.mkA2aSecrets {
-    inherit lib;
-    peers = fleet.peers;
-    sopsFile = ../../../secrets/machine.enc.yaml;
-  };
-  sops.templates = peers.mkA2aTemplates {
-    inherit lib otherPeers a2aTargets hubTrust;
-    hostName = config.networking.hostName;
-    placeholder = config.sops.placeholder;
+  sops = {
+    secrets = peers.mkA2aSecrets {
+      inherit lib;
+      peers = fleet.peers;
+      sopsFile = ../../../secrets/machine.enc.yaml;
+    };
+    templates = peers.mkA2aTemplates {
+      inherit
+        lib
+        otherPeers
+        a2aTargets
+        hubTrust
+        ;
+      hostName = config.networking.hostName;
+      placeholder = config.sops.placeholder;
+    };
   };
   services.hermes-agent.settings = peers.mkA2aSettings {
     inherit lib a2aTargets otherPeers;
