@@ -47,11 +47,7 @@
   # pkexec (gparted, etc.) can gain root from a non-root desktop session.
   security.polkit.enablePkexecWrapper = true;
 
-  programs.nix-ld.enable = true;
-
   services = {
-    cua-driver.enable = true;
-
     knix = {
       interface = "tailscale0";
       nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";

@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [ ./base.nix ];
@@ -12,6 +12,14 @@
     "::ffff:0:0/96" = 100;
   };
 
+  programs.nix-ld = {
+    enable = true;
+    libraries = [
+      pkgs.stdenv.cc.cc.lib
+      pkgs.zlib
+    ];
+  };
+
   services = {
     avahi = {
       enable = true;
@@ -23,6 +31,8 @@
         publish-workstation = true;
       };
     };
+
+    cua-driver.enable = true;
 
     fail2ban.enable = true;
 

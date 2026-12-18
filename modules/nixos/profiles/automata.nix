@@ -39,8 +39,6 @@
     };
   };
 
-  security.sudo.wheelNeedsPassword = false;
-
   networking = {
     firewall.allowedTCPPorts = [
       8642
@@ -51,15 +49,7 @@
     hostName = "automata";
   };
 
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      stdenv.cc.cc.lib
-      zlib
-    ];
-  };
-
-  services.cua-driver.enable = true;
+  security.sudo.wheelNeedsPassword = false;
 
   services = {
     openssh = {
