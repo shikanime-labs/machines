@@ -6,15 +6,15 @@ let
 
   otherPeers = peers.mkOtherPeers {
     inherit (fleet) peers;
-    hostName = config.networking.hostName;
+    inherit (config.networking) hostName;
   };
   a2aTargets = peers.mkA2aTargets {
     inherit (fleet) clusterPeers workstationPeers hubPeers;
-    hostName = config.networking.hostName;
+    inherit (config.networking) hostName;
   };
   hubTrust = peers.mkHubTrust {
     inherit (fleet) hubPeers workstationPeers;
-    hostName = config.networking.hostName;
+    inherit (config.networking) hostName;
   };
 in
 {
@@ -108,7 +108,7 @@ in
       };
     templates = peers.mkA2aTemplates {
       inherit a2aTargets hubTrust otherPeers;
-      hostName = config.networking.hostName;
+      inherit (config.networking) hostName;
       owner = "operator-16o";
       placeholder = config.sops.placeholder;
     };

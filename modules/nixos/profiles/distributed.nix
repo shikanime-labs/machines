@@ -9,7 +9,7 @@ in
     buildMachines = builders.mkBuildMachines {
       inherit (fleet) beelinkHosts;
       inherit (fleet) rpiHosts;
-      hostName = config.networking.hostName;
+      inherit (config.networking) hostName;
     };
 
     distributedBuilds = true;
@@ -31,7 +31,7 @@ in
   programs.ssh.knownHosts = builtins.mapAttrs (_name: publicKey: { inherit publicKey; }) (
     builders.mkKnownHosts {
       inherit (fleet) knownHosts;
-      hostName = config.networking.hostName;
+      inherit (config.networking) hostName;
     }
   );
 }
