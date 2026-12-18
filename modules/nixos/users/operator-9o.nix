@@ -37,10 +37,7 @@ in
   home-manager.users.operator-9o = { ... }: {
     identities = {
       enable = true;
-      automata = {
-        enable = true;
-        git.enable = true;
-      };
+      automata.enable = true;
     };
 
     imports = [

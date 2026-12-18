@@ -32,10 +32,7 @@ in
   home-manager.users.operator-22o = { ... }: {
     identities = {
       enable = true;
-      automata = {
-        enable = true;
-        git.enable = true;
-      };
+      automata.enable = true;
     };
 
     imports = [
