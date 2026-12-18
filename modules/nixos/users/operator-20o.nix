@@ -1,18 +1,25 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   peers = pkgs.callPackage ../lib/peers.nix { };
   fleet = pkgs.callPackage ../lib/fleet.nix { };
 
-  otherPeers = peers.mkOtherPeers {
-    inherit (fleet) peers;
-    inherit (config.networking) hostName;
-  };
+  otherPeers =
+    map
+      (
+        peer:
+        peer
+        // {
+          a2aTokenPlaceholder = config.sops.placeholder.${peers.mkA2aTokenSecretName peer.name};
+          peerKeyPlaceholder = config.sops.placeholder.${peers.mkPeerApiServerKeyName peer.name};
+        }
+      )
+      (
+        peers.mkOtherPeers {
+          inherit (fleet) peers;
+          inherit (config.networking) hostName;
+        }
+      );
   a2aTargets = peers.mkA2aTargets {
     inherit (fleet) clusterPeers workstationPeers hubPeers;
     inherit (config.networking) hostName;
@@ -118,16 +125,6 @@ in
         config.sops.placeholder.${peers.mkPeerApiServerKeyName config.networking.hostName};
       a2aTokenPlaceholder =
         config.sops.placeholder.${peers.mkA2aTokenSecretName config.networking.hostName};
-      peerA2aTokenPlaceholders = lib.listToAttrs (
-        map (
-          peer: lib.nameValuePair peer.name config.sops.placeholder.${peers.mkA2aTokenSecretName peer.name}
-        ) otherPeers
-      );
-      peerApiServerKeyPlaceholders = lib.listToAttrs (
-        map (
-          peer: lib.nameValuePair peer.name config.sops.placeholder.${peers.mkPeerApiServerKeyName peer.name}
-        ) otherPeers
-      );
     };
   };
 }

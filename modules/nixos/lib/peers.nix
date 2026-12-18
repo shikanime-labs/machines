@@ -5,8 +5,7 @@ rec {
 
   mkPeerApiServerKeyName = peer: "hermes-agent-api-server-key-${peer}";
 
-  mkA2aPeerToken =
-    { peerA2aTokenPlaceholders, peer, ... }: "${peer.name}:${peerA2aTokenPlaceholders.${peer.name}}";
+  mkA2aPeerToken = { peer, ... }: "${peer.name}:${peer.a2aTokenPlaceholder}";
 
   mkA2aAgent =
     {
@@ -110,8 +109,6 @@ rec {
       owner ? null,
       apiServerKeyPlaceholder,
       a2aTokenPlaceholder,
-      peerA2aTokenPlaceholders,
-      peerApiServerKeyPlaceholders,
       otherPeers,
       a2aTargets,
       hubTrust,
@@ -120,17 +117,12 @@ rec {
     let
       ownerAttrs = if owner == null then { } else { inherit owner; };
       mkA2aPeerTokens =
-        peers:
-        lib.concatStringsSep "," (
-          map (peer: mkA2aPeerToken { inherit peerA2aTokenPlaceholders peer; }) (lib.unique peers)
-        );
+        peers: lib.concatStringsSep "," (map (peer: mkA2aPeerToken { inherit peer; }) (lib.unique peers));
       mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) (lib.unique peers));
       mkPeerKeyEnvs =
         peers:
         lib.concatStringsSep "\n" (
-          map (
-            peer: "HERMES_PEER_${lib.toUpper peer.name}_KEY=${peerApiServerKeyPlaceholders.${peer.name}}"
-          ) peers
+          map (peer: "HERMES_PEER_${lib.toUpper peer.name}_KEY=${peer.peerKeyPlaceholder}") peers
         );
     in
     {
