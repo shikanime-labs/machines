@@ -1,13 +1,12 @@
-{ config, lib, ... }:
+{ config, pkgs, ... }:
 
 let
-  builders = import ../../nixos/lib/builders.nix;
-  fleet = import ../../nixos/lib/fleet.nix;
+  builders = pkgs.callPackage ../../nixos/lib/builders.nix { };
+  fleet = pkgs.callPackage ../../nixos/lib/fleet.nix { };
 in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
-      inherit lib;
       beelinkHosts = fleet.beelinkHosts;
       hostName = config.networking.hostName;
       rpiHosts = [ ];

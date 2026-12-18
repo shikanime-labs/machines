@@ -1,17 +1,12 @@
-{
-  config,
-  lib,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
-  builders = import ../lib/builders.nix;
-  fleet = import ../lib/fleet.nix;
+  builders = pkgs.callPackage ../lib/builders.nix { };
+  fleet = pkgs.callPackage ../lib/fleet.nix { };
 in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
-      inherit lib;
       beelinkHosts = fleet.beelinkHosts;
       rpiHosts = fleet.rpiHosts;
       hostName = config.networking.hostName;
@@ -33,13 +28,15 @@ in
       ConnectTimeout 15
   '';
 
-  programs.ssh.knownHosts = builtins.mapAttrs (name: publicKey: {
-    inherit publicKey;
-  }) (
-    builders.mkKnownHosts {
-      inherit lib;
-      knownHosts = fleet.knownHosts;
-      hostName = config.networking.hostName;
-    }
-  );
+  programs.ssh.knownHosts =
+    builtins.mapAttrs
+      (name: publicKey: {
+        inherit publicKey;
+      })
+      (
+        builders.mkKnownHosts {
+          knownHosts = fleet.knownHosts;
+          hostName = config.networking.hostName;
+        }
+      );
 }

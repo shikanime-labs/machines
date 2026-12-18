@@ -1,3 +1,4 @@
+{ lib, ... }:
 rec {
   mkHostname = name: "${name}.taila659a.ts.net";
 
@@ -29,13 +30,18 @@ rec {
   };
 
   mkBuildMachines =
-    { hostName, beelinkHosts, rpiHosts, ... }:
+    {
+      hostName,
+      beelinkHosts,
+      rpiHosts,
+      ...
+    }:
     let
       machines = map mkBeelinkBuildMachine beelinkHosts ++ map mkRpiBuildMachine rpiHosts;
     in
     builtins.filter (m: mkHostname hostName != m.hostName) machines;
 
   mkKnownHosts =
-    { lib, hostName, knownHosts, ... }:
+    { hostName, knownHosts, ... }:
     lib.filterAttrs (name: _publicKey: mkHostname hostName != mkHostname name) knownHosts;
 }
