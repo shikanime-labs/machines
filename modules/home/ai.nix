@@ -126,13 +126,6 @@ let
     builtins.filter (p: builtins.all (h: h.name != p.name) hubPeers) workstationPeers
   );
 
-  hermesHonchoPlugin =
-    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-plugin-honcho
-      { };
-
-  hermesLcmPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
-  hermesMobilePlugin = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
-  honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   lspBackends = with pkgs; [
     astro-language-server
     bash-language-server
@@ -162,7 +155,6 @@ let
     zls
   ];
 
-  memoryWikiPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-memory-wiki { };
   mkA2aAgent =
     {
       name,
@@ -172,8 +164,8 @@ let
     {
       inherit capabilities url;
       auth = {
-        token = "\${env:A2A_OWN_TOKEN}";
         type = "bearer";
+        token = "\${env:A2A_OWN_TOKEN}";
       };
     };
 
@@ -233,7 +225,23 @@ let
 
   peers = clusterPeers ++ workstationPeers;
 
-  ponytailPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
+  # Per-host A2A peer sets computed from the same fleet data the OS-level
+  # users/*.nix modules use, so the gateway's env credentials match the
+  # configured a2a_agents/bot_peers on every host (cluster peers included).
+  fleetData = pkgs.callPackage ../nixos/lib/fleet.nix { };
+  peersLib = pkgs.callPackage ../nixos/lib/peers.nix { };
+  otherPeers = peersLib.mkOtherPeers {
+    inherit (fleetData) peers;
+    hostName = osConfig.networking.hostName;
+  };
+  a2aTargets = peersLib.mkA2aTargets {
+    inherit (fleetData) clusterPeers workstationPeers hubPeers;
+    hostName = osConfig.networking.hostName;
+  };
+  hubTrust = peersLib.mkHubTrust {
+    inherit (fleetData) hubPeers workstationPeers;
+    hostName = osConfig.networking.hostName;
+  };
 
   powershellEditorServices = pkgs.powershell-editor-services;
 
@@ -1076,16 +1084,6 @@ in
 
     gateway.enable = true;
 
-    extraPlugins = [
-      hermesLcmPlugin
-      hermesMobilePlugin
-      memoryWikiPlugin
-      ponytailPlugin
-    ];
-    extraPythonPackages = [
-      honchoAi
-      hermesHonchoPlugin
-    ];
     extraPackages =
       with pkgs;
       [
@@ -1101,10 +1099,30 @@ in
     extraDependencyGroups = [
       "anthropic"
       "computer-use"
+      "matrix"
       "messaging"
+      "piper"
+      "voice"
     ];
 
     hermesHomeFiles = {
+      "honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "hermes";
+          dialecticCadence = 3;
+          dialecticReasoningLevel = "low";
+          enabled = true;
+          observationMode = "directional";
+          peerName = osConfig.networking.hostName;
+          pinPeerName = false;
+          recallMode = "hybrid";
+          saveMessages = true;
+          sessionStrategy = "per-session";
+          workspace = "hermes";
+          writeFrequency = "async";
+        };
+      };
 
       "config.yaml" = builtins.toJSON telshaHermesRootConfig;
 
@@ -1479,8 +1497,9 @@ in
     settings = {
       agent.reasoning_effort = "max";
 
+      bot_desktop.auto_start = true;
+
       context.engine = "lcm";
-      webapp.enabled = true;
       skills.auto_load = [ "sks-context" ];
       curator = {
         consolidate = true;
@@ -1502,15 +1521,23 @@ in
         missed_message_backfill.enabled = true;
       };
 
+      matrix = {
+        allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+        allowed_users = [
+          "@admin:matrix.taila659a.ts.net"
+          "@shikanime:matrix.taila659a.ts.net"
+        ];
+      };
+
       privacy.redact_pii = true;
 
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
-          default_model = "shikanime/auto";
+          transport = "chat_completions";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-sks-session-id";
-          transport = "chat_completions";
+          default_model = "shikanime/auto";
         };
       };
 
@@ -1584,6 +1611,12 @@ in
         };
       };
 
+      stt.local.model = "medium";
+      tts.provider = "piper";
+      vault.key_storage = "file";
+
+      webapp.enabled = true;
+
       lsp.servers.powershell.command = [ "${powershellEditorServices}/lib/powershell-editor-services" ];
 
       moa = {
@@ -1592,42 +1625,42 @@ in
           broad = {
             reference_models = [
               {
+                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
-                provider = "shikanime";
               }
               {
+                provider = "shikanime";
                 model = "z-ai/glm-5.3-flash";
-                provider = "shikanime";
               }
               {
-                model = "openai/gpt-6-luna";
                 provider = "shikanime";
+                model = "openai/gpt-6-luna";
               }
             ];
             aggregator = {
-              model = "z-ai/glm-5.4";
               provider = "shikanime";
+              model = "z-ai/glm-5.4";
             };
             enabled = true;
           };
           default = {
             reference_models = [
               {
+                provider = "shikanime";
                 model = "z-ai/glm-5.3-flash";
-                provider = "shikanime";
               }
               {
+                provider = "shikanime";
                 model = "deepseek/deepseek-flash-latest";
-                provider = "shikanime";
               }
               {
-                model = "openai/gpt-6-luna";
                 provider = "shikanime";
+                model = "openai/gpt-6-luna";
               }
             ];
             aggregator = {
-              model = "z-ai/glm-5.4";
               provider = "shikanime";
+              model = "z-ai/glm-5.4";
             };
             enabled = true;
             fanout = "user_turn";
@@ -1637,14 +1670,83 @@ in
     };
   };
 
+  # The gateway runs as a systemd user unit, which OS-level sops restartUnits
+  # cannot reach. Order it after the sops-nix user unit and re-merge .env at
+  # unit start (waiting for the rendered secret files, which on a fresh boot
+  # only appear once the user manager runs sops-nix), so the first start
+  # already carries the credentials. Afterwards, restart the unit whenever
+  # activation rewrote .env with new values (secret rotation).
+  systemd.user.services.hermes-agent =
+    lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && config.services.hermes-agent.gateway.enable)
+      {
+        unitConfig = {
+          After = [ "sops-nix.service" ];
+          Wants = [ "sops-nix.service" ];
+        };
+        serviceConfig.ExecStartPre =
+          let
+            cfg = config.services.hermes-agent;
+            envBase = pkgs.writeText "hermes-env-base" (
+              lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "${k}=${v}") cfg.environment) + "\n"
+            );
+          in
+          pkgs.writeShellScript "hermes-env-refresh" ''
+            set -eu
+            dest="${cfg.hermesHome}/.env"
+            for f in ${lib.concatStringsSep " " cfg.environmentFiles}; do
+              i=0
+              until [ -r "$f" ] || [ "$i" -ge 60 ]; do sleep 1; i=$((i + 1)); done
+            done
+            tmp="$(mktemp)"
+            install -m 0600 ${envBase} "$tmp"
+            for f in ${lib.concatStringsSep " " cfg.environmentFiles}; do
+              if [ -r "$f" ]; then
+                printf '\n' >> "$tmp"
+                cat "$f" >> "$tmp"
+              fi
+            done
+            install -m 0600 "$tmp" "$dest"
+            rm -f "$tmp"
+          '';
+      };
+
+  home.activation.hermesAgentEnvRestart =
+    lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && config.services.hermes-agent.gateway.enable)
+      (
+        lib.hm.dag.entryAfter [ "hermesAgentSetup" ] ''
+          envFile="${config.services.hermes-agent.hermesHome}/.env"
+          stamp="$envFile.stamp"
+          if [ -r "$envFile" ]; then
+            sum="$(sha256sum "$envFile" | cut -d' ' -f1)"
+            old="$(cat "$stamp" 2>/dev/null || true)"
+            if [ "$sum" != "$old" ]; then
+              printf '%s\n' "$sum" > "$stamp"
+              ${pkgs.systemd}/bin/systemctl --user try-restart hermes-agent.service 2>/dev/null || true
+            fi
+          fi
+        ''
+      );
+
   sops = {
+    age.keyFile =
+      let
+        user = config.home.username;
+        secrets = osConfig.sops.secrets;
+      in
+      if (secrets ? "${user}-age-key") then
+        secrets."${user}-age-key".path
+      else if (secrets ? shikanime-age-keys) then
+        secrets.shikanime-age-keys.path
+      else
+        osConfig.sops.age.keyFile;
+
     secrets = {
       hermes-agent-desktop-token.sopsFile = ../../secrets/machine.enc.yaml;
-      hermes-agent-github-token.sopsFile = ../../secrets/machine.enc.yaml;
       hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
+      hermes-agent-github-token.sopsFile = ../../secrets/machine.enc.yaml;
     }
-    // (mkA2aTokenSecrets peers)
-    // (mkPeerApiServerKeySecrets peers);
+    // (mkA2aTokenSecrets fleetData.peers)
+    // (mkPeerApiServerKeySecrets fleetData.peers);
 
     templates = {
       hermes-agent-env.content = ''
@@ -1662,10 +1764,10 @@ in
         A2A_PORT=9900
         A2A_AGENT_NAME=${osConfig.networking.hostName}
         A2A_OWN_TOKEN=${config.sops.placeholder."${mkA2aTokenSecretName osConfig.networking.hostName}"}
-        A2A_PEER_TOKENS=${mkA2aPeerTokens (meshPeers ++ fleetPeers)}
-        A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (meshPeers ++ fleetPeers)}
+        A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
+        A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
       '';
-      hermes-agent-peer-keys-env.content = toString (mkPeerKeyEnvs (meshPeers ++ fleetPeers));
+      hermes-agent-peer-keys-env.content = toString (mkPeerKeyEnvs otherPeers);
     };
   };
 }

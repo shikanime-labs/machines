@@ -2,39 +2,34 @@
   hermes-agent,
   lib,
   libopus,
-  pkgs,
+  stdenv,
   ...
 }:
 
 let
-  hermesPluginLcm = pkgs.callPackage ../hermes-plugin-lcm { };
-  hermesPluginMemoryWiki = pkgs.callPackage ../hermes-plugin-memory-wiki { };
-  hermesPluginMobile = pkgs.callPackage ../hermes-plugin-hermes-mobile-app-connector { };
-  hermesPluginPonytail = pkgs.callPackage ../hermes-plugin-ponytail { };
+  honchoAi = hermes-agent.python.pkgs.callPackage ../honcho-ai { };
+  # Darwin ships libopus.0.dylib; Linux ships the libopus.so.0 soname. The
+  # pinned adapter falls back to Homebrew paths only when the probed path is
+  # empty, so a wrong filename disables voice playback instead of falling
+  # back.
+  opusLibFile = if stdenv.hostPlatform.isDarwin then "libopus.0.dylib" else "libopus.so.0";
 in
-hermes-agent.overrideAttrs (
+(hermes-agent.override { extraPythonPackages = [ honchoAi ]; }).overrideAttrs (
   _finalAttrs: previousAttrs: {
     # $out/share/hermes-agent/plugins is a read-only store symlink; replace the
-    # link with the fleet copy from the input package (installed at
-    # share/hermes-agent/plugins; -L dereferences the source symlink), add the
-    # fleet's directory plugins (plugin discovery scans the bundled root), then
-    # point the discord adapter at an absolute libopus path (ldconfig is
-    # absent on NixOS).
+    # link with a copy of the input package's tree (-L dereferences the source
+    # symlink), then point the discord adapter at an absolute libopus path
+    # (ldconfig is absent on NixOS).
     postInstall = (previousAttrs.postInstall or "") + ''
       rm $out/share/hermes-agent/plugins
       cp --no-preserve=mode -rL ${hermes-agent}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
-      cp --no-preserve=mode -r ${hermesPluginLcm} $out/share/hermes-agent/plugins/hermes-lcm
-      cp --no-preserve=mode -r ${hermesPluginMemoryWiki} $out/share/hermes-agent/plugins/memory-wiki
-      cp --no-preserve=mode -r ${hermesPluginPonytail} $out/share/hermes-agent/plugins/ponytail
-      cp --no-preserve=mode -r ${hermesPluginMobile} $out/share/hermes-agent/plugins/hermes-mobile-app-connector
       # The opus lookup moved from adapter.py to adapter_opus.py between
-      # hermes-agent revisions; patch the first file that ships it (both
-      # exist at a6d0aa4b, and only adapter_opus.py carries the lookup).
+      # hermes-agent revisions; patch whichever file the pinned rev ships.
       for adapter in adapter_opus.py adapter.py; do
         adapterPath=$out/share/hermes-agent/plugins/platforms/discord/$adapter
         if [ -f "$adapterPath" ]; then
           substituteInPlace "$adapterPath" \
-            --replace-fail 'opus_path = ctypes.util.find_library("opus")' 'opus_path = "${lib.getLib libopus}/lib/libopus.so.0"' && break
+            --replace-fail 'opus_path = ctypes.util.find_library("opus")' 'opus_path = "${lib.getLib libopus}/lib/${opusLibFile}"' && break
         fi
       done
     '';

@@ -30,7 +30,6 @@ in
 
 {
   imports = [
-    ./ai.nix
     ./distributed.nix
     ./forgejo.nix
     ./server.nix
@@ -44,6 +43,11 @@ in
 
     # Ingress filtering on the cluster bridge.
     firewall = {
+      allowedTCPPorts = [
+        8642
+        9900
+      ];
+
       extraCommands = ''
         iptables -I INPUT -i br+ -j ACCEPT
         ip6tables -I INPUT -i br+ -j ACCEPT
@@ -514,6 +518,8 @@ in
   };
 
   sops = {
+    age.keyFile = "/var/lib/sops-nix/key.txt";
+
     secrets.flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
       sopsFile = ../../../secrets/machine.enc.yaml;
       restartUnits = [ "systemd-tmpfiles-setup.service" ];

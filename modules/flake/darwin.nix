@@ -2,6 +2,20 @@
 
 { inputs, ... }:
 
+let
+  mkHermesAgentHomeModule = system: {
+    services.hermes-agent = {
+      extraPlugins = [
+        inputs.self.packages.${system}.hermes-plugin-honcho
+        inputs.self.packages.${system}.hermes-plugin-lcm
+        inputs.self.packages.${system}.hermes-plugin-memory-wiki
+        inputs.self.packages.${system}.hermes-plugin-ponytail
+      ];
+      package = inputs.self.packages.${system}.hermes-agent;
+    };
+  };
+in
+
 {
   flake = {
     darwinConfigurations.telsha = inputs.nix-darwin.lib.darwinSystem {
@@ -23,6 +37,7 @@
             inputs.identities.homeModules.default
             inputs.sops-nix.homeModules.default
             inputs.skills.homeModules.skills
+            (mkHermesAgentHomeModule "aarch64-darwin")
           ];
         }
       ];

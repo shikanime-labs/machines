@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  osConfig,
-  ...
-}:
+{ config, lib, ... }:
 
 with lib;
 
@@ -79,7 +74,6 @@ in
   nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
   sops = {
-    age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
     defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
     defaultSopsFormat = "yaml";
     secrets = {
