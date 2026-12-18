@@ -29,7 +29,7 @@ in
     ];
   };
 
-  home-manager.users.operator-18o = {
+  home-manager.users.operator-18o = { osConfig, lib, ... }: {
     identities = {
       enable = true;
       automata = {
@@ -44,6 +44,10 @@ in
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
+
+    services.hermes-agent.settings = peers.mkA2aSettings { inherit a2aTargets otherPeers; };
+
+    sops.age.keyFile = lib.mkForce osConfig.sops.secrets.operator-18o-age-key.path;
 
     services.hermes-agent.hermesHomeFiles."SOUL.md" = ''
       # Operator 18O
@@ -97,15 +101,23 @@ in
   };
 
   sops = {
-    secrets = peers.mkA2aSecrets {
-      inherit (fleet) peers;
-      sopsFile = ../../../secrets/machine.enc.yaml;
-    };
+    secrets =
+      peers.mkA2aSecrets {
+        inherit (fleet) peers;
+        sopsFile = ../../../secrets/machine.enc.yaml;
+      }
+      // {
+        operator-18o-age-key = {
+          mode = "0400";
+          owner = "operator-18o";
+          sopsFile = ../../../secrets/machine.enc.yaml;
+        };
+      };
     templates = peers.mkA2aTemplates {
       inherit a2aTargets hubTrust otherPeers;
       hostName = config.networking.hostName;
+      owner = "operator-18o";
       placeholder = config.sops.placeholder;
     };
   };
-  services.hermes-agent.settings = peers.mkA2aSettings { inherit a2aTargets otherPeers; };
 }

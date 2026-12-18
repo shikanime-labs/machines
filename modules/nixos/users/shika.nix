@@ -30,6 +30,14 @@ in
 
       glab.enable = true;
 
+      automata = {
+        enable = true;
+        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
+        jj.extraConfig."--when".repositories = [
+          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
+        ];
+      };
+
       gouv = {
         enable = true;
         git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";

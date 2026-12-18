@@ -12,7 +12,7 @@ rec {
     {
       name,
       capabilities,
-      url ? "http://${name}.taila659a.ts.net:9900",
+      url ? "https://${name}.taila659a.ts.net:9900",
       ...
     }:
     {
@@ -107,6 +107,7 @@ rec {
   mkA2aTemplates =
     {
       hostName,
+      owner ? null,
       placeholder,
       otherPeers,
       a2aTargets,
@@ -114,6 +115,7 @@ rec {
       ...
     }:
     let
+      ownerAttrs = if owner == null then { } else { inherit owner; };
       mkA2aPeerTokens =
         peers:
         lib.concatStringsSep "," (
@@ -134,10 +136,12 @@ rec {
           API_SERVER_ENABLED=true
           API_SERVER_KEY=${placeholder.${mkPeerApiServerKeyName hostName}}
         '';
-      };
+      }
+      // ownerAttrs;
       hermes-agent-peer-keys-env = {
         content = toString (mkPeerKeyEnvs otherPeers);
-      };
+      }
+      // ownerAttrs;
       hermes-agent-a2a-env = {
         content = ''
           A2A_PORT=9900
@@ -146,25 +150,24 @@ rec {
           A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
           A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
         '';
-      };
+      }
+      // ownerAttrs;
     };
 
-  mkA2aSettings =
-    { a2aTargets, otherPeers, ... }:
-    let
-      mkA2aAgents =
-        targets: builtins.listToAttrs (map (peer: lib.nameValuePair peer.name (mkA2aAgent peer)) targets);
-      mkBotPeers =
-        targets:
-        builtins.listToAttrs (
-          map (
-            peer: lib.nameValuePair peer.name { url = "http://${peer.name}.taila659a.ts.net:8642"; }
-          ) targets
-        );
-    in
-    {
-      platforms.a2a.enabled = true;
-      a2a_agents = mkA2aAgents a2aTargets;
-      bot_peers = mkBotPeers otherPeers;
-    };
+  mkA2aSettings = { a2aTargets, otherPeers, ... }: {
+    platforms.a2a.enabled = true;
+    a2a_agents = mkA2aAgents a2aTargets;
+    bot_peers = mkBotPeers otherPeers;
+  };
+
+  mkA2aAgents =
+    targets: builtins.listToAttrs (map (peer: lib.nameValuePair peer.name (mkA2aAgent peer)) targets);
+
+  mkBotPeers =
+    targets:
+    builtins.listToAttrs (
+      map (
+        peer: lib.nameValuePair peer.name { url = "https://${peer.name}.taila659a.ts.net:8642"; }
+      ) targets
+    );
 }
