@@ -808,9 +808,9 @@ in
     };
   };
 
-  sops.age.keyFile = osConfig.sops.age.keyFile;
-
   sops = {
+    age.keyFile = osConfig.sops.age.keyFile;
+
     secrets = {
       hermes-agent-desktop-token.sopsFile = ../../secrets/machine.enc.yaml;
       hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
