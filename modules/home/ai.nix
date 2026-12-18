@@ -225,6 +225,24 @@ let
 
   peers = clusterPeers ++ workstationPeers;
 
+  # Per-host A2A peer sets computed from the same fleet data the OS-level
+  # users/*.nix modules use, so the gateway's env credentials match the
+  # configured a2a_agents/bot_peers on every host (cluster peers included).
+  fleetData = pkgs.callPackage ../nixos/lib/fleet.nix { };
+  peersLib = pkgs.callPackage ../nixos/lib/peers.nix { };
+  otherPeers = peersLib.mkOtherPeers {
+    inherit (fleetData) peers;
+    hostName = osConfig.networking.hostName;
+  };
+  a2aTargets = peersLib.mkA2aTargets {
+    inherit (fleetData) clusterPeers workstationPeers hubPeers;
+    hostName = osConfig.networking.hostName;
+  };
+  hubTrust = peersLib.mkHubTrust {
+    inherit (fleetData) hubPeers workstationPeers;
+    hostName = osConfig.networking.hostName;
+  };
+
   powershellEditorServices = pkgs.powershell-editor-services;
 in
 {
@@ -825,6 +843,63 @@ in
     };
   };
 
+  # The gateway runs as a systemd user unit, which OS-level sops restartUnits
+  # cannot reach. Order it after the sops-nix user unit and re-merge .env at
+  # unit start (waiting for the rendered secret files, which on a fresh boot
+  # only appear once the user manager runs sops-nix), so the first start
+  # already carries the credentials. Afterwards, restart the unit whenever
+  # activation rewrote .env with new values (secret rotation).
+  systemd.user.services.hermes-agent =
+    lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && config.services.hermes-agent.gateway.enable)
+      {
+        unitConfig = {
+          After = [ "sops-nix.service" ];
+          Wants = [ "sops-nix.service" ];
+        };
+        serviceConfig.ExecStartPre =
+          let
+            cfg = config.services.hermes-agent;
+            envBase = pkgs.writeText "hermes-env-base" (
+              lib.concatStringsSep "\n" (lib.mapAttrsToList (k: v: "${k}=${v}") cfg.environment) + "\n"
+            );
+          in
+          pkgs.writeShellScript "hermes-env-refresh" ''
+            set -eu
+            dest="${cfg.hermesHome}/.env"
+            for f in ${lib.concatStringsSep " " cfg.environmentFiles}; do
+              i=0
+              until [ -r "$f" ] || [ "$i" -ge 60 ]; do sleep 1; i=$((i + 1)); done
+            done
+            tmp="$(mktemp)"
+            install -m 0600 ${envBase} "$tmp"
+            for f in ${lib.concatStringsSep " " cfg.environmentFiles}; do
+              if [ -r "$f" ]; then
+                printf '\n' >> "$tmp"
+                cat "$f" >> "$tmp"
+              fi
+            done
+            install -m 0600 "$tmp" "$dest"
+            rm -f "$tmp"
+          '';
+      };
+
+  home.activation.hermesAgentEnvRestart =
+    lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && config.services.hermes-agent.gateway.enable)
+      (
+        lib.hm.dag.entryAfter [ "hermesAgentSetup" ] ''
+          envFile="${config.services.hermes-agent.hermesHome}/.env"
+          stamp="$envFile.stamp"
+          if [ -r "$envFile" ]; then
+            sum="$(sha256sum "$envFile" | cut -d' ' -f1)"
+            old="$(cat "$stamp" 2>/dev/null || true)"
+            if [ "$sum" != "$old" ]; then
+              printf '%s\n' "$sum" > "$stamp"
+              ${pkgs.systemd}/bin/systemctl --user try-restart hermes-agent.service 2>/dev/null || true
+            fi
+          fi
+        ''
+      );
+
   sops = {
     age.keyFile =
       let
@@ -862,10 +937,10 @@ in
         A2A_PORT=9900
         A2A_AGENT_NAME=${osConfig.networking.hostName}
         A2A_OWN_TOKEN=${config.sops.placeholder."${mkA2aTokenSecretName osConfig.networking.hostName}"}
-        A2A_PEER_TOKENS=${mkA2aPeerTokens (meshPeers ++ fleetPeers)}
-        A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (meshPeers ++ fleetPeers)}
+        A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
+        A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
       '';
-      hermes-agent-peer-keys-env.content = toString (mkPeerKeyEnvs (meshPeers ++ fleetPeers));
+      hermes-agent-peer-keys-env.content = toString (mkPeerKeyEnvs otherPeers);
     };
   };
 }
