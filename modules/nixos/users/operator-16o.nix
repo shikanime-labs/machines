@@ -3,6 +3,7 @@
 let
   peers = pkgs.callPackage ../lib/peers.nix { };
   fleet = pkgs.callPackage ../lib/fleet.nix { };
+
   otherPeers = peers.mkOtherPeers {
     inherit (fleet) peers;
     hostName = config.networking.hostName;
