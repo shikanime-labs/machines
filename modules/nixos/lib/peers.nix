@@ -1,12 +1,6 @@
 { lib, ... }:
 
 rec {
-  mkA2aTokenSecretName = peer: "hermes-agent-a2a-token-${peer}";
-
-  mkPeerApiServerKeyName = peer: "hermes-agent-api-server-key-${peer}";
-
-  mkA2aPeerToken = { peer, ... }: "${peer.name}:${peer.a2aTokenPlaceholder}";
-
   mkA2aAgent =
     {
       name,
@@ -95,59 +89,6 @@ rec {
       inherit hostName;
       peerList = workstationPeers;
     });
-
-  mkA2aSecrets =
-    { sopsFile, peers, ... }:
-    builtins.listToAttrs (
-      map (peer: lib.nameValuePair (mkA2aTokenSecretName peer.name) { inherit sopsFile; }) peers
-      ++ map (peer: lib.nameValuePair (mkPeerApiServerKeyName peer.name) { inherit sopsFile; }) peers
-    );
-
-  mkA2aTemplates =
-    {
-      hostName,
-      owner ? null,
-      apiServerKeyPlaceholder,
-      a2aTokenPlaceholder,
-      otherPeers,
-      a2aTargets,
-      hubTrust,
-      ...
-    }:
-    let
-      ownerAttrs = if owner == null then { } else { inherit owner; };
-      mkA2aPeerTokens =
-        peers: lib.concatStringsSep "," (map (peer: mkA2aPeerToken { inherit peer; }) (lib.unique peers));
-      mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) (lib.unique peers));
-      mkPeerKeyEnvs =
-        peers:
-        lib.concatStringsSep "\n" (
-          map (peer: "HERMES_PEER_${lib.toUpper peer.name}_KEY=${peer.peerKeyPlaceholder}") peers
-        );
-    in
-    {
-      hermes-agent-env = {
-        content = ''
-          API_SERVER_ENABLED=true
-          API_SERVER_KEY=${apiServerKeyPlaceholder}
-        '';
-      }
-      // ownerAttrs;
-      hermes-agent-peer-keys-env = {
-        content = toString (mkPeerKeyEnvs otherPeers);
-      }
-      // ownerAttrs;
-      hermes-agent-a2a-env = {
-        content = ''
-          A2A_PORT=9900
-          A2A_AGENT_NAME=${hostName}
-          A2A_OWN_TOKEN=${a2aTokenPlaceholder}
-          A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
-          A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
-        '';
-      }
-      // ownerAttrs;
-    };
 
   mkA2aSettings = { a2aTargets, otherPeers, ... }: {
     platforms.a2a.enabled = true;

@@ -918,8 +918,8 @@ in
       hermes-agent-sks-api-key.sopsFile = ../../secrets/machine.enc.yaml;
       hermes-agent-github-token.sopsFile = ../../secrets/machine.enc.yaml;
     }
-    // (mkA2aTokenSecrets peers)
-    // (mkPeerApiServerKeySecrets peers);
+    // (mkA2aTokenSecrets fleetData.peers)
+    // (mkPeerApiServerKeySecrets fleetData.peers);
 
     templates = {
       hermes-agent-env.content = ''

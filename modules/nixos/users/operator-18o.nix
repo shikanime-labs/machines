@@ -4,28 +4,12 @@ let
   peers = pkgs.callPackage ../lib/peers.nix { };
   fleet = pkgs.callPackage ../lib/fleet.nix { };
 
-  otherPeers =
-    map
-      (
-        peer:
-        peer
-        // {
-          a2aTokenPlaceholder = config.sops.placeholder.${peers.mkA2aTokenSecretName peer.name};
-          peerKeyPlaceholder = config.sops.placeholder.${peers.mkPeerApiServerKeyName peer.name};
-        }
-      )
-      (
-        peers.mkOtherPeers {
-          inherit (fleet) peers;
-          inherit (config.networking) hostName;
-        }
-      );
-  a2aTargets = peers.mkA2aTargets {
-    inherit (fleet) clusterPeers workstationPeers hubPeers;
+  otherPeers = peers.mkOtherPeers {
+    inherit (fleet) peers;
     inherit (config.networking) hostName;
   };
-  hubTrust = peers.mkHubTrust {
-    inherit (fleet) hubPeers workstationPeers;
+  a2aTargets = peers.mkA2aTargets {
+    inherit (fleet) clusterPeers workstationPeers hubPeers;
     inherit (config.networking) hostName;
   };
 in
@@ -106,26 +90,12 @@ in
   };
 
   sops = {
-    secrets =
-      peers.mkA2aSecrets {
-        inherit (fleet) peers;
+    secrets = {
+      operator-18o-age-key = {
+        mode = "0400";
+        owner = "operator-18o";
         sopsFile = ../../../secrets/machine.enc.yaml;
-      }
-      // {
-        operator-18o-age-key = {
-          mode = "0400";
-          owner = "operator-18o";
-          sopsFile = ../../../secrets/machine.enc.yaml;
-        };
       };
-    templates = peers.mkA2aTemplates {
-      inherit a2aTargets hubTrust otherPeers;
-      inherit (config.networking) hostName;
-      owner = "operator-18o";
-      apiServerKeyPlaceholder =
-        config.sops.placeholder.${peers.mkPeerApiServerKeyName config.networking.hostName};
-      a2aTokenPlaceholder =
-        config.sops.placeholder.${peers.mkA2aTokenSecretName config.networking.hostName};
     };
   };
 }

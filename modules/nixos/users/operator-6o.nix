@@ -4,28 +4,12 @@ let
   peers = pkgs.callPackage ../lib/peers.nix { };
   fleet = pkgs.callPackage ../lib/fleet.nix { };
 
-  otherPeers =
-    map
-      (
-        peer:
-        peer
-        // {
-          a2aTokenPlaceholder = config.sops.placeholder.${peers.mkA2aTokenSecretName peer.name};
-          peerKeyPlaceholder = config.sops.placeholder.${peers.mkPeerApiServerKeyName peer.name};
-        }
-      )
-      (
-        peers.mkOtherPeers {
-          inherit (fleet) peers;
-          inherit (config.networking) hostName;
-        }
-      );
-  a2aTargets = peers.mkA2aTargets {
-    inherit (fleet) clusterPeers workstationPeers hubPeers;
+  otherPeers = peers.mkOtherPeers {
+    inherit (fleet) peers;
     inherit (config.networking) hostName;
   };
-  hubTrust = peers.mkHubTrust {
-    inherit (fleet) hubPeers workstationPeers;
+  a2aTargets = peers.mkA2aTargets {
+    inherit (fleet) clusterPeers workstationPeers hubPeers;
     inherit (config.networking) hostName;
   };
 in
@@ -43,10 +27,6 @@ in
       };
       hermes-agent-email-allowed-users = { };
       hermes-agent-webhook-secret = { };
-    }
-    // peers.mkA2aSecrets {
-      inherit (fleet) peers;
-      sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // {
       operator-6o-age-key = {
@@ -95,15 +75,6 @@ in
         '';
         owner = "operator-6o";
       };
-    }
-    // peers.mkA2aTemplates {
-      inherit a2aTargets hubTrust otherPeers;
-      inherit (config.networking) hostName;
-      owner = "operator-6o";
-      apiServerKeyPlaceholder =
-        config.sops.placeholder.${peers.mkPeerApiServerKeyName config.networking.hostName};
-      a2aTokenPlaceholder =
-        config.sops.placeholder.${peers.mkA2aTokenSecretName config.networking.hostName};
     };
   };
 
@@ -142,7 +113,6 @@ in
   home-manager.users.operator-6o =
     {
       config,
-      osConfig,
       lib,
       pkgs,
       ...
@@ -574,9 +544,6 @@ in
           "/run/secrets/rendered/hermes-agent-email-env"
           "/run/secrets/rendered/hermes-agent-webhook-env"
           "/run/secrets/rendered/hermes-agent-matrix-env"
-          osConfig.sops.templates.hermes-agent-env.path
-          osConfig.sops.templates.hermes-agent-peer-keys-env.path
-          osConfig.sops.templates.hermes-agent-a2a-env.path
         ];
         hermesHomeFiles."kube/config" = builtins.toJSON {
           apiVersion = "v1";
