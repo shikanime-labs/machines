@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   peers = pkgs.callPackage ../lib/peers.nix { };
@@ -109,7 +114,20 @@ in
       inherit a2aTargets hubTrust otherPeers;
       inherit (config.networking) hostName;
       owner = "operator-22o";
-      placeholder = config.sops.placeholder;
+      apiServerKeyPlaceholder =
+        config.sops.placeholder.${peers.mkPeerApiServerKeyName config.networking.hostName};
+      a2aTokenPlaceholder =
+        config.sops.placeholder.${peers.mkA2aTokenSecretName config.networking.hostName};
+      peerA2aTokenPlaceholders = lib.listToAttrs (
+        map (
+          peer: lib.nameValuePair peer.name config.sops.placeholder.${peers.mkA2aTokenSecretName peer.name}
+        ) otherPeers
+      );
+      peerApiServerKeyPlaceholders = lib.listToAttrs (
+        map (
+          peer: lib.nameValuePair peer.name config.sops.placeholder.${peers.mkPeerApiServerKeyName peer.name}
+        ) otherPeers
+      );
     };
   };
 }

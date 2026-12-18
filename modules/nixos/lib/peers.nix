@@ -6,7 +6,7 @@ rec {
   mkPeerApiServerKeyName = peer: "hermes-agent-api-server-key-${peer}";
 
   mkA2aPeerToken =
-    { placeholder, peer, ... }: "${peer.name}:${placeholder.${mkA2aTokenSecretName peer.name}}";
+    { peerA2aTokenPlaceholders, peer, ... }: "${peer.name}:${peerA2aTokenPlaceholders.${peer.name}}";
 
   mkA2aAgent =
     {
@@ -108,7 +108,10 @@ rec {
     {
       hostName,
       owner ? null,
-      placeholder,
+      apiServerKeyPlaceholder,
+      a2aTokenPlaceholder,
+      peerA2aTokenPlaceholders,
+      peerApiServerKeyPlaceholders,
       otherPeers,
       a2aTargets,
       hubTrust,
@@ -119,14 +122,14 @@ rec {
       mkA2aPeerTokens =
         peers:
         lib.concatStringsSep "," (
-          map (peer: mkA2aPeerToken { inherit placeholder peer; }) (lib.unique peers)
+          map (peer: mkA2aPeerToken { inherit peerA2aTokenPlaceholders peer; }) (lib.unique peers)
         );
       mkA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.name) (lib.unique peers));
       mkPeerKeyEnvs =
         peers:
         lib.concatStringsSep "\n" (
           map (
-            peer: "HERMES_PEER_${lib.toUpper peer.name}_KEY=${placeholder.${mkPeerApiServerKeyName peer.name}}"
+            peer: "HERMES_PEER_${lib.toUpper peer.name}_KEY=${peerApiServerKeyPlaceholders.${peer.name}}"
           ) peers
         );
     in
@@ -134,7 +137,7 @@ rec {
       hermes-agent-env = {
         content = ''
           API_SERVER_ENABLED=true
-          API_SERVER_KEY=${placeholder.${mkPeerApiServerKeyName hostName}}
+          API_SERVER_KEY=${apiServerKeyPlaceholder}
         '';
       }
       // ownerAttrs;
@@ -146,7 +149,7 @@ rec {
         content = ''
           A2A_PORT=9900
           A2A_AGENT_NAME=${hostName}
-          A2A_OWN_TOKEN=${placeholder.${mkA2aTokenSecretName hostName}}
+          A2A_OWN_TOKEN=${a2aTokenPlaceholder}
           A2A_PEER_TOKENS=${mkA2aPeerTokens otherPeers}
           A2A_TRUSTED_PEERS=${mkA2aTrustedPeers (a2aTargets ++ hubTrust)}
         '';
