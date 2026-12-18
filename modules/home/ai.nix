@@ -236,6 +236,831 @@ let
   ponytailPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
 
   powershellEditorServices = pkgs.powershell-editor-services;
+
+  telshaHermesRootConfig = {
+    _config_version = 57;
+    a2a_agents = {
+      automata = {
+        auth = {
+          token = "\${env:A2A_OWN_TOKEN}";
+          type = "bearer";
+        };
+        capabilities = [
+          "command"
+          "workstation"
+        ];
+        url = "https://a2a.automata.i.shikanime.studio";
+      };
+      ishtar = {
+        auth = {
+          token = "\${env:A2A_OWN_TOKEN}";
+          type = "bearer";
+        };
+        capabilities = [
+          "command"
+          "workstation"
+        ];
+        url = "http://ishtar.taila659a.ts.net:9900";
+      };
+      nixtar = {
+        auth = {
+          token = "\${env:A2A_OWN_TOKEN}";
+          type = "bearer";
+        };
+        capabilities = [
+          "graphical"
+          "media"
+          "nvidia"
+          "k8s-leader"
+        ];
+        url = "https://nixtar.taila659a.ts.net:9900";
+      };
+    };
+    agent = {
+      api_max_retries = 3;
+      clarify_timeout = 600;
+      disabled_toolsets = [ ];
+      environment_hint = "";
+      environment_probe = true;
+      gateway_auto_continue_freshness = 3600;
+      gateway_notify_interval = 180;
+      gateway_timeout = 1800;
+      gateway_timeout_warning = 900;
+      image_input_mode = "auto";
+      max_turns = 90;
+      restart_drain_timeout = 180;
+      service_tier = "";
+      task_completion_guidance = true;
+      tool_use_enforcement = "auto";
+    };
+    approvals = {
+      cron_mode = "deny";
+      destructive_slash_confirm = true;
+      mcp_reload_confirm = true;
+      mode = "off";
+      timeout = 60;
+    };
+    auxiliary = {
+      approval = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 30;
+      };
+      compression = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 120;
+      };
+      curator = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 600;
+      };
+      kanban_decomposer = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 180;
+      };
+      mcp = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 30;
+      };
+      profile_describer = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 60;
+      };
+      skills_hub = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 30;
+      };
+      title_generation = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 30;
+      };
+      triage_specifier = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 120;
+      };
+      vision = {
+        api_key = "";
+        base_url = "";
+        download_timeout = 30;
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 120;
+      };
+      web_extract = {
+        api_key = "";
+        base_url = "";
+        extra_body = { };
+        model = "";
+        provider = "auto";
+        timeout = 360;
+      };
+    };
+    bedrock = {
+      discovery = {
+        enabled = true;
+        provider_filter = [ ];
+        refresh_interval = 3600;
+      };
+      guardrail = {
+        guardrail_identifier = "";
+        guardrail_version = "";
+        stream_processing_mode = "async";
+        trace = "disabled";
+      };
+      region = "";
+    };
+    bot_peers = {
+      automata = {
+        url = "http://automata.taila659a.ts.net:8642";
+      };
+    };
+    browser = {
+      allow_private_urls = false;
+      auto_local_for_private_urls = true;
+      camofox = {
+        adopt_existing_tab = false;
+        loopback_host_alias = "host.docker.internal";
+        managed_persistence = false;
+        rewrite_loopback_urls = false;
+        session_key = "";
+        user_id = "";
+      };
+      cdp_url = "";
+      cloud_provider = "browser-use";
+      command_timeout = 30;
+      dialog_policy = "must_respond";
+      dialog_timeout_s = 300;
+      engine = "auto";
+      inactivity_timeout = 120;
+      record_sessions = false;
+      use_gateway = true;
+    };
+    checkpoints = {
+      auto_prune = true;
+      delete_orphans = true;
+      enabled = false;
+      max_file_size_mb = 10;
+      max_snapshots = 20;
+      max_total_size_mb = 500;
+      min_interval_hours = 24;
+      retention_days = 7;
+    };
+    code_execution = null;
+    command_allowlist = [ ];
+    compression = {
+      abort_on_summary_failure = false;
+      codex_gpt55_autoraise = true;
+      enabled = true;
+      hygiene_hard_message_limit = 400;
+      protect_first_n = 3;
+      protect_last_n = 20;
+      target_ratio = 0.2;
+      threshold = 0.5;
+    };
+    context = {
+      engine = "lcm";
+    };
+    credential_pool_strategies = { };
+    cron = {
+      max_parallel_jobs = null;
+      wrap_response = true;
+    };
+    curator = {
+      archive_after_days = 90;
+      backup = {
+        enabled = true;
+        keep = 5;
+      };
+      consolidate = true;
+      interval_hours = 168;
+      min_idle_hours = 2;
+      prune_builtins = true;
+      stale_after_days = 30;
+    };
+    dashboard = {
+      basic_auth = {
+        password = "";
+        password_hash = "";
+        secret = "";
+        session_ttl_seconds = 0;
+        username = "";
+      };
+      oauth = {
+        client_id = "";
+        portal_url = "";
+        self_hosted = {
+          client_id = "hermes-agent";
+          issuer = "https://accounts.i.shikanime.studio";
+        };
+      };
+      public_url = "";
+      show_token_analytics = false;
+      theme = "default";
+    };
+    delegation = {
+      api_key = "";
+      api_mode = "";
+      base_url = "";
+      child_timeout_seconds = 600;
+      inherit_mcp_toolsets = true;
+      max_concurrent_children = 3;
+      max_iterations = 50;
+      max_spawn_depth = 1;
+      model = "";
+      orchestrator_enabled = true;
+      reasoning_effort = "";
+      subagent_auto_approve = false;
+    };
+    discord = {
+      allow_any_attachment = false;
+      approval_mentions = true;
+      auto_thread = true;
+      dm_role_auth_guild = "";
+      history_backfill = true;
+      history_backfill_limit = 50;
+      max_attachment_bytes = 33554432;
+      missed_message_backfill = {
+        enabled = true;
+      };
+      reactions = true;
+      server_actions = "";
+      thread_require_mention = false;
+      voice_fx = {
+        ack_enabled = true;
+        ack_phrases = [
+          "Let me look into that."
+          "One moment."
+          "Checking on that now."
+          "Give me a sec."
+          "On it."
+        ];
+        ambient_enabled = true;
+        ambient_gain = 0.18;
+        ambient_path = "";
+        duck_gain = 0.06;
+        enabled = false;
+        speech_gain = 1.0;
+      };
+    };
+    display = {
+      bell_on_complete = true;
+      bell_on_prompt = true;
+      busy_input_mode = "steer";
+      compact = false;
+      copy_shortcut = "auto";
+      ephemeral_system_ttl = 0;
+      file_mutation_verifier = true;
+      final_response_markdown = "strip";
+      in_app_tips = false;
+      in_app_tours = false;
+      inline_diffs = true;
+      interface = "tui";
+      interim_assistant_messages = true;
+      language = "en";
+      persistent_output = true;
+      persistent_output_max_lines = 200;
+      personality = "kawaii";
+      platforms = {
+        discord = {
+          streaming = false;
+        };
+        telegram = {
+          streaming = true;
+        };
+      };
+      resume_display = "full";
+      resume_exchanges = 10;
+      resume_max_assistant_chars = 200;
+      resume_max_assistant_lines = 3;
+      resume_max_user_chars = 300;
+      resume_skip_tool_only = true;
+      runtime_footer = {
+        enabled = false;
+        fields = [
+          "model"
+          "context_pct"
+          "cwd"
+        ];
+      };
+      show_cost = true;
+      show_reasoning = true;
+      skin = "mono";
+      streaming = true;
+      timestamps = false;
+      tool_preview_length = 0;
+      tool_progress = "all";
+      tool_progress_command = false;
+      tui_agents_nudge = true;
+      tui_auto_resume_recent = false;
+      tui_status_indicator = "kaomoji";
+      turn_completion_explainer = true;
+      user_message_preview = {
+        first_lines = 2;
+        last_lines = 2;
+      };
+    };
+    fallback_providers = [
+      {
+        model = "z-ai/glm-5.3-flash";
+        provider = "shikanime";
+      }
+      {
+        model = "shikanime/auto";
+        provider = "shikanime";
+      }
+    ];
+    file_read_max_chars = 100000;
+    gateway = {
+      media_delivery_allow_dirs = [ ];
+      multiplex_profiles = true;
+      strict = false;
+      trust_recent_files = true;
+      trust_recent_files_seconds = 600;
+    };
+    goals = {
+      max_turns = 20;
+    };
+    honcho = { };
+    hooks = { };
+    hooks_auto_accept = false;
+    human_delay = {
+      max_ms = 2500;
+      min_ms = 800;
+      mode = "off";
+    };
+    image_gen = null;
+    kanban = {
+      auto_decompose = true;
+      auto_decompose_per_tick = 3;
+      default_assignee = "";
+      dispatch_in_gateway = true;
+      dispatch_interval_seconds = 60;
+      dispatch_stale_timeout_seconds = 14400;
+      failure_limit = 2;
+      max_in_progress_per_profile = null;
+      orchestrator_profile = "";
+      worker_log_backup_count = 1;
+      worker_log_rotate_bytes = 2097152;
+    };
+    known_plugin_toolsets = {
+      cli = [ "spotify" ];
+      gateway = [ "spotify" ];
+    };
+    logging = {
+      backup_count = 3;
+      level = "INFO";
+      max_size_mb = 5;
+      memory_monitor = {
+        enabled = true;
+        interval_seconds = 300;
+      };
+    };
+    lsp = {
+      install_strategy = "auto";
+      servers = {
+        powershell = {
+          command = [
+            "/nix/store/sb19r1bsk91s8014lqz2g924f4cz5c5k-powershell-editor-services-4.7.0/lib/powershell-editor-services"
+          ];
+        };
+      };
+      wait_mode = "document";
+      wait_timeout = 5.0;
+    };
+    matrix = {
+      allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+      allowed_users = [
+        "@admin:matrix.taila659a.ts.net"
+        "@shikanime:matrix.taila659a.ts.net"
+      ];
+      free_response_rooms = "";
+    };
+    mattermost = null;
+    memory = {
+      memory_char_limit = 2200;
+      memory_enabled = true;
+      provider = "honcho";
+      user_char_limit = 1375;
+      user_profile_enabled = true;
+    };
+    moa = {
+      default_preset = "default";
+      presets = {
+        broad = {
+          aggregator = {
+            model = "z-ai/glm-5.4";
+            provider = "shikanime";
+          };
+          enabled = true;
+          reference_models = [
+            {
+              model = "deepseek/deepseek-flash-latest";
+              provider = "shikanime";
+            }
+            {
+              model = "z-ai/glm-5.3-flash";
+              provider = "shikanime";
+            }
+            {
+              model = "openai/gpt-6-luna";
+              provider = "shikanime";
+            }
+          ];
+        };
+        default = {
+          aggregator = {
+            model = "z-ai/glm-5.4";
+            provider = "shikanime";
+          };
+          enabled = true;
+          fanout = "user_turn";
+          reference_models = [
+            {
+              model = "z-ai/glm-5.3-flash";
+              provider = "shikanime";
+            }
+            {
+              model = "deepseek/deepseek-flash-latest";
+              provider = "shikanime";
+            }
+            {
+              model = "openai/gpt-6-luna";
+              provider = "shikanime";
+            }
+          ];
+        };
+      };
+    };
+    model = {
+      base_url = "https://inference.i.shikanime.studio/v1";
+      default = "z-ai/glm-5.4";
+      provider = "custom:shikanime";
+    };
+    model_catalog = {
+      providers = { };
+      ttl_hours = 1;
+      url = "https://hermes-agent.nousresearch.com/docs/api/model-catalog.json";
+    };
+    network = {
+      force_ipv4 = false;
+    };
+    onboarding = {
+      seen = {
+        busy_input_prompt = true;
+        tool_progress_prompt = true;
+      };
+    };
+    paste_collapse_char_threshold = 2000;
+    paste_collapse_threshold = 5;
+    paste_collapse_threshold_fallback = 5;
+    personalities = { };
+    platform_toolsets = {
+      api_server = [
+        "hermes-api-server"
+        "a2a"
+        "kanban"
+      ];
+      cli = [
+        "hermes-cli"
+        "a2a"
+        "kanban"
+      ];
+      discord = [
+        "browser"
+        "clarify"
+        "code_execution"
+        "computer_use"
+        "cronjob"
+        "delegation"
+        "file"
+        "image_gen"
+        "memory"
+        "messaging"
+        "moa"
+        "session_search"
+        "skills"
+        "terminal"
+        "todo"
+        "tts"
+        "vision"
+        "web"
+      ];
+    };
+    platforms = {
+      a2a = {
+        enabled = true;
+      };
+    };
+    plugins = {
+      disabled = [
+        "hermes-lcm"
+        "session-ref"
+      ];
+      enabled = [
+        "disk-cleanup"
+        "hermes-lcm"
+        "hermes-mobile-app-connector"
+        "honcho"
+        "memory-wiki"
+        "platforms/a2a-platform"
+        "ponytail"
+        "security-guidance"
+      ];
+      entries = {
+        hermes-lcm = {
+          allow_tool_override = true;
+        };
+        ponytail = {
+          allow_tool_override = true;
+        };
+      };
+      plugins = [
+        "disk-cleanup"
+        "hermes-lcm"
+        "honcho"
+        "memory-wiki"
+        "ponytail"
+        "security-guidance"
+      ];
+    };
+    prefill_messages_file = "";
+    privacy = {
+      redact_pii = true;
+    };
+    prompt_caching = {
+      cache_ttl = "5m";
+    };
+    providers = {
+      shikanime = {
+        api = "https://inference.i.shikanime.studio/v1";
+        default_model = "shikanime/auto";
+        key_env = "SHIKANIME_API_KEY";
+        session_affinity_header = "x-sks-session-id";
+        stale_timeout_seconds = 600;
+        transport = "chat_completions";
+      };
+      shikanime-anthropic = {
+        api = "https://inference.i.shikanime.studio/anthropic";
+        default_model = "z-ai/glm-5.3";
+        key_env = "SHIKANIME_API_KEY";
+        models = [
+          "z-ai/glm-5.3"
+          "z-ai/glm-5.3-flash"
+          "qwen/qwen3.8-flash"
+        ];
+        session_affinity_header = "x-sks-session-id";
+        transport = "anthropic_messages";
+      };
+      shikanime-openai = {
+        api = "https://inference.i.shikanime.studio/v1";
+        default_model = "qwen/qwen3.8-flash";
+        key_env = "SHIKANIME_API_KEY";
+        models = [ "qwen/qwen3.8-flash" ];
+        session_affinity_header = "x-sks-session-id";
+        transport = "chat_completions";
+      };
+    };
+    quick_commands = { };
+    secrets = {
+      bitwarden = {
+        access_token_env = "BWS_ACCESS_TOKEN";
+        auto_install = true;
+        cache_ttl_seconds = 300;
+        enabled = false;
+        override_existing = true;
+        project_id = "";
+        server_url = "";
+      };
+      command = {
+        command = "security find-generic-password -a hermes-agent -s hermes-secrets -w | base64 -d";
+        enabled = true;
+      };
+    };
+    security = {
+      acked_advisories = [ ];
+      allow_lazy_installs = true;
+      allow_private_urls = false;
+      redact_secrets = true;
+      tirith_enabled = true;
+      tirith_fail_open = true;
+      tirith_path = "tirith";
+      tirith_timeout = 5;
+      website_blocklist = {
+        domains = [ ];
+        enabled = false;
+        shared_files = [ ];
+      };
+    };
+    session_reset = { };
+    sessions = {
+      auto_archive = true;
+      auto_prune = true;
+      min_interval_hours = 24;
+      retention_days = 90;
+      vacuum_after_prune = true;
+      write_json_snapshots = false;
+    };
+    skills = {
+      external_dirs = [ "/nix/store/195dmrk9c3qwzm10cjd7aqjr35bz1b7p-skills" ];
+      guard_agent_created = false;
+      inline_shell = false;
+      inline_shell_timeout = 10;
+      template_vars = true;
+    };
+    slack = {
+      allowed_channels = "";
+      channel_prompts = { };
+      free_response_channels = "";
+      require_mention = true;
+    };
+    streaming = {
+      buffer_threshold = 24;
+      cursor = " ▉";
+      edit_interval = 0.8;
+      fresh_final_after_seconds = 60.0;
+      transport = "auto";
+    };
+    stt = {
+      enabled = true;
+      local = {
+        language = "";
+        model = "base";
+      };
+      provider = {
+        diarize = false;
+        language_code = "";
+        model = "voxtral-mini-latest";
+        model_id = "scribe_v2";
+        tag_audio_events = false;
+      };
+      remote = {
+        model = "whisper-1";
+      };
+    };
+    telegram = {
+      allowed_chats = "";
+    };
+    telemetry = {
+      shared_metrics = {
+        enabled = false;
+        offer_version = 2;
+        send = false;
+      };
+    };
+    terminal = {
+      auto_source_bashrc = true;
+      backend = "local";
+      container_cpu = 1;
+      container_disk = 51200;
+      container_memory = 5120;
+      container_persistent = true;
+      cwd = "/Users/shikanimedeva";
+      daytona_image = "nikolaik/python-nodejs:python3.11-nodejs20";
+      docker_env = { };
+      docker_extra_args = [ ];
+      docker_forward_env = [ ];
+      docker_image = "nikolaik/python-nodejs:python3.11-nodejs20";
+      docker_mount_cwd_to_workspace = false;
+      docker_run_as_host_user = false;
+      docker_volumes = [ ];
+      env_passthrough = [ ];
+      modal_image = "nikolaik/python-nodejs:python3.11-nodejs20";
+      modal_mode = "auto";
+      persistent_shell = true;
+      shell_init_files = [ ];
+      singularity_image = "docker://nikolaik/python-nodejs:python3.11-nodejs20";
+      timeout = 180;
+      vercel_runtime = "node24";
+    };
+    timezone = "";
+    tool_loop_guardrails = {
+      hard_stop_after = {
+        exact_failure = 5;
+        idempotent_no_progress = 5;
+        same_tool_failure = 8;
+      };
+      hard_stop_enabled = false;
+      warn_after = {
+        exact_failure = 2;
+        idempotent_no_progress = 2;
+        same_tool_failure = 3;
+      };
+      warnings_enabled = true;
+    };
+    tool_output = {
+      max_bytes = 50000;
+      max_line_length = 2000;
+      max_lines = 2000;
+    };
+    tools = {
+      tool_search = {
+        enabled = "auto";
+        max_search_limit = 20;
+        search_default_limit = 5;
+        threshold_pct = 10;
+      };
+    };
+    toolsets = [ "hermes-cli" ];
+    tts = {
+      edge = {
+        voice = "en-US-AriaNeural";
+      };
+      elevenlabs = {
+        model_id = "eleven_multilingual_v2";
+        voice_id = "pNInz6obpgDQGcFmaJgB";
+      };
+      mistral = {
+        model = "voxtral-mini-tts-2603";
+        voice_id = "c69964a6-ab8b-4f8a-9465-ec0925096ec8";
+      };
+      neutts = {
+        device = "cpu";
+        model = "neuphonic/neutts-air-q4-gguf";
+        ref_audio = "";
+        ref_text = "";
+      };
+      openai = {
+        model = "gpt-4o-mini-tts";
+        voice = "alloy";
+      };
+      piper = {
+        voice = "en_US-lessac-medium";
+      };
+      provider = "openai";
+      use_gateway = true;
+      xai = {
+        bit_rate = 128000;
+        language = "en";
+        sample_rate = 24000;
+        voice_id = "eve";
+      };
+    };
+    unauthorized_dm_behavior = "pair";
+    updates = {
+      backup_keep = 5;
+      non_interactive_local_changes = "stash";
+      pre_update_backup = false;
+    };
+    voice = {
+      auto_tts = false;
+      beep_enabled = true;
+      max_recording_seconds = 120;
+      record_key = "ctrl+b";
+      silence_duration = 3.0;
+      silence_threshold = 200;
+      voice_chat_mode = "chained";
+    };
+    web = {
+      backend = "firecrawl";
+      extract_backend = "";
+      search_backend = "";
+      use_gateway = true;
+    };
+    webapp = {
+      enabled = true;
+    };
+    whatsapp = { };
+    x_search = {
+      retries = 2;
+      timeout_seconds = 180;
+    };
+  };
 in
 {
   services.hermes-agent = {
@@ -280,6 +1105,8 @@ in
     ];
 
     hermesHomeFiles = {
+
+      "config.yaml" = builtins.toJSON telshaHermesRootConfig;
 
       "profiles/coder/SOUL.md" = ''
         # Coder
