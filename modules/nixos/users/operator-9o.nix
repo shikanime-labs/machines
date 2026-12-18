@@ -55,8 +55,6 @@ in
 
     services.hermes-agent.settings = peers.mkA2aSettings { inherit a2aTargets otherPeers; };
 
-    # Keep the gateway state where the pre-lift system unit kept it, so the
-    # existing vault/sessions survive the takeover.
     services.hermes-agent.hermesHome = "/var/lib/hermes/.hermes";
 
     services.hermes-agent.hermesHomeFiles."SOUL.md" = ''
