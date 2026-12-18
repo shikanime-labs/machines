@@ -256,7 +256,10 @@ in
     extraDependencyGroups = [
       "anthropic"
       "computer-use"
+      "matrix"
       "messaging"
+      "piper"
+      "voice"
     ];
 
     hermesHomeFiles = {
@@ -649,6 +652,8 @@ in
     settings = {
       agent.reasoning_effort = "max";
 
+      bot_desktop.auto_start = true;
+
       context.engine = "lcm";
       skills.auto_load = [ "sks-context" ];
       curator = {
@@ -669,6 +674,14 @@ in
       discord = {
         approval_mentions = true;
         missed_message_backfill.enabled = true;
+      };
+
+      matrix = {
+        allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+        allowed_users = [
+          "@admin:matrix.taila659a.ts.net"
+          "@shikanime:matrix.taila659a.ts.net"
+        ];
       };
 
       privacy.redact_pii = true;
@@ -752,6 +765,10 @@ in
           ponytail.allow_tool_override = true;
         };
       };
+
+      stt.local.model = "medium";
+      tts.provider = "piper";
+      vault.key_storage = "file";
 
       webapp.enabled = true;
 
