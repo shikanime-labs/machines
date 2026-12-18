@@ -44,5 +44,7 @@ rec {
 
   mkKnownHosts =
     { hostName, knownHosts, ... }:
-    lib.filterAttrs (name: _publicKey: mkHostname hostName != mkHostname name) knownHosts;
+    lib.mapAttrs' (name: publicKey: lib.nameValuePair (mkHostname name) publicKey) (
+      lib.filterAttrs (name: _publicKey: mkHostname hostName != mkHostname name) knownHosts
+    );
 }
