@@ -21,8 +21,12 @@
         in
         {
           inherit hermes-agent;
-          hermes-plugin-advanced-delegation = pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation { };
-          hermes-plugin-hermes-mobile-app-connector = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
+          hermes-plugin-advanced-delegation =
+            pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation
+              { };
+          hermes-plugin-hermes-mobile-app-connector =
+            pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector
+              { };
           hermes-plugin-hermes-security = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-security { };
           hermes-plugin-honcho = pkgs.callPackage ../../pkgs/hermes-plugin-honcho { };
           hermes-plugin-lcm = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };

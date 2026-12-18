@@ -7,7 +7,7 @@ in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
-      beelinkHosts = fleet.beelinkHosts;
+      inherit (fleet) beelinkHosts;
       hostName = config.networking.hostName;
       rpiHosts = [ ];
     };

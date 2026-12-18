@@ -4,18 +4,18 @@ let
   peers = pkgs.callPackage ../lib/peers.nix { };
   fleet = pkgs.callPackage ../lib/fleet.nix { };
   otherPeers = peers.mkOtherPeers {
-    peers = fleet.peers;
+    inherit (fleet) peers;
     hostName = config.networking.hostName;
   };
   a2aTargets = peers.mkA2aTargets {
-    clusterPeers = fleet.clusterPeers;
-    workstationPeers = fleet.workstationPeers;
-    hubPeers = fleet.hubPeers;
+    inherit (fleet) clusterPeers;
+    inherit (fleet) workstationPeers;
+    inherit (fleet) hubPeers;
     hostName = config.networking.hostName;
   };
   hubTrust = peers.mkHubTrust {
-    hubPeers = fleet.hubPeers;
-    workstationPeers = fleet.workstationPeers;
+    inherit (fleet) hubPeers;
+    inherit (fleet) workstationPeers;
     hostName = config.networking.hostName;
   };
 in
@@ -96,7 +96,7 @@ in
 
   sops = {
     secrets = peers.mkA2aSecrets {
-      peers = fleet.peers;
+      inherit (fleet) peers;
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
     templates = peers.mkA2aTemplates {
@@ -105,7 +105,5 @@ in
       placeholder = config.sops.placeholder;
     };
   };
-  services.hermes-agent.settings = peers.mkA2aSettings {
-    inherit a2aTargets otherPeers;
-  };
+  services.hermes-agent.settings = peers.mkA2aSettings { inherit a2aTargets otherPeers; };
 }

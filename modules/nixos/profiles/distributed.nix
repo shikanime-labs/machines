@@ -7,8 +7,8 @@ in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
-      beelinkHosts = fleet.beelinkHosts;
-      rpiHosts = fleet.rpiHosts;
+      inherit (fleet) beelinkHosts;
+      inherit (fleet) rpiHosts;
       hostName = config.networking.hostName;
     };
 
@@ -28,15 +28,10 @@ in
       ConnectTimeout 15
   '';
 
-  programs.ssh.knownHosts =
-    builtins.mapAttrs
-      (name: publicKey: {
-        inherit publicKey;
-      })
-      (
-        builders.mkKnownHosts {
-          knownHosts = fleet.knownHosts;
-          hostName = config.networking.hostName;
-        }
-      );
+  programs.ssh.knownHosts = builtins.mapAttrs (_name: publicKey: { inherit publicKey; }) (
+    builders.mkKnownHosts {
+      inherit (fleet) knownHosts;
+      hostName = config.networking.hostName;
+    }
+  );
 }

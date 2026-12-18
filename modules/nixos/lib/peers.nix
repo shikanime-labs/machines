@@ -1,4 +1,5 @@
 { lib, ... }:
+
 rec {
   mkA2aTokenSecretName = peer: "hermes-agent-a2a-token-${peer}";
 
