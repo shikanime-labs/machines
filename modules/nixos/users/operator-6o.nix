@@ -36,25 +36,34 @@ in
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
     templates = {
-      hermes-agent-discord-env.content = ''
-        DISCORD_BOT_TOKEN=${config.sops.placeholder.hermes-agent-discord-bot-token}
-        DISCORD_ALLOWED_USERS=${config.sops.placeholder.hermes-agent-discord-allowed-users}
-        DISCORD_HOME_CHANNEL=${config.sops.placeholder.hermes-agent-discord-home-channel}
-      '';
-      hermes-agent-email-env.content = ''
-        EMAIL_ADDRESS=operator6o.automata@gmail.com
-        EMAIL_PASSWORD=${config.sops.placeholder.hermes-agent-email-password}
-        EMAIL_IMAP_HOST=imap.gmail.com
-        EMAIL_SMTP_HOST=smtp.gmail.com
-        EMAIL_ALLOWED_USERS=${config.sops.placeholder.hermes-agent-email-allowed-users}
-        EMAIL_AUTHSERV_ID=mx.google.com
-        EMAIL_HOME_ADDRESS=${config.sops.placeholder.hermes-agent-email-allowed-users}
-      '';
-      hermes-agent-webhook-env.content = ''
-        WEBHOOK_ENABLED=true
-        WEBHOOK_PORT=8644
-        WEBHOOK_SECRET=${config.sops.placeholder.hermes-agent-webhook-secret}
-      '';
+      hermes-agent-discord-env = {
+        content = ''
+          DISCORD_BOT_TOKEN=${config.sops.placeholder.hermes-agent-discord-bot-token}
+          DISCORD_ALLOWED_USERS=${config.sops.placeholder.hermes-agent-discord-allowed-users}
+          DISCORD_HOME_CHANNEL=${config.sops.placeholder.hermes-agent-discord-home-channel}
+        '';
+        owner = "operator-6o";
+      };
+      hermes-agent-email-env = {
+        content = ''
+          EMAIL_ADDRESS=operator6o.automata@gmail.com
+          EMAIL_PASSWORD=${config.sops.placeholder.hermes-agent-email-password}
+          EMAIL_IMAP_HOST=imap.gmail.com
+          EMAIL_SMTP_HOST=smtp.gmail.com
+          EMAIL_ALLOWED_USERS=${config.sops.placeholder.hermes-agent-email-allowed-users}
+          EMAIL_AUTHSERV_ID=mx.google.com
+          EMAIL_HOME_ADDRESS=${config.sops.placeholder.hermes-agent-email-allowed-users}
+        '';
+        owner = "operator-6o";
+      };
+      hermes-agent-webhook-env = {
+        content = ''
+          WEBHOOK_ENABLED=true
+          WEBHOOK_PORT=8644
+          WEBHOOK_SECRET=${config.sops.placeholder.hermes-agent-webhook-secret}
+        '';
+        owner = "operator-6o";
+      };
     }
     // peers.mkA2aTemplates {
       inherit a2aTargets hubTrust otherPeers;
