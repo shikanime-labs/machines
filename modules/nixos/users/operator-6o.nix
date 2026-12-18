@@ -593,11 +593,6 @@ in
           current-context = "nishir-k8s-operator.taila659a.ts.net";
         };
 
-        # Cron jobs are seeded by home.activation.hermesCronSeed below, not via
-        # hermesHomeFiles: the module reinstalls documents on every activation,
-        # which would overwrite the live cron database (paused jobs, scheduling
-        # metadata).
-
         settings.a2a_agents = peers.mkA2aAgents a2aTargets;
 
         settings.bot_peers = peers.mkBotPeers otherPeers;
