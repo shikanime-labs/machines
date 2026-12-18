@@ -29,9 +29,6 @@ in
     ];
   };
 
-  # Reuse the existing hermes state on ashira (previously owned by the hermes
-  # system user, dropped by the lift) instead of starting with an empty
-  # ~/.hermes. Z migrates the ownership of the pre-existing files.
   systemd.tmpfiles.rules = [
     "d /var/lib/hermes 0755 operator-9o operator-9o - -"
     "Z /var/lib/hermes 0700 operator-9o operator-9o - -"
