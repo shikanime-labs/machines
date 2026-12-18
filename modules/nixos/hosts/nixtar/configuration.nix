@@ -39,9 +39,6 @@
 
   services.cua-driver.enable = true;
 
-  users.groups.hermes = { };
-
-
   services = {
     knix = {
       interface = "tailscale0";

@@ -80,7 +80,6 @@ in
   users.users.shika = {
     extraGroups = [
       "audio"
-      "hermes"
       "plugdev"
       "video"
       "wheel"
