@@ -131,7 +131,7 @@
               }
               {
                 path_regex = "secrets/automata.enc.yaml";
-                age = automata ++ identities;
+                age = automata ++ hermesUser ++ identities;
               }
               {
                 path_regex = "secrets/nixtar.enc.yaml";
