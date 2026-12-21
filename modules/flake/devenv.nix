@@ -154,6 +154,18 @@
                 age = identities ++ kushira;
               }
               {
+                path_regex = "secrets/dulva.enc.yaml";
+                age = automata ++ identities;
+              }
+              {
+                path_regex = "secrets/silven.enc.yaml";
+                age = automata ++ identities;
+              }
+              {
+                path_regex = "secrets/vorsha.enc.yaml";
+                age = automata ++ identities;
+              }
+              {
                 path_regex = "secrets/telsha.enc.yaml";
                 age = identities ++ telsha;
               }

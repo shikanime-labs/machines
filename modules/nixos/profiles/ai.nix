@@ -18,6 +18,13 @@ let
       ];
     }
     {
+      name = "dulva";
+      capabilities = [
+        "build-x86"
+        "k8s-node"
+      ];
+    }
+    {
       name = "fushi";
       capabilities = [
         "build"
@@ -66,6 +73,20 @@ let
     }
     {
       name = "sashina";
+      capabilities = [
+        "build-x86"
+        "k8s-node"
+      ];
+    }
+    {
+      name = "silven";
+      capabilities = [
+        "build-x86"
+        "k8s-node"
+      ];
+    }
+    {
+      name = "vorsha";
       capabilities = [
         "build-x86"
         "k8s-node"

@@ -60,7 +60,7 @@ let
     ++ baseModules
     ++ clusterModules;
 
-  mkMsS1ClusterModules =
+  mkAmdGpuClusterModules =
     system:
     [
       inputs.nixos-hardware.nixosModules.common-cpu-amd
@@ -196,7 +196,10 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/sashina/configuration.nix ] ++ (mkMsS1ClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/sashina/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
     };
 
   mkKushiraNixosConfiguration =
@@ -209,7 +212,49 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/kushira/configuration.nix ] ++ (mkMsS1ClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/kushira/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
+    };
+
+  mkDulvaNixosConfiguration =
+    system:
+    inputs.nixpkgs.lib.nixosSystem {
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config = {
+          allowUnfree = true;
+          rocmSupport = true;
+        };
+      };
+      modules = [ ../../modules/nixos/hosts/dulva/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+    };
+
+  mkSilvenNixosConfiguration =
+    system:
+    inputs.nixpkgs.lib.nixosSystem {
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config = {
+          allowUnfree = true;
+          rocmSupport = true;
+        };
+      };
+      modules = [ ../../modules/nixos/hosts/silven/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+    };
+
+  mkVorshaNixosConfiguration =
+    system:
+    inputs.nixpkgs.lib.nixosSystem {
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config = {
+          allowUnfree = true;
+          rocmSupport = true;
+        };
+      };
+      modules = [ ../../modules/nixos/hosts/vorsha/configuration.nix ] ++ (mkAmdGpuClusterModules system);
     };
 
   mkNalshaNixosConfiguration =
@@ -240,6 +285,7 @@ in
   flake = {
     nixosConfigurations = {
       ashira = mkAshiraNixosConfiguration "x86_64-linux";
+      dulva = mkDulvaNixosConfiguration "x86_64-linux";
       fushi = mkFushiNixosConfiguration "aarch64-linux";
       kushira = mkKushiraNixosConfiguration "x86_64-linux";
       manash = mkManashNixosConfiguration "x86_64-linux";
@@ -248,6 +294,8 @@ in
       nemishi = mkNemishiNixosConfiguration "aarch64-linux";
       nixtar = mkNixtarNixosConfiguration "x86_64-linux";
       sashina = mkSashinaNixosConfiguration "x86_64-linux";
+      silven = mkSilvenNixosConfiguration "x86_64-linux";
+      vorsha = mkVorshaNixosConfiguration "x86_64-linux";
     };
 
   };
