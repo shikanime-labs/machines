@@ -20,9 +20,6 @@
           huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {
             inherit system;
           };
-          llama-cpp-oci-image = pkgs.callPackage ../../pkgs/llama-cpp-oci-image/default.nix {
-            inherit system;
-          };
           inherit hermes-agent;
           hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
             inherit pkgs system hermes-agent;
