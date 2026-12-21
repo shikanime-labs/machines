@@ -1,0 +1,22 @@
+[package]
+name = "inference-normalize"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Envoy proxy-wasm filter normalizing inference traffic: strips replayed reasoning fields from chat completion requests and maps out-of-credit errors to 402"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+log = "0.4"
+proxy-wasm = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+lto = true
+opt-level = "z"
+panic = "abort"
+strip = true

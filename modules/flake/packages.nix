@@ -15,6 +15,7 @@
           hermes-agent = pkgs.callPackage ../../pkgs/hermes-agent/default.nix {
             hermes-agent = inputs'.hermes-agent.packages.default;
           };
+          inference-normalize = pkgs.callPackage ../../pkgs/inference-normalize/default.nix { };
         in
         {
           huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {
@@ -24,6 +25,9 @@
           hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
             inherit pkgs system hermes-agent;
           };
+          inference-normalize-oci-image =
+            pkgs.callPackage ../../pkgs/inference-normalize-oci-image/default.nix
+              { inherit pkgs inference-normalize; };
         }
         // lib.optionalAttrs (system == "aarch64-linux") (
           let
