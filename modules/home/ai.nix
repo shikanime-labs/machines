@@ -1190,7 +1190,7 @@ in
         };
         skills = {
           auto_load = [
-            "sks-context"
+            "sks-harness"
             "sks-pr"
             "sks-commit"
           ];
@@ -1330,7 +1330,7 @@ in
         };
         skills = {
           auto_load = [
-            "sks-context"
+            "sks-harness"
             "sks-design"
           ];
           disabled = [
@@ -1448,7 +1448,7 @@ in
         };
         skills = {
           auto_load = [
-            "sks-context"
+            "sks-harness"
             "sks-review"
           ];
           creation_nudge_interval = 15;
@@ -1481,7 +1481,7 @@ in
 
       context.engine = "lcm";
       webapp.enabled = true;
-      skills.auto_load = [ "sks-context" ];
+      skills.auto_load = [ "sks-harness" ];
       curator = {
         consolidate = true;
         prune_builtins = true;

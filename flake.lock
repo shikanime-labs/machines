@@ -1207,11 +1207,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797530331,
-        "narHash": "sha256-JV0CtAra14LikYpNrH5vcpQi+gFPqXcZOIyGwWd02zY=",
+        "lastModified": 1797871566,
+        "narHash": "sha256-HrmmhRGomfGk7cuIQEZikeRFFZJZ1Q5tSAe1Xfr8pMM=",
         "owner": "shikanime-labs",
         "repo": "skills",
-        "rev": "fdcdd85c1144e0a79051001a5474ce1d86a00e93",
+        "rev": "a83cf177eb8cbee9c98e10baf3cab271977229ce",
         "type": "github"
       },
       "original": {
