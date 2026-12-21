@@ -656,12 +656,6 @@ in
         reasoning_effort = "max";
         restart_drain_timeout = 180;
       };
-
-      # telsha's root config picks (hermes 57): live values that differ from the
-      # hermes defaults and that the pinned build reads. Default-equal values,
-      # keys hermes writes at runtime and retired keys stay undeclared. The
-      # activation deep-merges `settings` over ~/.hermes/config.yaml and keeps
-      # every other key on disk.
       approvals = {
         mode = "off";
         timeout = 60;
@@ -722,12 +716,12 @@ in
       webapp.enabled = true;
       skills.auto_load = [ "sks-context" ];
       curator = {
-        consolidate = true;
-        prune_builtins = true;
         archive_after_days = 90;
         backup = {
           keep = 5;
         };
+        consolidate = true;
+        prune_builtins = true;
         stale_after_days = 30;
       };
 
@@ -786,14 +780,14 @@ in
         bell_on_complete = true;
         bell_on_prompt = true;
         busy_input_mode = "steer";
-        interface = "tui";
-        show_cost = true;
-        show_reasoning = true;
-        streaming = true;
         in_app_tips = false;
         in_app_tours = false;
+        interface = "tui";
         personality = "kawaii";
+        show_cost = true;
+        show_reasoning = true;
         skin = "mono";
+        streaming = true;
       };
 
       platforms.a2a.enabled = true;
@@ -803,13 +797,13 @@ in
       bot_peers = mkBotPeers fleetPeers;
 
       platform_toolsets = {
-        cli = [
-          "hermes-cli"
+        api_server = [
+          "hermes-api-server"
           "a2a"
           "kanban"
         ];
-        api_server = [
-          "hermes-api-server"
+        cli = [
+          "hermes-cli"
           "a2a"
           "kanban"
         ];
@@ -836,6 +830,10 @@ in
       };
 
       plugins = {
+        disabled = [
+          "hermes-lcm"
+          "session-ref"
+        ];
         enabled = [
           "disk-cleanup"
           "hermes-lcm"
@@ -850,10 +848,6 @@ in
           hermes-lcm.allow_tool_override = true;
           ponytail.allow_tool_override = true;
         };
-        disabled = [
-          "hermes-lcm"
-          "session-ref"
-        ];
       };
 
       lsp.servers.powershell.command = [ "${powershellEditorServices}/lib/powershell-editor-services" ];
