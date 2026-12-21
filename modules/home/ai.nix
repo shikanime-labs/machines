@@ -597,7 +597,7 @@ let
     };
     fallback_providers = [
       {
-        model = "z-ai/glm-5.3-flash";
+        model = "z-ai/glm-flash-latest";
         provider = "shikanime";
       }
       {
@@ -684,7 +684,7 @@ let
       presets = {
         broad = {
           aggregator = {
-            model = "z-ai/glm-5.4";
+            model = "z-ai/glm-latest";
             provider = "shikanime";
           };
           enabled = true;
@@ -694,25 +694,25 @@ let
               provider = "shikanime";
             }
             {
-              model = "z-ai/glm-5.3-flash";
+              model = "z-ai/glm-flash-latest";
               provider = "shikanime";
             }
             {
-              model = "openai/gpt-6-luna";
+              model = "openai/gpt-luna-latest";
               provider = "shikanime";
             }
           ];
         };
         default = {
           aggregator = {
-            model = "z-ai/glm-5.4";
+            model = "z-ai/glm-latest";
             provider = "shikanime";
           };
           enabled = true;
           fanout = "user_turn";
           reference_models = [
             {
-              model = "z-ai/glm-5.3-flash";
+              model = "z-ai/glm-flash-latest";
               provider = "shikanime";
             }
             {
@@ -720,7 +720,7 @@ let
               provider = "shikanime";
             }
             {
-              model = "openai/gpt-6-luna";
+              model = "openai/gpt-luna-latest";
               provider = "shikanime";
             }
           ];
@@ -729,7 +729,7 @@ let
     };
     model = {
       base_url = "https://inference.i.shikanime.studio/v1";
-      default = "z-ai/glm-5.4";
+      default = "z-ai/glm-latest";
       provider = "custom:shikanime";
     };
     model_catalog = {
@@ -837,11 +837,11 @@ let
       };
       shikanime-anthropic = {
         api = "https://inference.i.shikanime.studio/anthropic";
-        default_model = "z-ai/glm-5.3";
+        default_model = "z-ai/glm-latest";
         key_env = "SHIKANIME_API_KEY";
         models = [
-          "z-ai/glm-5.3"
-          "z-ai/glm-5.3-flash"
+          "z-ai/glm-latest"
+          "z-ai/glm-flash-latest"
           "qwen/qwen3.8-flash"
         ];
         session_affinity_header = "x-sks-session-id";
@@ -1159,7 +1159,7 @@ in
         browser.cloud_provider = "nous";
         fallback_providers = [
           {
-            model = "z-ai/glm-5.3-flash";
+            model = "z-ai/glm-flash-latest";
             provider = "custom:shikanime";
           }
           {
@@ -1174,7 +1174,7 @@ in
         };
         model = {
           base_url = "https://inference.i.shikanime.studio/v1";
-          default = "z-ai/glm-5.4";
+          default = "z-ai/glm-latest";
           provider = "custom:shikanime";
         };
         platform_toolsets.cli = [
@@ -1290,7 +1290,7 @@ in
         curator.consolidate = true;
         fallback_providers = [
           {
-            model = "z-ai/glm-5.3-flash";
+            model = "z-ai/glm-flash-latest";
             provider = "custom:shikanime";
           }
           {
@@ -1302,7 +1302,7 @@ in
         memory.provider = "honcho";
         model = {
           base_url = "https://inference.i.shikanime.studio/v1";
-          default = "z-ai/glm-5.4";
+          default = "z-ai/glm-latest";
           provider = "custom:shikanime";
         };
         platform_toolsets.cli = [
@@ -1417,7 +1417,7 @@ in
         browser.cloud_provider = "nous";
         fallback_providers = [
           {
-            model = "z-ai/glm-5.3-flash";
+            model = "z-ai/glm-flash-latest";
             provider = "custom:shikanime";
           }
           {
@@ -1432,7 +1432,7 @@ in
         };
         model = {
           base_url = "https://inference.i.shikanime.studio/v1";
-          default = "z-ai/glm-5.4";
+          default = "z-ai/glm-latest";
           provider = "custom:shikanime";
         };
         platform_toolsets.cli = [
@@ -1523,13 +1523,13 @@ in
 
       model = {
         base_url = "https://inference.i.shikanime.studio/v1";
-        default = "z-ai/glm-5.4";
+        default = "z-ai/glm-latest";
         provider = "custom:shikanime";
       };
 
       fallback_providers = [
         {
-          model = "z-ai/glm-5.3-flash";
+          model = "z-ai/glm-flash-latest";
           provider = "shikanime";
         }
         {
@@ -1596,16 +1596,16 @@ in
                 provider = "shikanime";
               }
               {
-                model = "z-ai/glm-5.3-flash";
+                model = "z-ai/glm-flash-latest";
                 provider = "shikanime";
               }
               {
-                model = "openai/gpt-6-luna";
+                model = "openai/gpt-luna-latest";
                 provider = "shikanime";
               }
             ];
             aggregator = {
-              model = "z-ai/glm-5.4";
+              model = "z-ai/glm-latest";
               provider = "shikanime";
             };
             enabled = true;
@@ -1613,7 +1613,7 @@ in
           default = {
             reference_models = [
               {
-                model = "z-ai/glm-5.3-flash";
+                model = "z-ai/glm-flash-latest";
                 provider = "shikanime";
               }
               {
@@ -1621,12 +1621,12 @@ in
                 provider = "shikanime";
               }
               {
-                model = "openai/gpt-6-luna";
+                model = "openai/gpt-luna-latest";
                 provider = "shikanime";
               }
             ];
             aggregator = {
-              model = "z-ai/glm-5.4";
+              model = "z-ai/glm-latest";
               provider = "shikanime";
             };
             enabled = true;
