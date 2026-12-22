@@ -83,6 +83,9 @@
               kushira = [ "age1c6g7vw6zn6mnjxxwyhpjl5usv5crwlj54fhe9djqgu2yzh5u2amsa6tu3v" ];
 
               automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
+              vorsha = [ "age1dgjsk5fgg3dep2e4e8t0d39ed9ypqrhupxtjkt79xd3vgfwfjqqqyvpegj" ];
+              silven = [ "age18wjg2hdu7ck2qw5nrsaef9803t35awecxld36700ffzxns23myusn58w03" ];
+              dulva = [ "age1djaj0umt5mk7ge0c6wfkyx2v5w5ljp3unug9pqr0anakauw5cytsvjderc" ];
               hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
               nishirUser = [ "age1gw9kq2eyd4md0w8zsedm0vmqkzhzfs2jqyc3kmzlfqg9vdngtpass3hhtx" ];
 
@@ -155,15 +158,15 @@
               }
               {
                 path_regex = "secrets/dulva.enc.yaml";
-                age = automata ++ identities;
+                age = dulva ++ identities;
               }
               {
                 path_regex = "secrets/silven.enc.yaml";
-                age = automata ++ identities;
+                age = silven ++ identities;
               }
               {
                 path_regex = "secrets/vorsha.enc.yaml";
-                age = automata ++ identities;
+                age = vorsha ++ identities;
               }
               {
                 path_regex = "secrets/telsha.enc.yaml";
