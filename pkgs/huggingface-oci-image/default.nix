@@ -1,5 +1,24 @@
 { pkgs, lib, ... }:
 
+let
+  etcPasswd = pkgs.writeTextDir "etc/passwd" ''
+    root:x:0:0::/root:${pkgs.runtimeShell}
+    huggingface:x:65532:65532::/var/empty:
+  '';
+  etcGroup = pkgs.writeTextDir "etc/group" ''
+    root:x:0:
+    huggingface:x:65532:
+  '';
+  etcShadow = pkgs.writeTextDir "etc/shadow" ''
+    root:!x:::::::
+    huggingface:!:::::::
+  '';
+  etcGshadow = pkgs.writeTextDir "etc/gshadow" ''
+    root:x::
+    huggingface:x::
+  '';
+in
+
 pkgs.dockerTools.buildLayeredImage {
   name = "huggingface";
   tag = "latest";
@@ -9,22 +28,21 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.dockerTools.usrBinEnv
     pkgs.busybox
     pkgs.python3Packages.huggingface-hub
+    etcPasswd
+    etcGroup
+    etcShadow
+    etcGshadow
   ];
 
   fakeRootCommands = ''
-    ${pkgs.dockerTools.shadowSetup}
-    groupadd -g 65532 huggingface
-    useradd -u 65532 -g 65532 -d /home/huggingface -M huggingface
-    mkdir -p /home/huggingface
-    chown huggingface:huggingface /home/huggingface
+    mkdir -p ./var/huggingface
+    chown 65532:65532 ./var/huggingface
   '';
-  enableFakechroot = true;
 
   config = {
     Entrypoint = [ "/bin/sh" ];
-    Env = [ "HOME=/home/huggingface" ];
+    Env = [ "HOME=/var/huggingface" ];
     User = "65532:65532";
-    WorkingDir = "/";
   };
 
   meta = with lib; {

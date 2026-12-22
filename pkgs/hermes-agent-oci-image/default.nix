@@ -5,6 +5,25 @@
   ...
 }:
 
+let
+  etcPasswd = pkgs.writeTextDir "etc/passwd" ''
+    root:x:0:0::/root:${pkgs.runtimeShell}
+    hermes:x:65532:65532::/var/empty:
+  '';
+  etcGroup = pkgs.writeTextDir "etc/group" ''
+    root:x:0:
+    hermes:x:65532:
+  '';
+  etcShadow = pkgs.writeTextDir "etc/shadow" ''
+    root:!x:::::::
+    hermes:!:::::::
+  '';
+  etcGshadow = pkgs.writeTextDir "etc/gshadow" ''
+    root:x::
+    hermes:x::
+  '';
+in
+
 pkgs.dockerTools.buildLayeredImage {
   name = "hermes-agent";
   tag = "latest";
@@ -14,16 +33,16 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.dockerTools.usrBinEnv
     pkgs.busybox
     hermes-agent
+    etcPasswd
+    etcGroup
+    etcShadow
+    etcGshadow
   ];
 
   fakeRootCommands = ''
-    ${pkgs.dockerTools.shadowSetup}
-    groupadd -g 65532 hermes
-    useradd -u 65532 -g 65532 -d /var/lib/hermes hermes
-    mkdir -p /var/lib/hermes
-    chown hermes:hermes /var/lib/hermes
+    mkdir -p ./var/hermes
+    chown 65532:65532 ./var/hermes
   '';
-  enableFakechroot = true;
 
   # No User: the gateway binds the privileged webhook port (8644); the
   # hermes user is kept for a future securityContext + NET_BIND_SERVICE.
@@ -32,11 +51,10 @@ pkgs.dockerTools.buildLayeredImage {
       "hermes"
       "gateway"
     ];
-    Env = [ "HERMES_HOME=/var/lib/hermes" ];
+    Env = [ "HOME=/var/hermes" ];
     ExposedPorts = {
       "8644/tcp" = { };
     };
-    WorkingDir = "/var/lib/hermes";
   };
 
   meta = with lib; {
