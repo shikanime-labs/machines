@@ -78,10 +78,6 @@
   };
 
   sops = {
-    age = {
-      generateKey = true;
-      keyFile = "/var/lib/sops-nix/key.txt";
-    };
     defaultSopsFile = ../../../../secrets/vorsha.enc.yaml;
     defaultSopsFormat = "yaml";
   };
