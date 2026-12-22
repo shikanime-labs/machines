@@ -2,6 +2,7 @@
   config,
   lib,
   osConfig,
+  pkgs,
   ...
 }:
 
@@ -9,6 +10,9 @@ with lib;
 
 let
   toDhall = generators.toDhall { };
+
+  peers = pkgs.callPackage ../../nixos/lib/peers.nix { };
+  fleet = import ../../nixos/lib/fleet.nix;
 in
 {
   imports = [
@@ -52,6 +56,8 @@ in
     shikanime.enable = true;
   };
 
+  nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
+
   programs = {
     bash.enable = true;
 
@@ -76,16 +82,49 @@ in
     hermes-agent.enable = true;
   };
 
-  nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
+  sops.age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
+
+  services.hermes-agent = {
+    environmentFiles = [
+      config.sops.templates.hermes-agent-env.path
+      config.sops.templates.hermes-agent-peer-keys-env.path
+      config.sops.templates.hermes-agent-a2a-env.path
+      config.sops.templates.hermes-agent-providers-env.path
+      config.sops.templates.hermes-agent-desktop-token-env.path
+    ];
+
+    settings =
+      peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          hostName = osConfig.networking.hostName;
+          inherit (fleet) hosts;
+        };
+
+        otherPeers = peers.otherPeers {
+          hostName = osConfig.networking.hostName;
+          inherit (fleet) hosts;
+        };
+      }
+      // {
+        secrets.command = {
+          command = "security find-generic-password -a hermes-agent -s hermes-secrets -w | base64 -d";
+          enabled = true;
+        };
+      };
+  };
 
   sops = {
-    age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
     defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
     defaultSopsFormat = "yaml";
     secrets = {
       cachix-token = { };
       nix-github-token = { };
-    };
+    }
+    // peers.mkSopsA2aSecrets {
+      inherit (fleet) hosts;
+      sopsFile = ../../../secrets/machine.enc.yaml;
+    }
+    // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
     templates = {
       cachix-config.content = toDhall {
         authToken = config.sops.placeholder.cachix-token;
@@ -94,7 +133,24 @@ in
       nix-user-config.content = ''
         extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
       '';
-    };
+    }
+    // peers.mkSopsA2aTemplates {
+      a2aTargets = peers.a2aTargets {
+        hostName = osConfig.networking.hostName;
+        inherit (fleet) hosts;
+      };
+      hostName = osConfig.networking.hostName;
+      hubTrust = peers.hubTrust {
+        hostName = osConfig.networking.hostName;
+        inherit (fleet) hosts;
+      };
+      otherPeers = peers.otherPeers {
+        hostName = osConfig.networking.hostName;
+        inherit (fleet) hosts;
+      };
+      placeholder = config.sops.placeholder;
+    }
+    // peers.mkSopsGatewayTemplates { placeholder = config.sops.placeholder; };
   };
 
   xdg.configFile."cachix/cachix.dhall".source =
