@@ -23,7 +23,6 @@ pkgs.dockerTools.buildLayeredImage {
     mkdir -p /var/lib/hermes
     chown hermes:hermes /var/lib/hermes
   '';
-  enableFakechroot = true;
 
   # No User: the gateway binds the privileged webhook port (8644); the
   # hermes user is kept for a future securityContext + NET_BIND_SERVICE.

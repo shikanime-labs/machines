@@ -18,7 +18,6 @@ pkgs.dockerTools.buildLayeredImage {
     mkdir -p /home/huggingface
     chown huggingface:huggingface /home/huggingface
   '';
-  enableFakechroot = true;
 
   config = {
     Entrypoint = [ "/bin/sh" ];
