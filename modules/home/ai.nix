@@ -897,7 +897,8 @@ let
       write_json_snapshots = false;
     };
     skills = {
-      external_dirs = [ "/nix/store/195dmrk9c3qwzm10cjd7aqjr35bz1b7p-skills" ];
+      auto_load = [ "sks-harness" ];
+      external_dirs = config.services.hermes-agent.settings.skills.external_dirs;
       guard_agent_created = false;
       inline_shell = false;
       inline_shell_timeout = 10;
@@ -1190,7 +1191,7 @@ in
         };
         skills = {
           auto_load = [
-            "sks-context"
+            "sks-harness"
             "sks-pr"
             "sks-commit"
           ];
@@ -1330,7 +1331,7 @@ in
         };
         skills = {
           auto_load = [
-            "sks-context"
+            "sks-harness"
             "sks-design"
           ];
           disabled = [
@@ -1448,7 +1449,7 @@ in
         };
         skills = {
           auto_load = [
-            "sks-context"
+            "sks-harness"
             "sks-review"
           ];
           creation_nudge_interval = 15;
@@ -1481,7 +1482,6 @@ in
 
       context.engine = "lcm";
       webapp.enabled = true;
-      skills.auto_load = [ "sks-context" ];
       curator = {
         consolidate = true;
         prune_builtins = true;
