@@ -258,6 +258,18 @@ in
     ];
   };
 
+  # The hermes-agent module installs hermesHomeFiles with `install -D`, which
+  # creates a missing parent directory owned by root with mode 2755. The
+  # gateway then cannot write gateway.lock or cron/ into a profile directory,
+  # and hermes-agent.service exits 1 on every start. Give the service user the
+  # profile directories on every activation.
+  systemd.tmpfiles.rules = map (
+    dir:
+    "Z ${config.services.hermes-agent.stateDir}/.hermes/${dir} 2775 ${config.services.hermes-agent.user} ${config.services.hermes-agent.group} - -"
+  ) (unique (builtins.filter (dir: dir != ".") (
+    map builtins.dirOf (attrNames config.services.hermes-agent.hermesHomeFiles)
+  )));
+
   services = {
     cua-driver.enable = true;
 
