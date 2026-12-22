@@ -15,14 +15,15 @@
     kernelModules = [ "thunderbolt-net" ];
 
     # Strix Halo has no dedicated VRAM: the iGPU carves its working set out of
-    # the 128GB unified LPDDR5X via GTT. The defaults cap GTT at roughly half
-    # of RAM, which is not enough to keep a large model resident. Give the
-    # iGPU the full 128GiB ceiling (gttsize is MiB) with a matching TTM page
-    # limit (128GiB / 4KiB pages) — GTT is demand-paged, so this is an upper
-    # bound, not a reservation; pages commit only when the GPU touches them.
+    # the 128GB unified LPDDR5X via GTT, with no memcg charge, so a growing
+    # working set starves the node without tripping the kubelet. Hold the iGPU
+    # to a 64GiB ceiling (gttsize is MiB) with a matching TTM page limit
+    # (64GiB / 4KiB pages): about twice halogen-flash's GTT set at
+    # HALOGEN_KV_POOL_POSITIONS=2097152, so growth fails inside halogen instead
+    # (shikanime-labs/manifests#4069).
     kernelParams = [
-      "amdgpu.gttsize=131072"
-      "ttm.pages_limit=33554432"
+      "amdgpu.gttsize=65536"
+      "ttm.pages_limit=16777216"
       "iommu=pt"
     ];
 
@@ -111,6 +112,20 @@
       matchConfig.Name = "br1";
       linkConfig.RequiredForOnline = "no";
       networkConfig.ConfigureWithoutCarrier = "yes";
+    };
+
+    services.amdgpu-gtt-textfile = {
+      description = "Export amdgpu GTT usage for node_exporter";
+      script = ''
+        echo "amdgpu_gtt_used_bytes $(cat /sys/class/drm/card0/device/mem_info_gtt_used)" \
+          > /var/lib/node_exporter/textfile_collector/amdgpu-gtt.prom
+      '';
+      serviceConfig.Type = "oneshot";
+    };
+
+    timers.amdgpu-gtt-textfile = {
+      wantedBy = [ "timers.target" ];
+      timerConfig.OnCalendar = "minutely";
     };
 
     # NIC performance tuning: hardware offloads + RPS for both RTL8127 ports.

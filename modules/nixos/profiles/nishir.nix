@@ -449,7 +449,9 @@ in
           "processes"
           "systemd"
           "tcpstat"
+          "textfile"
         ];
+        extraFlags = [ "--collector.textfile.directory=/var/lib/node_exporter/textfile_collector" ];
       };
       process.enable = true;
       smartctl.enable = true;
