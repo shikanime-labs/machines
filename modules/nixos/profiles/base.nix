@@ -42,6 +42,10 @@
   };
 
   sops = {
+    age = {
+      generateKey = true;
+      keyFile = "/var/lib/sops-nix/key.txt";
+    };
     secrets.nix-github-access-token = {
       sopsFile = ../../../secrets/machine.enc.yaml;
       reloadUnits = [ "nix-daemon.service" ];

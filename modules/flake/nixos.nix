@@ -13,7 +13,6 @@ let
   baseModules = [
     inputs.comin.nixosModules.comin
     inputs.sops-nix.nixosModules.default
-    ../../modules/nixos/profiles/sops.nix
     inputs.home-manager.nixosModules.default
     inputs.colemak.nixosModules.default
     baseHomeModule

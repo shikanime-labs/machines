@@ -54,6 +54,10 @@ in
   };
 
   sops = {
+    age = {
+      generateKey = true;
+      keyFile = "/var/lib/sops-nix/key.txt";
+    };
     secrets.nix-github-access-token.sopsFile = ../../../secrets/machine.enc.yaml;
     templates.nix-config.content = ''
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
