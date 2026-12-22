@@ -54,6 +54,7 @@ in
   };
 
   sops = {
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets.nix-github-access-token.sopsFile = ../../../secrets/machine.enc.yaml;
     templates.nix-config.content = ''
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}

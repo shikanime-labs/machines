@@ -42,6 +42,7 @@
   };
 
   sops = {
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets.nix-github-access-token = {
       sopsFile = ../../../secrets/machine.enc.yaml;
       reloadUnits = [ "nix-daemon.service" ];
