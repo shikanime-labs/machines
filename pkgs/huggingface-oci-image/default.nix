@@ -3,7 +3,7 @@
 let
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''
     root:x:0:0::/root:${pkgs.runtimeShell}
-    huggingface:x:65532:65532::/home/huggingface:
+    huggingface:x:65532:65532::/var/empty:
   '';
   etcGroup = pkgs.writeTextDir "etc/group" ''
     root:x:0:
@@ -35,13 +35,13 @@ pkgs.dockerTools.buildLayeredImage {
   ];
 
   fakeRootCommands = ''
-    mkdir -p ./home/huggingface
-    chown 65532:65532 ./home/huggingface
+    mkdir -p ./var/huggingface
+    chown 65532:65532 ./var/huggingface
   '';
 
   config = {
     Entrypoint = [ "/bin/sh" ];
-    Env = [ "HOME=/home/huggingface" ];
+    Env = [ "HOME=/var/huggingface" ];
     User = "65532:65532";
   };
 

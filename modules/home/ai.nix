@@ -130,8 +130,6 @@ let
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-plugin-honcho
       { };
 
-  hermesLcmPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
-  hermesMobilePlugin = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   lspBackends = with pkgs; [
     astro-language-server
@@ -162,7 +160,6 @@ let
     zls
   ];
 
-  memoryWikiPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-memory-wiki { };
   mkA2aAgent =
     {
       name,
@@ -232,8 +229,6 @@ let
   mkSelfExcludedPeers = peers: builtins.filter (p: p.name != osConfig.networking.hostName) peers;
 
   peers = clusterPeers ++ workstationPeers;
-
-  ponytailPlugin = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
 
   powershellEditorServices = pkgs.powershell-editor-services;
 
@@ -1077,12 +1072,6 @@ in
 
     gateway.enable = true;
 
-    extraPlugins = [
-      hermesLcmPlugin
-      hermesMobilePlugin
-      memoryWikiPlugin
-      ponytailPlugin
-    ];
     extraPythonPackages = [
       honchoAi
       hermesHonchoPlugin

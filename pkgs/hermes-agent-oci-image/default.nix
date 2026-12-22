@@ -8,7 +8,7 @@
 let
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''
     root:x:0:0::/root:${pkgs.runtimeShell}
-    hermes:x:65532:65532::/home/hermes:
+    hermes:x:65532:65532::/var/empty:
   '';
   etcGroup = pkgs.writeTextDir "etc/group" ''
     root:x:0:
@@ -39,6 +39,11 @@ pkgs.dockerTools.buildLayeredImage {
     etcGshadow
   ];
 
+  fakeRootCommands = ''
+    mkdir -p ./var/hermes
+    chown 65532:65532 ./var/hermes
+  '';
+
   # No User: the gateway binds the privileged webhook port (8644); the
   # hermes user is kept for a future securityContext + NET_BIND_SERVICE.
   config = {
@@ -46,7 +51,7 @@ pkgs.dockerTools.buildLayeredImage {
       "hermes"
       "gateway"
     ];
-    Env = [ "HOME=/home/hermes" ];
+    Env = [ "HOME=/var/hermes" ];
     ExposedPorts = {
       "8644/tcp" = { };
     };

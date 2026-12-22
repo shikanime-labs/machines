@@ -10,6 +10,10 @@ let
   hermesPluginLcm = pkgs.callPackage ../hermes-plugin-lcm { };
   hermesPluginMemoryWiki = pkgs.callPackage ../hermes-plugin-memory-wiki { };
   hermesPluginMobile = pkgs.callPackage ../hermes-plugin-hermes-mobile-app-connector { };
+  hermesPluginAdvancedDelegation = pkgs.callPackage ../hermes-plugin-advanced-delegation { };
+  hermesPluginHermesSecurity = pkgs.callPackage ../hermes-plugin-hermes-security { };
+  hermesPluginHoncho = pkgs.callPackage ../hermes-plugin-honcho { };
+  hermesPluginMcpServe = pkgs.callPackage ../hermes-plugin-mcp-serve { };
   hermesPluginPonytail = pkgs.callPackage ../hermes-plugin-ponytail { };
 in
 hermes-agent.overrideAttrs (
@@ -27,6 +31,10 @@ hermes-agent.overrideAttrs (
       cp --no-preserve=mode -r ${hermesPluginMemoryWiki} $out/share/hermes-agent/plugins/memory-wiki
       cp --no-preserve=mode -r ${hermesPluginPonytail} $out/share/hermes-agent/plugins/ponytail
       cp --no-preserve=mode -r ${hermesPluginMobile} $out/share/hermes-agent/plugins/hermes-mobile-app-connector
+      cp --no-preserve=mode -r ${hermesPluginAdvancedDelegation} $out/share/hermes-agent/plugins/advanced-delegation
+      cp --no-preserve=mode -r ${hermesPluginHermesSecurity} $out/share/hermes-agent/plugins/hermes-security
+      cp --no-preserve=mode -r ${hermesPluginHoncho} $out/share/hermes-agent/plugins/honcho
+      cp --no-preserve=mode -r ${hermesPluginMcpServe} $out/share/hermes-agent/plugins/mcp-serve
       # The opus lookup moved from adapter.py to adapter_opus.py between
       # hermes-agent revisions; patch the first file that ships it (both
       # exist at a6d0aa4b, and only adapter_opus.py carries the lookup).

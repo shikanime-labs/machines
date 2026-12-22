@@ -156,11 +156,6 @@ let
       meshPeers ++ mkSelfExcludedPeers hubPeers;
   hubTrust = lib.optionals isHub (mkSelfExcludedPeers workstationPeers);
 
-  hermesHonchoPlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-honcho { };
-  hermesSecurityPlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-hermes-security { };
-  advancedDelegationPlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-advanced-delegation { };
-  mcpServePlugin = pkgs.callPackage ../../../pkgs/hermes-plugin-mcp-serve { };
-
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../../pkgs/honcho-ai { };
   mkA2aAgent =
     {
@@ -299,12 +294,6 @@ in
         gnome-themes-extra
         papirus-icon-theme
         dejavu_fonts.minimal
-      ];
-      extraPlugins = [
-        hermesHonchoPlugin
-        hermesSecurityPlugin
-        advancedDelegationPlugin
-        mcpServePlugin
       ];
       extraPythonPackages = [ honchoAi ];
       hermesHomeFiles = {
