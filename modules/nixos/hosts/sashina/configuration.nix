@@ -7,11 +7,11 @@
   ];
 
   networking = {
-    hostName = "sashina";
     defaultGateway = {
       address = "192.168.1.1";
       interface = "br0";
     };
+    hostName = "sashina";
     interfaces.br0.ipv4.addresses = [
       {
         address = "192.168.1.79";
@@ -20,16 +20,14 @@
     ];
   };
 
-  systemd.network.networks."40-br1".address = [ "10.66.0.1/29" ];
-
   services = {
     knix = {
-      nodeIP = "192.168.1.79,2a02:8424:7899:f201:e49a:eff:fea8:2c2e";
-      serverAddr = "https://192.168.1.28:9345";
       labels = {
         "beta.kubernetes.io/instance-type" = "minisforum-ms-s1";
         "node.kubernetes.io/instance-type" = "minisforum-ms-s1";
       };
+      nodeIP = "192.168.1.79,2a02:8424:7899:f201:e49a:eff:fea8:2c2e";
+      serverAddr = "https://192.168.1.28:9345";
     };
   };
 
@@ -39,4 +37,5 @@
   };
 
   system.stateVersion = "26.05";
+  systemd.network.networks."40-br1".address = [ "10.66.0.1/29" ];
 }

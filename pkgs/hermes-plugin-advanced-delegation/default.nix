@@ -9,9 +9,7 @@ let
 in
 stdenv.mkDerivation {
   inherit (version) version;
-  pname = "hermes-plugin-advanced-delegation";
-
-  src = fetchFromGitHub version;
+  dontBuild = true;
 
   installPhase = ''
     runHook preInstall
@@ -19,10 +17,11 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  dontBuild = true;
-
   meta = {
     description = "Hermes Agent model and profile delegation routes plugin";
     license = lib.licenses.mit;
   };
+
+  pname = "hermes-plugin-advanced-delegation";
+  src = fetchFromGitHub version;
 }

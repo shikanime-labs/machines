@@ -23,31 +23,31 @@
   };
 
   disko.devices.disk.main = {
-    type = "disk";
-    device = "/dev/nvme0n1";
     content = {
-      type = "gpt";
       partitions = {
         ESP = {
+          content = {
+            format = "vfat";
+            mountOptions = [ "umask=0077" ];
+            mountpoint = "/boot";
+            type = "filesystem";
+          };
           size = "1G";
           type = "EF00";
-          content = {
-            type = "filesystem";
-            format = "vfat";
-            mountpoint = "/boot";
-            mountOptions = [ "umask=0077" ];
-          };
         };
         root = {
-          size = "100%";
           content = {
-            type = "filesystem";
             format = "xfs";
             mountpoint = "/";
+            type = "filesystem";
           };
+          size = "100%";
         };
       };
+      type = "gpt";
     };
+    device = "/dev/nvme0n1";
+    type = "disk";
   };
 
   environment.systemPackages = with pkgs; [
@@ -76,7 +76,7 @@
   };
 
   systemd.network.links."10-um880-plus-lan" = {
-    matchConfig.Driver = "r8169";
     linkConfig.Name = "lan0";
+    matchConfig.Driver = "r8169";
   };
 }

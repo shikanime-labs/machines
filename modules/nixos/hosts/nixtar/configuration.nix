@@ -50,11 +50,11 @@
     knix = {
       enable = true;
       interface = "tailscale0";
-      nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
       labels = {
         "beta.kubernetes.io/instance-type" = "razer-blade-17";
         "node.kubernetes.io/instance-type" = "razer-blade-17";
       };
+      nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
     };
   };
 

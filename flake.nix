@@ -3,17 +3,11 @@
 
   inputs = {
     catppuccin = {
+      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    comin = {
-      url = "github:nlewo/comin";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     colemak = {
-      url = "github:shikanime-labs/colemak";
       inputs = {
         devenv.follows = "devenv";
         devlib.follows = "devlib";
@@ -22,82 +16,76 @@
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/colemak";
+    };
+
+    comin = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nlewo/comin";
     };
 
     cua = {
-      url = "github:yorha-operator/cua/94efa83254d15a2d76ae364a0bdfd0dd72c95c06";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:yorha-operator/cua/94efa83254d15a2d76ae364a0bdfd0dd72c95c06";
     };
 
     devenv = {
-      url = "github:cachix/devenv";
       inputs = {
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
         nixpkgs.follows = "nixpkgs";
       };
+      url = "github:cachix/devenv";
     };
 
     devlib = {
-      url = "github:shikanime-labs/devlib";
       inputs = {
         devenv.follows = "devenv";
-        nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/devlib";
     };
 
     disko = {
-      url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-      };
-    };
-
-    identities = {
-      url = "github:shikanime-labs/identities";
-      inputs = {
-        devenv.follows = "devenv";
-        devlib.follows = "devlib";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
-
-    knix = {
-      url = "github:shikanime-labs/knix";
-      inputs = {
-        devenv.follows = "devenv";
-        devlib.follows = "devlib";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
+      url = "github:nix-community/disko";
     };
 
     flake-parts = {
-      url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
+      url = "github:hercules-ci/flake-parts";
     };
 
     git-hooks = {
-      url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:cachix/git-hooks.nix";
+    };
+
+    hermes-agent = {
+      inputs = {
+        flake-parts.follows = "flake-parts";
+      };
+      url = "github:NousResearch/hermes-agent";
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-community/home-manager";
+    };
+
+    identities = {
+      inputs = {
+        devenv.follows = "devenv";
+        devlib.follows = "devlib";
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+      url = "github:shikanime-labs/identities";
     };
 
     impermanence = {
@@ -108,35 +96,41 @@
       url = "github:nix-community/impermanence";
     };
 
+    knix = {
+      inputs = {
+        devenv.follows = "devenv";
+        devlib.follows = "devlib";
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+      };
+      url = "github:shikanime-labs/knix";
+    };
+
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:nix-darwin/nix-darwin";
+    };
+
+    nixos-hardware = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:NixOS/nixos-hardware";
     };
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     noctalia = {
-      url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia";
     };
 
     noctalia-greeter = {
+      inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sops-nix = {
-      url = "github:mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     skills = {
-      url = "github:shikanime-labs/skills";
       inputs = {
         devenv.follows = "devenv";
         devlib.follows = "devlib";
@@ -145,15 +139,20 @@
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/skills";
+    };
+
+    sops-nix = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:mic92/sops-nix";
     };
 
     treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:numtide/treefmt-nix";
     };
 
     wharf = {
-      url = "github:shikanime-labs/wharf";
       inputs = {
         devenv.follows = "devenv";
         devlib.follows = "devlib";
@@ -162,6 +161,7 @@
         nixpkgs.follows = "nixpkgs";
         treefmt-nix.follows = "treefmt-nix";
       };
+      url = "github:shikanime-labs/wharf";
     };
   };
 

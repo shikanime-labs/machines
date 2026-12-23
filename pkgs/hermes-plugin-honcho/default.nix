@@ -9,9 +9,7 @@ let
 in
 stdenv.mkDerivation {
   inherit (version) version;
-  pname = "hermes-plugin-honcho";
-
-  src = fetchFromGitHub version;
+  dontBuild = true;
 
   installPhase = ''
     runHook preInstall
@@ -19,10 +17,11 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  dontBuild = true;
-
   meta = {
     description = "Honcho AI-native memory plugin for Hermes Agent";
     license = lib.licenses.mit;
   };
+
+  pname = "hermes-plugin-honcho";
+  src = fetchFromGitHub version;
 }

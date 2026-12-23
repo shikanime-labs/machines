@@ -3,33 +3,33 @@
 {
   networking.wireless = {
     enable = true;
-    secretsFile = config.sops.templates.wifi.path;
     networks = {
       "SFR_E368".pskRaw = "ext:psk_sfr_e368";
       "SFR_E368_5SGHZ".pskRaw = "ext:psk_sfr_e368_5ghz";
       "Vintage Korean".pskRaw = "ext:psk_vintage_korean";
     };
+    secretsFile = config.sops.templates.wifi.path;
   };
 
   sops = {
     secrets = {
       wifi-sfr-e368 = {
-        sopsFile = ../../../secrets/wifi.enc.yaml;
-        owner = "wpa_supplicant";
         group = "wpa_supplicant";
+        owner = "wpa_supplicant";
         restartUnits = [ "wpa_supplicant.service" ];
+        sopsFile = ../../../secrets/wifi.enc.yaml;
       };
       wifi-sfr-e368-5ghz = {
-        sopsFile = ../../../secrets/wifi.enc.yaml;
-        owner = "wpa_supplicant";
         group = "wpa_supplicant";
+        owner = "wpa_supplicant";
         restartUnits = [ "wpa_supplicant.service" ];
+        sopsFile = ../../../secrets/wifi.enc.yaml;
       };
       wifi-vintage-korean = {
-        sopsFile = ../../../secrets/wifi.enc.yaml;
-        owner = "wpa_supplicant";
         group = "wpa_supplicant";
+        owner = "wpa_supplicant";
         restartUnits = [ "wpa_supplicant.service" ];
+        sopsFile = ../../../secrets/wifi.enc.yaml;
       };
     };
     templates = {

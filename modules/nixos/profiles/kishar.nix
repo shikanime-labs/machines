@@ -4,8 +4,6 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar/server.enc.yaml;
-
   services = {
     knix.addons.flux.instance.extraConfig.instance.sync = {
       interval = "1m";
@@ -26,8 +24,8 @@ in
     vmagent.prometheusConfig.scrape_configs =
       let
         labels = {
-          hostName = config.networking.hostName;
           cluster = "kishar";
+          hostName = config.networking.hostName;
         };
       in
       [
@@ -35,4 +33,6 @@ in
         (monitoring.mkNodeScrapeConfig labels)
       ];
   };
+
+  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar/server.enc.yaml;
 }

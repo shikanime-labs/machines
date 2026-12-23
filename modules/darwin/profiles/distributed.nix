@@ -7,8 +7,8 @@ in
 {
   nix = {
     buildMachines = builders.mkBuildMachines {
-      inherit (fleet) hosts;
       inherit (config.networking) hostName;
+      inherit (fleet) hosts;
     };
 
     distributedBuilds = true;

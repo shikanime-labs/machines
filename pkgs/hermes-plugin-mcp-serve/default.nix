@@ -9,9 +9,7 @@ let
 in
 stdenv.mkDerivation {
   inherit (version) version;
-  pname = "hermes-plugin-mcp-serve";
-
-  src = fetchFromGitHub version;
+  dontBuild = true;
 
   installPhase = ''
     runHook preInstall
@@ -19,10 +17,11 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  dontBuild = true;
-
   meta = {
     description = "Hermes Agent MCP server plugin";
     license = lib.licenses.mit;
   };
+
+  pname = "hermes-plugin-mcp-serve";
+  src = fetchFromGitHub version;
 }

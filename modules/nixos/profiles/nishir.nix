@@ -4,8 +4,6 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir/agent.enc.yaml;
-
   services = {
     knix = {
       addons.flux.instance.extraConfig.instance.sync = {
@@ -24,28 +22,21 @@ in
 
         servers = [
           {
-            port = 53;
-            zones = [
-              {
-                zone = ".";
-                use_tcp = true;
-              }
-            ];
             plugins = [
               { name = "errors"; }
               {
-                name = "health";
                 configBlock = "lameduck 10s";
+                name = "health";
               }
               { name = "ready"; }
               {
-                name = "kubernetes";
-                parameters = "in-addr.arpa ip6.arpa";
                 configBlock = ''
                   pods insecure
                   fallthrough in-addr.arpa ip6.arpa
                   ttl 30
                 '';
+                name = "kubernetes";
+                parameters = "in-addr.arpa ip6.arpa";
               }
               {
                 name = "prometheus";
@@ -63,13 +54,15 @@ in
               { name = "reload"; }
               { name = "loadbalance"; }
             ];
-          }
-          {
             port = 53;
             zones = [
-              { zone = "ts.net"; }
-              { zone = "i.shikanime.studio"; }
+              {
+                use_tcp = true;
+                zone = ".";
+              }
             ];
+          }
+          {
             plugins = [
               { name = "errors"; }
               {
@@ -241,29 +234,34 @@ in
                 parameters = "name whisparr.i.shikanime.studio whisparr-gateway.taila659a.ts.net";
               }
               {
-                name = "cache";
-                parameters = 30;
                 configBlock = ''
                   success 1024
                   denial 1024
                   serve_stale 10m
                   prefetch 1 1m 10%
                 '';
+                name = "cache";
+                parameters = 30;
               }
               {
                 name = "kubernetes";
                 parameters = "cluster.local";
               }
               {
-                name = "forward";
-                parameters = ". 10.96.99.99";
                 configBlock = ''
                   max_fails 3
                   expire 10m
                   health_check 5s
                 '';
+                name = "forward";
+                parameters = ". 10.96.99.99";
               }
               { name = "loop"; }
+            ];
+            port = 53;
+            zones = [
+              { zone = "ts.net"; }
+              { zone = "i.shikanime.studio"; }
             ];
           }
         ];
@@ -281,8 +279,8 @@ in
     vmagent.prometheusConfig.scrape_configs =
       let
         labels = {
-          hostName = config.networking.hostName;
           cluster = "nishir";
+          hostName = config.networking.hostName;
         };
       in
       [
@@ -290,4 +288,6 @@ in
         (monitoring.mkNodeScrapeConfig labels)
       ];
   };
+
+  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir/agent.enc.yaml;
 }

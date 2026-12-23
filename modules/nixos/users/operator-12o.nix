@@ -5,27 +5,18 @@ let
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
 in
 {
-  users.users.operator-12o = {
-    isNormalUser = true;
-    linger = true;
-    extraGroups = [
-      "adm"
-      "systemd-journal"
-    ];
-  };
-
   home-manager.users.operator-12o = { osConfig, ... }: {
-    identities = {
-      enable = true;
-      automata.enable = true;
-    };
-
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
+
+    identities = {
+      automata.enable = true;
+      enable = true;
+    };
 
     services.hermes-agent = {
       environmentFiles = [
@@ -108,8 +99,8 @@ in
       };
     }
     // peers.mkSopsA2aSecrets {
-      restartUnits = [ "home-manager-operator-12o.service" ];
       inherit (fleet) hosts;
+      restartUnits = [ "home-manager-operator-12o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
@@ -121,16 +112,16 @@ in
         inherit (config.networking) hostName;
         inherit (config.sops) placeholder;
         a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
           inherit (config.networking) hostName;
+          inherit (fleet) hosts;
         };
         hubTrust = peers.hubTrust {
-          inherit (fleet) hosts;
           inherit (config.networking) hostName;
+          inherit (fleet) hosts;
         };
         otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
           inherit (config.networking) hostName;
+          inherit (fleet) hosts;
         };
         owner = "operator-12o";
       }
@@ -138,5 +129,14 @@ in
         inherit (config.sops) placeholder;
         owner = "operator-12o";
       };
+  };
+
+  users.users.operator-12o = {
+    extraGroups = [
+      "adm"
+      "systemd-journal"
+    ];
+    isNormalUser = true;
+    linger = true;
   };
 }

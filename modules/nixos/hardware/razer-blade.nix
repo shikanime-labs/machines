@@ -3,24 +3,12 @@
 {
   # RKE2 kubelet reserves scaled to this hardware class; without them
   # allocatable equals physical RAM and a large pod can OOM system daemons.
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=250m,memory=1Gi"
-    "system-reserved=cpu=250m,memory=512Mi"
-    "eviction-hard=memory.available<500Mi"
-  ];
-
   # UEFI laptop bootloader (Razer Blade 17, 2019). Windows dual-boot via systemd-boot.
   # Windows entry is automatically detected by systemd-boot.
   boot.loader = {
     efi.canTouchEfiVariables = true;
     systemd-boot.enable = true;
   };
-
-  # Razer Blade 17 peripherals: daemon + udev rules.
-  hardware.openrazer.enable = true;
-
-  # CPU/device power management + suspend-on-lid-close.
-  powerManagement.enable = true;
 
   hardware = {
     # GPU management belongs here, not in the graphical profile: this module is
@@ -34,8 +22,8 @@
 
     # NVIDIA GeForce RTX (Max-Q) dGPU — Razer Blade 17 specific.
     nvidia = {
-      open = false; # proprietary/closed kernel module, per explicit request
       modesetting.enable = true;
+      open = false; # proprietary/closed kernel module, per explicit request
       powerManagement = {
         enable = true;
         # Fine-grained RTD3: per-frame power-state transitions instead of a coarse
@@ -50,30 +38,44 @@
     };
   };
 
+  # Razer Blade 17 peripherals: daemon + udev rules.
+  hardware.openrazer.enable = true;
+
+  # CPU/device power management + suspend-on-lid-close.
+  powerManagement.enable = true;
+
   services = {
     fstrim.enable = true;
-    udisks2.enable = true;
 
     # NVIDIA host monitoring: exporter + vmagent scrape job.
     prometheus.exporters.nvidia-gpu = {
       enable = true;
       listenAddress = "127.0.0.1";
     };
+
+    udisks2.enable = true;
+
     vmagent.prometheusConfig.scrape_configs = [
       {
         job_name = "nvidia-gpu";
-        static_configs = [ { targets = [ "127.0.0.1:9835" ]; } ];
         relabel_configs = [
           {
-            target_label = "instance";
             replacement = config.networking.hostName;
+            target_label = "instance";
           }
           {
-            target_label = "cluster";
             replacement = "nishir";
+            target_label = "cluster";
           }
         ];
+        static_configs = [ { targets = [ "127.0.0.1:9835" ]; } ];
       }
     ];
   };
+
+  services.knix.extraConfig.kubelet-arg = [
+    "kube-reserved=cpu=250m,memory=1Gi"
+    "system-reserved=cpu=250m,memory=512Mi"
+    "eviction-hard=memory.available<500Mi"
+  ];
 }

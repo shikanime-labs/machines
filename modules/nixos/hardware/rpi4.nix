@@ -3,14 +3,13 @@
 {
   # RKE2 kubelet reserves scaled to this hardware class; without them
   # allocatable equals physical RAM and a large pod can OOM system daemons.
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=50m,memory=768Mi"
-    "system-reserved=cpu=50m,memory=128Mi"
-    "eviction-hard=memory.available<300Mi"
-    "eviction-minimum-reclaim=memory.available=100Mi"
-  ];
-
   imports = [ ./rpi.nix ];
+
+  boot = {
+    # Disable UAS for external USB drives - use more stable usb-storage
+    # Blacklist UAS kernel module to prevent crashes on VL805
+    blacklistedKernelModules = [ "uas" ];
+  };
 
   hardware.raspberry-pi."4".fkms-3d.enable = true;
 
@@ -44,9 +43,10 @@
     })
   ];
 
-  boot = {
-    # Disable UAS for external USB drives - use more stable usb-storage
-    # Blacklist UAS kernel module to prevent crashes on VL805
-    blacklistedKernelModules = [ "uas" ];
-  };
+  services.knix.extraConfig.kubelet-arg = [
+    "kube-reserved=cpu=50m,memory=768Mi"
+    "system-reserved=cpu=50m,memory=128Mi"
+    "eviction-hard=memory.available<300Mi"
+    "eviction-minimum-reclaim=memory.available=100Mi"
+  ];
 }
