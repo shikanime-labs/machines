@@ -78,7 +78,7 @@
               telsha = [ "age1eak84xcr44yfqsg843rfu2xajxsyvjwh67a630htpnd0scy7yu5szjfh8d" ];
               sashina = [ "age1jlcz9e0gznqzc6a3l3x0cu76l7v9vmwjuf489lxwncvgll7g8v0sjwa50d" ];
               kushira = [ "age1c6g7vw6zn6mnjxxwyhpjl5usv5crwlj54fhe9djqgu2yzh5u2amsa6tu3v" ];
-              krensha = [ "age1dgjsk5fgg3dep2e4e8t0d39ed9ypqrhupxtjkt79xd3vgfwfjqqqyvpegj" ];
+              krensha = [ "age1t7cpsjvxpmumytcy2s3uwsyqw76xu9sjxzdwccnl46d80r5fm9msqrttxl" ];
               kirvesh = [ "age18wjg2hdu7ck2qw5nrsaef9803t35awecxld36700ffzxns23myusn58w03" ];
               tulvash = [ "age1djaj0umt5mk7ge0c6wfkyx2v5w5ljp3unug9pqr0anakauw5cytsvjderc" ];
 
@@ -87,7 +87,7 @@
               nishirUser = [ "age1gw9kq2eyd4md0w8zsedm0vmqkzhzfs2jqyc3kmzlfqg9vdngtpass3hhtx" ];
               shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
 
-              nishir = ashira ++ fushi ++ manash ++ minish ++ nalsha ++ nemishi ++ sashina ++ kushira;
+              nishir = ashira ++ fushi ++ manash ++ minish ++ nalsha ++ nemishi ++ sashina ++ kushira ++ krensha;
 
               workstations = ishtar ++ nixtar ++ telsha;
 
