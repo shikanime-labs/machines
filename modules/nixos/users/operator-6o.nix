@@ -12,7 +12,6 @@ in
       operator-6o-age-key = {
         mode = "0400";
         owner = "operator-6o";
-        sopsFile = ../../../secrets/machine.enc.yaml;
       };
       hermes-agent-matrix-access-token.restartUnits = [ "home-manager-operator-6o.service" ];
       hermes-agent-matrix-recovery-key.restartUnits = [ "home-manager-operator-6o.service" ];
