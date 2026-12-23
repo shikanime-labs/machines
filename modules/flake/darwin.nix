@@ -3,7 +3,10 @@
 { inputs, ... }:
 
 let
-  mkCominModule = system: { services.comin.package = inputs.comin.packages.${system}.comin; };
+  mkCominModule = system: {
+    imports = [ inputs.comin.darwinModules.comin ];
+    services.comin.package = inputs.comin.packages.${system}.comin;
+  };
 
   mkHermesAgentHomeModule = system: {
     services.hermes-agent = {
@@ -28,9 +31,8 @@ in
       modules = [
         ../../modules/darwin/hosts/telsha/darwin-configuration.nix
         inputs.home-manager.darwinModules.default
-        inputs.comin.darwinModules.comin
-        inputs.sops-nix.darwinModules.default
         (mkCominModule "aarch64-darwin")
+        inputs.sops-nix.darwinModules.default
         {
           home-manager.sharedModules = [
             inputs.catppuccin.homeModules.default

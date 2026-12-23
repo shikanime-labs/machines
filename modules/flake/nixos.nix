@@ -10,11 +10,13 @@ let
     ];
   };
 
-  mkCominModule = system: { services.comin.package = inputs.comin.packages.${system}.comin; };
+  mkCominModule = system: {
+    imports = [ inputs.comin.nixosModules.comin ];
+    services.comin.package = inputs.comin.packages.${system}.comin;
+  };
 
   mkBaseModules = system: [
     (mkCominModule system)
-    inputs.comin.nixosModules.comin
     inputs.sops-nix.nixosModules.default
     inputs.home-manager.nixosModules.default
     inputs.colemak.nixosModules.default
