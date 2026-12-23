@@ -78,9 +78,9 @@
               telsha = [ "age1eak84xcr44yfqsg843rfu2xajxsyvjwh67a630htpnd0scy7yu5szjfh8d" ];
               sashina = [ "age1jlcz9e0gznqzc6a3l3x0cu76l7v9vmwjuf489lxwncvgll7g8v0sjwa50d" ];
               kushira = [ "age1c6g7vw6zn6mnjxxwyhpjl5usv5crwlj54fhe9djqgu2yzh5u2amsa6tu3v" ];
-              vorsha = [ "age1dgjsk5fgg3dep2e4e8t0d39ed9ypqrhupxtjkt79xd3vgfwfjqqqyvpegj" ];
-              silven = [ "age18wjg2hdu7ck2qw5nrsaef9803t35awecxld36700ffzxns23myusn58w03" ];
-              dulva = [ "age1djaj0umt5mk7ge0c6wfkyx2v5w5ljp3unug9pqr0anakauw5cytsvjderc" ];
+              krensha = [ "age1dgjsk5fgg3dep2e4e8t0d39ed9ypqrhupxtjkt79xd3vgfwfjqqqyvpegj" ];
+              kirvesh = [ "age18wjg2hdu7ck2qw5nrsaef9803t35awecxld36700ffzxns23myusn58w03" ];
+              tulvash = [ "age1djaj0umt5mk7ge0c6wfkyx2v5w5ljp3unug9pqr0anakauw5cytsvjderc" ];
 
               automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
               hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
@@ -153,16 +153,16 @@
                 age = identities ++ kushira;
               }
               {
-                path_regex = "secrets/dulva.enc.yaml";
-                age = dulva ++ identities;
+                path_regex = "secrets/tulvash.enc.yaml";
+                age = tulvash ++ identities;
               }
               {
-                path_regex = "secrets/silven.enc.yaml";
-                age = silven ++ identities;
+                path_regex = "secrets/kirvesh.enc.yaml";
+                age = kirvesh ++ identities;
               }
               {
-                path_regex = "secrets/vorsha.enc.yaml";
-                age = vorsha ++ identities;
+                path_regex = "secrets/krensha.enc.yaml";
+                age = krensha ++ identities;
               }
               {
                 path_regex = "secrets/telsha.enc.yaml";

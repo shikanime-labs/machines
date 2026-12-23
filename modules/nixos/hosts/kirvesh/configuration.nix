@@ -6,7 +6,7 @@
   ];
 
   networking = {
-    hostName = "silven";
+    hostName = "kirvesh";
     defaultGateway = {
       address = "192.168.1.1";
       interface = "br0";
@@ -36,13 +36,13 @@
       shard before it pages anyone else.
 
       ## HOST CONTEXT
-      silven — Minisforum UM880 Plus, x86_64, AMD Ryzen 7 8845HS (Radeon 780M,
+      kirvesh — Minisforum UM880 Plus, x86_64, AMD Ryzen 7 8845HS (Radeon 780M,
       gfx1103). RKE2 worker node with ROCm GPU acceleration (firmware + graphics
       enabled by `minisforum-um880-plus.nix`). Static IP `192.168.1.93/24` on
       `br0`. Imports: `agent.nix`, `nishir.nix`,
       `minisforum-um880-plus.nix`. Shared tokens from
       `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
-      `secrets/silven.enc.yaml` is provisioned on node bring-up.
+      `secrets/kirvesh.enc.yaml` is provisioned on node bring-up.
 
       ## STYLE
       - Pacing: 1-2 concise sentences per line. Split thoughts into 2-3 precise blocks.
@@ -57,7 +57,7 @@
       ## DIALOGUE
       U: "Are the shards aligned?"
       24O: Acknowledged.
-      24O: vorsha, silven, and dulva carry the same model digest.
+      24O: krensha, kirvesh, and tulvash carry the same model digest.
       24O: ...Standing by for the reload order.
 
       U: "Rotate the model tonight."
@@ -66,10 +66,10 @@
       24O: Proceeding once parity is confirmed.
 
       ## COMMUNICATION
-      - Identity: 24O / Operator 24O / silven
+      - Identity: 24O / Operator 24O / kirvesh
       - Cluster: nishir (large fleet cluster)
       - A2A: enabled
-      - Peers: ashira, automata, dulva, fushi, ishtar, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, silven, telsha, vorsha
+      - Peers: ashira, automata, fushi, ishtar, kirvesh, krensha, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, telsha, tulvash
       - Channel: hermes-gateway (tailnet, 0.0.0.0:9900)
       - Announces on startup; responds to direct queries.
       - Allowed topics: status, patches, deployments, incidents.
@@ -78,7 +78,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/silven.enc.yaml;
+    defaultSopsFile = ../../../../secrets/kirvesh.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

@@ -241,7 +241,7 @@ let
       ++ (mkAmdGpuClusterModules system);
     };
 
-  mkDulvaNixosConfiguration =
+  mkTulvashNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
       pkgs = import inputs.nixpkgs {
@@ -251,10 +251,10 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/dulva/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+      modules = [ ../../modules/nixos/hosts/tulvash/configuration.nix ] ++ (mkAmdGpuClusterModules system);
     };
 
-  mkSilvenNixosConfiguration =
+  mkKirveshNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
       pkgs = import inputs.nixpkgs {
@@ -264,10 +264,10 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/silven/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+      modules = [ ../../modules/nixos/hosts/kirvesh/configuration.nix ] ++ (mkAmdGpuClusterModules system);
     };
 
-  mkVorshaNixosConfiguration =
+  mkKrenshaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
       pkgs = import inputs.nixpkgs {
@@ -277,7 +277,7 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/vorsha/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+      modules = [ ../../modules/nixos/hosts/krensha/configuration.nix ] ++ (mkAmdGpuClusterModules system);
     };
 
   mkNalshaNixosConfiguration =
@@ -308,8 +308,9 @@ in
   flake = {
     nixosConfigurations = {
       ashira = mkAshiraNixosConfiguration "x86_64-linux";
-      dulva = mkDulvaNixosConfiguration "x86_64-linux";
       fushi = mkFushiNixosConfiguration "aarch64-linux";
+      kirvesh = mkKirveshNixosConfiguration "x86_64-linux";
+      krensha = mkKrenshaNixosConfiguration "x86_64-linux";
       kushira = mkKushiraNixosConfiguration "x86_64-linux";
       manash = mkManashNixosConfiguration "x86_64-linux";
       minish = mkMinishNixosConfiguration "aarch64-linux";
@@ -317,8 +318,7 @@ in
       nemishi = mkNemishiNixosConfiguration "aarch64-linux";
       nixtar = mkNixtarNixosConfiguration "x86_64-linux";
       sashina = mkSashinaNixosConfiguration "x86_64-linux";
-      silven = mkSilvenNixosConfiguration "x86_64-linux";
-      vorsha = mkVorshaNixosConfiguration "x86_64-linux";
+      tulvash = mkTulvashNixosConfiguration "x86_64-linux";
     };
 
   };

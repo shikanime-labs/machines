@@ -50,9 +50,9 @@ Current hosts:
 - `nemishi` - NixOS ARM node
 - `kushira` - NixOS inference node (Minisforum MS-S1 Max, Strix Halo)
 - `sashina` - NixOS inference node (Minisforum MS-S1 Max, Strix Halo)
-- `dulva` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
-- `silven` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
-- `vorsha` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
+- `krensha` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
+- `kirvesh` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
+- `tulvash` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
 - `nixtar` - NixOS GUI workstation (Razer Blade 17 (2019), Hyprland on Wayland +
   NVIDIA)
 - `automata` - KubeVirt containerdisk (NixOS qcow2 wrapped as an OCI image)
