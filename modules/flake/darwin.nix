@@ -3,6 +3,8 @@
 { inputs, ... }:
 
 let
+  mkCominModule = system: { services.comin.package = inputs.comin.packages.${system}.comin; };
+
   mkHermesAgentHomeModule = system: {
     services.hermes-agent = {
       extraPlugins = [
@@ -28,8 +30,8 @@ in
         inputs.home-manager.darwinModules.default
         inputs.comin.darwinModules.comin
         inputs.sops-nix.darwinModules.default
+        (mkCominModule "aarch64-darwin")
         {
-          services.comin.package = inputs.comin.packages.aarch64-darwin.comin;
           home-manager.sharedModules = [
             inputs.catppuccin.homeModules.default
             inputs.colemak.homeModules.default
