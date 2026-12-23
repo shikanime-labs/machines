@@ -140,6 +140,10 @@ with lib;
           external_dirs = config.services.hermes-agent.settings.skills.external_dirs;
         };
         stt.provider = "nous";
+        telemetry.shared_metrics = {
+          enabled = false;
+          send = false;
+        };
         terminal = {
           lifetime_seconds = 300;
           modal_mode = "managed";
@@ -275,6 +279,10 @@ with lib;
           external_dirs = config.services.hermes-agent.settings.skills.external_dirs;
         };
         stt.provider = "nous";
+        telemetry.shared_metrics = {
+          enabled = false;
+          send = false;
+        };
         web.backend = "nous";
       };
 
@@ -397,6 +405,10 @@ with lib;
           external_dirs = config.services.hermes-agent.settings.skills.external_dirs;
         };
         stt.provider = "nous";
+        telemetry.shared_metrics = {
+          enabled = false;
+          send = false;
+        };
         terminal = {
           lifetime_seconds = 300;
           modal_mode = "managed";
@@ -519,6 +531,15 @@ with lib;
 
       stt.local.model = "medium";
       tts.provider = "piper";
+
+      # Shared-metrics telemetry is profile-owned: the managed overlay cannot
+      # opt a profile in or out, so the consent answer is pinned off in the
+      # root config and again in every profile config.yaml the module renders.
+      telemetry.shared_metrics = {
+        enabled = false;
+        send = false;
+      };
+
       vault.key_storage = "file";
 
       webapp.enabled = true;
