@@ -152,7 +152,7 @@ in
       hl.bind("ALT + Print", function()
         local w = hl.get_active_window()
         if w then
-          hl.exec_cmd(("grim -g '%d,%d %dx%d' - | swappy -f -'"):format(w.at.x, w.at.y, w.size.x, w.size.y))
+          hl.exec_cmd(("grim -g '%d,%d %dx%d' - | swappy -f -"):format(w.at.x, w.at.y, w.size.x, w.size.y))
         end
       end)
 
