@@ -10,13 +10,8 @@ let
     ];
   };
 
-  mkCominModule = system: {
-    imports = [ inputs.comin.nixosModules.comin ];
-    services.comin.package = inputs.comin.packages.${system}.comin;
-  };
-
-  mkBaseModules = system: [
-    (mkCominModule system)
+  baseModules = [
+    inputs.comin.nixosModules.comin
     inputs.sops-nix.nixosModules.default
     inputs.home-manager.nixosModules.default
     inputs.colemak.nixosModules.default
@@ -85,7 +80,7 @@ let
       inputs.nixos-hardware.nixosModules.common-pc-ssd
     ]
     ++ (mkAiModules system)
-    ++ (mkBaseModules system)
+    ++ baseModules
     ++ clusterModules;
 
   mkAmdGpuClusterModules =
@@ -96,7 +91,7 @@ let
       inputs.nixos-hardware.nixosModules.common-gpu-amd
     ]
     ++ (mkAiModules system)
-    ++ (mkBaseModules system)
+    ++ baseModules
     ++ clusterModules;
 
   mkRpi4ClusterModules =
@@ -106,7 +101,7 @@ let
       inputs.impermanence.nixosModules.default
     ]
     ++ (mkAiModules system)
-    ++ (mkBaseModules system)
+    ++ baseModules
     ++ clusterModules;
 
   mkRpi5ClusterModules =
@@ -116,13 +111,13 @@ let
       inputs.impermanence.nixosModules.default
     ]
     ++ (mkAiModules system)
-    ++ (mkBaseModules system)
+    ++ baseModules
     ++ clusterModules;
 
   mkWorkstationsModules =
     system:
     (mkAiModules system)
-    ++ (mkBaseModules system)
+    ++ baseModules
     ++ [
       {
         home-manager.sharedModules = [
