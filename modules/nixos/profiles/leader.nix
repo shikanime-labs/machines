@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  json = pkgs.formats.json { };
+in
 {
   imports = [ ./cluster.nix ];
 
@@ -26,7 +29,7 @@
     };
 
     templates = {
-      "flux-operator-config.json".file = (pkgs.formats.json { }).generate "flux-operator-config.json" {
+      "flux-operator-config.json".file = json.generate "flux-operator-config.json" {
         apiVersion = "v1";
         kind = "Secret";
         metadata = {
@@ -59,7 +62,7 @@
         };
       };
 
-      "flux-sops-age.json".file = (pkgs.formats.json { }).generate "flux-sops-age.json" {
+      "flux-sops-age.json".file = json.generate "flux-sops-age.json" {
         apiVersion = "v1";
         kind = "Secret";
         metadata = {
