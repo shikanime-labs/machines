@@ -52,17 +52,6 @@ jobs:
         uses: shikanime-labs/actions/skaffold/integration@79011c55aa7cf01345d9289e3248a9d91d79ac9b
         with:
           push: ${{ inputs.push }}
-      - name: Save manifest
-        run: |
-          mkdir -p artifacts
-          printf '%s\n' "$SKAFFOLD_MANIFEST" > artifacts/skaffold-manifest.yaml
-        shell: bash
-        env:
-          SKAFFOLD_MANIFEST: ${{ steps.skaffold.outputs.manifest }}
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: skaffold-manifest
-          path: artifacts/skaffold-manifest.yaml
   build-render-profile:
     name: Build & Render (Profile)
     if: ${{ needs['setup-profiles-jobs'].outputs.continue == 'true' }}
