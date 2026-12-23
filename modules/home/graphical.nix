@@ -40,7 +40,7 @@
         "clock"
       ];
       "hyprland/workspaces" = {
-        format = "{index}";
+        format = "{id}";
       };
       "hyprland/window" = {
         format = "{}";
