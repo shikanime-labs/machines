@@ -50,7 +50,7 @@
 
   virtualisation.docker = {
     daemon.settings = {
-      fixed-cidr-v6 = "fd00::/80";
+      fixed-cidr-v6 = "fd02::/80";
       ipv6 = true;
     };
     enable = true;

@@ -75,7 +75,7 @@
         "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
         "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
       };
-      nodeIP = "192.168.1.92,fd7a:115c:a1e0::142b:9371";
+      nodeIP = "192.168.1.92,2a02:8424:7899:f201:602a:e0ff:fe2d:3a5c";
       serverAddr = "https://192.168.1.28:9345";
     };
   };
