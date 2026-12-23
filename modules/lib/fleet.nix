@@ -1,4 +1,6 @@
-rec {
+_:
+
+{
   hosts = [
     {
       capabilities = [

@@ -8,14 +8,12 @@
 with lib;
 
 let
-  inherit (config.networking) hostName;
-  ageKeyFile = config.sops.secrets.shikanime-age-keys.path;
-  fleet = import ../../lib/fleet.nix;
+  fleet = pkgs.callPackage ../../lib/fleet.nix { };
   peers = pkgs.callPackage ../../lib/peers.nix { };
   toDhall = generators.toDhall { };
 in
 {
-  home-manager.users.shikanimedeva = { config, ... }: {
+  home-manager.users.shikanimedeva = home: {
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
@@ -30,10 +28,10 @@ in
     ];
 
     home = {
-      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+      sessionVariables.SSH_AUTH_SOCK = "${home.config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
 
       file."cachix/cachix.dhall".source =
-        config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
+        home.config.lib.file.mkOutOfStoreSymlink home.config.sops.templates.cachix-config.path;
     };
 
     identities = {
@@ -45,24 +43,24 @@ in
 
       gouv = {
         enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
+        git.condition = "gitpath:${home.config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
         jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
+          "${home.config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
         ];
       };
 
       automata = {
         enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
+        git.condition = "gitpath:${home.config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
         jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
+          "${home.config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
 
       shikanime.enable = true;
     };
 
-    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
+    nix.extraOptions = "!include ${home.config.sops.templates.nix-user-config.path}";
 
     programs = {
       bash.enable = true;
@@ -71,7 +69,7 @@ in
         contexts.rancher-desktop = {
           Endpoints = {
             docker = {
-              Host = "unix://${config.home.homeDirectory}/.rd/docker.sock";
+              Host = "unix://${home.config.home.homeDirectory}/.rd/docker.sock";
               SkipTLSVerify = false;
             };
           };
@@ -90,23 +88,23 @@ in
 
     services.hermes-agent = {
       environmentFiles = [
-        config.sops.templates.hermes-agent-env.path
-        config.sops.templates.hermes-agent-peer-keys-env.path
-        config.sops.templates.hermes-agent-a2a-env.path
-        config.sops.templates.hermes-agent-providers-env.path
-        config.sops.templates.hermes-agent-desktop-token-env.path
+        home.config.sops.templates.hermes-agent-env.path
+        home.config.sops.templates.hermes-agent-peer-keys-env.path
+        home.config.sops.templates.hermes-agent-a2a-env.path
+        home.config.sops.templates.hermes-agent-providers-env.path
+        home.config.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
       settings =
         peers.mkHermesA2aSettings {
           a2aTargets = peers.a2aTargets {
             inherit (fleet) hosts;
-            inherit hostName;
+            inherit (config.networking) hostName;
           };
 
           otherPeers = peers.otherPeers {
             inherit (fleet) hosts;
-            inherit hostName;
+            inherit (config.networking) hostName;
           };
         }
         // {
@@ -118,7 +116,7 @@ in
     };
 
     sops = {
-      age.keyFile = ageKeyFile;
+      age.keyFile = config.sops.secrets.shikanime-age-keys.path;
 
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
       defaultSopsFormat = "yaml";
@@ -133,30 +131,30 @@ in
       // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
       templates = {
         cachix-config.content = toDhall {
-          authToken = config.sops.placeholder.cachix-token;
+          authToken = home.config.sops.placeholder.cachix-token;
           hostname = "https://cachix.org";
         };
         nix-user-config.content = ''
-          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
+          extra-access-tokens = github.com=${home.config.sops.placeholder.nix-github-token}
         '';
       }
       // peers.mkSopsA2aTemplates {
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
-          inherit hostName;
+          inherit (config.networking) hostName;
         };
-        inherit hostName;
+        inherit (config.networking) hostName;
         hubTrust = peers.hubTrust {
           inherit (fleet) hosts;
-          inherit hostName;
+          inherit (config.networking) hostName;
         };
         otherPeers = peers.otherPeers {
           inherit (fleet) hosts;
-          inherit hostName;
+          inherit (config.networking) hostName;
         };
-        placeholder = config.sops.placeholder;
+        placeholder = home.config.sops.placeholder;
       }
-      // peers.mkSopsGatewayTemplates { placeholder = config.sops.placeholder; };
+      // peers.mkSopsGatewayTemplates { placeholder = home.config.sops.placeholder; };
     };
   };
 }
