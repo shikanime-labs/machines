@@ -82,9 +82,6 @@ jobs:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
           purge-level: rampage
           compression: zstd:1
-      - name: Report runner disk usage
-        run: df -h / /nix /mnt || df -h
-        shell: bash
       - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
