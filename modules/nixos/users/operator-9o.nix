@@ -113,7 +113,6 @@ in
       operator-9o-age-key = {
         mode = "0400";
         owner = "operator-9o";
-        sopsFile = ../../../secrets/machine.enc.yaml;
       };
     }
     // peers.mkSopsA2aSecrets {
