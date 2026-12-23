@@ -55,6 +55,8 @@ in
         enable = true;
         desktop.enable = true;
       };
+
+      quickshell.illogical-impulse.enable = true;
     };
 
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
