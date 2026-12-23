@@ -176,7 +176,7 @@
               }
               {
                 path_regex = "secrets/wifi.enc.yaml";
-                age = identities ++ nishir;
+                age = identities ++ kishar ++ nishir;
               }
             ];
         };
