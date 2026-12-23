@@ -9,6 +9,8 @@
     ../../../../modules/nixos/users/operator-16o.nix
   ];
 
+  boot.zfs.forceImportRoot = false;
+
   disko.devices.disk.reimu = {
     content = {
       format = "xfs";
@@ -53,10 +55,7 @@
     files = [ "/etc/machine-id" ];
   };
 
-  boot.zfs.forceImportRoot = false;
-
   fileSystems."/mnt/reimu".neededForBoot = true;
-
   hardware.facter.reportPath = ./facter.json;
 
   networking = {

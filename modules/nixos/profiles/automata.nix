@@ -9,9 +9,9 @@
   containerdisk = {
     name = "ghcr.io/shikanime-labs/machines/automata";
     settings.LABELS = {
-      "org.opencontainers.image.source" = "https://github.com/shikanime-labs/machines";
       "org.opencontainers.image.description" = "automata KubeVirt containerdisk";
       "org.opencontainers.image.licenses" = "AGPL-3.0-or-later";
+      "org.opencontainers.image.source" = "https://github.com/shikanime-labs/machines";
     };
   };
 
@@ -25,8 +25,8 @@
     "/var/lib/sops-nix" = {
       device = "sops-key";
       fsType = "virtiofs";
-      options = [ "ro" ];
       neededForBoot = true;
+      options = [ "ro" ];
     };
   };
 
@@ -44,13 +44,13 @@
   # user instead of the blanket wheel exemption on this internet-facing VM.
   security.sudo.extraRules = [
     {
-      users = [ "operator-6o" ];
       commands = [
         {
           command = "ALL";
           options = [ "NOPASSWD" ];
         }
       ];
+      users = [ "operator-6o" ];
     }
   ];
 

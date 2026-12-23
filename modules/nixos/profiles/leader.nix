@@ -33,19 +33,16 @@
           name = "flux-operator-web";
           namespace = "flux-system";
         };
-        type = "Opaque";
         stringData."config.yaml" = builtins.toJSON {
           apiVersion = "web.fluxcd.controlplane.io/v1";
           kind = "Config";
           spec = {
-            baseURL = "https://flux.i.shikanime.studio";
             authentication = {
-              type = "OAuth2";
               oauth2 = {
-                provider = "OIDC";
                 clientID = "flux";
                 clientSecret = config.sops.placeholder."flux-operator-web-client-secret";
                 issuerURL = "https://accounts.i.shikanime.studio";
+                provider = "OIDC";
                 scopes = [
                   "openid"
                   "profile"
@@ -54,9 +51,12 @@
                   "offline_access"
                 ];
               };
+              type = "OAuth2";
             };
+            baseURL = "https://flux.i.shikanime.studio";
           };
         };
+        type = "Opaque";
       };
 
       "flux-sops-age.json".file = (pkgs.formats.json { }).generate "flux-sops-age.json" {

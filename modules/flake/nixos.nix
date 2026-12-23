@@ -146,47 +146,43 @@ let
   mkAutomataContainerdisk =
     system:
     (inputs.nixpkgs.lib.nixosSystem {
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
       modules = [
         ../../modules/nixos/profiles/automata.nix
         ../../modules/nixos/users/operator-6o.nix
       ]
       ++ (mkWorkstationsModules system);
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     }).config.system.build.containerdiskImage;
 
   mkAshiraNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
       modules = [
         ../../modules/nixos/hosts/ashira/configuration.nix
       ]
       ++ (mkBeelinkClusterModules system);
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     };
 
   mkFushiNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [ ../../modules/nixos/hosts/fushi/configuration.nix ] ++ (mkRpi4ClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
       };
-      modules = [ ../../modules/nixos/hosts/fushi/configuration.nix ] ++ (mkRpi4ClusterModules system);
     };
 
   mkNixtarNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
       modules = [
         ../../modules/nixos/hosts/nixtar/configuration.nix
         inputs.nixos-hardware.nixosModules.common-cpu-intel
@@ -195,29 +191,33 @@ let
         inputs.knix.nixosModules.default
       ]
       ++ (mkWorkstationsModules system);
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     };
 
   mkManashNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
       modules = [
         ../../modules/nixos/hosts/manash/configuration.nix
       ]
       ++ (mkBeelinkClusterModules system);
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     };
 
   mkMinishNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [ ../../modules/nixos/hosts/minish/configuration.nix ] ++ (mkRpi4ClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
       };
-      modules = [ ../../modules/nixos/hosts/minish/configuration.nix ] ++ (mkRpi4ClusterModules system);
     };
 
   # MS-S1 Max (Strix Halo, gfx1151): x86_64 worker + ROCm inference. The
@@ -227,6 +227,10 @@ let
   mkSashinaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        ../../modules/nixos/hosts/sashina/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -234,15 +238,15 @@ let
           rocmSupport = true;
         };
       };
-      modules = [
-        ../../modules/nixos/hosts/sashina/configuration.nix
-      ]
-      ++ (mkAmdGpuClusterModules system);
     };
 
   mkKushiraNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        ../../modules/nixos/hosts/kushira/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -250,15 +254,15 @@ let
           rocmSupport = true;
         };
       };
-      modules = [
-        ../../modules/nixos/hosts/kushira/configuration.nix
-      ]
-      ++ (mkAmdGpuClusterModules system);
     };
 
   mkTulvashNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        ../../modules/nixos/hosts/tulvash/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -266,15 +270,15 @@ let
           rocmSupport = true;
         };
       };
-      modules = [
-        ../../modules/nixos/hosts/tulvash/configuration.nix
-      ]
-      ++ (mkAmdGpuClusterModules system);
     };
 
   mkKirveshNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        ../../modules/nixos/hosts/kirvesh/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -282,15 +286,15 @@ let
           rocmSupport = true;
         };
       };
-      modules = [
-        ../../modules/nixos/hosts/kirvesh/configuration.nix
-      ]
-      ++ (mkAmdGpuClusterModules system);
     };
 
   mkKrenshaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [
+        ../../modules/nixos/hosts/krensha/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -298,33 +302,29 @@ let
           rocmSupport = true;
         };
       };
-      modules = [
-        ../../modules/nixos/hosts/krensha/configuration.nix
-      ]
-      ++ (mkAmdGpuClusterModules system);
     };
 
   mkNalshaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
       modules = [
         ../../modules/nixos/hosts/nalsha/configuration.nix
       ]
       ++ (mkBeelinkClusterModules system);
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
     };
 
   mkNemishiNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
+      modules = [ ../../modules/nixos/hosts/nemishi/configuration.nix ] ++ (mkRpi5ClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
       };
-      modules = [ ../../modules/nixos/hosts/nemishi/configuration.nix ] ++ (mkRpi5ClusterModules system);
     };
 
 in

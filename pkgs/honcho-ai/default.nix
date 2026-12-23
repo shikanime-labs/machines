@@ -10,14 +10,10 @@ let
 in
 buildPythonPackage {
   inherit (version) version;
+  build-system = [ setuptools ];
+  dontCheckRuntimeDeps = true;
   pname = "honcho-ai";
   pyproject = true;
-
-  src = fetchFromGitHub version;
-
   sourceRoot = "source/sdks/python";
-
-  build-system = [ setuptools ];
-
-  dontCheckRuntimeDeps = true;
+  src = fetchFromGitHub version;
 }

@@ -1,27 +1,25 @@
 { lib, ... }:
 
 rec {
-  mkHostname = hostName: "${hostName}.taila659a.ts.net";
-
   mkBuildMachine =
     { hostName, machineType, ... }:
     {
       hostName = mkHostname hostName;
-      sshUser = "builder";
       protocol = "ssh-ng";
+      sshUser = "builder";
     }
     // (
       if builtins.match "rpi-.*" machineType != null then
         {
-          system = "aarch64-linux";
+          mandatoryFeatures = [ ];
           maxJobs = 2;
           speedFactor = 1;
           supportedFeatures = [ "nixos-test" ];
-          mandatoryFeatures = [ ];
+          system = "aarch64-linux";
         }
       else
         {
-          system = "x86_64-linux";
+          mandatoryFeatures = [ ];
           maxJobs = 4;
           speedFactor = 2;
           supportedFeatures = [
@@ -30,7 +28,7 @@ rec {
             "big-parallel"
             "kvm"
           ];
-          mandatoryFeatures = [ ];
+          system = "x86_64-linux";
         }
     );
 
@@ -48,6 +46,8 @@ rec {
         ) hosts
       )
     );
+
+  mkHostname = hostName: "${hostName}.taila659a.ts.net";
 
   mkSshKnownHosts =
     { hostName, hosts, ... }:

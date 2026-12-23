@@ -8,11 +8,11 @@
   hardware.facter.reportPath = ./facter.json;
 
   networking = {
-    hostName = "tulvash";
     defaultGateway = {
       address = "192.168.1.1";
       interface = "br0";
     };
+    hostName = "tulvash";
     interfaces.br0.ipv4.addresses = [
       {
         address = "192.168.1.94";
@@ -22,15 +22,6 @@
   };
 
   services = {
-    knix = {
-      nodeIP = "192.168.1.94,fd7a:115c:a1e0::752b:b06c";
-      serverAddr = "https://192.168.1.28:9345";
-      labels = {
-        "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
-        "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
-      };
-    };
-
     hermes-agent.hermesHomeFiles."SOUL.md" = ''
       # Operator 25O
 
@@ -78,6 +69,15 @@
       - Allowed topics: status, patches, deployments, incidents.
       - Forbidden: credentials, plaintext-secrets.
     '';
+
+    knix = {
+      labels = {
+        "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
+        "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
+      };
+      nodeIP = "192.168.1.94,fd7a:115c:a1e0::752b:b06c";
+      serverAddr = "https://192.168.1.28:9345";
+    };
   };
 
   sops = {

@@ -9,6 +9,8 @@
     ../../../../modules/nixos/users/operator-18o.nix
   ];
 
+  boot.zfs.forceImportRoot = false;
+
   disko.devices.disk.data = {
     content = {
       format = "xfs";
@@ -53,10 +55,7 @@
     files = [ "/etc/machine-id" ];
   };
 
-  boot.zfs.forceImportRoot = false;
-
   fileSystems."/mnt/data".neededForBoot = true;
-
   hardware.facter.reportPath = ./facter.json;
 
   networking = {
