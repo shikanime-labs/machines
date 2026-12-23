@@ -251,7 +251,10 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/tulvash/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/tulvash/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
     };
 
   mkKirveshNixosConfiguration =
@@ -264,7 +267,10 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/kirvesh/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/kirvesh/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
     };
 
   mkKrenshaNixosConfiguration =
@@ -277,7 +283,10 @@ let
           rocmSupport = true;
         };
       };
-      modules = [ ../../modules/nixos/hosts/krensha/configuration.nix ] ++ (mkAmdGpuClusterModules system);
+      modules = [
+        ../../modules/nixos/hosts/krensha/configuration.nix
+      ]
+      ++ (mkAmdGpuClusterModules system);
     };
 
   mkNalshaNixosConfiguration =
