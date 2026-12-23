@@ -305,6 +305,6 @@ in
       sopsFile = ../../../secrets/nishir/server.enc.yaml;
     };
 
-    rke2-token.sopsFile = ../../../secrets/nishir/agent.enc.yaml;
+    rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
   };
 }

@@ -50,6 +50,6 @@ in
       sopsFile = ../../../secrets/kishar/server.enc.yaml;
     };
 
-    rke2-token.sopsFile = ../../../secrets/kishar/server.enc.yaml;
+    rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
   };
 }
