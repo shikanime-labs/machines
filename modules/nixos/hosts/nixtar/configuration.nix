@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../../../modules/nixos/profiles/leader.nix
     ../../../../modules/nixos/profiles/graphical.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
     ../../../../modules/nixos/users/meika.nix
@@ -49,6 +48,7 @@
 
   services = {
     knix = {
+      enable = true;
       interface = "tailscale0";
       nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
       labels = {

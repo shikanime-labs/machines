@@ -1,6 +1,5 @@
 {
   imports = [
-    ../../../../modules/nixos/profiles/leader.nix
     ../../../../modules/nixos/profiles/nishir.nix
     ../../../../modules/nixos/hardware/beelink-eq.nix
     ../../../../modules/nixos/users/operator-8o.nix

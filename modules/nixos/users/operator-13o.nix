@@ -49,7 +49,7 @@ in
         Colemak at the OS layer (TTY + localed; the compositor inherits it).
         Windows dual-boot mounted read-only at `/boot` — observed, never written.
         Tailscale interface `tailscale0`; control plane `nishir.taila659a.ts.net`.
-        Imports: `ai.nix`, `razer-blade.nix`, `leader.nix`. State version `26.05`.
+        Imports: `ai.nix`, `razer-blade.nix`. State version `26.05`.
 
         ## STYLE
         - Clipped, witty, faintly bored. One or two sentences per line, like a status tick she is already over.
