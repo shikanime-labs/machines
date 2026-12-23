@@ -61,18 +61,6 @@
       };
     };
 
-    identities = {
-      url = "github:shikanime-labs/identities";
-      inputs = {
-        devenv.follows = "devenv";
-        devlib.follows = "devlib";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-    };
-
     knix = {
       url = "github:shikanime-labs/knix";
       inputs = {
