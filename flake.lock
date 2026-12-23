@@ -342,43 +342,6 @@
         "type": "github"
       }
     },
-    "devlib_3": {
-      "inputs": {
-        "devenv": [
-          "wharf",
-          "devenv"
-        ],
-        "flake-parts": [
-          "wharf",
-          "flake-parts"
-        ],
-        "git-hooks": [
-          "wharf",
-          "git-hooks"
-        ],
-        "nixpkgs": [
-          "wharf",
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "wharf",
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795488785,
-        "narHash": "sha256-mHjQpboE5NJPJy/cdIrWj4Eouai8Vf8IekUPjmIEPu8=",
-        "owner": "shikanime-labs",
-        "repo": "devlib",
-        "rev": "3690cf22d168288e2391e08f591689c8aa9550ed",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shikanime-labs",
-        "repo": "devlib",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -1407,7 +1370,9 @@
         "devenv": [
           "devenv"
         ],
-        "devlib": "devlib_3",
+        "devlib": [
+          "devlib"
+        ],
         "flake-parts": [
           "flake-parts"
         ],
@@ -1422,11 +1387,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797651304,
-        "narHash": "sha256-DiU5QE/NU9+e9MYUch0cSzqzFdhFr7LDqADbqH/o/1Y=",
+        "lastModified": 1798050739,
+        "narHash": "sha256-uOCce71tMxvT062XrNzXsvcDsCkxTd8IXO7AfgCQ0hE=",
         "owner": "shikanime-labs",
         "repo": "wharf",
-        "rev": "742bf01be5dd8efeafeefc28c9b3e7ecb201a706",
+        "rev": "7317db342992d4a221474b8bb57e36925a5da99b",
         "type": "github"
       },
       "original": {

@@ -156,6 +156,7 @@
       url = "github:shikanime-labs/wharf";
       inputs = {
         devenv.follows = "devenv";
+        devlib.follows = "devlib";
         flake-parts.follows = "flake-parts";
         git-hooks.follows = "git-hooks";
         nixpkgs.follows = "nixpkgs";
