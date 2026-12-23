@@ -11,27 +11,59 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  imports = [
-    ./cluster.nix
-    ./distributed.nix
-    ./forgejo.nix
-    ../users/builder.nix
-    ../users/nishir.nix
-  ];
+  imports = [ ./cluster.nix ];
 
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
-
-  services.vmagent.prometheusConfig.scrape_configs =
-    let
-      labels = {
-        hostName = config.networking.hostName;
-        cluster = "nishir";
+  sops = {
+    secrets = {
+      flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+        sopsFile = ../../../secrets/nishir.enc.yaml;
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
       };
-    in
-    [
-      (monitoring.mkCominScrapeConfig labels)
-      (monitoring.mkNodeScrapeConfig labels)
-    ];
+
+      rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
+    };
+
+    templates = mkIf (config.services.knix.role == "server") {
+      "flux-operator-config.json".file = (pkgs.formats.json { }).generate "flux-operator-config.json" {
+        apiVersion = "v1";
+        kind = "Secret";
+        metadata = {
+          name = "flux-operator-web";
+          namespace = "flux-system";
+        };
+        type = "Opaque";
+        stringData."config.yaml" = builtins.toJSON {
+          apiVersion = "web.fluxcd.controlplane.io/v1";
+          kind = "Config";
+          spec = {
+            baseURL = "https://flux.i.shikanime.studio";
+            authentication = {
+              type = "OAuth2";
+              oauth2 = {
+                provider = "OIDC";
+                clientID = "flux";
+                clientSecret = config.sops.placeholder."flux-operator-web-client-secret";
+                issuerURL = "https://accounts.i.shikanime.studio";
+                scopes = [
+                  "openid"
+                  "profile"
+                  "email"
+                  "groups"
+                  "offline_access"
+                ];
+              };
+            };
+          };
+        };
+      };
+    };
+  };
+
+  systemd.tmpfiles.rules = mkIf (config.services.knix.role == "server") [
+    "L+ /var/lib/rancher/rke2/server/manifests/flux-operator-config.json - - - - ${
+      config.sops.templates."flux-operator-config.json".path
+    }"
+  ];
 
   services = {
     knix = {
@@ -42,6 +74,8 @@ in
         ref = "refs/heads/main";
         url = "https://github.com/shikanime-labs/manifests.git";
       };
+
+      addons.flux.operator.extraConfig.web.configSecretName = "flux-operator-web";
 
       coredns.extraConfig = {
         nodelocal.extraClusterDomains = [
@@ -295,41 +329,29 @@ in
           }
         ];
       };
+    };
 
-      canal = {
-        backend = "host-gw";
-        extraConfig.flannel.resources.requests = {
-          cpu = "100m";
-          memory = "64Mi";
-        };
-      };
-
-      # Bridge interface — flannel, firewall, and sysctl rules all target br0.
-      # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
-      interface = "br0";
-
-      manifests.rke2-snapshot-controller-config.content = {
-        apiVersion = "helm.cattle.io/v1";
-        kind = "HelmChartConfig";
-        metadata = {
-          name = "rke2-snapshot-controller";
-          namespace = "kube-system";
-        };
-        spec.valuesContent = builtins.toJSON {
-          controller.resources.requests = {
-            cpu = "10m";
-            memory = "64Mi";
-          };
-        };
-      };
-
-      multus.extraConfig.pod.resources = {
-        enabled = true;
-        multus.requests = {
-          cpu = "50m";
-          memory = "16Mi";
+    tailscale.serve = mkIf (config.services.knix.role == "server") {
+      enable = true;
+      services.nishir = {
+        advertised = true;
+        endpoints = {
+          "tcp:6443" = "tcp://127.0.0.1:6443";
+          "tcp:9345" = "tcp://127.0.0.1:9345";
         };
       };
     };
+
+    vmagent.prometheusConfig.scrape_configs =
+      let
+        labels = {
+          hostName = config.networking.hostName;
+          cluster = "nishir";
+        };
+      in
+      [
+        (monitoring.mkCominScrapeConfig labels)
+        (monitoring.mkNodeScrapeConfig labels)
+      ];
   };
 }

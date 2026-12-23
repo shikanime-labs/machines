@@ -42,6 +42,7 @@
 
     knix = {
       nodeIP = "192.168.1.60,2a02:8424:7899:f201:f4a2:28ff:fef1:a1d2";
+      serverAddr = "https://192.168.1.28:9345";
       labels = {
         "beta.kubernetes.io/instance-type" = "beelink-eq14";
         "node.kubernetes.io/instance-type" = "beelink-eq14";

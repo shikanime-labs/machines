@@ -78,7 +78,7 @@ Shared module layers.
     forgejo runner, the hermes serve exposure, and the builder/nishir users
   - `kishar.nix` - kishar cluster node profile on top of `cluster.nix`: comin
     auto-deploy, tailscale, monitoring labelled `kishar`, the nishir admin
-    user, the rke2 agent token from `kishar.enc.yaml`, distributed builds, the
+    user, the rke2 server token from `kishar.enc.yaml`, distributed builds, the
     forgejo runner, and the builder user — the fushi/minish/nemishi profile
   - `ai.nix` - hermes-agent service, computer-use wiring; the `cua-driver`
     binary (AT-SPI/D-Bus) is installed fleet-wide via `flake/nixos.nix` so
