@@ -54,6 +54,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    dots-hyprland = {
+      url = "github:end-4/dots-hyprland/cbd6bd02f80547431d0e68b095f1d3ae4aeab201";
+      flake = false;
+    };
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
       inputs = {
@@ -125,6 +129,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rounded-polygon-qmljs = {
+      url = "github:end-4/rounded-polygon-qmljs/e31ec4cb4ebf6a46b267f5c42eabf6874916fa16";
+      flake = false;
+    };
     sops-nix = {
       url = "github:mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";

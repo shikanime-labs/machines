@@ -1,0 +1,174 @@
+{
+  config,
+  lib,
+  pkgs,
+  dots-hyprland,
+  rounded-polygon-qmljs,
+  ...
+}:
+
+let
+  cfg = config.programs.quickshell.illogical-impulse;
+  configName = "ii";
+
+  pythonEnv = pkgs.python3.withPackages (ps: [
+    ps.pillow
+    ps.materialyoucolor
+  ]);
+
+  shell = pkgs.runCommand "quickshell-${configName}" { } ''
+    cp -r ${dots-hyprland}/dots/.config/quickshell/${configName} $out
+    chmod -R u+w $out
+    rm -rf $out/modules/common/widgets/shapes
+    ln -s ${rounded-polygon-qmljs} $out/modules/common/widgets/shapes
+    substituteInPlace $out/scripts/colors/switchwall.sh \
+      --replace-fail 'python3 "$SCRIPT_DIR/generate_colors_material.py"' '${pythonEnv}/bin/python3 "$SCRIPT_DIR/generate_colors_material.py"'
+    ${lib.optionalString (cfg.wallpaper != null) ''
+      rm $out/assets/images/default_wallpaper.png
+      ln -s ${cfg.wallpaper} $out/assets/images/default_wallpaper.png
+    ''}
+  '';
+
+  runtimeEnv = pkgs.buildEnv {
+    name = "quickshell-${configName}-runtime";
+    paths = with pkgs; [
+      matugen
+      jq
+      bc
+      cliphist
+      wl-clipboard
+      libnotify
+      playerctl
+      brightnessctl
+      ddcutil
+    ];
+  };
+
+  qtEnv = with pkgs; [
+    qt6.qtbase
+    qt6.qtdeclarative
+    qt6.qt5compat
+    qt6.qtpositioning
+    qt6.qtsvg
+    qt6.qtimageformats
+    qt6.qtwayland
+    kdePackages.kirigami
+  ];
+
+  qtQmlPath = lib.makeSearchPathOutput "out" pkgs.qt6.qtbase.qtQmlPrefix qtEnv;
+  qtPluginPath = lib.makeSearchPathOutput "out" pkgs.qt6.qtbase.qtPluginPrefix qtEnv;
+
+  qs =
+    pkgs.runCommand "qs-${configName}"
+      {
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        meta.mainProgram = "qs";
+      }
+      ''
+        test -x ${pkgs.quickshell}/bin/.quickshell-wrapped
+        mkdir -p $out/bin
+        makeWrapper ${pkgs.quickshell}/bin/.quickshell-wrapped $out/bin/qs \
+          --set QML_IMPORT_PATH ${qtQmlPath} \
+          --set QML2_IMPORT_PATH ${qtQmlPath} \
+          --set QT_PLUGIN_PATH ${qtPluginPath} \
+          --prefix PATH : ${runtimeEnv}/bin
+      '';
+
+  ipc = "qs -c ${configName} ipc call";
+in
+{
+  options.programs.quickshell.illogical-impulse = {
+    enable = lib.mkEnableOption "the dots-hyprland quickshell shell";
+
+    wallpaper = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
+      default = null;
+      description = "Wallpaper applied on the first session.";
+    };
+  };
+
+  config = lib.mkIf cfg.enable {
+    programs.vicinae.enable = false;
+    programs.waybar.enable = false;
+    services.mako.enable = false;
+
+    catppuccin = {
+      waybar.enable = false;
+      mako.enable = false;
+      vicinae.enable = false;
+    };
+
+    programs.quickshell = {
+      enable = true;
+      package = qs;
+      configs.${configName} = "${shell}";
+      activeConfig = configName;
+      systemd.enable = true;
+    };
+
+    xdg.configFile = {
+      "matugen/config.toml".text = ''
+        [config]
+        version_check = false
+
+        [templates.m3colors]
+        input_path = '~/.config/matugen/templates/colors.json'
+        output_path = '~/.local/state/quickshell/user/generated/colors.json'
+
+        [templates.wallpaper]
+        input_path = '~/.config/matugen/templates/wallpaper.txt'
+        output_path = '~/.local/state/quickshell/user/generated/wallpaper/path.txt'
+      '';
+      "matugen/templates".source = "${dots-hyprland}/dots/.config/matugen/templates";
+    };
+
+    services.cliphist.enable = true;
+
+    wayland.windowManager.hyprland.extraLuaFiles.quickshell = ''
+      local function shell(name)
+        return hl.dsp.global("quickshell:" .. name)
+      end
+
+      hl.bind("SUPER_L", shell("workspaceNumber"), { ignore_mods = true, transparent = true })
+      hl.bind("SUPER_R", shell("workspaceNumber"), { ignore_mods = true, transparent = true })
+      hl.bind("SUPER + SUPER_L", hl.dsp.exec_cmd("${ipc} search toggle"), { release = false })
+      hl.bind("SUPER + SUPER_R", hl.dsp.exec_cmd("${ipc} search toggle"), { release = true })
+      hl.bind("SUPER + D", hl.dsp.exec_cmd("${ipc} search toggle"))
+      hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("${ipc} search toggle"))
+      hl.bind("SUPER + Tab", shell("overviewWorkspacesToggle"))
+      hl.bind("SUPER + Period", shell("overviewEmojiToggle"))
+      hl.bind("SUPER + A", shell("sidebarLeftToggle"))
+      hl.bind("SUPER + ALT + A", shell("sidebarLeftToggleDetach"))
+      hl.bind("SUPER + B", shell("sidebarLeftToggle"))
+      hl.bind("SUPER + O", shell("sidebarLeftToggle"))
+      hl.bind("SUPER + N", shell("sidebarRightToggle"))
+      hl.bind("SUPER + Slash", shell("cheatsheetToggle"))
+      hl.bind("SUPER + G", shell("overlayToggle"))
+      hl.bind("CTRL + SUPER + T", shell("wallpaperSelectorToggle"))
+      hl.bind("CTRL + SUPER + SHIFT + D", shell("toggleLightDark"))
+      hl.bind("CTRL + SUPER + P", shell("panelFamilyCycle"))
+      hl.bind("CTRL + SUPER + R", hl.dsp.exec_cmd("systemctl --user restart quickshell.service"))
+
+      hl.layer_rule { match = { namespace = ".*" }, xray = true }
+      hl.layer_rule { match = { namespace = "selection" }, no_anim = true }
+      hl.layer_rule { match = { namespace = "overview" }, no_anim = true }
+      hl.layer_rule { match = { namespace = "noanim" }, no_anim = true }
+      hl.layer_rule { match = { namespace = "launcher" }, blur = true }
+      hl.layer_rule { match = { namespace = "launcher" }, ignore_alpha = 0.5 }
+      hl.layer_rule { match = { namespace = "notifications" }, blur = true }
+      hl.layer_rule { match = { namespace = "notifications" }, ignore_alpha = 0.69 }
+      hl.layer_rule { match = { namespace = "sideleft.*" }, animation = "slide left" }
+      hl.layer_rule { match = { namespace = "sideright.*" }, animation = "slide right" }
+      hl.layer_rule { match = { namespace = "session[0-9]*" }, blur = true }
+      hl.layer_rule { match = { namespace = "bar[0-9]*" }, blur = true }
+      hl.layer_rule { match = { namespace = "bar[0-9]*" }, ignore_alpha = 0.6 }
+      hl.layer_rule { match = { namespace = "barcorner.*" }, blur = true }
+      hl.layer_rule { match = { namespace = "barcorner.*" }, ignore_alpha = 0.6 }
+      hl.layer_rule { match = { namespace = "dock[0-9]*" }, blur = true }
+      hl.layer_rule { match = { namespace = "dock[0-9]*" }, ignore_alpha = 0.6 }
+      hl.layer_rule { match = { namespace = "indicator.*" }, no_anim = true }
+      hl.layer_rule { match = { namespace = "indicator.*" }, blur = true }
+      hl.layer_rule { match = { namespace = "indicator.*" }, ignore_alpha = 0.6 }
+    '';
+  };
+}

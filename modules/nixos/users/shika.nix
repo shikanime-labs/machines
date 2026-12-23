@@ -14,6 +14,7 @@ in
       ../../../modules/home/ghostty.nix
       ../../../modules/home/helix.nix
       ../../../modules/home/hyprland.nix
+      ../../../modules/home/quickshell.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/vcs.nix
       ../../../modules/home/workstation.nix
@@ -55,6 +56,8 @@ in
         enable = true;
         desktop.enable = true;
       };
+
+      quickshell.illogical-impulse.enable = true;
     };
 
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
