@@ -4,7 +4,7 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
+  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar/server.enc.yaml;
 
   services = {
     knix.addons.flux.instance.extraConfig.instance.sync = {

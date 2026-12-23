@@ -110,11 +110,11 @@
                 age = nixtar ++ identities;
               }
               {
-                path_regex = "secrets/nishir.enc.yaml";
+                path_regex = "secrets/nishir/agent.enc.yaml";
                 age = identities ++ nishir ++ nishirUser;
               }
               {
-                path_regex = "secrets/nishir-server.enc.yaml";
+                path_regex = "secrets/nishir/server.enc.yaml";
                 age = identities ++ nishirServers;
               }
               {
@@ -126,11 +126,7 @@
                 age = identities ++ sashina;
               }
               {
-                path_regex = "secrets/kishar.enc.yaml";
-                age = kishar ++ identities;
-              }
-              {
-                path_regex = "secrets/kishar-server.enc.yaml";
+                path_regex = "secrets/kishar/server.enc.yaml";
                 age = identities ++ kishar;
               }
               {

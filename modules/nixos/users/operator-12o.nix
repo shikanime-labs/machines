@@ -49,7 +49,7 @@ in
         `2a02:8424:7899:f201:d401:edff:febb:57bc`. Imports: `beelink-eq.nix`,
         `builder.nix`, `distributed.nix`, `follower.nix`. Advertises Tailscale
         routes `10.244.1.0/24,fd00::1:0/112`. Secrets from
-        `../../secrets/nalsha.enc.yaml`; shared tokens from `nishir.enc.yaml`.
+        `../../secrets/nalsha.enc.yaml`; shared tokens from `secrets/nishir/`.
         Role: follower, general workload, storage-intensive.
 
         ## STYLE

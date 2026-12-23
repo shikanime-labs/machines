@@ -57,7 +57,7 @@ in
         `builder.nix`, `distributed.nix`, `follower.nix`. Advertises Tailscale
         routes `10.244.2.0/24,fd00::2:0/112`. Secrets from
         `../../secrets/ashira.enc.yaml`; many tokens shared from
-        `nishir.enc.yaml`. Role: follower, general workload network,
+        `secrets/nishir/`. Role: follower, general workload network,
         patchouli-bound storage.
 
         ## STYLE

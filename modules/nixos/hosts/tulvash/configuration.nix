@@ -44,7 +44,7 @@
       enabled by `minisforum-um880-plus.nix`). Static IP `192.168.1.94/24` on
       `br0`. Imports: `agent.nix`, `nishir.nix`,
       `minisforum-um880-plus.nix`. Shared tokens from
-      `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
+      `nishir/agent.enc.yaml` / `machine.enc.yaml`; host-specific
       `secrets/tulvash.enc.yaml` is provisioned on node bring-up.
 
       ## STYLE
