@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ lib, ... }:
 
 with lib;
 
@@ -6,7 +6,7 @@ let
   toDhall = generators.toDhall { };
 in
 {
-  home-manager.users.shika = home: {
+  home-manager.users.shika = { config, osConfig, ... }: {
     imports = [
       ../../../modules/home/base.nix
       ../../../modules/home/cloud.nix
@@ -21,7 +21,7 @@ in
       ../../../modules/home/zed-editor.nix
     ];
 
-    home.sessionVariables.SSH_AUTH_SOCK = "${home.config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
+    home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
 
     identities = {
       enable = true;
@@ -32,17 +32,17 @@ in
 
       automata = {
         enable = true;
-        git.condition = "gitpath:${home.config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
+        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
         jj.extraConfig."--when".repositories = [
-          "${home.config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
+          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
 
       gouv = {
         enable = true;
-        git.condition = "gitpath:${home.config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
+        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
         jj.extraConfig."--when".repositories = [
-          "${home.config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
+          "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
         ];
       };
 
@@ -58,25 +58,25 @@ in
       };
     };
 
-    nix.extraOptions = "!include ${home.config.sops.templates.nix-user-config.path}";
+    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     sops = {
-      age.keyFile = config.sops.secrets.shikanime-age-keys.path;
+      age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets.cachix-token = { };
       secrets.nix-github-token = { };
       templates.cachix-config.content = toDhall {
-        authToken = home.config.sops.placeholder.cachix-token;
+        authToken = config.sops.placeholder.cachix-token;
         hostname = "https://cachix.org";
       };
       templates.nix-user-config.content = ''
-        extra-access-tokens = github.com=${home.config.sops.placeholder.nix-github-token}
+        extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
       '';
     };
 
     xdg.configFile."cachix/cachix.dhall".source =
-      home.config.lib.file.mkOutOfStoreSymlink home.config.sops.templates.cachix-config.path;
+      config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
   };
 
   sops.secrets.shikanime-age-keys = {

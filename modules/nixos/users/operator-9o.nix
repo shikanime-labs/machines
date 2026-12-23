@@ -19,7 +19,7 @@ in
     "Z /var/lib/hermes 0700 operator-9o users - -"
   ];
 
-  home-manager.users.operator-9o = { ... }: {
+  home-manager.users.operator-9o = { osConfig, ... }: {
     identities = {
       enable = true;
       automata.enable = true;
@@ -34,11 +34,11 @@ in
 
     services.hermes-agent = {
       environmentFiles = [
-        config.sops.templates.hermes-agent-env.path
-        config.sops.templates.hermes-agent-peer-keys-env.path
-        config.sops.templates.hermes-agent-a2a-env.path
-        config.sops.templates.hermes-agent-providers-env.path
-        config.sops.templates.hermes-agent-desktop-token-env.path
+        osConfig.sops.templates.hermes-agent-env.path
+        osConfig.sops.templates.hermes-agent-peer-keys-env.path
+        osConfig.sops.templates.hermes-agent-a2a-env.path
+        osConfig.sops.templates.hermes-agent-providers-env.path
+        osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
       hermesHome = "/var/lib/hermes/.hermes";
@@ -95,17 +95,17 @@ in
       settings = peers.mkHermesA2aSettings {
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
-          inherit (config.networking) hostName;
+          inherit (osConfig.networking) hostName;
         };
 
         otherPeers = peers.otherPeers {
           inherit (fleet) hosts;
-          inherit (config.networking) hostName;
+          inherit (osConfig.networking) hostName;
         };
       };
     };
 
-    sops.age.keyFile = config.sops.secrets.operator-9o-age-key.path;
+    sops.age.keyFile = osConfig.sops.secrets.operator-9o-age-key.path;
   };
 
   sops = {

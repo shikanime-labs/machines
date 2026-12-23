@@ -13,7 +13,7 @@ let
   toDhall = generators.toDhall { };
 in
 {
-  home-manager.users.shikanimedeva = home: {
+  home-manager.users.shikanimedeva = { config, osConfig, ... }: {
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
@@ -28,10 +28,10 @@ in
     ];
 
     home = {
-      sessionVariables.SSH_AUTH_SOCK = "${home.config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
 
       file."cachix/cachix.dhall".source =
-        home.config.lib.file.mkOutOfStoreSymlink home.config.sops.templates.cachix-config.path;
+        config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
     };
 
     identities = {
@@ -43,24 +43,24 @@ in
 
       gouv = {
         enable = true;
-        git.condition = "gitpath:${home.config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
+        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
         jj.extraConfig."--when".repositories = [
-          "${home.config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
+          "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
         ];
       };
 
       automata = {
         enable = true;
-        git.condition = "gitpath:${home.config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
+        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
         jj.extraConfig."--when".repositories = [
-          "${home.config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
+          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
 
       shikanime.enable = true;
     };
 
-    nix.extraOptions = "!include ${home.config.sops.templates.nix-user-config.path}";
+    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     programs = {
       bash.enable = true;
@@ -69,7 +69,7 @@ in
         contexts.rancher-desktop = {
           Endpoints = {
             docker = {
-              Host = "unix://${home.config.home.homeDirectory}/.rd/docker.sock";
+              Host = "unix://${config.home.homeDirectory}/.rd/docker.sock";
               SkipTLSVerify = false;
             };
           };
@@ -88,23 +88,23 @@ in
 
     services.hermes-agent = {
       environmentFiles = [
-        config.sops.templates.hermes-agent-env.path
-        config.sops.templates.hermes-agent-peer-keys-env.path
-        config.sops.templates.hermes-agent-a2a-env.path
-        config.sops.templates.hermes-agent-providers-env.path
-        config.sops.templates.hermes-agent-desktop-token-env.path
+        osConfig.sops.templates.hermes-agent-env.path
+        osConfig.sops.templates.hermes-agent-peer-keys-env.path
+        osConfig.sops.templates.hermes-agent-a2a-env.path
+        osConfig.sops.templates.hermes-agent-providers-env.path
+        osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
       settings =
         peers.mkHermesA2aSettings {
           a2aTargets = peers.a2aTargets {
             inherit (fleet) hosts;
-            inherit (config.networking) hostName;
+            inherit (osConfig.networking) hostName;
           };
 
           otherPeers = peers.otherPeers {
             inherit (fleet) hosts;
-            inherit (config.networking) hostName;
+            inherit (osConfig.networking) hostName;
           };
         }
         // {
@@ -116,7 +116,7 @@ in
     };
 
     sops = {
-      age.keyFile = config.sops.secrets.shikanime-age-keys.path;
+      age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets = {
@@ -125,11 +125,11 @@ in
       };
       templates = {
         cachix-config.content = toDhall {
-          authToken = home.config.sops.placeholder.cachix-token;
+          authToken = config.sops.placeholder.cachix-token;
           hostname = "https://cachix.org";
         };
         nix-user-config.content = ''
-          extra-access-tokens = github.com=${home.config.sops.placeholder.nix-github-token}
+          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
         '';
       };
     };
