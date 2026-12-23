@@ -62,14 +62,14 @@
           in
           {
             ashira-toplevel = mkToplevel "ashira";
-            dulva-toplevel = mkToplevel "dulva";
+            kirvesh-toplevel = mkToplevel "kirvesh";
+            krensha-toplevel = mkToplevel "krensha";
             kushira-toplevel = mkToplevel "kushira";
             manash-toplevel = mkToplevel "manash";
             nalsha-toplevel = mkToplevel "nalsha";
             nixtar-toplevel = mkToplevel "nixtar";
             sashina-toplevel = mkToplevel "sashina";
-            silven-toplevel = mkToplevel "silven";
-            vorsha-toplevel = mkToplevel "vorsha";
+            tulvash-toplevel = mkToplevel "tulvash";
           }
         );
     };
