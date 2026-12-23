@@ -1,12 +1,13 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 with lib;
 
 let
+  ageKeyFile = config.sops.secrets.shikanime-age-keys.path;
   toDhall = generators.toDhall { };
 in
 {
-  home-manager.users.shika = { config, osConfig, ... }: {
+  home-manager.users.shika = { config, ... }: {
     imports = [
       ../../../modules/home/base.nix
       ../../../modules/home/cloud.nix
@@ -61,7 +62,7 @@ in
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     sops = {
-      age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
+      age.keyFile = ageKeyFile;
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets.cachix-token = { };

@@ -2,9 +2,8 @@
   imports = [
     ../../../../modules/darwin/profiles/distributed.nix
     ../../../../modules/darwin/profiles/workstation.nix
+    ../../../../modules/darwin/users/shikanimedeva.nix
   ];
-
-  home-manager.users.shikanimedeva.imports = [ ../../../../modules/darwin/shikanimedeva.nix ];
 
   networking.hostName = "telsha";
 

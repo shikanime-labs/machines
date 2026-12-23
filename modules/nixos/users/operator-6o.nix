@@ -103,7 +103,7 @@ in
     ];
   };
 
-  home-manager.users.operator-6o = { osConfig, pkgs, ... }: {
+  home-manager.users.operator-6o = { pkgs, ... }: {
     services.hermes-agent.environmentFiles = [
       config.sops.templates.hermes-agent-discord-env.path
       config.sops.templates.hermes-agent-email-env.path
@@ -113,7 +113,7 @@ in
       config.sops.templates.hermes-agent-desktop-token-env.path
     ];
 
-    sops.age.keyFile = osConfig.sops.secrets.operator-6o-age-key.path;
+    sops.age.keyFile = config.sops.secrets.operator-6o-age-key.path;
     identities.automata.enable = true;
 
     imports = [
@@ -276,14 +276,14 @@ in
         a2a_agents = peers.mkHermesA2aAgents (
           peers.a2aTargets {
             inherit (fleet) hosts;
-            hostName = osConfig.networking.hostName;
+            inherit (config.networking) hostName;
           }
         );
 
         bot_peers = peers.mkHermesBotPeers (
           peers.otherPeers {
             inherit (fleet) hosts;
-            hostName = osConfig.networking.hostName;
+            inherit (config.networking) hostName;
           }
         );
 
