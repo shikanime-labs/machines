@@ -1,12 +1,9 @@
 { config, ... }:
 
 {
-  imports = [ ./machine.nix ];
+  imports = [ ./leader.nix ];
 
-  services.knix = {
-    enable = true;
-    tokenFile = config.sops.secrets.rke2-token.path;
-  };
+  services.knix.tokenFile = config.sops.secrets.rke2-token.path;
 
   sops.secrets.rke2-token.restartUnits = [ "rke2-server.service" ];
 }

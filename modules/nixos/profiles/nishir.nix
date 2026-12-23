@@ -331,14 +331,11 @@ in
       };
     };
 
-    tailscale.serve = mkIf (config.services.knix.role == "server") {
-      enable = true;
-      services.nishir = {
-        advertised = true;
-        endpoints = {
-          "tcp:6443" = "tcp://127.0.0.1:6443";
-          "tcp:9345" = "tcp://127.0.0.1:9345";
-        };
+    tailscale.serve.services.nishir = {
+      advertised = true;
+      endpoints = {
+        "tcp:6443" = "tcp://127.0.0.1:6443";
+        "tcp:9345" = "tcp://127.0.0.1:9345";
       };
     };
 

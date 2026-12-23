@@ -17,14 +17,11 @@ in
       url = "https://github.com/shikanime-labs/manifests.git";
     };
 
-    tailscale.serve = {
-      enable = true;
-      services.kishar = {
-        advertised = true;
-        endpoints = {
-          "tcp:6443" = "tcp://127.0.0.1:6443";
-          "tcp:9345" = "tcp://127.0.0.1:9345";
-        };
+    tailscale.serve.services.kishar = {
+      advertised = true;
+      endpoints = {
+        "tcp:6443" = "tcp://127.0.0.1:6443";
+        "tcp:9345" = "tcp://127.0.0.1:9345";
       };
     };
 
