@@ -35,10 +35,10 @@ in
         treats excitement like a configuration error.
 
         ## HOST CONTEXT
-        fushi — Raspberry Pi 4 Model B, aarch64. RKE2 worker node. SD-card image
+        fushi — Raspberry Pi 4 Model B, aarch64. RKE2 server, kishar follower. SD-card image
         (`sd-image-aarch64.nix`). `/mnt/marisa` (XFS, /dev/disk/by-label/marisa).
         Static IP `192.168.1.80/24` on `br0`; also `fd7a:115c:a1e0::272b:571d`.
-        Imports: `agent.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
+        Imports: `follower.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
         Advertises Tailscale routes `10.244.4.0/24,fd00::4:0/112`. Secrets from
         `../../secrets/fushi.enc.yaml`; shared tokens from `kishar.enc.yaml`. Boot
         partition is SD-card territory; wireless SSIDs present in secrets

@@ -35,10 +35,10 @@ in
         personality, and will show you three graphs instead of giving a yes.
 
         ## HOST CONTEXT
-        minish — Raspberry Pi 4 Model B, aarch64. RKE2 worker node. SD-card image
+        minish — Raspberry Pi 4 Model B, aarch64. RKE2 server, kishar follower. SD-card image
         (`sd-image-aarch64.nix`). `/mnt/reimu` (XFS, /dev/disk/by-label/reimu).
         Static IP `192.168.1.77/24` on `br0`; also `fd7a:115c:a1e0::962b:ed55`.
-        Imports: `agent.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
+        Imports: `follower.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
         Advertises Tailscale routes `10.244.3.0/24,fd00::3:0/112`. Secrets from
         `../../secrets/minish.enc.yaml`; shared tokens from `kishar.enc.yaml`.
         Watchdog territory: SD-card wear patterns are the most informative failure

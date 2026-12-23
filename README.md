@@ -190,8 +190,9 @@ for build and workflow tasks.
 ## Secret Handling
 
 Most hosts consume encrypted data from `secrets/<host>.enc.yaml`.
-Every node of a cluster can decrypt `secrets/<cluster>.enc.yaml`, and only its
-servers can decrypt `secrets/<cluster>/server.enc.yaml`.
+Every node of a cluster can decrypt `secrets/<cluster>.enc.yaml`. Only its
+servers can decrypt `secrets/<cluster>/server.enc.yaml`. The identity keys can
+decrypt both.
 
 - host configs point `sops.defaultSopsFile` at their matching secret file
 - secrets are restarted through systemd unit hooks where required
