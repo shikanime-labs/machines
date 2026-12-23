@@ -127,6 +127,7 @@ in
     templates =
       peers.mkSopsA2aTemplates {
         inherit (config.networking) hostName;
+        inherit (config.sops) placeholder;
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
           inherit (config.networking) hostName;
@@ -140,11 +141,10 @@ in
           inherit (config.networking) hostName;
         };
         owner = "operator-9o";
-        placeholder = config.sops.placeholder;
       }
       // peers.mkSopsGatewayTemplates {
+        inherit (config.sops) placeholder;
         owner = "operator-9o";
-        placeholder = config.sops.placeholder;
       };
   };
 }
