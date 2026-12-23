@@ -1,4 +1,11 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+with lib;
 
 let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
@@ -289,5 +296,15 @@ in
       ];
   };
 
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir/agent.enc.yaml;
+  sops.secrets = {
+    flux-age-key = mkIf (config.services.knix.role == "server") {
+      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+    };
+
+    flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+    };
+
+    rke2-token.sopsFile = ../../../secrets/nishir/agent.enc.yaml;
+  };
 }
