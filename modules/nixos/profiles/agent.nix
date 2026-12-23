@@ -1,6 +1,8 @@
 { config, ... }:
 
 {
+  imports = [ ./cluster.nix ];
+
   services.knix = {
     role = "agent";
     tokenFile = config.sops.secrets.rke2-token.path;

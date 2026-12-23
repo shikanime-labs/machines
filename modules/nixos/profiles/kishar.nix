@@ -1,29 +1,10 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-
-with lib;
+{ config, pkgs, ... }:
 
 let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  imports = [ ./cluster.nix ];
-
-  sops.secrets = {
-    flux-age-key = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/kishar.enc.yaml;
-    };
-
-    flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/kishar.enc.yaml;
-    };
-
-    rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
-  };
+  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
 
   services = {
     knix.addons.flux.instance.extraConfig.instance.sync = {
