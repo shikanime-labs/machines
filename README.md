@@ -68,9 +68,18 @@ Shared module layers.
   - `workstation.nix` - workstation-oriented tooling and desktop defaults
   - `follower.nix` - server defaults shared by cluster nodes
   - `distributed.nix` - remote build machines and distributed build settings
-  - `nishir.nix` - cluster node profile: tailscale, SSH, Avahi, firewall tweaks,
-    and the imports every node shares (ai, distributed, forgejo, server, and the
-    builder/nishir users)
+  - `cluster.nix` - shared cluster-node substrate: tailscale, wifi, comin
+    auto-deploy, bridge firewalling
+  - `monitoring.nix` (lib) - wraps the local metrics pipeline
+    (node_exporter/vmagent/vlagent); each cluster profile calls it with its
+    cluster label
+  - `nishir.nix` - nishir cluster node profile on top of `cluster.nix`: knix
+    server wiring (coredns, canal, multus, manifests), distributed builds, the
+    forgejo runner, the hermes serve exposure, and the builder/nishir users
+  - `kishar.nix` - kishar cluster node profile on top of `cluster.nix`: comin
+    auto-deploy, tailscale, monitoring labelled `kishar`, the nishir admin
+    user, the rke2 agent token from `kishar.enc.yaml`, distributed builds, the
+    forgejo runner, and the builder user — the fushi/minish/nemishi profile
   - `ai.nix` - hermes-agent service, computer-use wiring; the `cua-driver`
     binary (AT-SPI/D-Bus) is installed fleet-wide via `flake/nixos.nix` so
     hermes-agent's `computer-use` extra can drive computer automation
@@ -128,6 +137,9 @@ The flake exposes these primary outputs:
 - `nixosConfigurations.nemishi`
 - `nixosConfigurations.sashina`
 - `nixosConfigurations.kushira`
+- `nixosConfigurations.krensha`
+- `nixosConfigurations.kirvesh`
+- `nixosConfigurations.tulvash`
 - `nixosConfigurations.nixtar`
 - `darwinConfigurations.telsha`
 - `packages.<system>.*` for the corresponding system builds, including `automata`
@@ -158,8 +170,8 @@ nix build .#packages.x86_64-linux.automata
 sudo nixos-rebuild switch --flake .#manash
 ```
 
-Replace `manash` with `ashira`, `nalsha`, `fushi`, `minish`, `nemishi`, or
-`nixtar` as needed.
+Replace `manash` with `ashira`, `nalsha`, `fushi`, `minish`, `nemishi`,
+`krensha`, `kirvesh`, `tulvash`, or `nixtar` as needed.
 
 ### Switch A Darwin Host
 

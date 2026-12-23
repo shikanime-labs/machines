@@ -3,7 +3,7 @@
 {
   imports = [
     ../../../../modules/nixos/profiles/agent.nix
-    ../../../../modules/nixos/profiles/nishir.nix
+    ../../../../modules/nixos/profiles/kishar.nix
     ../../../../modules/nixos/hardware/rpi5.nix
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
     ../../../../modules/nixos/users/operator-18o.nix
