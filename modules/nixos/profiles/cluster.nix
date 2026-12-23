@@ -29,7 +29,7 @@ in
     ./server.nix
     ./wifi.nix
     ../users/builder.nix
-    ../users/nishir.nix
+    ../users/shikanime.nix
   ];
 
   networking = {

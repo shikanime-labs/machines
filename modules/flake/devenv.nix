@@ -53,7 +53,6 @@
 
               automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
               hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
-              nishirUser = [ "age1gw9kq2eyd4md0w8zsedm0vmqkzhzfs2jqyc3kmzlfqg9vdngtpass3hhtx" ];
               shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
 
               nishir = ashira ++ manash ++ nalsha ++ sashina ++ kushira ++ krensha ++ kirvesh ++ tulvash;
@@ -110,7 +109,7 @@
                 path_regex = "secrets/nixtar.enc.yaml";
               }
               {
-                age = identities ++ nishir ++ nishirUser;
+                age = identities ++ nishir ++ shikanimeUser;
                 path_regex = "secrets/nishir.enc.yaml";
               }
               {
