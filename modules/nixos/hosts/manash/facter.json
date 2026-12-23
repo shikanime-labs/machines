@@ -36,10 +36,10 @@
         "sysfs_bus_id": "3-10:1.0",
         "module_alias": "usb:v8087p0026d0002dcE0dsc01dp01icE0isc01ip01in00",
         "model": "Bluetooth Device",
-        "index": 33,
+        "index": 34,
         "driver": "btusb",
         "driver_module": "btusb",
-        "attached_to": 32,
+        "attached_to": 33,
         "driver_modules": ["btusb"],
         "drivers": ["btusb"],
         "device": { "hex": "0026", "value": 38 },
@@ -84,10 +84,10 @@
         "sysfs_bus_id": "3-10:1.1",
         "module_alias": "usb:v8087p0026d0002dcE0dsc01dp01icE0isc01ip01in01",
         "model": "Bluetooth Device",
-        "index": 36,
+        "index": 37,
         "driver": "btusb",
         "driver_module": "btusb",
-        "attached_to": 32,
+        "attached_to": 33,
         "driver_modules": ["btusb"],
         "drivers": ["btusb"],
         "device": { "hex": "0026", "value": 38 },
@@ -452,6 +452,7 @@
         "power_management": [""],
         "siblings": 4,
         "stepping": 0,
+        "tlb_size": 8812,
         "units": 128,
         "vendor_name": "GenuineIntel",
         "write_protect": false
@@ -525,12 +526,12 @@
           }
         ],
         "model": "SABRENT Disk",
-        "module_alias": "usb:v152DpA578d0100dc00dsc00dp00ic08isc06ip62in00",
+        "module_alias": "usb:v152DpA578d0100dc00dsc00dp00ic08isc06ip50in00",
         "unix_device_name2": "/dev/sg0",
         "sysfs_id": "/class/block/sda",
         "sysfs_device_link": "/devices/pci0000:00/0000:00:14.0/usb4/4-1/4-1:1.0/host0/target0:0:0/0:0:0:0",
-        "driver": "uas",
-        "driver_module": "uas",
+        "driver": "usb-storage",
+        "driver_module": "usb_storage",
         "sysfs_bus_id": "0:0:0:0",
         "serial": "DB9876543213F",
         "index": 31,
@@ -541,10 +542,10 @@
           "value": 262
         },
         "revision": { "name": "4102", "hex": "0000", "value": 0 },
-        "drivers": ["sd", "uas"],
+        "drivers": ["sd", "usb-storage"],
         "slot": { "bus": 0, "number": 0 },
         "sub_class": { "name": "Disk", "hex": "0000", "value": 0 },
-        "driver_modules": ["sd_mod", "uas"],
+        "driver_modules": ["sd_mod", "usb_storage"],
         "device": { "hex": "a578", "value": 42360 },
         "class_list": ["disk", "usb", "scsi", "block_device"],
         "bus_type": { "name": "SCSI", "hex": "0084", "value": 132 },
@@ -559,6 +560,32 @@
           "/dev/sda"
         ],
         "vendor": { "name": "SABRENT", "hex": "152d", "value": 5421 }
+      },
+      {
+        "resources": [
+          {
+            "type": "size",
+            "unit": "sectors",
+            "value_1": 2017280,
+            "value_2": 4096
+          }
+        ],
+        "attached_to": 0,
+        "index": 32,
+        "model": "Disk",
+        "sysfs_id": "/class/block/zram0",
+        "base_class": {
+          "name": "Mass Storage Device",
+          "hex": "0106",
+          "value": 262
+        },
+        "class_list": ["disk", "block_device"],
+        "sub_class": { "name": "Disk", "hex": "0000", "value": 0 },
+        "unix_device_names": [
+          "/dev/disk/by-label/zram0",
+          "/dev/disk/by-uuid/fe2eb102-4166-4d55-af53-0ba720489e2b",
+          "/dev/zram0"
+        ]
       }
     ],
     "graphics_card": [
@@ -627,7 +654,7 @@
           }
         ],
         "serial": "0000:00:14.0",
-        "model": "Linux 6.18.33 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb3/3-0:1.0",
         "sysfs_bus_id": "3-0:1.0",
         "attached_to": 27,
@@ -635,7 +662,7 @@
         "driver": "hub",
         "driver_module": "usbcore",
         "hotplug": "usb",
-        "index": 32,
+        "index": 33,
         "device": { "name": "xHCI Host Controller", "hex": "0002", "value": 2 },
         "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
         "drivers": ["hub"],
@@ -645,7 +672,7 @@
         "class_list": ["usb", "hub"],
         "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
         "vendor": {
-          "name": "Linux 6.18.33 xhci-hcd",
+          "name": "Linux 6.18.66 xhci-hcd",
           "hex": "1d6b",
           "value": 7531
         },
@@ -697,8 +724,8 @@
         "driver_modules": ["usbcore"],
         "drivers": ["hub"],
         "hotplug": "usb",
-        "index": 34,
-        "model": "Linux 6.18.33 xhci-hcd xHCI Host Controller",
+        "index": 35,
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
         "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00",
         "revision": { "name": "6.18", "hex": "0000", "value": 0 },
         "serial": "0000:00:14.0",
@@ -706,7 +733,7 @@
         "sysfs_bus_id": "4-0:1.0",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb4/4-0:1.0",
         "vendor": {
-          "name": "Linux 6.18.33 xhci-hcd",
+          "name": "Linux 6.18.66 xhci-hcd",
           "hex": "1d6b",
           "value": 7531
         }
@@ -723,7 +750,7 @@
           }
         ],
         "serial": "0000:00:0d.0",
-        "model": "Linux 6.18.33 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:0d.0/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "attached_to": 10,
@@ -731,7 +758,7 @@
         "driver": "hub",
         "driver_module": "usbcore",
         "hotplug": "usb",
-        "index": 35,
+        "index": 36,
         "device": { "name": "xHCI Host Controller", "hex": "0002", "value": 2 },
         "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
         "drivers": ["hub"],
@@ -741,7 +768,7 @@
         "class_list": ["usb", "hub"],
         "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
         "vendor": {
-          "name": "Linux 6.18.33 xhci-hcd",
+          "name": "Linux 6.18.66 xhci-hcd",
           "hex": "1d6b",
           "value": 7531
         },
@@ -793,8 +820,8 @@
         "driver_modules": ["usbcore"],
         "drivers": ["hub"],
         "hotplug": "usb",
-        "index": 38,
-        "model": "Linux 6.18.33 xhci-hcd xHCI Host Controller",
+        "index": 39,
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
         "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00",
         "revision": { "name": "6.18", "hex": "0000", "value": 0 },
         "serial": "0000:00:0d.0",
@@ -802,7 +829,7 @@
         "sysfs_bus_id": "2-0:1.0",
         "sysfs_id": "/devices/pci0000:00/0000:00:0d.0/usb2/2-0:1.0",
         "vendor": {
-          "name": "Linux 6.18.33 xhci-hcd",
+          "name": "Linux 6.18.66 xhci-hcd",
           "hex": "1d6b",
           "value": 7531
         }
@@ -987,7 +1014,7 @@
       },
       {
         "resources": [
-          { "type": "hwaddr", "address": 55 },
+          { "type": "hwaddr", "address": 100 },
           { "type": "phwaddr", "address": 55 }
         ],
         "index": 16,
@@ -1035,10 +1062,33 @@
     "network_interface": [
       {
         "resources": [
+          { "type": "hwaddr", "address": 100 },
+          { "type": "phwaddr", "address": 55 }
+        ],
+        "index": 43,
+        "sysfs_id": "/class/net/enp1s0",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:1c.0/0000:01:00.0",
+        "driver": "igc",
+        "driver_module": "igc",
+        "model": "Ethernet network interface",
+        "attached_to": 16,
+        "drivers": ["igc"],
+        "driver_modules": ["igc"],
+        "sub_class": { "name": "Ethernet", "hex": "0001", "value": 1 },
+        "class_list": ["network_interface"],
+        "base_class": {
+          "name": "Network Interface",
+          "hex": "0107",
+          "value": 263
+        },
+        "unix_device_names": ["enp1s0"]
+      },
+      {
+        "resources": [
           { "type": "hwaddr", "address": 57 },
           { "type": "phwaddr", "address": 57 }
         ],
-        "index": 42,
+        "index": 54,
         "sysfs_id": "/class/net/wlo1",
         "sysfs_device_link": "/devices/pci0000:00/0000:00:14.3",
         "driver": "iwlwifi",
@@ -1064,7 +1114,7 @@
           "value": 263
         },
         "class_list": ["network_interface"],
-        "index": 52,
+        "index": 62,
         "model": "Loopback network interface",
         "sub_class": { "name": "Loopback", "hex": "0000", "value": 0 },
         "sysfs_id": "/class/net/lo",
@@ -1075,7 +1125,7 @@
           { "type": "hwaddr", "address": 55 },
           { "type": "phwaddr", "address": 55 }
         ],
-        "index": 56,
+        "index": 80,
         "sysfs_id": "/class/net/enp2s0",
         "sysfs_device_link": "/devices/pci0000:00/0000:00:1c.3/0000:02:00.0",
         "driver": "igc",
@@ -1092,29 +1142,6 @@
           "value": 263
         },
         "unix_device_names": ["enp2s0"]
-      },
-      {
-        "resources": [
-          { "type": "hwaddr", "address": 55 },
-          { "type": "phwaddr", "address": 55 }
-        ],
-        "index": 66,
-        "sysfs_id": "/class/net/enp1s0",
-        "sysfs_device_link": "/devices/pci0000:00/0000:00:1c.0/0000:01:00.0",
-        "driver": "igc",
-        "driver_module": "igc",
-        "model": "Ethernet network interface",
-        "attached_to": 16,
-        "drivers": ["igc"],
-        "driver_modules": ["igc"],
-        "sub_class": { "name": "Ethernet", "hex": "0001", "value": 1 },
-        "class_list": ["network_interface"],
-        "base_class": {
-          "name": "Network Interface",
-          "hex": "0107",
-          "value": 263
-        },
-        "unix_device_names": ["enp1s0"]
       }
     ],
     "pci": [
