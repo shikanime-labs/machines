@@ -77,8 +77,8 @@ in
       };
     }
     // peers.mkSopsGatewayTemplates {
+      inherit (config.sops) placeholder;
       owner = "operator-6o";
-      placeholder = config.sops.placeholder;
     };
   };
 
