@@ -46,13 +46,11 @@
         "node.kubernetes.io/instance-type" = "beelink-eq14";
       };
       nodeIP = "192.168.1.60,2a02:8424:7899:f201:f4a2:28ff:fef1:a1d2";
-      serverAddr = "https://192.168.1.28:9345";
     };
   };
 
   sops = {
     defaultSopsFile = ../../../../secrets/ashira.enc.yaml;
     defaultSopsFormat = "yaml";
-    secrets.flux-age-key.sopsFile = ../../../../secrets/nishir/server.enc.yaml;
   };
 }

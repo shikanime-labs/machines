@@ -60,8 +60,6 @@
 
               kishar = fushi ++ minish ++ nemishi;
 
-              nishirServers = ashira ++ manash ++ nalsha;
-
               workstations = ishtar ++ nixtar ++ telsha;
 
               identities =
@@ -111,11 +109,7 @@
               }
               {
                 age = identities ++ nishir ++ nishirUser;
-                path_regex = "secrets/nishir/agent.enc.yaml";
-              }
-              {
-                age = identities ++ nishirServers;
-                path_regex = "secrets/nishir/server.enc.yaml";
+                path_regex = "secrets/nishir.enc.yaml";
               }
               {
                 age = identities ++ shikanimeUser;
@@ -126,8 +120,8 @@
                 path_regex = "secrets/sashina.enc.yaml";
               }
               {
-                age = identities ++ kishar;
-                path_regex = "secrets/kishar/server.enc.yaml";
+                age = kishar ++ identities;
+                path_regex = "secrets/kishar.enc.yaml";
               }
               {
                 age = identities ++ kushira;

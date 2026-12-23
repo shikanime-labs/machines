@@ -1,83 +1,19 @@
-{ config, pkgs, ... }:
-
-let
-  json = pkgs.formats.json { };
-in
 {
-  imports = [ ./cluster.nix ];
+  imports = [ ./machine.nix ];
 
   services = {
-    knix = {
-      addons.flux.operator.extraConfig.web.configSecretName = "flux-operator-web";
-      role = "server";
-    };
+    knix.enable = true;
 
-    tailscale.serve.enable = true;
-  };
-
-  sops = {
-    secrets = {
-      flux-age-key.restartUnits = [ "systemd-tmpfiles-setup.service" ];
-
-      flux-operator-web-client-secret = {
-        inherit (config.sops.secrets.flux-age-key) sopsFile;
-        restartUnits = [ "systemd-tmpfiles-setup.service" ];
-      };
-    };
-
-    templates = {
-      "flux-operator-config.json".file = json.generate "flux-operator-config.json" {
-        apiVersion = "v1";
-        kind = "Secret";
-        metadata = {
-          name = "flux-operator-web";
-          namespace = "flux-system";
+    # Expose RKE2 API (9345) and Kubernetes API (6443) as a single Tailscale Service.
+    tailscale.serve = {
+      enable = true;
+      services.nishir = {
+        advertised = true;
+        endpoints = {
+          "tcp:6443" = "tcp://127.0.0.1:6443";
+          "tcp:9345" = "tcp://127.0.0.1:9345";
         };
-        stringData."config.yaml" = builtins.toJSON {
-          apiVersion = "web.fluxcd.controlplane.io/v1";
-          kind = "Config";
-          spec = {
-            authentication = {
-              oauth2 = {
-                clientID = "flux";
-                clientSecret = config.sops.placeholder."flux-operator-web-client-secret";
-                issuerURL = "https://accounts.i.shikanime.studio";
-                provider = "OIDC";
-                scopes = [
-                  "openid"
-                  "profile"
-                  "email"
-                  "groups"
-                  "offline_access"
-                ];
-              };
-              type = "OAuth2";
-            };
-            baseURL = "https://flux.i.shikanime.studio";
-          };
-        };
-        type = "Opaque";
-      };
-
-      "flux-sops-age.json".file = json.generate "flux-sops-age.json" {
-        apiVersion = "v1";
-        kind = "Secret";
-        metadata = {
-          name = "sops-age";
-          namespace = "flux-system";
-        };
-        stringData."age.agekey" = config.sops.placeholder.flux-age-key;
-        type = "Opaque";
       };
     };
   };
-
-  systemd.tmpfiles.rules = [
-    "L+ /var/lib/rancher/rke2/server/manifests/flux-operator-config.json - - - - ${
-      config.sops.templates."flux-operator-config.json".path
-    }"
-    "L+ /var/lib/rancher/rke2/server/manifests/flux-sops-age.json - - - - ${
-      config.sops.templates."flux-sops-age.json".path
-    }"
-  ];
 }

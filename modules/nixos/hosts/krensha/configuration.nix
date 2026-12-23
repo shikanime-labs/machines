@@ -35,7 +35,7 @@
       enabled by `minisforum-um880-plus.nix`). Static IP `192.168.1.92/24` on
       `br0`. Imports: `agent.nix`, `nishir.nix`,
       `minisforum-um880-plus.nix`. Shared tokens from
-      `nishir/agent.enc.yaml` / `machine.enc.yaml`; host-specific
+      `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
       `secrets/krensha.enc.yaml` is provisioned on node bring-up.
 
       ## STYLE
@@ -76,7 +76,6 @@
         "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
       };
       nodeIP = "192.168.1.92,2a02:8424:7899:f201:602a:e0ff:fe2d:3a5c";
-      serverAddr = "https://192.168.1.28:9345";
     };
   };
 

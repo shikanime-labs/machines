@@ -40,7 +40,7 @@ in
         also `2a02:8424:7899:f201:b826:88ff:fe22:8b20`. Imports: `beelink-eq.nix`,
         `builder.nix`, `distributed.nix`, `leader.nix`. Advertises Tailscale
         routes `10.244.0.0/24,fd00::/112`. Secrets from
-        `../../secrets/manash.enc.yaml`; shared tokens from `secrets/nishir/`.
+        `../../secrets/manash.enc.yaml`; shared tokens from `nishir.enc.yaml`.
         Role: leader, etcd quorum, containerd version coupling, control-plane
         disruption authorization required.
 

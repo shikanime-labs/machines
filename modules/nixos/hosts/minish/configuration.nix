@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../../../../modules/nixos/profiles/follower.nix
+    ../../../../modules/nixos/profiles/agent.nix
     ../../../../modules/nixos/profiles/kishar.nix
     ../../../../modules/nixos/hardware/rpi4.nix
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
@@ -82,13 +82,11 @@
         "node.kubernetes.io/instance-type" = "rpi4-model-b";
       };
       nodeIP = "192.168.1.77,fd7a:115c:a1e0::962b:ed55";
-      serverAddr = "https://192.168.1.27:9345";
     };
   };
 
   sops = {
     defaultSopsFile = ../../../../secrets/minish.enc.yaml;
     defaultSopsFormat = "yaml";
-    secrets.flux-age-key.sopsFile = ../../../../secrets/kishar/server.enc.yaml;
   };
 }

@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ../../../../modules/nixos/profiles/leader.nix
+    ../../../../modules/nixos/profiles/agent.nix
     ../../../../modules/nixos/profiles/kishar.nix
     ../../../../modules/nixos/hardware/rpi5.nix
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
@@ -88,6 +88,5 @@
   sops = {
     defaultSopsFile = ../../../../secrets/nemishi.enc.yaml;
     defaultSopsFormat = "yaml";
-    secrets.flux-age-key.sopsFile = ../../../../secrets/kishar/server.enc.yaml;
   };
 }
