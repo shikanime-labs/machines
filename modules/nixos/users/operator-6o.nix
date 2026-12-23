@@ -610,6 +610,19 @@ in
             }
           );
 
+          discord = {
+            approval_mentions = true;
+            missed_message_backfill.enabled = true;
+          };
+
+          matrix = {
+            allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
+            allowed_users = [
+              "@admin:matrix.taila659a.ts.net"
+              "@shikanime:matrix.taila659a.ts.net"
+            ];
+          };
+
           plugins.enabled = [
             "disk-cleanup"
             "hermes-lcm"
