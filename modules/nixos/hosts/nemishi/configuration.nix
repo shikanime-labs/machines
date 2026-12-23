@@ -88,6 +88,10 @@
   sops = {
     defaultSopsFile = ../../../../secrets/nemishi.enc.yaml;
     defaultSopsFormat = "yaml";
-    secrets.flux-age-key.sopsFile = ../../../../secrets/kishar/server.enc.yaml;
+
+    secrets = {
+      flux-age-key.sopsFile = ../../../../secrets/kishar/server.enc.yaml;
+      flux-operator-web-client-secret.sopsFile = ../../../../secrets/kishar/server.enc.yaml;
+    };
   };
 }

@@ -18,11 +18,7 @@ in
   sops = {
     secrets = {
       flux-age-key.restartUnits = [ "systemd-tmpfiles-setup.service" ];
-
-      flux-operator-web-client-secret = {
-        inherit (config.sops.secrets.flux-age-key) sopsFile;
-        restartUnits = [ "systemd-tmpfiles-setup.service" ];
-      };
+      flux-operator-web-client-secret.restartUnits = [ "systemd-tmpfiles-setup.service" ];
     };
 
     templates = {
