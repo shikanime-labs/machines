@@ -342,6 +342,43 @@
         "type": "github"
       }
     },
+    "devlib_3": {
+      "inputs": {
+        "devenv": [
+          "wharf",
+          "devenv"
+        ],
+        "flake-parts": [
+          "wharf",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "wharf",
+          "git-hooks"
+        ],
+        "nixpkgs": [
+          "wharf",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "wharf",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795488785,
+        "narHash": "sha256-mHjQpboE5NJPJy/cdIrWj4Eouai8Vf8IekUPjmIEPu8=",
+        "owner": "shikanime-labs",
+        "repo": "devlib",
+        "rev": "3690cf22d168288e2391e08f591689c8aa9550ed",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shikanime-labs",
+        "repo": "devlib",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -1370,9 +1407,7 @@
         "devenv": [
           "devenv"
         ],
-        "devlib": [
-          "devlib"
-        ],
+        "devlib": "devlib_3",
         "flake-parts": [
           "flake-parts"
         ],
