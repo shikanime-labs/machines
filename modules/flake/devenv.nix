@@ -87,7 +87,7 @@
               nishirUser = [ "age1gw9kq2eyd4md0w8zsedm0vmqkzhzfs2jqyc3kmzlfqg9vdngtpass3hhtx" ];
               shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
 
-              operators = [
+              operatorUsers = [
                 "age1yzt4anyy6maj8z5heykam54s359gy7jadx8v3ke6vsjzzdlp0yjqm7pm28"
                 "age15q0p74hfmaytga0a3akyedvf8k9fl7kltc9232qs99d8ewdqeu3sq3zqa2"
                 "age1y5d3pplv57ys3ryxnttenqec3a4k7ge9zs4x4l7vrclcq0xegclq9yrchp"
@@ -100,18 +100,9 @@
                 "age1q5406vkjstzpr5xvawsc2maz45dhlwuq4xxefujjm8n6gtam3yysy75qqj"
               ];
 
-              nishir =
-                ashira
-                ++ fushi
-                ++ manash
-                ++ minish
-                ++ nalsha
-                ++ nemishi
-                ++ sashina
-                ++ kushira
-                ++ krensha
-                ++ kirvesh
-                ++ tulvash;
+              nishir = ashira ++ manash ++ nalsha ++ sashina ++ kushira ++ krensha ++ kirvesh ++ tulvash;
+
+              kishar = fushi ++ minish ++ nemishi;
 
               workstations = ishtar ++ nixtar ++ telsha;
 
@@ -126,7 +117,7 @@
               }
               {
                 path_regex = "secrets/builder.enc.yaml";
-                age = identities ++ nishir ++ workstations;
+                age = identities ++ kishar ++ nishir ++ workstations;
               }
               {
                 path_regex = "secrets/fushi.enc.yaml";
@@ -134,7 +125,7 @@
               }
               {
                 path_regex = "secrets/machine.enc.yaml";
-                age = automata ++ hermesUser ++ identities ++ nishir ++ workstations;
+                age = automata ++ hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
               }
               {
                 path_regex = "secrets/manash.enc.yaml";
@@ -154,7 +145,7 @@
               }
               {
                 path_regex = "secrets/automata.enc.yaml";
-                age = automata ++ identities ++ operators;
+                age = automata ++ identities ++ operatorUsers;
               }
               {
                 path_regex = "secrets/nixtar.enc.yaml";
@@ -171,6 +162,10 @@
               {
                 path_regex = "secrets/sashina.enc.yaml";
                 age = identities ++ sashina;
+              }
+              {
+                path_regex = "secrets/kishar.enc.yaml";
+                age = kishar ++ identities;
               }
               {
                 path_regex = "secrets/kushira.enc.yaml";
@@ -194,7 +189,7 @@
               }
               {
                 path_regex = "secrets/wifi.enc.yaml";
-                age = identities ++ nishir;
+                age = identities ++ kishar ++ nishir;
               }
             ];
         };

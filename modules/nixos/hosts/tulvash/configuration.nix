@@ -23,7 +23,7 @@
 
   services = {
     knix = {
-      nodeIP = "192.168.1.94";
+      nodeIP = "192.168.1.94,fd7a:115c:a1e0::752b:b06c";
       labels = {
         "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
         "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
