@@ -3,12 +3,6 @@
 {
   # RKE2 kubelet reserves scaled to this hardware class; without them
   # allocatable equals physical RAM and a large pod can OOM system daemons.
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=250m,memory=1536Mi"
-    "system-reserved=cpu=250m,memory=1Gi"
-    "eviction-hard=memory.available<500Mi"
-  ];
-
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
     kernelParams = [ "usb-storage.quirks=152d:a578:u" ];
@@ -19,31 +13,31 @@
   };
 
   disko.devices.disk.main = {
-    type = "disk";
-    device = "/dev/nvme0n1";
     content = {
-      type = "gpt";
       partitions = {
         ESP = {
+          content = {
+            format = "vfat";
+            mountOptions = [ "umask=0077" ];
+            mountpoint = "/boot";
+            type = "filesystem";
+          };
           size = "1G";
           type = "EF00";
-          content = {
-            type = "filesystem";
-            format = "vfat";
-            mountpoint = "/boot";
-            mountOptions = [ "umask=0077" ];
-          };
         };
         root = {
-          size = "100%";
           content = {
-            type = "filesystem";
             format = "xfs";
             mountpoint = "/";
+            type = "filesystem";
           };
+          size = "100%";
         };
       };
+      type = "gpt";
     };
+    device = "/dev/nvme0n1";
+    type = "disk";
   };
 
   # Intel N150 needs firmware plus userspace graphics/QSV libraries so the
@@ -55,27 +49,32 @@
     enable32Bit = true;
   };
 
-  services.fstrim.enable = true;
-
   networking = {
-    useNetworkd = true;
-
     # balance-alb (mode 6): aggregates both 2.5G NICs without switch-side LACP.
     # The NETGEAR MS308 is unmanaged — balance-alb handles load balancing
     # entirely in the Linux driver via ARP negotiation.
     bonds.bond0 = {
+      driverOptions = {
+        miimon = "100";
+        mode = "balance-alb";
+      };
       interfaces = [
         "enp1s0"
         "enp2s0"
       ];
-      driverOptions = {
-        mode = "balance-alb";
-        miimon = "100";
-      };
     };
 
     bridges.br0.interfaces = [ "bond0" ];
+    useNetworkd = true;
   };
+
+  services.fstrim.enable = true;
+
+  services.knix.extraConfig.kubelet-arg = [
+    "kube-reserved=cpu=250m,memory=1536Mi"
+    "system-reserved=cpu=250m,memory=1Gi"
+    "eviction-hard=memory.available<500Mi"
+  ];
 
   # NIC performance tuning: hardware offloads + RPS for both Intel i226-V ports.
   systemd.services.network-nic-performance = {
@@ -92,10 +91,10 @@
       done
     '';
     serviceConfig = {
-      Type = "oneshot";
       RemainAfterExit = true;
       Restart = "on-failure";
       RestartSec = "5s";
+      Type = "oneshot";
     };
     wantedBy = [ "multi-user.target" ];
     wants = [ "network-online.target" ];

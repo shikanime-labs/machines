@@ -35,11 +35,11 @@
           hermes-plugin-ponytail = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
         }
         // lib.optionalAttrs isLinux {
-          huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {
-            inherit system;
-          };
           hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
             inherit pkgs system hermes-agent;
+          };
+          huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {
+            inherit system;
           };
         }
         // lib.optionalAttrs (system == "aarch64-linux") (
@@ -49,10 +49,10 @@
           in
           {
             fushi-sd-image = mkSdImage "fushi";
-            minish-sd-image = mkSdImage "minish";
-            nemishi-sd-image = mkSdImage "nemishi";
             fushi-toplevel = mkToplevel "fushi";
+            minish-sd-image = mkSdImage "minish";
             minish-toplevel = mkToplevel "minish";
+            nemishi-sd-image = mkSdImage "nemishi";
             nemishi-toplevel = mkToplevel "nemishi";
           }
         )

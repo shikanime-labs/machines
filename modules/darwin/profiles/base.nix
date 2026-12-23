@@ -16,35 +16,35 @@ let
       scrape_configs = [
         {
           job_name = "node";
-          static_configs = [ { targets = [ "127.0.0.1:9100" ]; } ];
           relabel_configs = [
             {
-              target_label = "instance";
               replacement = config.networking.hostName;
+              target_label = "instance";
             }
             {
-              target_label = "cluster";
               replacement = "nishir";
+              target_label = "cluster";
             }
             {
-              target_label = "job";
               replacement = "node-exporter";
+              target_label = "job";
             }
           ];
+          static_configs = [ { targets = [ "127.0.0.1:9100" ]; } ];
         }
         {
           job_name = "comin";
-          static_configs = [ { targets = [ "127.0.0.1:4243" ]; } ];
           relabel_configs = [
             {
-              target_label = "instance";
               replacement = config.networking.hostName;
+              target_label = "instance";
             }
             {
-              target_label = "cluster";
               replacement = "nishir";
+              target_label = "cluster";
             }
           ];
+          static_configs = [ { targets = [ "127.0.0.1:4243" ]; } ];
         }
       ];
     }
@@ -53,47 +53,15 @@ in
 {
   imports = [ ./minimal.nix ];
 
-  nix = {
-    extraOptions = ''
-      !include ${config.sops.templates.nix-config.path}
-    '';
-    settings.experimental-features = "flakes nix-command";
-  };
-
-  sops = {
-    secrets.nix-github-access-token.sopsFile = ../../../secrets/machine.enc.yaml;
-    templates.nix-config.content = ''
-      extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
-    '';
-  };
-
-  services.comin = {
-    enable = true;
-    # Node exporter listens on localhost only — vmagent scrapes from 127.0.0.1.
-    exporter.listen_address = "127.0.0.1";
-    grpc.unix_socket_group = "admin";
-    remotes = [
-      {
-        name = "github";
-        url = "https://github.com/shikanime-labs/machines.git";
-        poller.period = 600;
-      }
-      {
-        name = "forgejo";
-        url = "https://forgejo.i.shikanime.studio/shikanime-labs/machines.git";
-      }
-    ];
-  };
-
   launchd.daemons = {
     node-exporter = {
       command = "${pkgs.prometheus-node-exporter}/bin/node_exporter --web.listen-address=127.0.0.1:9100";
       serviceConfig = {
+        KeepAlive = true;
         Label = "org.nixos.node-exporter";
         RunAtLoad = true;
-        KeepAlive = true;
-        StandardOutPath = "/var/log/node-exporter.log";
         StandardErrorPath = "/var/log/node-exporter.log";
+        StandardOutPath = "/var/log/node-exporter.log";
       };
     };
     vmagent = {
@@ -104,13 +72,45 @@ in
           -remoteWrite.tmpDataPath=/var/lib/vmagent
       '';
       serviceConfig = {
+        KeepAlive = true;
         Label = "org.nixos.vmagent";
         RunAtLoad = true;
-        KeepAlive = true;
-        StandardOutPath = "/var/log/vmagent.log";
         StandardErrorPath = "/var/log/vmagent.log";
+        StandardOutPath = "/var/log/vmagent.log";
       };
     };
+  };
+
+  nix = {
+    extraOptions = ''
+      !include ${config.sops.templates.nix-config.path}
+    '';
+    settings.experimental-features = "flakes nix-command";
+  };
+
+  services.comin = {
+    enable = true;
+    # Node exporter listens on localhost only — vmagent scrapes from 127.0.0.1.
+    exporter.listen_address = "127.0.0.1";
+    grpc.unix_socket_group = "admin";
+    remotes = [
+      {
+        name = "github";
+        poller.period = 600;
+        url = "https://github.com/shikanime-labs/machines.git";
+      }
+      {
+        name = "forgejo";
+        url = "https://forgejo.i.shikanime.studio/shikanime-labs/machines.git";
+      }
+    ];
+  };
+
+  sops = {
+    secrets.nix-github-access-token.sopsFile = ../../../secrets/machine.enc.yaml;
+    templates.nix-config.content = ''
+      extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
+    '';
   };
 
   # home-manager activates before sops-nix installs the secrets, and Hermes

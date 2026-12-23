@@ -12,17 +12,17 @@ in
     ../users/nishir.nix
   ];
 
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
-
   services.vmagent.prometheusConfig.scrape_configs =
     let
       labels = {
-        hostName = config.networking.hostName;
         cluster = "kishar";
+        hostName = config.networking.hostName;
       };
     in
     [
       (monitoring.mkCominScrapeConfig labels)
       (monitoring.mkNodeScrapeConfig labels)
     ];
+
+  sops.secrets.rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
 }

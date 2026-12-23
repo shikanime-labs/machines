@@ -12,8 +12,8 @@ with lib;
     enable = true;
     package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.ghostty else pkgs.ghostty-bin;
     settings = {
-      theme = mkForce "dark:catppuccin-frappe,light:catppuccin-latte";
       command = "${getExe pkgs.zsh} --login -c ${getExe pkgs.nushell}";
+      theme = mkForce "dark:catppuccin-frappe,light:catppuccin-latte";
     };
     systemd.enable = pkgs.stdenv.hostPlatform.isLinux;
   };

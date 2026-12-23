@@ -9,24 +9,26 @@ with lib;
     userSettings = {
       agent = {
         default_model = {
-          provider = "Hermes Agent";
-          model = "hermes-agent";
           enable_thinking = true;
+          model = "hermes-agent";
+          provider = "Hermes Agent";
         };
       };
 
       agent_servers = {
         "Hermes Agent" = {
-          type = "custom";
-          command = "hermes";
           args = [ "acp" ];
+          command = "hermes";
+          type = "custom";
         };
       };
 
+      helix_mode = true;
+
       icon_theme = mkForce {
-        mode = "system";
-        light = mkForce "Catppuccin Latte";
         dark = mkForce "Catppuccin Frappé";
+        light = mkForce "Catppuccin Latte";
+        mode = "system";
       };
 
       language_models = {
@@ -35,39 +37,37 @@ with lib;
             api_url = "http://localhost:8642/v1";
             available_models = [
               {
-                name = "hermes-agent";
-                max_tokens = 200000;
-                max_output_tokens = 32000;
-                max_completion_tokens = 200000;
                 capabilities = {
-                  tools = true;
+                  chat_completions = true;
                   images = true;
                   parallel_tool_calls = true;
                   prompt_cache_key = true;
-                  chat_completions = true;
+                  tools = true;
                 };
+                max_completion_tokens = 200000;
+                max_output_tokens = 32000;
+                max_tokens = 200000;
+                name = "hermes-agent";
               }
             ];
           };
         };
       };
 
-      helix_mode = true;
-
       relative_line_numbers = "enabled";
 
       terminal.shell.with_arguments = {
-        program = "${getExe pkgs.zsh}";
         args = [
           "-c"
           "${getExe pkgs.nushell}"
         ];
+        program = "${getExe pkgs.zsh}";
       };
 
       theme = {
-        mode = "system";
-        light = mkForce "Catppuccin Latte";
         dark = mkForce "Catppuccin Frappé";
+        light = mkForce "Catppuccin Latte";
+        mode = "system";
       };
 
       vim_mode = true;

@@ -68,84 +68,84 @@
             in
             [
               {
-                path_regex = "secrets/ashira.enc.yaml";
                 age = ashira ++ identities;
+                path_regex = "secrets/ashira.enc.yaml";
               }
               {
-                path_regex = "secrets/builder.enc.yaml";
                 age = identities ++ kishar ++ nishir ++ workstations;
+                path_regex = "secrets/builder.enc.yaml";
               }
               {
-                path_regex = "secrets/fushi.enc.yaml";
                 age = fushi ++ identities;
+                path_regex = "secrets/fushi.enc.yaml";
               }
               {
-                path_regex = "secrets/machine.enc.yaml";
                 age = automata ++ hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
+                path_regex = "secrets/machine.enc.yaml";
               }
               {
-                path_regex = "secrets/manash.enc.yaml";
                 age = identities ++ manash;
+                path_regex = "secrets/manash.enc.yaml";
               }
               {
-                path_regex = "secrets/minish.enc.yaml";
                 age = identities ++ minish;
+                path_regex = "secrets/minish.enc.yaml";
               }
               {
-                path_regex = "secrets/nalsha.enc.yaml";
                 age = identities ++ nalsha;
+                path_regex = "secrets/nalsha.enc.yaml";
               }
               {
-                path_regex = "secrets/nemishi.enc.yaml";
                 age = identities ++ nemishi;
+                path_regex = "secrets/nemishi.enc.yaml";
               }
               {
-                path_regex = "secrets/automata.enc.yaml";
                 age = automata ++ identities;
+                path_regex = "secrets/automata.enc.yaml";
               }
               {
-                path_regex = "secrets/nixtar.enc.yaml";
                 age = nixtar ++ identities;
+                path_regex = "secrets/nixtar.enc.yaml";
               }
               {
-                path_regex = "secrets/nishir.enc.yaml";
                 age = identities ++ nishir ++ nishirUser;
+                path_regex = "secrets/nishir.enc.yaml";
               }
               {
-                path_regex = "secrets/shikanime.enc.yaml";
                 age = identities ++ shikanimeUser;
+                path_regex = "secrets/shikanime.enc.yaml";
               }
               {
-                path_regex = "secrets/sashina.enc.yaml";
                 age = identities ++ sashina;
+                path_regex = "secrets/sashina.enc.yaml";
               }
               {
-                path_regex = "secrets/kishar.enc.yaml";
                 age = kishar ++ identities;
+                path_regex = "secrets/kishar.enc.yaml";
               }
               {
-                path_regex = "secrets/kushira.enc.yaml";
                 age = identities ++ kushira;
+                path_regex = "secrets/kushira.enc.yaml";
               }
               {
-                path_regex = "secrets/tulvash.enc.yaml";
                 age = tulvash ++ identities;
+                path_regex = "secrets/tulvash.enc.yaml";
               }
               {
-                path_regex = "secrets/kirvesh.enc.yaml";
                 age = kirvesh ++ identities;
+                path_regex = "secrets/kirvesh.enc.yaml";
               }
               {
-                path_regex = "secrets/krensha.enc.yaml";
                 age = krensha ++ identities;
+                path_regex = "secrets/krensha.enc.yaml";
               }
               {
-                path_regex = "secrets/telsha.enc.yaml";
                 age = identities ++ telsha;
+                path_regex = "secrets/telsha.enc.yaml";
               }
               {
-                path_regex = "secrets/wifi.enc.yaml";
                 age = identities ++ kishar ++ nishir;
+                path_regex = "secrets/wifi.enc.yaml";
               }
             ];
         };

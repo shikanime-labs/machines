@@ -9,7 +9,7 @@
   };
 
   sops.secrets.rke2-token = {
-    sopsFile = ../../../secrets/nishir.enc.yaml;
     restartUnits = [ "rke2-server.service" ];
+    sopsFile = ../../../secrets/nishir.enc.yaml;
   };
 }

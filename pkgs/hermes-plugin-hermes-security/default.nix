@@ -9,9 +9,7 @@ let
 in
 stdenv.mkDerivation {
   inherit (version) version;
-  pname = "hermes-plugin-hermes-security";
-
-  src = fetchFromGitHub version;
+  dontBuild = true;
 
   installPhase = ''
     runHook preInstall
@@ -19,10 +17,11 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  dontBuild = true;
-
   meta = {
     description = "Hermes Agent local repository security review plugin";
     license = lib.licenses.asl20;
   };
+
+  pname = "hermes-plugin-hermes-security";
+  src = fetchFromGitHub version;
 }

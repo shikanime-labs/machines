@@ -4,8 +4,6 @@
   imports = [ ./base.nix ];
 
   homebrew = {
-    enable = true;
-    enableZshIntegration = true;
     brews = [
       "mas"
       "mpv"
@@ -41,20 +39,13 @@
       "zen"
       "zoom"
     ];
+    enable = true;
+    enableZshIntegration = true;
     masApps = {
       Amphetamine = 937984704;
       Bitwarden = 1352778147;
       Velja = 1607635845;
       Xcode = 497799835;
-    };
-  };
-
-  programs = {
-    zsh.enable = true;
-
-    gnupg.agent = {
-      enable = true;
-      enableSSHSupport = true;
     };
   };
 
@@ -72,5 +63,14 @@
       StandardErrorPath = "/var/log/tailscale-serve-a2a.log";
       StandardOutPath = "/var/log/tailscale-serve-a2a.log";
     };
+  };
+
+  programs = {
+    gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
+    };
+
+    zsh.enable = true;
   };
 }

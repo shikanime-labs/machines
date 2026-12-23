@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+  # Silences Raspberry Pi firmware debug flooding on all RPi hosts through
+  # fushi/nemishi/minish. 3 = warnings and above still appear.
+  boot.consoleLogLevel = 3;
+
   boot.kernelParams = [
     # Older Raspberry Pi-class boards still need these cgroup knobs for RKE2.
     "cgroup_enable=cpuset"
@@ -12,20 +16,16 @@
     "usb-storage.quirks=152d:a578:u"
   ];
 
-  # Silences Raspberry Pi firmware debug flooding on all RPi hosts through
-  # fushi/nemishi/minish. 3 = warnings and above still appear.
-  boot.consoleLogLevel = 3;
+  networking = {
+    # Single NIC bridge — all traffic (flannel, SSH, Longhorn) on one wire.
+    bridges.br0.interfaces = [ "end0" ];
+
+    useNetworkd = true;
+  };
 
   nixpkgs.overlays = [
     (_: super: { makeModulesClosure = x: super.makeModulesClosure (x // { allowMissing = true; }); })
   ];
-
-  networking = {
-    useNetworkd = true;
-
-    # Single NIC bridge — all traffic (flannel, SSH, Longhorn) on one wire.
-    bridges.br0.interfaces = [ "end0" ];
-  };
 
   # NIC performance tuning: hardware offloads + RPS for the USB3 GigE port.
   systemd.services.network-nic-performance = {
@@ -42,10 +42,10 @@
       done
     '';
     serviceConfig = {
-      Type = "oneshot";
       RemainAfterExit = true;
       Restart = "on-failure";
       RestartSec = "5s";
+      Type = "oneshot";
     };
     wantedBy = [ "multi-user.target" ];
     wants = [ "network-online.target" ];

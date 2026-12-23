@@ -24,12 +24,6 @@ in
     home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
 
     identities = {
-      enable = true;
-
-      ghstack.enable = true;
-
-      glab.enable = true;
-
       automata = {
         enable = true;
         git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
@@ -37,6 +31,10 @@ in
           "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
+
+      enable = true;
+      ghstack.enable = true;
+      glab.enable = true;
 
       gouv = {
         enable = true;
@@ -49,16 +47,16 @@ in
       shikanime.enable = true;
     };
 
+    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
+
     programs = {
       bash.enable = true;
 
       hermes-agent = {
-        enable = true;
         desktop.enable = true;
+        enable = true;
       };
     };
-
-    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
@@ -80,9 +78,9 @@ in
   };
 
   sops.secrets.shikanime-age-keys = {
-    owner = "shika";
     group = "users";
     mode = "0400";
+    owner = "shika";
   };
 
   users.users.shika = {

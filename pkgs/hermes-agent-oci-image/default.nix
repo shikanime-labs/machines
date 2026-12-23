@@ -25,8 +25,18 @@ let
 in
 
 pkgs.dockerTools.buildLayeredImage {
-  name = "hermes-agent";
-  tag = "latest";
+  # No User: the gateway binds the privileged webhook port (8644); the
+  # hermes user is kept for a future securityContext + NET_BIND_SERVICE.
+  config = {
+    Entrypoint = [
+      "hermes"
+      "gateway"
+    ];
+    Env = [ "HOME=/var/hermes" ];
+    ExposedPorts = {
+      "8644/tcp" = { };
+    };
+  };
 
   contents = [
     pkgs.dockerTools.caCertificates
@@ -44,19 +54,6 @@ pkgs.dockerTools.buildLayeredImage {
     chown 65532:65532 ./var/hermes
   '';
 
-  # No User: the gateway binds the privileged webhook port (8644); the
-  # hermes user is kept for a future securityContext + NET_BIND_SERVICE.
-  config = {
-    Entrypoint = [
-      "hermes"
-      "gateway"
-    ];
-    Env = [ "HOME=/var/hermes" ];
-    ExposedPorts = {
-      "8644/tcp" = { };
-    };
-  };
-
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
     platforms = [
@@ -64,4 +61,7 @@ pkgs.dockerTools.buildLayeredImage {
       "aarch64-linux"
     ];
   };
+
+  name = "hermes-agent";
+  tag = "latest";
 }

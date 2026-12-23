@@ -8,11 +8,11 @@
   hardware.facter.reportPath = ./facter.json;
 
   networking = {
-    hostName = "kirvesh";
     defaultGateway = {
       address = "192.168.1.1";
       interface = "br0";
     };
+    hostName = "kirvesh";
     interfaces.br0.ipv4.addresses = [
       {
         address = "192.168.1.93";
@@ -22,14 +22,6 @@
   };
 
   services = {
-    knix = {
-      nodeIP = "192.168.1.93,2a02:8424:7899:f201:1c2f:1bff:fe69:133";
-      labels = {
-        "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
-        "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
-      };
-    };
-
     hermes-agent.hermesHomeFiles."SOUL.md" = ''
       # Operator 24O
 
@@ -77,6 +69,14 @@
       - Allowed topics: status, patches, deployments, incidents.
       - Forbidden: credentials, plaintext-secrets.
     '';
+
+    knix = {
+      labels = {
+        "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
+        "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
+      };
+      nodeIP = "192.168.1.93,2a02:8424:7899:f201:1c2f:1bff:fe69:133";
+    };
   };
 
   sops = {
