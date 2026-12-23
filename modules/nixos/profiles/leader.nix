@@ -17,13 +17,10 @@ in
 
   sops = {
     secrets = {
-      flux-age-key = {
-        inherit (config.sops.secrets.rke2-token) sopsFile;
-        restartUnits = [ "systemd-tmpfiles-setup.service" ];
-      };
+      flux-age-key.restartUnits = [ "systemd-tmpfiles-setup.service" ];
 
       flux-operator-web-client-secret = {
-        inherit (config.sops.secrets.rke2-token) sopsFile;
+        inherit (config.sops.secrets.flux-age-key) sopsFile;
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
       };
     };

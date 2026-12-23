@@ -52,5 +52,6 @@
   sops = {
     defaultSopsFile = ../../../../secrets/manash.enc.yaml;
     defaultSopsFormat = "yaml";
+    secrets.flux-age-key.sopsFile = ../../../../secrets/nishir-server.enc.yaml;
   };
 }
