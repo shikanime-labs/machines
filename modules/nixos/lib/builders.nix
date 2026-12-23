@@ -42,6 +42,7 @@ rec {
           host:
           host.machineType == "beelink-eq14"
           || host.machineType == "minisforum-ms-s1"
+          || host.machineType == "minisforum-um880-plus"
           || host.machineType == "razer-blade-17"
           || builtins.match "rpi-.*" host.machineType != null
         ) hosts
