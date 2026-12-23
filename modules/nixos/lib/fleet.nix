@@ -45,6 +45,26 @@
         "build-x86"
         "k8s-node"
       ];
+      machineType = "minisforum-um880-plus";
+      hostName = "kirvesh";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPpQBvmX6mQYcBb/vxPM0CD8Mq4hdi4TbwFYlV2k/d4J";
+      role = "worker";
+    }
+    {
+      capabilities = [
+        "build-x86"
+        "k8s-node"
+      ];
+      machineType = "minisforum-um880-plus";
+      hostName = "krensha";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID06YlCXQ+cWuncvRRq4dIP20GWLI6eigP2HqI98LPOY";
+      role = "worker";
+    }
+    {
+      capabilities = [
+        "build-x86"
+        "k8s-node"
+      ];
       machineType = "minisforum-ms-s1";
       hostName = "kushira";
       publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGFPJ7GiWGH7MpJDlRz2Y+38U9AMnWELE/h7oGO6ec4K";
@@ -103,6 +123,16 @@
       machineType = "razer-blade-17";
       hostName = "nixtar";
       role = "workstation";
+    }
+    {
+      capabilities = [
+        "build-x86"
+        "k8s-node"
+      ];
+      machineType = "minisforum-um880-plus";
+      hostName = "tulvash";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAPmUq15/ijqOATcV2xdO4H8z8+D4zLGIiulSJXgkKTB";
+      role = "worker";
     }
     {
       capabilities = [
