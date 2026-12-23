@@ -518,8 +518,6 @@ in
   };
 
   sops = {
-    age.keyFile = "/var/lib/sops-nix/key.txt";
-
     secrets.flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
       sopsFile = ../../../secrets/machine.enc.yaml;
       restartUnits = [ "systemd-tmpfiles-setup.service" ];
