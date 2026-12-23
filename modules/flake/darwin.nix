@@ -29,6 +29,7 @@ in
         inputs.comin.darwinModules.comin
         inputs.sops-nix.darwinModules.default
         {
+          services.comin.package = inputs.comin.packages.aarch64-darwin.comin;
           home-manager.sharedModules = [
             inputs.catppuccin.homeModules.default
             inputs.colemak.homeModules.default

@@ -10,7 +10,12 @@ let
     ];
   };
 
+  cominModule = { pkgs, ... }: {
+    services.comin.package = inputs.comin.packages.${pkgs.stdenv.hostPlatform.system}.comin;
+  };
+
   baseModules = [
+    cominModule
     inputs.comin.nixosModules.comin
     inputs.sops-nix.nixosModules.default
     inputs.home-manager.nixosModules.default

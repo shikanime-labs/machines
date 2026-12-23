@@ -1,8 +1,8 @@
 { config, pkgs, ... }:
 
 let
-  builders = pkgs.callPackage ../lib/builders.nix { };
-  fleet = import ../lib/fleet.nix;
+  builders = pkgs.callPackage ../../lib/builders.nix { };
+  fleet = import ../../lib/fleet.nix;
 in
 {
   nix = {

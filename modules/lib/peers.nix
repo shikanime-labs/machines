@@ -70,7 +70,9 @@ rec {
       secret =
         name:
         lib.nameValuePair name (
-          { inherit sopsFile; } // lib.optionalAttrs (restartUnits != [ ]) { inherit restartUnits; }
+          { }
+          // lib.optionalAttrs (sopsFile != null) { inherit sopsFile; }
+          // lib.optionalAttrs (restartUnits != [ ]) { inherit restartUnits; }
         );
     in
     builtins.listToAttrs (
@@ -88,7 +90,9 @@ rec {
         (
           name:
           lib.nameValuePair name (
-            { inherit sopsFile; } // lib.optionalAttrs (restartUnits != [ ]) { inherit restartUnits; }
+            { }
+            // lib.optionalAttrs (sopsFile != null) { inherit sopsFile; }
+            // lib.optionalAttrs (restartUnits != [ ]) { inherit restartUnits; }
           )
         )
         [

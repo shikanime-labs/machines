@@ -9,26 +9,30 @@
 with lib;
 
 let
+  peers = pkgs.callPackage ../lib/peers.nix { };
+  fleet = import ../lib/fleet.nix;
   toDhall = generators.toDhall { };
-
-  peers = pkgs.callPackage ../../nixos/lib/peers.nix { };
-  fleet = import ../../nixos/lib/fleet.nix;
 in
 {
   imports = [
-    ../../../modules/home/ai.nix
-    ../../../modules/home/base.nix
-    ../../../modules/home/cloud.nix
-    ../../../modules/home/fontconfig.nix
-    ../../../modules/home/ghostty.nix
-    ../../../modules/home/helix.nix
-    ../../../modules/home/starship.nix
-    ../../../modules/home/vcs.nix
-    ../../../modules/home/workstation.nix
-    ../../../modules/home/zed-editor.nix
+    ../../modules/home/ai.nix
+    ../../modules/home/base.nix
+    ../../modules/home/cloud.nix
+    ../../modules/home/fontconfig.nix
+    ../../modules/home/ghostty.nix
+    ../../modules/home/helix.nix
+    ../../modules/home/starship.nix
+    ../../modules/home/vcs.nix
+    ../../modules/home/workstation.nix
+    ../../modules/home/zed-editor.nix
   ];
 
-  home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+  home = {
+    sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+
+    file."cachix/cachix.dhall".source =
+      config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
+  };
 
   identities = {
     enable = true;
@@ -82,8 +86,6 @@ in
     hermes-agent.enable = true;
   };
 
-  sops.age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
-
   services.hermes-agent = {
     environmentFiles = [
       config.sops.templates.hermes-agent-env.path
@@ -96,13 +98,13 @@ in
     settings =
       peers.mkHermesA2aSettings {
         a2aTargets = peers.a2aTargets {
-          hostName = osConfig.networking.hostName;
           inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
         };
 
         otherPeers = peers.otherPeers {
-          hostName = osConfig.networking.hostName;
           inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
         };
       }
       // {
@@ -114,7 +116,9 @@ in
   };
 
   sops = {
-    defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
+    age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
+
+    defaultSopsFile = ../../secrets/shikanime.enc.yaml;
     defaultSopsFormat = "yaml";
     secrets = {
       cachix-token = { };
@@ -122,9 +126,9 @@ in
     }
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../secrets/machine.enc.yaml;
     }
-    // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
+    // peers.mkSopsGatewaySecrets { sopsFile = ../../secrets/machine.enc.yaml; };
     templates = {
       cachix-config.content = toDhall {
         authToken = config.sops.placeholder.cachix-token;
@@ -136,23 +140,20 @@ in
     }
     // peers.mkSopsA2aTemplates {
       a2aTargets = peers.a2aTargets {
-        hostName = osConfig.networking.hostName;
         inherit (fleet) hosts;
+        inherit (osConfig.networking) hostName;
       };
-      hostName = osConfig.networking.hostName;
+      inherit (osConfig.networking) hostName;
       hubTrust = peers.hubTrust {
-        hostName = osConfig.networking.hostName;
         inherit (fleet) hosts;
+        inherit (osConfig.networking) hostName;
       };
       otherPeers = peers.otherPeers {
-        hostName = osConfig.networking.hostName;
         inherit (fleet) hosts;
+        inherit (osConfig.networking) hostName;
       };
       placeholder = config.sops.placeholder;
     }
     // peers.mkSopsGatewayTemplates { placeholder = config.sops.placeholder; };
   };
-
-  xdg.configFile."cachix/cachix.dhall".source =
-    config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
 }

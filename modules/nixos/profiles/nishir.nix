@@ -3,7 +3,7 @@
 with lib;
 
 let
-  monitoring = import ../lib/monitoring.nix;
+  monitoring = import ../../lib/monitoring.nix;
 in
 {
   imports = [

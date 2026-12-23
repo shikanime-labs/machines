@@ -1,8 +1,8 @@
 { config, pkgs, ... }:
 
 let
-  peers = pkgs.callPackage ../lib/peers.nix { };
-  fleet = import ../lib/fleet.nix;
+  peers = pkgs.callPackage ../../lib/peers.nix { };
+  fleet = import ../../lib/fleet.nix;
 in
 {
   users.users.operator-16o = {

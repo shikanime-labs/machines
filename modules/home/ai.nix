@@ -35,8 +35,6 @@ with lib;
     extraDependencyGroups = [
       "anthropic"
       "computer-use"
-      "matrix"
-      "messaging"
       "piper"
       "voice"
     ];
@@ -96,7 +94,7 @@ with lib;
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen4-35b-a3b";
+            model = "qwen/qwen-35b-a3b-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -231,7 +229,7 @@ with lib;
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen4-35b-a3b";
+            model = "qwen/qwen-35b-a3b-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -362,7 +360,7 @@ with lib;
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen4-35b-a3b";
+            model = "qwen/qwen-35b-a3b-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -436,19 +434,6 @@ with lib;
       dashboard.oauth.self_hosted = {
         client_id = "hermes-agent";
         issuer = "https://accounts.i.shikanime.studio";
-      };
-
-      discord = {
-        approval_mentions = true;
-        missed_message_backfill.enabled = true;
-      };
-
-      matrix = {
-        allowed_rooms = [ "#automata:matrix.taila659a.ts.net" ];
-        allowed_users = [
-          "@admin:matrix.taila659a.ts.net"
-          "@shikanime:matrix.taila659a.ts.net"
-        ];
       };
 
       privacy.redact_pii = true;
@@ -603,5 +588,4 @@ with lib;
       };
     };
   };
-
 }

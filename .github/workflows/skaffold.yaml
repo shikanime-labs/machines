@@ -24,20 +24,20 @@ jobs:
     steps:
       - id: createGithubAppToken
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           password: ${{ secrets.GITHUB_TOKEN }}
           registry: ghcr.io
           username: ${{ github.actor }}
-      - uses: shikanime-labs/actions/nix/setup@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: shikanime-studio
@@ -47,9 +47,9 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+        uses: shikanime-labs/actions/direnv@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
       - id: skaffold
-        uses: shikanime-labs/actions/skaffold/integration@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+        uses: shikanime-labs/actions/skaffold/integration@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           push: ${{ inputs.push }}
   build-render-profile:
@@ -68,20 +68,20 @@ jobs:
     steps:
       - id: createGithubAppToken
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           password: ${{ secrets.GITHUB_TOKEN }}
           registry: ghcr.io
           username: ${{ github.actor }}
-      - uses: shikanime-labs/actions/nix/setup@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: shikanime-studio
@@ -91,8 +91,8 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@79011c55aa7cf01345d9289e3248a9d91d79ac9b
-      - uses: shikanime-labs/actions/skaffold/integration@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+        uses: shikanime-labs/actions/direnv@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/skaffold/integration@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           profile: ${{ matrix.name }}
           push: ${{ inputs.push }}
@@ -105,15 +105,15 @@ jobs:
     steps:
       - id: createGithubAppToken
         continue-on-error: true
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
         with:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: shikanime-labs/actions/nix/setup@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: shikanime-studio
@@ -123,4 +123,4 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-profiles-jobs
-        uses: shikanime-labs/actions/skaffold/setup-profiles-jobs@79011c55aa7cf01345d9289e3248a9d91d79ac9b
+        uses: shikanime-labs/actions/skaffold/setup-profiles-jobs@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
