@@ -57,3 +57,8 @@ full directory layout.
   `instance` to `config.networking.hostName` (plus a `cluster` label):
   `127.0.0.1` targets otherwise merge every host into one series and per-host
   rates are garbage. The node-exporter and comin jobs are the pattern.
+- Host rosters are fleet-driven since #2081: `modules/nixos/lib/fleet.nix`
+  feeds build machines, SSH known hosts and the A2A peer set; the literal
+  lists under `modules/*/profiles/distributed.nix` and
+  `modules/home/workstation.nix` are gone, so greping those files for a
+  host name misses it — check `fleet.nix` first.

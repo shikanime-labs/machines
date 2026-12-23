@@ -78,16 +78,27 @@
               telsha = [ "age1eak84xcr44yfqsg843rfu2xajxsyvjwh67a630htpnd0scy7yu5szjfh8d" ];
               sashina = [ "age1jlcz9e0gznqzc6a3l3x0cu76l7v9vmwjuf489lxwncvgll7g8v0sjwa50d" ];
               kushira = [ "age1c6g7vw6zn6mnjxxwyhpjl5usv5crwlj54fhe9djqgu2yzh5u2amsa6tu3v" ];
-              krensha = [ "age1dgjsk5fgg3dep2e4e8t0d39ed9ypqrhupxtjkt79xd3vgfwfjqqqyvpegj" ];
-              kirvesh = [ "age18wjg2hdu7ck2qw5nrsaef9803t35awecxld36700ffzxns23myusn58w03" ];
-              tulvash = [ "age1djaj0umt5mk7ge0c6wfkyx2v5w5ljp3unug9pqr0anakauw5cytsvjderc" ];
+              krensha = [ "age1t7cpsjvxpmumytcy2s3uwsyqw76xu9sjxzdwccnl46d80r5fm9msqrttxl" ];
+              kirvesh = [ "age1s04jts35dq6xws7czxz7mamppdfszhft8p7h75ufpkm6zzvws3xsnkaqy9" ];
+              tulvash = [ "age1kx4u2pletaeycqxph9jtelrgfr0ykc3y8e7gcvl07c33lqd32c2qtx5rkn" ];
 
               automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
               hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
               nishirUser = [ "age1gw9kq2eyd4md0w8zsedm0vmqkzhzfs2jqyc3kmzlfqg9vdngtpass3hhtx" ];
               shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
 
-              nishir = ashira ++ fushi ++ manash ++ minish ++ nalsha ++ nemishi ++ sashina ++ kushira;
+              nishir =
+                ashira
+                ++ fushi
+                ++ manash
+                ++ minish
+                ++ nalsha
+                ++ nemishi
+                ++ sashina
+                ++ kushira
+                ++ krensha
+                ++ kirvesh
+                ++ tulvash;
 
               workstations = ishtar ++ nixtar ++ telsha;
 
