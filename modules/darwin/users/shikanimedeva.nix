@@ -88,11 +88,11 @@ in
 
     services.hermes-agent = {
       environmentFiles = [
-        home.config.sops.templates.hermes-agent-env.path
-        home.config.sops.templates.hermes-agent-peer-keys-env.path
-        home.config.sops.templates.hermes-agent-a2a-env.path
-        home.config.sops.templates.hermes-agent-providers-env.path
-        home.config.sops.templates.hermes-agent-desktop-token-env.path
+        config.sops.templates.hermes-agent-env.path
+        config.sops.templates.hermes-agent-peer-keys-env.path
+        config.sops.templates.hermes-agent-a2a-env.path
+        config.sops.templates.hermes-agent-providers-env.path
+        config.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
       settings =
@@ -117,18 +117,12 @@ in
 
     sops = {
       age.keyFile = config.sops.secrets.shikanime-age-keys.path;
-
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets = {
         cachix-token = { };
         nix-github-token = { };
-      }
-      // peers.mkSopsA2aSecrets {
-        inherit (fleet) hosts;
-        sopsFile = ../../../secrets/machine.enc.yaml;
-      }
-      // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
+      };
       templates = {
         cachix-config.content = toDhall {
           authToken = home.config.sops.placeholder.cachix-token;
@@ -137,13 +131,30 @@ in
         nix-user-config.content = ''
           extra-access-tokens = github.com=${home.config.sops.placeholder.nix-github-token}
         '';
-      }
-      // peers.mkSopsA2aTemplates {
+      };
+    };
+  };
+
+  sops = {
+    secrets = {
+      shikanime-age-keys = {
+        group = "staff";
+        mode = "0400";
+        owner = "shikanimedeva";
+      };
+    }
+    // peers.mkSopsA2aSecrets {
+      inherit (fleet) hosts;
+      sopsFile = ../../../secrets/machine.enc.yaml;
+    }
+    // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
+    templates =
+      peers.mkSopsA2aTemplates {
+        inherit (config.networking) hostName;
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
           inherit (config.networking) hostName;
         };
-        inherit (config.networking) hostName;
         hubTrust = peers.hubTrust {
           inherit (fleet) hosts;
           inherit (config.networking) hostName;
@@ -152,9 +163,20 @@ in
           inherit (fleet) hosts;
           inherit (config.networking) hostName;
         };
-        placeholder = home.config.sops.placeholder;
+        owner = "shikanimedeva";
+        placeholder = config.sops.placeholder;
       }
-      // peers.mkSopsGatewayTemplates { placeholder = home.config.sops.placeholder; };
-    };
+      // peers.mkSopsGatewayTemplates {
+        owner = "shikanimedeva";
+        placeholder = config.sops.placeholder;
+      };
+  };
+
+  users.users.shikanimedeva = {
+    home = "/Users/shikanimedeva";
+    name = "shikanimedeva";
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPasiF/noQ4zAhAwxOpmAJrFIHdhqjHGVp1mCByFOiRg"
+    ];
   };
 }
