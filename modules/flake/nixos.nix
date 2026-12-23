@@ -1,77 +1,92 @@
 { inputs, ... }:
 
 let
-  baseHomeModule = {
-    home-manager.sharedModules = [
-      inputs.catppuccin.homeModules.default
-      inputs.colemak.homeModules.default
-      inputs.hermes-agent.homeManagerModules.default
-      inputs.sops-nix.homeModules.default
-    ];
-  };
-
-  baseModules = [
-    inputs.comin.nixosModules.comin
-    inputs.sops-nix.nixosModules.default
-    inputs.home-manager.nixosModules.default
-    inputs.colemak.nixosModules.default
-    baseHomeModule
+  baseHomeModules = [
+    {
+      home-manager.sharedModules = [
+        inputs.catppuccin.homeModules.default
+        inputs.colemak.homeModules.default
+        inputs.sops-nix.homeModules.default
+      ];
+    }
   ];
+
+  mkCominModules = system: [
+    inputs.comin.nixosModules.comin
+    { services.comin.package = inputs.comin.packages.${system}.comin; }
+  ];
+
+  mkBaseModules =
+    system:
+    [
+      inputs.sops-nix.nixosModules.default
+      inputs.home-manager.nixosModules.default
+      inputs.colemak.nixosModules.default
+    ]
+    ++ baseHomeModules
+    ++ (mkCominModules system);
 
   clusterModules = [
     inputs.disko.nixosModules.default
     inputs.knix.nixosModules.default
   ];
 
-  mkCuaDriverModule = system: {
-    services.cua-driver.package = inputs.cua.packages.${system}.default;
-  };
-
-  mkHermesAgentHomeModule = system: {
-    services.hermes-agent = {
-      extraPlugins = [
-        inputs.self.packages.${system}.hermes-plugin-hermes-mobile-app-connector
-        inputs.self.packages.${system}.hermes-plugin-honcho
-        inputs.self.packages.${system}.hermes-plugin-lcm
-        inputs.self.packages.${system}.hermes-plugin-memory-wiki
-        inputs.self.packages.${system}.hermes-plugin-ponytail
-      ];
-      package = inputs.self.packages.${system}.hermes-agent;
-    };
-  };
-
-  mkHermesAgentModule = system: {
-    home-manager.sharedModules = [ (mkHermesAgentHomeModule system) ];
-    services.hermes-agent = {
-      extraPlugins = [
-        inputs.self.packages.${system}.hermes-plugin-advanced-delegation
-        inputs.self.packages.${system}.hermes-plugin-honcho
-        inputs.self.packages.${system}.hermes-plugin-hermes-security
-        inputs.self.packages.${system}.hermes-plugin-hermes-mobile-app-connector
-        inputs.self.packages.${system}.hermes-plugin-lcm
-        inputs.self.packages.${system}.hermes-plugin-mcp-serve
-        inputs.self.packages.${system}.hermes-plugin-memory-wiki
-        inputs.self.packages.${system}.hermes-plugin-ponytail
-      ];
-      package = inputs.self.packages.${system}.hermes-agent;
-    };
-  };
-
-  mkAiModules = system: [
+  mkCuaDriverModules = system: [
     inputs.cua.nixosModules.cua-driver
-    inputs.hermes-agent.nixosModules.default
-    inputs.noctalia.nixosModules.default
-    inputs.noctalia-greeter.nixosModules.default
-    inputs.skills.nixosModules.skills
-    (mkCuaDriverModule system)
-    (mkHermesAgentModule system)
+    { services.cua-driver.package = inputs.cua.packages.${system}.default; }
+  ];
+
+  mkHermesAgentHomeModules = system: [
+    inputs.hermes-agent.homeManagerModules.default
     {
-      home-manager.sharedModules = [
-        inputs.identities.homeModules.default
-        inputs.skills.homeModules.skills
-      ];
+      services.hermes-agent = {
+        extraPlugins = [
+          inputs.self.packages.${system}.hermes-plugin-hermes-mobile-app-connector
+          inputs.self.packages.${system}.hermes-plugin-honcho
+          inputs.self.packages.${system}.hermes-plugin-lcm
+          inputs.self.packages.${system}.hermes-plugin-memory-wiki
+          inputs.self.packages.${system}.hermes-plugin-ponytail
+        ];
+        package = inputs.self.packages.${system}.hermes-agent;
+      };
     }
   ];
+
+  mkHermesAgentModules = system: [
+    inputs.hermes-agent.nixosModules.default
+    {
+      home-manager.sharedModules = mkHermesAgentHomeModules system;
+      services.hermes-agent = {
+        extraPlugins = [
+          inputs.self.packages.${system}.hermes-plugin-advanced-delegation
+          inputs.self.packages.${system}.hermes-plugin-honcho
+          inputs.self.packages.${system}.hermes-plugin-hermes-security
+          inputs.self.packages.${system}.hermes-plugin-hermes-mobile-app-connector
+          inputs.self.packages.${system}.hermes-plugin-lcm
+          inputs.self.packages.${system}.hermes-plugin-mcp-serve
+          inputs.self.packages.${system}.hermes-plugin-memory-wiki
+          inputs.self.packages.${system}.hermes-plugin-ponytail
+        ];
+        package = inputs.self.packages.${system}.hermes-agent;
+      };
+    }
+  ];
+
+  mkAiModules =
+    system:
+    [
+      inputs.noctalia.nixosModules.default
+      inputs.noctalia-greeter.nixosModules.default
+      inputs.skills.nixosModules.skills
+      {
+        home-manager.sharedModules = [
+          inputs.identities.homeModules.default
+          inputs.skills.homeModules.skills
+        ];
+      }
+    ]
+    ++ (mkCuaDriverModules system)
+    ++ (mkHermesAgentModules system);
 
   mkBeelinkClusterModules =
     system:
@@ -80,7 +95,7 @@ let
       inputs.nixos-hardware.nixosModules.common-pc-ssd
     ]
     ++ (mkAiModules system)
-    ++ baseModules
+    ++ (mkBaseModules system)
     ++ clusterModules;
 
   mkAmdGpuClusterModules =
@@ -91,7 +106,7 @@ let
       inputs.nixos-hardware.nixosModules.common-gpu-amd
     ]
     ++ (mkAiModules system)
-    ++ baseModules
+    ++ (mkBaseModules system)
     ++ clusterModules;
 
   mkRpi4ClusterModules =
@@ -101,7 +116,7 @@ let
       inputs.impermanence.nixosModules.default
     ]
     ++ (mkAiModules system)
-    ++ baseModules
+    ++ (mkBaseModules system)
     ++ clusterModules;
 
   mkRpi5ClusterModules =
@@ -111,13 +126,13 @@ let
       inputs.impermanence.nixosModules.default
     ]
     ++ (mkAiModules system)
-    ++ baseModules
+    ++ (mkBaseModules system)
     ++ clusterModules;
 
   mkWorkstationsModules =
     system:
     (mkAiModules system)
-    ++ baseModules
+    ++ (mkBaseModules system)
     ++ [
       {
         home-manager.sharedModules = [

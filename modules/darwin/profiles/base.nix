@@ -1,4 +1,11 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+with lib;
 
 let
   # Defaults (cpu, cpufreq, diskstats, filesystem, loadavg, meminfo,
@@ -105,4 +112,8 @@ in
       };
     };
   };
+
+  # home-manager activates before sops-nix installs the secrets, and Hermes
+  # copies the rendered templates during that activation. Install them first.
+  system.activationScripts.postActivation.text = mkBefore config.launchd.daemons.sops-install-secrets.command;
 }

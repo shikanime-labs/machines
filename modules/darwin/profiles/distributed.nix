@@ -2,7 +2,7 @@
 
 let
   builders = pkgs.callPackage ../../lib/builders.nix { };
-  fleet = import ../../lib/fleet.nix;
+  fleet = pkgs.callPackage ../../lib/fleet.nix { };
 in
 {
   nix = {

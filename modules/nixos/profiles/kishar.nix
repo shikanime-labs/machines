@@ -1,7 +1,7 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
-  monitoring = import ../../lib/monitoring.nix;
+  monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
   imports = [

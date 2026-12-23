@@ -1,3 +1,5 @@
+_:
+
 {
   mkCominScrapeConfig = { hostName, cluster }: {
     job_name = "comin";

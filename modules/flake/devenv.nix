@@ -15,43 +15,12 @@
           inputs.devlib.devenvModules.nix
           inputs.devlib.devenvModules.opentofu
           inputs.devlib.devenvModules.shell
-          inputs.devlib.devenvModules.shikanime
           inputs.identities.devenvModules.default
         ];
         identities = {
           enable = true;
           nixtar.enable = true;
           telsha.enable = true;
-        };
-
-        github = {
-          settings.workflows = {
-            integration = {
-              jobs.skaffold = {
-                needs = [ "nix" ];
-                secrets.CACHIX_AUTH_TOKEN = "\${{ secrets.CACHIX_AUTH_TOKEN }}";
-              };
-              on.workflow_call.secrets.CACHIX_AUTH_TOKEN.required = lib.mkDefault true;
-            };
-
-            release = {
-              jobs.skaffold = {
-                needs = [ "nix" ];
-                secrets.CACHIX_AUTH_TOKEN = "\${{ secrets.CACHIX_AUTH_TOKEN }}";
-              };
-              on.workflow_call.secrets.CACHIX_AUTH_TOKEN.required = lib.mkDefault true;
-            };
-
-            skaffold.on.workflow_call.secrets.CACHIX_AUTH_TOKEN.required = lib.mkDefault true;
-          };
-
-          workflows.skaffold = {
-            enable = true;
-            settings.setup-nix = {
-              cachix-auth-token = "\${{ secrets.CACHIX_AUTH_TOKEN }}";
-              extra-platforms = "arm64";
-            };
-          };
         };
 
         packages =

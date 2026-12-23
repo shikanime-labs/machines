@@ -2,7 +2,7 @@
 
 let
   peers = pkgs.callPackage ../../lib/peers.nix { };
-  fleet = import ../../lib/fleet.nix;
+  fleet = pkgs.callPackage ../../lib/fleet.nix { };
 
 in
 {
@@ -104,12 +104,12 @@ in
 
   home-manager.users.operator-6o = { osConfig, pkgs, ... }: {
     services.hermes-agent.environmentFiles = [
-      config.sops.templates.hermes-agent-discord-env.path
-      config.sops.templates.hermes-agent-email-env.path
-      config.sops.templates.hermes-agent-webhook-env.path
-      config.sops.templates.hermes-agent-matrix-env.path
-      config.sops.templates.hermes-agent-providers-env.path
-      config.sops.templates.hermes-agent-desktop-token-env.path
+      osConfig.sops.templates.hermes-agent-discord-env.path
+      osConfig.sops.templates.hermes-agent-email-env.path
+      osConfig.sops.templates.hermes-agent-webhook-env.path
+      osConfig.sops.templates.hermes-agent-matrix-env.path
+      osConfig.sops.templates.hermes-agent-providers-env.path
+      osConfig.sops.templates.hermes-agent-desktop-token-env.path
     ];
 
     sops.age.keyFile = osConfig.sops.secrets.operator-6o-age-key.path;
@@ -275,14 +275,14 @@ in
         a2a_agents = peers.mkHermesA2aAgents (
           peers.a2aTargets {
             inherit (fleet) hosts;
-            hostName = osConfig.networking.hostName;
+            inherit (osConfig.networking) hostName;
           }
         );
 
         bot_peers = peers.mkHermesBotPeers (
           peers.otherPeers {
             inherit (fleet) hosts;
-            hostName = osConfig.networking.hostName;
+            inherit (osConfig.networking) hostName;
           }
         );
 
