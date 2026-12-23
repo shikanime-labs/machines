@@ -35,8 +35,6 @@ with lib;
     extraDependencyGroups = [
       "anthropic"
       "computer-use"
-      "matrix"
-      "messaging"
       "piper"
       "voice"
     ];

@@ -483,6 +483,11 @@ in
       programs.himalaya.enable = true;
 
       services.hermes-agent = {
+        extraDependencyGroups = [
+          "matrix"
+          "messaging"
+        ];
+
         extraPackages = [
           pkgs.bitwarden-cli
           pkgs.kubectl
