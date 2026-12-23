@@ -5,6 +5,8 @@
     ../../../../modules/nixos/hardware/minisforum-um880-plus.nix
   ];
 
+  hardware.facter.reportPath = ./facter.json;
+
   networking = {
     hostName = "krensha";
     defaultGateway = {

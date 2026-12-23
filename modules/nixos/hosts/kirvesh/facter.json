@@ -1,0 +1,2711 @@
+{
+  "version": 1,
+  "system": "x86_64-linux",
+  "virtualisation": "none",
+  "uefi": { "platform_size": 64, "supported": true },
+  "hardware": {
+    "bios": {
+      "apm_info": {
+        "version": 0,
+        "bios_flags": 0,
+        "enabled": false,
+        "sub_version": 0,
+        "supported": false
+      },
+      "lba_support": false,
+      "low_memory_size": 0,
+      "pnp": false,
+      "pnp_id": 0,
+      "smbios_version": 773,
+      "vbe_info": { "version": 0, "video_memory": 0 }
+    },
+    "bluetooth": [
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "000000000",
+        "model": "Foxconn / Hon Hai Wireless_Device",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb1/1-5/1-5:1.1",
+        "sysfs_bus_id": "1-5:1.1",
+        "attached_to": 71,
+        "module_alias": "usb:v0489pE156d0100dcEFdsc02dp01icE0isc01ip01in01",
+        "driver": "btusb",
+        "driver_module": "btusb",
+        "hotplug": "usb",
+        "index": 68,
+        "device": { "name": "Wireless_Device", "hex": "e156", "value": 57686 },
+        "base_class": {
+          "name": "Bluetooth Device",
+          "hex": "0115",
+          "value": 277
+        },
+        "drivers": ["btusb"],
+        "driver_modules": ["btusb"],
+        "revision": { "name": "1.00", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "bluetooth"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": { "name": "Foxconn / Hon Hai", "hex": "0489", "value": 1161 },
+        "detail": {
+          "device_class": {
+            "name": "miscellaneous",
+            "hex": "00ef",
+            "value": 239
+          },
+          "device_protocol": 1,
+          "device_subclass": { "name": "comm", "hex": "0002", "value": 2 },
+          "interface_alternate_setting": 0,
+          "interface_association": {
+            "first_interface": 0,
+            "function_class": {
+              "name": "wireless",
+              "hex": "00e0",
+              "value": 224
+            },
+            "function_protocol": 1,
+            "function_subclass": { "name": "audio", "hex": "0001", "value": 1 },
+            "interface_count": 3
+          },
+          "interface_class": {
+            "name": "wireless",
+            "hex": "00e0",
+            "value": 224
+          },
+          "interface_number": 1,
+          "interface_protocol": 1,
+          "interface_subclass": { "name": "audio", "hex": "0001", "value": 1 }
+        }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "model": "Foxconn / Hon Hai Wireless_Device",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb1/1-5/1-5:1.2",
+        "sysfs_bus_id": "1-5:1.2",
+        "attached_to": 71,
+        "serial": "000000000",
+        "module_alias": "usb:v0489pE156d0100dcEFdsc02dp01icE0isc01ip01in02",
+        "hotplug": "usb",
+        "index": 73,
+        "slot": { "bus": 0, "number": 0 },
+        "device": { "name": "Wireless_Device", "hex": "e156", "value": 57686 },
+        "revision": { "name": "1.00", "hex": "0000", "value": 0 },
+        "class_list": ["usb", "bluetooth"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "base_class": {
+          "name": "Bluetooth Device",
+          "hex": "0115",
+          "value": 277
+        },
+        "vendor": { "name": "Foxconn / Hon Hai", "hex": "0489", "value": 1161 },
+        "detail": {
+          "device_class": {
+            "name": "miscellaneous",
+            "hex": "00ef",
+            "value": 239
+          },
+          "device_protocol": 1,
+          "device_subclass": { "name": "comm", "hex": "0002", "value": 2 },
+          "interface_alternate_setting": 0,
+          "interface_association": {
+            "first_interface": 0,
+            "function_class": {
+              "name": "wireless",
+              "hex": "00e0",
+              "value": 224
+            },
+            "function_protocol": 1,
+            "function_subclass": { "name": "audio", "hex": "0001", "value": 1 },
+            "interface_count": 3
+          },
+          "interface_class": {
+            "name": "wireless",
+            "hex": "00e0",
+            "value": 224
+          },
+          "interface_number": 2,
+          "interface_protocol": 1,
+          "interface_subclass": { "name": "audio", "hex": "0001", "value": 1 }
+        }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "000000000",
+        "model": "Foxconn / Hon Hai Wireless_Device",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb1/1-5/1-5:1.0",
+        "sysfs_bus_id": "1-5:1.0",
+        "attached_to": 71,
+        "module_alias": "usb:v0489pE156d0100dcEFdsc02dp01icE0isc01ip01in00",
+        "driver": "btusb",
+        "driver_module": "btusb",
+        "hotplug": "usb",
+        "index": 76,
+        "device": { "name": "Wireless_Device", "hex": "e156", "value": 57686 },
+        "base_class": {
+          "name": "Bluetooth Device",
+          "hex": "0115",
+          "value": 277
+        },
+        "drivers": ["btusb"],
+        "driver_modules": ["btusb"],
+        "revision": { "name": "1.00", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "bluetooth"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": { "name": "Foxconn / Hon Hai", "hex": "0489", "value": 1161 },
+        "detail": {
+          "device_class": {
+            "name": "miscellaneous",
+            "hex": "00ef",
+            "value": 239
+          },
+          "device_protocol": 1,
+          "device_subclass": { "name": "comm", "hex": "0002", "value": 2 },
+          "interface_alternate_setting": 0,
+          "interface_association": {
+            "first_interface": 0,
+            "function_class": {
+              "name": "wireless",
+              "hex": "00e0",
+              "value": 224
+            },
+            "function_protocol": 1,
+            "function_subclass": { "name": "audio", "hex": "0001", "value": 1 },
+            "interface_count": 3
+          },
+          "interface_class": {
+            "name": "wireless",
+            "hex": "00e0",
+            "value": 224
+          },
+          "interface_number": 0,
+          "interface_protocol": 1,
+          "interface_subclass": { "name": "audio", "hex": "0001", "value": 1 }
+        }
+      }
+    ],
+    "bridge": [
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 1,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 4
+        },
+        "device": { "hex": "14ef", "value": 5359 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 21,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EFsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 3 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:03.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:03.1",
+        "sysfs_iommu_group_id": 5,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ea", "value": 5354 },
+        "index": 22,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014EAsv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 8 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:08.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.0",
+        "sysfs_iommu_group_id": 7,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 3,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f3", "value": 5363 },
+        "driver": "k10temp",
+        "driver_module": "k10temp",
+        "driver_modules": ["k10temp"],
+        "drivers": ["k10temp"],
+        "index": 23,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F3sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.3",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.3",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 2,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 1
+        },
+        "device": { "hex": "14ed", "value": 5357 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 24,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EDsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 1 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:01.2",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.2",
+        "sysfs_iommu_group_id": 1,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 1,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f1", "value": 5361 },
+        "index": 27,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F1sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.1",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ea", "value": 5354 },
+        "index": 29,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014EAsv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 1 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:01.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.0",
+        "sysfs_iommu_group_id": 0,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 3,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 3
+        },
+        "device": { "hex": "14ee", "value": 5358 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 31,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EEsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 2 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:02.3",
+        "sysfs_id": "/devices/pci0000:00/0000:00:02.3",
+        "sysfs_iommu_group_id": 4,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ea", "value": 5354 },
+        "index": 33,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014EAsv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 4 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:04.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:04.0",
+        "sysfs_iommu_group_id": 6,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 15,
+          "function": 3,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "790e", "value": 30990 },
+        "index": 34,
+        "model": "AMD ISA bridge",
+        "module_alias": "pci:v00001022d0000790Esv00001F4Csd0000B016bc06sc01i00",
+        "revision": { "hex": "0051", "value": 81 },
+        "slot": { "bus": 0, "number": 20 },
+        "sub_class": { "name": "ISA bridge", "hex": "0001", "value": 1 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:14.3",
+        "sysfs_id": "/devices/pci0000:00/0000:00:14.3",
+        "sysfs_iommu_group_id": 11,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 1,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 2
+        },
+        "device": { "hex": "14ee", "value": 5358 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 37,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EEsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 2 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:02.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:02.1",
+        "sysfs_iommu_group_id": 3,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 3,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 198
+        },
+        "device": { "hex": "14eb", "value": 5355 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 40,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EBsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 8 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:08.3",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3",
+        "sysfs_iommu_group_id": 10,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 6,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f6", "value": 5366 },
+        "index": 41,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F6sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.6",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.6",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14e8", "value": 5352 },
+        "index": 42,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014E8sv00001F4Csd0000B016bc06sc00i00",
+        "slot": { "bus": 0, "number": 0 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:00.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:00.0",
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 1,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 196
+        },
+        "device": { "hex": "14eb", "value": 5355 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 43,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EBsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 8 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:08.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1",
+        "sysfs_iommu_group_id": 8,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 4,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f4", "value": 5364 },
+        "index": 44,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F4sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.4",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.4",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ea", "value": 5354 },
+        "index": 46,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014EAsv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 3 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:03.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:03.0",
+        "sysfs_iommu_group_id": 5,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 2,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f2", "value": 5362 },
+        "index": 48,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F2sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.2",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.2",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f0", "value": 5360 },
+        "index": 51,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F0sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.0",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 1,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 100
+        },
+        "device": { "hex": "14ef", "value": 5359 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 52,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EFsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 4 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:04.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:04.1",
+        "sysfs_iommu_group_id": 6,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ea", "value": 5354 },
+        "index": 56,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014EAsv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 2 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:02.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:02.0",
+        "sysfs_iommu_group_id": 2,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 7,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f7", "value": 5367 },
+        "index": 57,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F7sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.7",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.7",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 1031,
+          "function": 2,
+          "header_type": 1,
+          "prog_if": 0,
+          "secondary_bus": 197
+        },
+        "device": { "hex": "14eb", "value": 5355 },
+        "driver": "pcieport",
+        "driver_module": "pcieportdrv",
+        "driver_modules": ["pcieportdrv"],
+        "drivers": ["pcieport"],
+        "index": 60,
+        "model": "AMD PCI bridge",
+        "module_alias": "pci:v00001022d000014EBsv00001F4Csd0000B016bc06sc04i00",
+        "pci_interface": { "name": "Normal decode", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 8 },
+        "sub_class": { "name": "PCI bridge", "hex": "0004", "value": 4 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:08.2",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.2",
+        "sysfs_iommu_group_id": 9,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": { "name": "Bridge", "hex": "0006", "value": 6 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "bridge"],
+        "detail": {
+          "command": 0,
+          "function": 5,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14f5", "value": 5365 },
+        "index": 61,
+        "model": "AMD Host bridge",
+        "module_alias": "pci:v00001022d000014F5sv00000000sd00000000bc06sc00i00",
+        "slot": { "bus": 0, "number": 24 },
+        "sub_class": { "name": "Host bridge", "hex": "0000", "value": 0 },
+        "sysfs_bus_id": "0000:00:18.5",
+        "sysfs_id": "/devices/pci0000:00/0000:00:18.5",
+        "sysfs_iommu_group_id": 12,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      }
+    ],
+    "cpu": [
+      {
+        "address_sizes": { "physical": "0x30", "virtual": "0x30" },
+        "architecture": "x86_64",
+        "bogo": 7585,
+        "bugs": [
+          "sysret_ss_attrs",
+          "spectre_v1",
+          "spectre_v2",
+          "spec_store_bypass",
+          "srso",
+          "ibpb_no_ret",
+          "spectre_v2_user",
+          "tsa",
+          "vmscape"
+        ],
+        "cache": 1024,
+        "cache_alignment": 64,
+        "clflush_size": 64,
+        "cores": 8,
+        "cpuid_level": 16,
+        "family": 25,
+        "features": [
+          "fpu",
+          "vme",
+          "de",
+          "pse",
+          "tsc",
+          "msr",
+          "pae",
+          "mce",
+          "cx8",
+          "apic",
+          "sep",
+          "mtrr",
+          "pge",
+          "mca",
+          "cmov",
+          "pat",
+          "pse36",
+          "clflush",
+          "mmx",
+          "fxsr",
+          "sse",
+          "sse2",
+          "ht",
+          "syscall",
+          "nx",
+          "mmxext",
+          "fxsr_opt",
+          "pdpe1gb",
+          "rdtscp",
+          "lm",
+          "constant_tsc",
+          "rep_good",
+          "amd_lbr_v2",
+          "nopl",
+          "xtopology",
+          "nonstop_tsc",
+          "cpuid",
+          "extd_apicid",
+          "aperfmperf",
+          "rapl",
+          "pni",
+          "pclmulqdq",
+          "monitor",
+          "ssse3",
+          "fma",
+          "cx16",
+          "sse4_1",
+          "sse4_2",
+          "x2apic",
+          "movbe",
+          "popcnt",
+          "aes",
+          "xsave",
+          "avx",
+          "f16c",
+          "rdrand",
+          "lahf_lm",
+          "cmp_legacy",
+          "svm",
+          "extapic",
+          "cr8_legacy",
+          "abm",
+          "sse4a",
+          "misalignsse",
+          "3dnowprefetch",
+          "osvw",
+          "ibs",
+          "skinit",
+          "wdt",
+          "tce",
+          "topoext",
+          "perfctr_core",
+          "perfctr_nb",
+          "bpext",
+          "perfctr_llc",
+          "mwaitx",
+          "cpuid_fault",
+          "cpb",
+          "cat_l3",
+          "cdp_l3",
+          "hw_pstate",
+          "ssbd",
+          "mba",
+          "perfmon_v2",
+          "ibrs",
+          "ibpb",
+          "stibp",
+          "ibrs_enhanced",
+          "vmmcall",
+          "fsgsbase",
+          "bmi1",
+          "avx2",
+          "smep",
+          "bmi2",
+          "erms",
+          "invpcid",
+          "cqm",
+          "rdt_a",
+          "avx512f",
+          "avx512dq",
+          "rdseed",
+          "adx",
+          "smap",
+          "avx512ifma",
+          "clflushopt",
+          "clwb",
+          "avx512cd",
+          "sha_ni",
+          "avx512bw",
+          "avx512vl",
+          "xsaveopt",
+          "xsavec",
+          "xgetbv1",
+          "xsaves",
+          "cqm_llc",
+          "cqm_occup_llc",
+          "cqm_mbm_total",
+          "cqm_mbm_local",
+          "user_shstk",
+          "avx512_bf16",
+          "clzero",
+          "irperf",
+          "xsaveerptr",
+          "rdpru",
+          "wbnoinvd",
+          "cppc",
+          "arat",
+          "npt",
+          "lbrv",
+          "svm_lock",
+          "nrip_save",
+          "tsc_scale",
+          "vmcb_clean",
+          "flushbyasid",
+          "decodeassists",
+          "pausefilter",
+          "pfthreshold",
+          "vgif",
+          "x2avic",
+          "v_spec_ctrl",
+          "vnmi",
+          "a"
+        ],
+        "fpu": false,
+        "fpu_exception": false,
+        "model": 117,
+        "model_name": "AMD Ryzen 7 PRO 8845HS w/ Radeon 780M Graphics",
+        "page_size": 4096,
+        "physical_id": 0,
+        "power_management": [
+          "ts",
+          "ttp",
+          "tm",
+          "hwpstate",
+          "cpb",
+          "eff_freq_ro",
+          "[13]",
+          "[14]",
+          "[15]"
+        ],
+        "siblings": 16,
+        "stepping": 2,
+        "tlb_size": 3584,
+        "units": 16,
+        "vendor_name": "AuthenticAMD",
+        "write_protect": false
+      }
+    ],
+    "disk": [
+      {
+        "resources": [
+          {
+            "type": "disk_geo",
+            "cylinders": 953869,
+            "geo_type": "logical",
+            "heads": 64,
+            "sectors": 32,
+            "size": "0x0"
+          },
+          {
+            "type": "size",
+            "unit": "sectors",
+            "value_1": 1953525168,
+            "value_2": 512
+          }
+        ],
+        "model": "CT1000E100SSD8",
+        "serial": "2541EAD05B80",
+        "sysfs_id": "/class/block/nvme0n1",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:01.2/0000:01:00.0/nvme/nvme0",
+        "sysfs_bus_id": "nvme0",
+        "driver": "nvme",
+        "driver_module": "nvme",
+        "attached_to": 36,
+        "index": 62,
+        "drivers": ["nvme"],
+        "base_class": {
+          "name": "Mass Storage Device",
+          "hex": "0106",
+          "value": 262
+        },
+        "slot": { "bus": 0, "number": 0 },
+        "driver_modules": ["nvme"],
+        "sub_class": { "name": "Disk", "hex": "0000", "value": 0 },
+        "sub_device": { "hex": "2100", "value": 8448 },
+        "sub_vendor": { "hex": "c0a9", "value": 49321 },
+        "device": { "name": "CT1000E100SSD8", "hex": "560b", "value": 22027 },
+        "class_list": ["disk", "block_device", "nvme"],
+        "bus_type": { "name": "NVME", "hex": "0096", "value": 150 },
+        "unix_device_names": [
+          "/dev/disk/by-id/nvme-CT1000E100SSD8_2541EAD05B80",
+          "/dev/disk/by-id/nvme-CT1000E100SSD8_2541EAD05B80_1",
+          "/dev/disk/by-id/nvme-eui.000000000000000000a07501ead05b80",
+          "/dev/disk/by-path/pci-0000:01:00.0-nvme-1",
+          "/dev/nvme0n1"
+        ],
+        "vendor": { "hex": "c0a9", "value": 49321 }
+      },
+      {
+        "resources": [
+          {
+            "type": "size",
+            "unit": "sectors",
+            "value_1": 3821568,
+            "value_2": 4096
+          }
+        ],
+        "attached_to": 0,
+        "index": 63,
+        "model": "Disk",
+        "sysfs_id": "/class/block/zram0",
+        "base_class": {
+          "name": "Mass Storage Device",
+          "hex": "0106",
+          "value": 262
+        },
+        "class_list": ["disk", "block_device"],
+        "sub_class": { "name": "Disk", "hex": "0000", "value": 0 },
+        "unix_device_names": [
+          "/dev/disk/by-label/zram0",
+          "/dev/disk/by-uuid/7e68e65b-08b6-4c28-a7a5-9c54f4b5d1a7",
+          "/dev/zram0"
+        ]
+      }
+    ],
+    "graphics_card": [
+      {
+        "resources": [
+          {
+            "type": "io",
+            "access": "read_write",
+            "base": 57344,
+            "enabled": true,
+            "range": 256
+          }
+        ],
+        "index": 55,
+        "sysfs_iommu_group_id": 16,
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.0",
+        "sysfs_bus_id": "0000:c4:00.0",
+        "module_alias": "pci:v00001002d00001900sv00001F4Csd0000B016bc03sc00i00",
+        "attached_to": 43,
+        "driver": "amdgpu",
+        "driver_module": "amdgpu",
+        "model": "ATI VGA compatible controller",
+        "device": { "hex": "1900", "value": 6400 },
+        "sub_class": {
+          "name": "VGA compatible controller",
+          "hex": "0000",
+          "value": 0
+        },
+        "driver_modules": ["amdgpu"],
+        "detail": {
+          "command": 1031,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "pci_interface": { "name": "VGA", "hex": "0000", "value": 0 },
+        "revision": { "hex": "00d5", "value": 213 },
+        "slot": { "bus": 196, "number": 0 },
+        "drivers": ["amdgpu"],
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "class_list": ["graphics_card", "pci"],
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "base_class": {
+          "name": "Display controller",
+          "hex": "0003",
+          "value": 3
+        },
+        "vendor": {
+          "name": "ATI Technologies Inc",
+          "hex": "1002",
+          "value": 4098
+        }
+      }
+    ],
+    "hub": [
+      {
+        "attached_to": 58,
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "class_list": ["usb", "hub"],
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 3,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        },
+        "device": { "name": "xHCI Host Controller", "hex": "0003", "value": 3 },
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "driver_modules": ["usbcore"],
+        "drivers": ["hub"],
+        "hotplug": "usb",
+        "index": 64,
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00",
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "serial": "0000:c6:00.3",
+        "slot": { "bus": 0, "number": 0 },
+        "sysfs_bus_id": "6-0:1.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.3/usb6/6-0:1.0",
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        }
+      },
+      {
+        "attached_to": 75,
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "class_list": ["usb", "hub"],
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 3,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        },
+        "device": { "name": "USB3.1 Hub", "hex": "0822", "value": 2082 },
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "driver_modules": ["usbcore"],
+        "drivers": ["hub"],
+        "hotplug": "usb",
+        "index": 65,
+        "model": "VIA USB3.1 Hub",
+        "module_alias": "usb:v2109p0822d9013dc09dsc00dp03ic09isc00ip00in00",
+        "revision": { "name": "90.13", "hex": "0000", "value": 0 },
+        "serial": "000000001",
+        "slot": { "bus": 0, "number": 0 },
+        "sysfs_bus_id": "2-1:1.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb2/2-1/2-1:1.0",
+        "vendor": { "name": "VIA Labs, Inc.", "hex": "2109", "value": 8457 }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "0000:c4:00.4",
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.4/usb3/3-0:1.0",
+        "sysfs_bus_id": "3-0:1.0",
+        "attached_to": 49,
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00",
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "hotplug": "usb",
+        "index": 66,
+        "device": { "name": "xHCI Host Controller", "hex": "0002", "value": 2 },
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "drivers": ["hub"],
+        "driver_modules": ["usbcore"],
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "hub"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        },
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 1,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "0000:c6:00.4",
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.4/usb7/7-0:1.0",
+        "sysfs_bus_id": "7-0:1.0",
+        "attached_to": 38,
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00",
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "hotplug": "usb",
+        "index": 67,
+        "device": { "name": "xHCI Host Controller", "hex": "0002", "value": 2 },
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "drivers": ["hub"],
+        "driver_modules": ["usbcore"],
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "hub"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        },
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 1,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        }
+      },
+      {
+        "attached_to": 49,
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "class_list": ["usb", "hub"],
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 3,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        },
+        "device": { "name": "xHCI Host Controller", "hex": "0003", "value": 3 },
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "driver_modules": ["usbcore"],
+        "drivers": ["hub"],
+        "hotplug": "usb",
+        "index": 69,
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00",
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "serial": "0000:c4:00.4",
+        "slot": { "bus": 0, "number": 0 },
+        "sysfs_bus_id": "4-0:1.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.4/usb4/4-0:1.0",
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        }
+      },
+      {
+        "attached_to": 38,
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "class_list": ["usb", "hub"],
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 3,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        },
+        "device": { "name": "xHCI Host Controller", "hex": "0003", "value": 3 },
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "driver_modules": ["usbcore"],
+        "drivers": ["hub"],
+        "hotplug": "usb",
+        "index": 70,
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00",
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "serial": "0000:c6:00.4",
+        "slot": { "bus": 0, "number": 0 },
+        "sysfs_bus_id": "8-0:1.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.4/usb8/8-0:1.0",
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "0000:c4:00.3",
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb1/1-0:1.0",
+        "sysfs_bus_id": "1-0:1.0",
+        "attached_to": 30,
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00",
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "hotplug": "usb",
+        "index": 71,
+        "device": { "name": "xHCI Host Controller", "hex": "0002", "value": 2 },
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "drivers": ["hub"],
+        "driver_modules": ["usbcore"],
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "hub"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        },
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 1,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "0000:c6:00.3",
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.3/usb5/5-0:1.0",
+        "sysfs_bus_id": "5-0:1.0",
+        "attached_to": 58,
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00",
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "hotplug": "usb",
+        "index": 72,
+        "device": { "name": "xHCI Host Controller", "hex": "0002", "value": 2 },
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "drivers": ["hub"],
+        "driver_modules": ["usbcore"],
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "hub"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        },
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 1,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        }
+      },
+      {
+        "resources": [
+          {
+            "type": "baud",
+            "bits": 0,
+            "handshake": 0,
+            "parity": 0,
+            "speed": 480000000,
+            "stop_bits": 0
+          }
+        ],
+        "serial": "000000001",
+        "model": "VIA USB2.0 Hub",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb1/1-1/1-1:1.0",
+        "sysfs_bus_id": "1-1:1.0",
+        "attached_to": 71,
+        "module_alias": "usb:v2109p2822d9013dc09dsc00dp02ic09isc00ip02in00",
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "hotplug": "usb",
+        "index": 74,
+        "device": { "name": "USB2.0 Hub", "hex": "2822", "value": 10274 },
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "drivers": ["hub"],
+        "driver_modules": ["usbcore"],
+        "revision": { "name": "90.13", "hex": "0000", "value": 0 },
+        "slot": { "bus": 0, "number": 0 },
+        "class_list": ["usb", "hub"],
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "vendor": { "name": "VIA Labs, Inc.", "hex": "2109", "value": 8457 },
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 2,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 1,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 2,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        }
+      },
+      {
+        "attached_to": 30,
+        "base_class": { "name": "Hub", "hex": "010a", "value": 266 },
+        "bus_type": { "name": "USB", "hex": "0086", "value": 134 },
+        "class_list": ["usb", "hub"],
+        "detail": {
+          "device_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "device_protocol": 3,
+          "device_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          },
+          "interface_alternate_setting": 0,
+          "interface_class": { "name": "hub", "hex": "0009", "value": 9 },
+          "interface_number": 0,
+          "interface_protocol": 0,
+          "interface_subclass": {
+            "name": "per_interface",
+            "hex": "0000",
+            "value": 0
+          }
+        },
+        "device": { "name": "xHCI Host Controller", "hex": "0003", "value": 3 },
+        "driver": "hub",
+        "driver_module": "usbcore",
+        "driver_modules": ["usbcore"],
+        "drivers": ["hub"],
+        "hotplug": "usb",
+        "index": 75,
+        "model": "Linux 6.18.66 xhci-hcd xHCI Host Controller",
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00",
+        "revision": { "name": "6.18", "hex": "0000", "value": 0 },
+        "serial": "0000:c4:00.3",
+        "slot": { "bus": 0, "number": 0 },
+        "sysfs_bus_id": "2-0:1.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3/usb2/2-0:1.0",
+        "vendor": {
+          "name": "Linux 6.18.66 xhci-hcd",
+          "hex": "1d6b",
+          "value": 7531
+        }
+      }
+    ],
+    "memory": [
+      {
+        "resources": [{ "type": "phys_mem", "range": 32212254720 }],
+        "attached_to": 0,
+        "index": 19,
+        "model": "Main Memory",
+        "base_class": {
+          "name": "Internally Used Class",
+          "hex": "0101",
+          "value": 257
+        },
+        "class_list": ["memory"],
+        "sub_class": { "name": "Main Memory", "hex": "0002", "value": 2 }
+      }
+    ],
+    "network_controller": [
+      {
+        "attached_to": 31,
+        "base_class": {
+          "name": "Network controller",
+          "hex": "0002",
+          "value": 2
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["network_controller", "pci"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "7902", "value": 30978 },
+        "index": 20,
+        "model": "Network controller",
+        "module_alias": "pci:v000014C3d00007902sv0000105Bsd0000E13Fbc02sc80i00",
+        "slot": { "bus": 3, "number": 0 },
+        "sub_class": {
+          "name": "Network controller",
+          "hex": "0080",
+          "value": 128
+        },
+        "sub_device": { "hex": "e13f", "value": 57663 },
+        "sub_vendor": { "hex": "105b", "value": 4187 },
+        "sysfs_bus_id": "0000:03:00.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:02.3/0000:03:00.0",
+        "sysfs_iommu_group_id": 15,
+        "vendor": { "hex": "14c3", "value": 5315 }
+      },
+      {
+        "resources": [
+          { "type": "hwaddr", "address": 51 },
+          {
+            "type": "io",
+            "access": "read_write",
+            "base": 61440,
+            "enabled": true,
+            "range": 256
+          },
+          { "type": "phwaddr", "address": 51 }
+        ],
+        "index": 28,
+        "sysfs_iommu_group_id": 14,
+        "sysfs_id": "/devices/pci0000:00/0000:00:02.1/0000:02:00.0",
+        "sysfs_bus_id": "0000:02:00.0",
+        "module_alias": "pci:v000010ECd00008125sv00001F4Csd0000B016bc02sc00i00",
+        "attached_to": 37,
+        "driver": "r8169",
+        "driver_module": "r8169",
+        "model": "Ethernet controller",
+        "device": { "hex": "8125", "value": 33061 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "driver_modules": ["r8169"],
+        "detail": {
+          "command": 1031,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "revision": { "hex": "0005", "value": 5 },
+        "slot": { "bus": 2, "number": 0 },
+        "sub_class": {
+          "name": "Ethernet controller",
+          "hex": "0000",
+          "value": 0
+        },
+        "drivers": ["r8169"],
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "class_list": ["network_controller", "pci"],
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "base_class": {
+          "name": "Network controller",
+          "hex": "0002",
+          "value": 2
+        },
+        "unix_device_names": ["lan0"],
+        "vendor": { "hex": "10ec", "value": 4332 }
+      }
+    ],
+    "network_interface": [
+      {
+        "resources": [
+          { "type": "hwaddr", "address": 51 },
+          { "type": "phwaddr", "address": 51 }
+        ],
+        "index": 79,
+        "sysfs_id": "/class/net/lan0",
+        "sysfs_device_link": "/devices/pci0000:00/0000:00:02.1/0000:02:00.0",
+        "driver": "r8169",
+        "driver_module": "r8169",
+        "model": "Ethernet network interface",
+        "attached_to": 28,
+        "drivers": ["r8169"],
+        "driver_modules": ["r8169"],
+        "sub_class": { "name": "Ethernet", "hex": "0001", "value": 1 },
+        "class_list": ["network_interface"],
+        "base_class": {
+          "name": "Network Interface",
+          "hex": "0107",
+          "value": 263
+        },
+        "unix_device_names": ["lan0"]
+      },
+      {
+        "attached_to": 0,
+        "base_class": {
+          "name": "Network Interface",
+          "hex": "0107",
+          "value": 263
+        },
+        "class_list": ["network_interface"],
+        "index": 80,
+        "model": "Loopback network interface",
+        "sub_class": { "name": "Loopback", "hex": "0000", "value": 0 },
+        "sysfs_id": "/class/net/lo",
+        "unix_device_names": ["lo"]
+      }
+    ],
+    "pci": [
+      {
+        "attached_to": 43,
+        "base_class": {
+          "name": "Multimedia controller",
+          "hex": "0004",
+          "value": 4
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 6,
+          "function": 5,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15e2", "value": 5602 },
+        "driver": "snd_pci_ps",
+        "driver_module": "snd_pci_ps",
+        "driver_modules": ["snd_pci_ps"],
+        "drivers": ["snd_pci_ps"],
+        "index": 25,
+        "model": "AMD Multimedia controller",
+        "module_alias": "pci:v00001022d000015E2sv00001F4Csd0000B016bc04sc80i00",
+        "revision": { "hex": "0063", "value": 99 },
+        "slot": { "bus": 196, "number": 0 },
+        "sub_class": {
+          "name": "Multimedia controller",
+          "hex": "0080",
+          "value": 128
+        },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c4:00.5",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.5",
+        "sysfs_iommu_group_id": 21,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 60,
+        "base_class": {
+          "name": "Signal processing controller",
+          "hex": "0011",
+          "value": 17
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 1030,
+          "function": 1,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "1502", "value": 5378 },
+        "driver": "amdxdna",
+        "driver_module": "amdxdna",
+        "driver_modules": ["amdxdna"],
+        "drivers": ["amdxdna"],
+        "index": 26,
+        "model": "AMD Signal processing controller",
+        "module_alias": "pci:v00001022d00001502sv00001F4Csd0000B016bc11sc80i00",
+        "slot": { "bus": 197, "number": 0 },
+        "sub_class": {
+          "name": "Signal processing controller",
+          "hex": "0080",
+          "value": 128
+        },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c5:00.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.2/0000:c5:00.1",
+        "sysfs_iommu_group_id": 24,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": {
+          "name": "Generic system peripheral",
+          "hex": "0008",
+          "value": 8
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 1028,
+          "function": 2,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14e9", "value": 5353 },
+        "index": 39,
+        "model": "AMD Generic system peripheral",
+        "module_alias": "pci:v00001022d000014E9sv00001F4Csd0000B016bc08sc06i00",
+        "slot": { "bus": 0, "number": 0 },
+        "sub_class": { "hex": "0006", "value": 6 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:00.2",
+        "sysfs_id": "/devices/pci0000:00/0000:00:00.2",
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 40,
+        "base_class": { "hex": "0013", "value": 19 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ec", "value": 5356 },
+        "index": 45,
+        "model": "unknown unknown",
+        "module_alias": "pci:v00001022d000014ECsv00001F4Csd0000B016bc13sc00i00",
+        "slot": { "bus": 198, "number": 0 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c6:00.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.0",
+        "sysfs_iommu_group_id": 25,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 60,
+        "base_class": { "hex": "0013", "value": 19 },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 0,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "14ec", "value": 5356 },
+        "index": 50,
+        "model": "unknown unknown",
+        "module_alias": "pci:v00001022d000014ECsv00001F4Csd0000B016bc13sc00i00",
+        "slot": { "bus": 197, "number": 0 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c5:00.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.2/0000:c5:00.0",
+        "sysfs_iommu_group_id": 23,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 43,
+        "base_class": {
+          "name": "Encryption controller",
+          "hex": "0010",
+          "value": 16
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 1030,
+          "function": 2,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15c7", "value": 5575 },
+        "driver": "ccp",
+        "driver_module": "ccp",
+        "driver_modules": ["ccp"],
+        "drivers": ["ccp"],
+        "index": 53,
+        "model": "AMD Encryption controller",
+        "module_alias": "pci:v00001022d000015C7sv00001F4Csd0000B016bc10sc80i00",
+        "slot": { "bus": 196, "number": 0 },
+        "sub_class": {
+          "name": "Encryption controller",
+          "hex": "0080",
+          "value": 128
+        },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c4:00.2",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.2",
+        "sysfs_iommu_group_id": 18,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 0,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["pci", "unknown"],
+        "detail": {
+          "command": 1027,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "790b", "value": 30987 },
+        "driver": "piix4_smbus",
+        "driver_module": "i2c_piix4",
+        "driver_modules": ["i2c_piix4"],
+        "drivers": ["piix4_smbus"],
+        "index": 59,
+        "model": "AMD SMBus",
+        "module_alias": "pci:v00001022d0000790Bsv00001F4Csd0000B016bc0Csc05i00",
+        "revision": { "hex": "0071", "value": 113 },
+        "slot": { "bus": 0, "number": 20 },
+        "sub_class": { "name": "SMBus", "hex": "0005", "value": 5 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:00:14.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:14.0",
+        "sysfs_iommu_group_id": 11,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      }
+    ],
+    "sound": [
+      {
+        "attached_to": 43,
+        "base_class": {
+          "name": "Multimedia controller",
+          "hex": "0004",
+          "value": 4
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["sound", "pci"],
+        "detail": {
+          "command": 1030,
+          "function": 1,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "1640", "value": 5696 },
+        "driver": "snd_hda_intel",
+        "driver_module": "snd_hda_intel",
+        "driver_modules": ["snd_hda_intel"],
+        "drivers": ["snd_hda_intel"],
+        "index": 35,
+        "model": "ATI Multimedia controller",
+        "module_alias": "pci:v00001002d00001640sv00001F4Csd0000B016bc04sc03i00",
+        "slot": { "bus": 196, "number": 0 },
+        "sub_class": { "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c4:00.1",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.1",
+        "sysfs_iommu_group_id": 17,
+        "vendor": {
+          "name": "ATI Technologies Inc",
+          "hex": "1002",
+          "value": 4098
+        }
+      },
+      {
+        "attached_to": 43,
+        "base_class": {
+          "name": "Multimedia controller",
+          "hex": "0004",
+          "value": 4
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["sound", "pci"],
+        "detail": {
+          "command": 1030,
+          "function": 6,
+          "header_type": 0,
+          "prog_if": 0,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15e3", "value": 5603 },
+        "driver": "snd_hda_intel",
+        "driver_module": "snd_hda_intel",
+        "driver_modules": ["snd_hda_intel"],
+        "drivers": ["snd_hda_intel"],
+        "index": 47,
+        "label": "Realtek ALC256",
+        "model": "AMD Multimedia controller",
+        "module_alias": "pci:v00001022d000015E3sv00001F4Csd0000B016bc04sc03i00",
+        "slot": { "bus": 196, "number": 0 },
+        "sub_class": { "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c4:00.6",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.6",
+        "sysfs_iommu_group_id": 22,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      }
+    ],
+    "storage_controller": [
+      {
+        "attached_to": 24,
+        "base_class": {
+          "name": "Mass storage controller",
+          "hex": "0001",
+          "value": 1
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["storage_controller", "pci"],
+        "detail": {
+          "command": 1030,
+          "function": 0,
+          "header_type": 0,
+          "prog_if": 2,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "560b", "value": 22027 },
+        "driver": "nvme",
+        "driver_module": "nvme",
+        "driver_modules": ["nvme"],
+        "drivers": ["nvme"],
+        "index": 36,
+        "model": "Mass storage controller",
+        "module_alias": "pci:v0000C0A9d0000560Bsv0000C0A9sd00002100bc01sc08i02",
+        "pci_interface": { "hex": "0002", "value": 2 },
+        "revision": { "hex": "0003", "value": 3 },
+        "slot": { "bus": 1, "number": 0 },
+        "sub_class": { "hex": "0008", "value": 8 },
+        "sub_device": { "hex": "2100", "value": 8448 },
+        "sub_vendor": { "hex": "c0a9", "value": 49321 },
+        "sysfs_bus_id": "0000:01:00.0",
+        "sysfs_id": "/devices/pci0000:00/0000:00:01.2/0000:01:00.0",
+        "sysfs_iommu_group_id": 13,
+        "vendor": { "hex": "c0a9", "value": 49321 }
+      }
+    ],
+    "system": { "form_factor": "desktop" },
+    "usb_controller": [
+      {
+        "attached_to": 43,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["usb_controller", "pci"],
+        "detail": {
+          "command": 1031,
+          "function": 3,
+          "header_type": 0,
+          "prog_if": 48,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15b9", "value": 5561 },
+        "driver": "xhci_hcd",
+        "driver_module": "xhci_pci",
+        "driver_modules": ["xhci_pci"],
+        "drivers": ["xhci_hcd"],
+        "index": 30,
+        "model": "AMD USB Controller",
+        "module_alias": "pci:v00001022d000015B9sv00001F4Csd0000B016bc0Csc03i30",
+        "pci_interface": { "hex": "0030", "value": 48 },
+        "slot": { "bus": 196, "number": 0 },
+        "sub_class": { "name": "USB Controller", "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c4:00.3",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.3",
+        "sysfs_iommu_group_id": 19,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 40,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["usb_controller", "pci"],
+        "detail": {
+          "command": 1030,
+          "function": 6,
+          "header_type": 0,
+          "prog_if": 64,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "1669", "value": 5737 },
+        "driver": "thunderbolt",
+        "driver_module": "thunderbolt",
+        "driver_modules": ["thunderbolt"],
+        "drivers": ["thunderbolt"],
+        "index": 32,
+        "model": "AMD USB Controller",
+        "module_alias": "pci:v00001022d00001669sv00001F4Csd0000B016bc0Csc03i40",
+        "pci_interface": { "hex": "0040", "value": 64 },
+        "slot": { "bus": 198, "number": 0 },
+        "sub_class": { "name": "USB Controller", "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c6:00.6",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.6",
+        "sysfs_iommu_group_id": 29,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 40,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["usb_controller", "pci"],
+        "detail": {
+          "command": 1031,
+          "function": 4,
+          "header_type": 0,
+          "prog_if": 48,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15c1", "value": 5569 },
+        "driver": "xhci_hcd",
+        "driver_module": "xhci_pci",
+        "driver_modules": ["xhci_pci"],
+        "drivers": ["xhci_hcd"],
+        "index": 38,
+        "model": "AMD USB Controller",
+        "module_alias": "pci:v00001022d000015C1sv00001F4Csd0000B016bc0Csc03i30",
+        "pci_interface": { "hex": "0030", "value": 48 },
+        "slot": { "bus": 198, "number": 0 },
+        "sub_class": { "name": "USB Controller", "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c6:00.4",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.4",
+        "sysfs_iommu_group_id": 27,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 43,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["usb_controller", "pci"],
+        "detail": {
+          "command": 1031,
+          "function": 4,
+          "header_type": 0,
+          "prog_if": 48,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15ba", "value": 5562 },
+        "driver": "xhci_hcd",
+        "driver_module": "xhci_pci",
+        "driver_modules": ["xhci_pci"],
+        "drivers": ["xhci_hcd"],
+        "index": 49,
+        "model": "AMD USB Controller",
+        "module_alias": "pci:v00001022d000015BAsv00001F4Csd0000B016bc0Csc03i30",
+        "pci_interface": { "hex": "0030", "value": 48 },
+        "slot": { "bus": 196, "number": 0 },
+        "sub_class": { "name": "USB Controller", "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c4:00.4",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.1/0000:c4:00.4",
+        "sysfs_iommu_group_id": 20,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 40,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["usb_controller", "pci"],
+        "detail": {
+          "command": 1030,
+          "function": 5,
+          "header_type": 0,
+          "prog_if": 64,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "1668", "value": 5736 },
+        "driver": "thunderbolt",
+        "driver_module": "thunderbolt",
+        "driver_modules": ["thunderbolt"],
+        "drivers": ["thunderbolt"],
+        "index": 54,
+        "model": "AMD USB Controller",
+        "module_alias": "pci:v00001022d00001668sv00001F4Csd0000B016bc0Csc03i40",
+        "pci_interface": { "hex": "0040", "value": 64 },
+        "slot": { "bus": 198, "number": 0 },
+        "sub_class": { "name": "USB Controller", "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c6:00.5",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.5",
+        "sysfs_iommu_group_id": 28,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      },
+      {
+        "attached_to": 40,
+        "base_class": {
+          "name": "Serial bus controller",
+          "hex": "000c",
+          "value": 12
+        },
+        "bus_type": { "name": "PCI", "hex": "0004", "value": 4 },
+        "class_list": ["usb_controller", "pci"],
+        "detail": {
+          "command": 1031,
+          "function": 3,
+          "header_type": 0,
+          "prog_if": 48,
+          "secondary_bus": 0
+        },
+        "device": { "hex": "15c0", "value": 5568 },
+        "driver": "xhci_hcd",
+        "driver_module": "xhci_pci",
+        "driver_modules": ["xhci_pci"],
+        "drivers": ["xhci_hcd"],
+        "index": 58,
+        "model": "AMD USB Controller",
+        "module_alias": "pci:v00001022d000015C0sv00001F4Csd0000B016bc0Csc03i30",
+        "pci_interface": { "hex": "0030", "value": 48 },
+        "slot": { "bus": 198, "number": 0 },
+        "sub_class": { "name": "USB Controller", "hex": "0003", "value": 3 },
+        "sub_device": { "hex": "b016", "value": 45078 },
+        "sub_vendor": { "hex": "1f4c", "value": 8012 },
+        "sysfs_bus_id": "0000:c6:00.3",
+        "sysfs_id": "/devices/pci0000:00/0000:00:08.3/0000:c6:00.3",
+        "sysfs_iommu_group_id": 26,
+        "vendor": { "name": "AMD", "hex": "1022", "value": 4130 }
+      }
+    ]
+  },
+  "smbios": {
+    "bios": {
+      "version": "1.01",
+      "date": "11/05/2024",
+      "handle": 0,
+      "rom_size": 16777216,
+      "start_address": "0xf0000",
+      "vendor": "American Megatrends International, LLC.",
+      "features": [
+        "PCI supported",
+        "BIOS flashable",
+        "BIOS shadowing allowed",
+        "CD boot supported",
+        "Selectable boot supported",
+        "BIOS ROM socketed",
+        "EDD spec supported",
+        "ACPI supported",
+        "BIOS Boot Spec supported"
+      ]
+    },
+    "board": {
+      "version": "1.0",
+      "chassis": 3,
+      "handle": 2,
+      "location": "Default string",
+      "manufacturer": "Shenzhen Meigao Electronic Equipment Co.,Ltd",
+      "product": "F7BSW",
+      "board_type": { "name": "Motherboard", "hex": "000a", "value": 10 },
+      "features": ["Hosting Board", "Replaceable"]
+    },
+    "cache": [
+      {
+        "associativity": {
+          "name": "8-way Set-Associative",
+          "hex": "0007",
+          "value": 7
+        },
+        "cache_type": { "name": "Unified", "hex": "0005", "value": 5 },
+        "ecc": { "name": "Multi-bit", "hex": "0006", "value": 6 },
+        "enabled": true,
+        "handle": 11,
+        "level": 0,
+        "location": { "name": "Internal", "hex": "0000", "value": 0 },
+        "mode": { "name": "Write Back", "hex": "0001", "value": 1 },
+        "size_current": 512,
+        "size_max": 512,
+        "socket": "L1 - Cache",
+        "socketed": false,
+        "speed": 1,
+        "sram_type_current": ["Pipeline Burst"],
+        "sram_type_supported": ["Pipeline Burst"]
+      },
+      {
+        "associativity": {
+          "name": "8-way Set-Associative",
+          "hex": "0007",
+          "value": 7
+        },
+        "cache_type": { "name": "Unified", "hex": "0005", "value": 5 },
+        "ecc": { "name": "Multi-bit", "hex": "0006", "value": 6 },
+        "enabled": true,
+        "handle": 12,
+        "level": 1,
+        "location": { "name": "Internal", "hex": "0000", "value": 0 },
+        "mode": { "name": "Write Back", "hex": "0001", "value": 1 },
+        "size_current": 8192,
+        "size_max": 8192,
+        "socket": "L2 - Cache",
+        "socketed": false,
+        "speed": 1,
+        "sram_type_current": ["Pipeline Burst"],
+        "sram_type_supported": ["Pipeline Burst"]
+      },
+      {
+        "associativity": {
+          "name": "16-way Set-Associative",
+          "hex": "0008",
+          "value": 8
+        },
+        "cache_type": { "name": "Unified", "hex": "0005", "value": 5 },
+        "ecc": { "name": "Multi-bit", "hex": "0006", "value": 6 },
+        "enabled": true,
+        "handle": 13,
+        "level": 2,
+        "location": { "name": "Internal", "hex": "0000", "value": 0 },
+        "mode": { "name": "Write Back", "hex": "0001", "value": 1 },
+        "size_current": 16384,
+        "size_max": 16384,
+        "socket": "L3 - Cache",
+        "socketed": false,
+        "speed": 1,
+        "sram_type_current": ["Pipeline Burst"],
+        "sram_type_supported": ["Pipeline Burst"]
+      }
+    ],
+    "chassis": [
+      {
+        "version": "Default string",
+        "handle": 3,
+        "lock_present": false,
+        "manufacturer": "Default string",
+        "oem": "0x0",
+        "bootup_state": { "name": "Safe", "hex": "0003", "value": 3 },
+        "chassis_type": { "name": "Other", "hex": "0023", "value": 35 },
+        "power_state": { "name": "Safe", "hex": "0003", "value": 3 },
+        "security_state": { "name": "None", "hex": "0003", "value": 3 },
+        "thermal_state": { "name": "Safe", "hex": "0003", "value": 3 }
+      }
+    ],
+    "config": { "handle": 6, "options": ["Default string"] },
+    "language": [
+      { "handle": 43, "languages": ["en|US|iso8859-1", "zh|CN|unicode"] }
+    ],
+    "memory_array": [
+      {
+        "ecc": { "name": "None", "hex": "0003", "value": 3 },
+        "error_handle": 15,
+        "handle": 16,
+        "location": { "name": "Motherboard", "hex": "0003", "value": 3 },
+        "max_size": "0x4000000",
+        "slots": 2,
+        "usage": { "name": "System memory", "hex": "0003", "value": 3 }
+      }
+    ],
+    "memory_array_mapped_address": [
+      {
+        "array_handle": 16,
+        "end_address": "0x800000000",
+        "handle": 17,
+        "part_width": 2,
+        "start_address": "0x0"
+      }
+    ],
+    "memory_device": [
+      {
+        "array_handle": 16,
+        "bank_location": "P0 CHANNEL A",
+        "ecc_bits": 0,
+        "error_handle": 18,
+        "form_factor": { "name": "SODIMM", "hex": "000d", "value": 13 },
+        "handle": 19,
+        "location": "DIMM 0",
+        "manufacturer": "Unknown",
+        "memory_type": { "name": "Other", "hex": "0022", "value": 34 },
+        "memory_type_details": ["Synchronous"],
+        "part_number": "KM5S16E48-CQA",
+        "set": 0,
+        "size": 16777216,
+        "speed": 4800,
+        "width": 64
+      },
+      {
+        "array_handle": 16,
+        "bank_location": "P0 CHANNEL B",
+        "ecc_bits": 0,
+        "error_handle": 21,
+        "form_factor": { "name": "SODIMM", "hex": "000d", "value": 13 },
+        "handle": 22,
+        "location": "DIMM 0",
+        "manufacturer": "Unknown",
+        "memory_type": { "name": "Other", "hex": "0022", "value": 34 },
+        "memory_type_details": ["Synchronous"],
+        "part_number": "KM5S16E48-CQA",
+        "set": 0,
+        "size": 16777216,
+        "speed": 4800,
+        "width": 64
+      }
+    ],
+    "memory_device_mapped_address": [
+      {
+        "array_map_handle": 17,
+        "end_address": "0x400000000",
+        "handle": 20,
+        "interleave_depth": 255,
+        "interleave_position": 255,
+        "memory_device_handle": 19,
+        "row_position": 255,
+        "start_address": "0x0"
+      },
+      {
+        "array_map_handle": 17,
+        "end_address": "0x800000000",
+        "handle": 23,
+        "interleave_depth": 255,
+        "interleave_position": 255,
+        "memory_device_handle": 22,
+        "row_position": 255,
+        "start_address": "0x400000000"
+      }
+    ],
+    "memory_error": [
+      {
+        "array_address": "0x80000000",
+        "device_address": "0x80000000",
+        "error_type": { "name": "OK", "hex": "0003", "value": 3 },
+        "granularity": { "name": "Unknown", "hex": "0002", "value": 2 },
+        "handle": 15,
+        "operation": { "name": "Unknown", "hex": "0002", "value": 2 },
+        "range": 2147483648,
+        "syndrome": 0
+      },
+      {
+        "array_address": "0x80000000",
+        "device_address": "0x80000000",
+        "error_type": { "name": "OK", "hex": "0003", "value": 3 },
+        "granularity": { "name": "Unknown", "hex": "0002", "value": 2 },
+        "handle": 18,
+        "operation": { "name": "Unknown", "hex": "0002", "value": 2 },
+        "range": 2147483648,
+        "syndrome": 0
+      },
+      {
+        "array_address": "0x80000000",
+        "device_address": "0x80000000",
+        "error_type": { "name": "OK", "hex": "0003", "value": 3 },
+        "granularity": { "name": "Unknown", "hex": "0002", "value": 2 },
+        "handle": 21,
+        "operation": { "name": "Unknown", "hex": "0002", "value": 2 },
+        "range": 2147483648,
+        "syndrome": 0
+      }
+    ],
+    "onboard": [
+      {
+        "devices": [
+          {
+            "name": "To Be Filled By O.E.M.",
+            "type": { "name": "Video", "hex": "0003", "value": 3 },
+            "enabled": true
+          }
+        ],
+        "handle": 4
+      }
+    ],
+    "port_connector": [
+      {
+        "external_connector_type": {
+          "name": "PS/2",
+          "hex": "000f",
+          "value": 15
+        },
+        "external_reference_designator": "Keyboard",
+        "handle": 25,
+        "internal_reference_designator": "J126",
+        "port_type": { "name": "Keyboard Port", "hex": "000d", "value": 13 }
+      },
+      {
+        "external_connector_type": {
+          "name": "PS/2",
+          "hex": "000f",
+          "value": 15
+        },
+        "external_reference_designator": "Touch pad",
+        "handle": 26,
+        "internal_reference_designator": "J127",
+        "port_type": { "name": "Mouse Port", "hex": "000e", "value": 14 }
+      },
+      {
+        "external_connector_type": {
+          "name": "Access Bus [USB]",
+          "hex": "0012",
+          "value": 18
+        },
+        "external_reference_designator": "USB 3.1 Type A",
+        "handle": 27,
+        "internal_reference_designator": "USB Port 5",
+        "port_type": { "name": "USB", "hex": "0010", "value": 16 }
+      },
+      {
+        "external_connector_type": {
+          "name": "Access Bus [USB]",
+          "hex": "0012",
+          "value": 18
+        },
+        "external_reference_designator": "USB 3.2 Type-C",
+        "handle": 28,
+        "internal_reference_designator": "USB Port 0",
+        "port_type": { "name": "USB", "hex": "0010", "value": 16 }
+      },
+      {
+        "external_connector_type": {
+          "name": "Access Bus [USB]",
+          "hex": "0012",
+          "value": 18
+        },
+        "external_reference_designator": "USB 3.2 Type-C",
+        "handle": 29,
+        "internal_reference_designator": "USB Port 1",
+        "port_type": { "name": "USB", "hex": "0010", "value": 16 }
+      },
+      {
+        "external_connector_type": {
+          "name": "Access Bus [USB]",
+          "hex": "0012",
+          "value": 18
+        },
+        "external_reference_designator": "USB 3.2 Type-C",
+        "handle": 30,
+        "internal_reference_designator": "USB Port 4",
+        "port_type": { "name": "USB", "hex": "0010", "value": 16 }
+      },
+      {
+        "external_connector_type": {
+          "name": "RJ-45",
+          "hex": "000b",
+          "value": 11
+        },
+        "external_reference_designator": "Network",
+        "handle": 31,
+        "internal_reference_designator": "J90",
+        "port_type": { "name": "Network Port", "hex": "001f", "value": 31 }
+      },
+      {
+        "external_reference_designator": "eDP",
+        "handle": 32,
+        "internal_reference_designator": "J25",
+        "port_type": { "name": "Video Port", "hex": "001c", "value": 28 }
+      },
+      {
+        "external_reference_designator": "NOVA DP",
+        "handle": 33,
+        "internal_reference_designator": "J37",
+        "port_type": { "name": "Video Port", "hex": "001c", "value": 28 }
+      },
+      {
+        "external_connector_type": {
+          "name": "Mini-jack [headphones]",
+          "hex": "001f",
+          "value": 31
+        },
+        "external_reference_designator": "Microphone",
+        "handle": 34,
+        "internal_reference_designator": "J9",
+        "port_type": { "name": "Audio Port", "hex": "001d", "value": 29 }
+      },
+      {
+        "external_connector_type": {
+          "name": "Mini-jack [headphones]",
+          "hex": "001f",
+          "value": 31
+        },
+        "external_reference_designator": "Headphone",
+        "handle": 35,
+        "internal_reference_designator": "J10",
+        "port_type": { "name": "Audio Port", "hex": "001d", "value": 29 }
+      }
+    ],
+    "processor": [
+      {
+        "version": "AMD Ryzen 7 PRO 8845HS w/ Radeon 780M Graphics",
+        "manufacturer": "Advanced Micro Devices, Inc.",
+        "socket_populated": true,
+        "cache_handle_l3": 13,
+        "clock_ext": 100,
+        "clock_max": 5125,
+        "handle": 14,
+        "part": "Unknown",
+        "cache_handle_l1": 11,
+        "cache_handle_l2": 12,
+        "socket": "FP8",
+        "processor_type": { "name": "CPU", "hex": "0003", "value": 3 },
+        "processor_status": { "name": "Enabled", "hex": "0001", "value": 1 },
+        "processor_family": { "name": "Other", "hex": "006b", "value": 107 },
+        "socket_type": { "name": "None", "hex": "0006", "value": 6 }
+      }
+    ],
+    "slot": [
+      {
+        "id": 1,
+        "designation": "J97",
+        "handle": 36,
+        "bus_width": { "name": "Other", "hex": "000b", "value": 11 },
+        "features": ["3.3 V", "PME#", "Hot-Plug"],
+        "length": { "name": "Short", "hex": "0003", "value": 3 },
+        "slot_type": { "name": "Other", "hex": "00a9", "value": 169 },
+        "usage": { "name": "Available", "hex": "0003", "value": 3 }
+      },
+      {
+        "id": 4,
+        "designation": "J98",
+        "handle": 37,
+        "bus_width": { "name": "Other", "hex": "0008", "value": 8 },
+        "features": ["3.3 V", "PME#", "Hot-Plug"],
+        "length": { "name": "Short", "hex": "0003", "value": 3 },
+        "slot_type": { "name": "Other", "hex": "0015", "value": 21 },
+        "usage": { "name": "Available", "hex": "0003", "value": 3 }
+      },
+      {
+        "id": 2,
+        "designation": "J103",
+        "handle": 38,
+        "bus_width": { "name": "Other", "hex": "0008", "value": 8 },
+        "features": ["3.3 V", "PME#", "Hot-Plug"],
+        "length": { "name": "Short", "hex": "0003", "value": 3 },
+        "slot_type": { "name": "Other", "hex": "0016", "value": 22 },
+        "usage": { "name": "Available", "hex": "0003", "value": 3 }
+      },
+      {
+        "id": 5,
+        "designation": "J91",
+        "handle": 39,
+        "bus_width": { "name": "Other", "hex": "000a", "value": 10 },
+        "features": ["3.3 V", "PME#"],
+        "length": { "name": "Short", "hex": "0003", "value": 3 },
+        "slot_type": { "name": "Other", "hex": "0017", "value": 23 },
+        "usage": { "name": "Available", "hex": "0003", "value": 3 }
+      },
+      {
+        "id": 3,
+        "designation": "U93",
+        "handle": 40,
+        "bus_width": { "name": "Other", "hex": "000a", "value": 10 },
+        "features": ["3.3 V", "PME#"],
+        "length": { "name": "Short", "hex": "0003", "value": 3 },
+        "slot_type": { "name": "Other", "hex": "0017", "value": 23 },
+        "usage": { "name": "In Use", "hex": "0004", "value": 4 }
+      }
+    ],
+    "system": {
+      "version": "1.0",
+      "handle": 1,
+      "manufacturer": "Micro Computer (HK) Tech Limited",
+      "product": "EliteMini Series",
+      "wake_up": { "name": "Power Switch", "hex": "0006", "value": 6 }
+    }
+  }
+}
