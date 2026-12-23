@@ -89,6 +89,6 @@
   sops = {
     defaultSopsFile = ../../../../secrets/fushi.enc.yaml;
     defaultSopsFormat = "yaml";
-    secrets.flux-age-key.sopsFile = ../../../../secrets/kishar-server.enc.yaml;
+    secrets.flux-age-key.sopsFile = ../../../../secrets/kishar/server.enc.yaml;
   };
 }

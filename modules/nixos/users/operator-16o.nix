@@ -40,7 +40,7 @@ in
         Static IP `192.168.1.77/24` on `br0`; also `fd7a:115c:a1e0::962b:ed55`.
         Imports: `agent.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
         Advertises Tailscale routes `10.244.3.0/24,fd00::3:0/112`. Secrets from
-        `../../secrets/minish.enc.yaml`; shared tokens from `nishir.enc.yaml`.
+        `../../secrets/minish.enc.yaml`; shared tokens from `secrets/kishar/`.
         Watchdog territory: SD-card wear patterns are the most informative failure
         signals on this host.
 

@@ -41,7 +41,7 @@ in
         `minisforum-ms-s1.nix`). Static IP `192.168.1.91/24` on `br0`. Imports:
         `ai.nix`, `agent.nix`, `builder.nix`, `distributed.nix`, `nishir.nix`,
         `server.nix`, `minisforum-ms-s1.nix`. Shared tokens from
-        `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
+        `nishir/agent.enc.yaml` / `machine.enc.yaml`; host-specific
         `secrets/kushira.enc.yaml` is provisioned on node bring-up.
 
         ## STYLE

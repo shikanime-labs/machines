@@ -53,6 +53,6 @@
   sops = {
     defaultSopsFile = ../../../../secrets/ashira.enc.yaml;
     defaultSopsFormat = "yaml";
-    secrets.flux-age-key.sopsFile = ../../../../secrets/nishir-server.enc.yaml;
+    secrets.flux-age-key.sopsFile = ../../../../secrets/nishir/server.enc.yaml;
   };
 }

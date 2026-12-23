@@ -289,5 +289,5 @@ in
       ];
   };
 
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
+  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir/agent.enc.yaml;
 }
