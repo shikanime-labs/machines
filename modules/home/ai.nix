@@ -96,7 +96,7 @@ with lib;
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen4-35b-a3b";
+            model = "qwen/qwen-35b-a3b-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -231,7 +231,7 @@ with lib;
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen4-35b-a3b";
+            model = "qwen/qwen-35b-a3b-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -362,7 +362,7 @@ with lib;
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen4-35b-a3b";
+            model = "qwen/qwen-35b-a3b-latest";
             provider = "custom:shikanime";
           }
         ];
