@@ -512,6 +512,9 @@ in
       osConfig.sops.templates.hermes-agent-matrix-env.path
       osConfig.sops.templates.hermes-agent-providers-env.path
       osConfig.sops.templates.hermes-agent-desktop-token-env.path
+      osConfig.sops.templates.hermes-agent-env.path
+      osConfig.sops.templates.hermes-agent-peer-keys-env.path
+      osConfig.sops.templates.hermes-agent-a2a-env.path
     ];
 
     sops.age.keyFile = osConfig.sops.secrets.operator-6o-age-key.path;
@@ -586,6 +589,23 @@ in
         '';
         owner = "operator-6o";
       };
+    }
+    // peers.mkSopsA2aTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      a2aTargets = peers.a2aTargets {
+        inherit (config.networking) hostName;
+        inherit (fleet) hosts;
+      };
+      hubTrust = peers.hubTrust {
+        inherit (config.networking) hostName;
+        inherit (fleet) hosts;
+      };
+      otherPeers = peers.otherPeers {
+        inherit (config.networking) hostName;
+        inherit (fleet) hosts;
+      };
+      owner = "operator-6o";
     }
     // peers.mkSopsGatewayTemplates {
       inherit (config.sops) placeholder;
