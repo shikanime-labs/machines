@@ -1,4 +1,6 @@
 {
+  extraDependencyGroups ? [ ],
+  extraPythonPackages ? [ ],
   hermes-agent,
   lib,
   libopus,
@@ -13,8 +15,12 @@ let
   # empty, so a wrong filename disables voice playback instead of falling
   # back.
   opusLibFile = if stdenv.hostPlatform.isDarwin then "libopus.0.dylib" else "libopus.so.0";
+  package = hermes-agent.override {
+    inherit extraDependencyGroups;
+    extraPythonPackages = [ honchoAi ] ++ extraPythonPackages;
+  };
 in
-(hermes-agent.override { extraPythonPackages = [ honchoAi ]; }).overrideAttrs (
+package.overrideAttrs (
   _finalAttrs: previousAttrs: {
     # $out/share/hermes-agent/plugins is a read-only store symlink; replace the
     # link with a copy of the input package's tree (-L dereferences the source
