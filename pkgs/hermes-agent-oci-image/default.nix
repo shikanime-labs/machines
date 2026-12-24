@@ -1,7 +1,7 @@
 {
   pkgs,
   lib,
-  hermes-agent,
+  hermesAgent,
   plugins,
   ...
 }:
@@ -23,6 +23,22 @@ let
     root:x::
     hermes:x::
   '';
+  hermesAgentWithPlugins =
+    (hermesAgent.override {
+      extraDependencyGroups = [
+        "computer-use"
+        "piper"
+      ];
+      extraPythonPackages = [ (hermesAgent.python.pkgs.callPackage ../honcho-ai { }) ];
+    }).overrideAttrs
+      (previousAttrs: {
+        postInstall = (previousAttrs.postInstall or "") + ''
+          rm $out/share/hermes-agent/plugins
+          cp --no-preserve=mode -rL ${hermesAgent}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
+          substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
+            --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
+        '';
+      });
   share = pkgs.linkFarm "hermes-agent-share" (
     map (plugin: {
       name = "share/hermes/plugins/${lib.getName plugin}";
@@ -49,23 +65,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.dockerTools.usrBinEnv
     pkgs.bash
     pkgs.busybox
-    (
-      (hermes-agent.override {
-        extraDependencyGroups = [
-          "computer-use"
-          "piper"
-        ];
-        extraPythonPackages = [ (hermes-agent.python.pkgs.callPackage ../honcho-ai { }) ];
-      }).overrideAttrs
-        (previousAttrs: {
-          postInstall = (previousAttrs.postInstall or "") + ''
-            rm $out/share/hermes-agent/plugins
-            cp --no-preserve=mode -rL ${hermes-agent}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
-            substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
-              --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
-          '';
-        })
-    )
+    hermesAgentWithPlugins
     share
     etcPasswd
     etcGroup
