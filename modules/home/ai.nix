@@ -37,6 +37,10 @@ with lib;
       zls
     ];
 
+    extraPythonPackages = [
+      (config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { })
+    ];
+
     gateway.enable = true;
 
     hermesHomeFiles = {

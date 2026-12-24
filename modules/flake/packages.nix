@@ -15,9 +15,6 @@
     in
     lib.optionalAttrs (isLinux || system == "aarch64-darwin") {
       packages = {
-        hermes-agent = pkgs.callPackage ../../pkgs/hermes-agent {
-          hermes-agent = inputs'.hermes-agent.packages.default;
-        };
         hermes-plugin-advanced-delegation =
           pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation
             { };
