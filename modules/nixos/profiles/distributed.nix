@@ -6,10 +6,12 @@ let
 in
 {
   nix = {
-    buildMachines = builders.mkBuildMachines {
-      inherit (config.networking) hostName;
-      inherit (fleet) hosts;
-    };
+    buildMachines = builtins.filter (machine: machine.system != pkgs.stdenv.hostPlatform.system) (
+      builders.mkBuildMachines {
+        inherit (config.networking) hostName;
+        inherit (fleet) hosts;
+      }
+    );
 
     distributedBuilds = true;
 
