@@ -3,7 +3,6 @@
   lib,
   hermes-agent,
   plugins,
-  skills,
   ...
 }:
 
@@ -25,13 +24,7 @@ let
     hermes:x::
   '';
   share = pkgs.linkFarm "hermes-agent-share" (
-    [
-      {
-        name = "share/hermes/skills";
-        path = skills;
-      }
-    ]
-    ++ map (plugin: {
+    map (plugin: {
       name = "share/hermes/plugins/${lib.getName plugin}";
       path = plugin;
     }) plugins
@@ -56,7 +49,23 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.dockerTools.usrBinEnv
     pkgs.bash
     pkgs.busybox
-    hermes-agent
+    (
+      (hermes-agent.override {
+        extraDependencyGroups = [
+          "computer-use"
+          "piper"
+        ];
+        extraPythonPackages = [ (hermes-agent.python.pkgs.callPackage ../honcho-ai { }) ];
+      }).overrideAttrs
+        (previousAttrs: {
+          postInstall = (previousAttrs.postInstall or "") + ''
+            rm $out/share/hermes-agent/plugins
+            cp --no-preserve=mode -rL ${hermes-agent}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
+            substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
+              --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
+          '';
+        })
+    )
     share
     etcPasswd
     etcGroup

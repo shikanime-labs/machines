@@ -1,4 +1,4 @@
-{ inputs, self, ... }:
+{ self, ... }:
 
 {
   perSystem =
@@ -38,12 +38,7 @@
         // lib.optionalAttrs isLinux {
           hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
             inherit pkgs system;
-            hermes-agent = hermes-agent.override {
-              extraDependencyGroups = [
-                "computer-use"
-                "piper"
-              ];
-            };
+            hermes-agent = inputs'.hermes-agent.packages.default;
             plugins = [
               self'.packages.hermes-plugin-hermes-mobile-app-connector
               self'.packages.hermes-plugin-honcho
@@ -51,7 +46,6 @@
               self'.packages.hermes-plugin-memory-wiki
               self'.packages.hermes-plugin-ponytail
             ];
-            skills = "${inputs.skills}/skills";
           };
           huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix {
             inherit system;
