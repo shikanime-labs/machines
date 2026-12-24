@@ -23,6 +23,24 @@
           telsha.enable = true;
         };
 
+        # Pin prek to the last release whose installer writes hook shim files.
+        # prek 0.6.1 only registers hook configs via git's config-backend, which
+        # the devenv git-hooks verifier rejects: no hook files are created.
+        overlays = [
+          (final: prev: {
+            prek = prev.prek.overrideAttrs (_old: {
+              version = "0.5.11";
+              src = final.fetchFromGitHub {
+                owner = "j178";
+                repo = "prek";
+                tag = "v0.5.11";
+                hash = "sha256-Y26lBMUNaBKRdjHjfuYDBkVSRA5N/cCmIbCJKdynp0E=";
+              };
+              cargoHash = "sha256-qpZQ9aSB2WB6XyHw/57w4BYKNwZ8l2InLyw6bwji3YI=";
+            });
+          })
+        ];
+
         packages =
           with pkgs;
           [
