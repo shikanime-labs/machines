@@ -9,8 +9,8 @@
   nix = {
     gc = {
       automatic = true;
-      options = "--delete-older-than 30d";
       interval = [ { Weekday = 7; } ];
+      options = "--delete-older-than 30d";
     };
 
     optimise = {

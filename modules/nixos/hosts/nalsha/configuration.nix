@@ -7,29 +7,29 @@
   ];
 
   disko.devices.disk.remilia = {
-    type = "disk";
-    device = "/dev/disk/by-label/remilia";
     content = {
-      type = "filesystem";
       format = "xfs";
-      mountpoint = "/mnt/remilia";
       mountOptions = [
         "nofail"
         "x-systemd.automount"
         "x-systemd.device-timeout=10s"
         "x-systemd.mount-timeout=30s"
       ];
+      mountpoint = "/mnt/remilia";
+      type = "filesystem";
     };
+    device = "/dev/disk/by-label/remilia";
+    type = "disk";
   };
 
   hardware.facter.reportPath = ./facter.json;
 
   networking = {
-    hostName = "nalsha";
     defaultGateway = {
       address = "192.168.1.1";
       interface = "br0";
     };
+    hostName = "nalsha";
     interfaces.br0.ipv4.addresses = [
       {
         address = "192.168.1.64";
@@ -41,11 +41,11 @@
   services = {
 
     knix = {
-      nodeIP = "192.168.1.64,2a02:8424:7899:f201:d401:edff:febb:57bc";
       labels = {
         "beta.kubernetes.io/instance-type" = "beelink-eq14";
         "node.kubernetes.io/instance-type" = "beelink-eq14";
       };
+      nodeIP = "192.168.1.64,2a02:8424:7899:f201:d401:edff:febb:57bc";
     };
   };
 

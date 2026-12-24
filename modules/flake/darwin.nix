@@ -50,14 +50,14 @@ in
 {
   flake = {
     darwinConfigurations.telsha = inputs.nix-darwin.lib.darwinSystem {
-      pkgs = import inputs.nixpkgs {
-        system = "aarch64-darwin";
-        config.allowUnfree = true;
-      };
       modules = [
         ../../modules/darwin/hosts/telsha/darwin-configuration.nix
       ]
       ++ (mkBaseModules "aarch64-darwin");
+      pkgs = import inputs.nixpkgs {
+        config.allowUnfree = true;
+        system = "aarch64-darwin";
+      };
     };
     packages.aarch64-darwin.telsha = self.darwinConfigurations.telsha.system;
   };

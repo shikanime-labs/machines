@@ -5,10 +5,10 @@
 
   # Force glibc to prefer IPv4 over IPv6 for dual-stack destinations.
   networking.getaddrinfo.precedence = {
-    "::1/128" = 50;
-    "::/0" = 40;
     "2002::/16" = 30;
+    "::/0" = 40;
     "::/96" = 20;
+    "::1/128" = 50;
     "::ffff:0:0/96" = 100;
   };
 

@@ -28,17 +28,23 @@ in
     ];
 
     home = {
-      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
-
       file."cachix/cachix.dhall".source =
         config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
+
+      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
     };
 
     identities = {
+      automata = {
+        enable = true;
+        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
+        jj.extraConfig."--when".repositories = [
+          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
+        ];
+      };
+
       enable = true;
-
       ghstack.enable = true;
-
       glab.enable = true;
 
       gouv = {
@@ -46,14 +52,6 @@ in
         git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
         jj.extraConfig."--when".repositories = [
           "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
-        ];
-      };
-
-      automata = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
 
@@ -81,9 +79,8 @@ in
         };
       };
 
-      zsh.enable = true;
-
       hermes-agent.enable = true;
+      zsh.enable = true;
     };
 
     services.hermes-agent = {
@@ -151,24 +148,24 @@ in
     templates =
       peers.mkSopsA2aTemplates {
         inherit (config.networking) hostName;
+        inherit (config.sops) placeholder;
         a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
           inherit (config.networking) hostName;
+          inherit (fleet) hosts;
         };
         hubTrust = peers.hubTrust {
-          inherit (fleet) hosts;
           inherit (config.networking) hostName;
+          inherit (fleet) hosts;
         };
         otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
           inherit (config.networking) hostName;
+          inherit (fleet) hosts;
         };
         owner = "shikanimedeva";
-        placeholder = config.sops.placeholder;
       }
       // peers.mkSopsGatewayTemplates {
+        inherit (config.sops) placeholder;
         owner = "shikanimedeva";
-        placeholder = config.sops.placeholder;
       };
   };
 

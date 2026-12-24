@@ -6,17 +6,19 @@ let
 in
 {
   nix = {
-    buildMachines = builders.mkBuildMachines {
-      inherit (fleet) hosts;
-      inherit (config.networking) hostName;
-    };
+    buildMachines = builtins.filter (machine: machine.system != pkgs.stdenv.hostPlatform.system) (
+      builders.mkBuildMachines {
+        inherit (config.networking) hostName;
+        inherit (fleet) hosts;
+      }
+    );
 
     distributedBuilds = true;
 
     settings = {
-      trusted-users = [ "builder" ];
       builders-use-substitutes = true;
       connect-timeout = 15;
+      trusted-users = [ "builder" ];
     };
   };
 
@@ -29,8 +31,8 @@ in
 
   programs.ssh.knownHosts = builtins.mapAttrs (_name: publicKey: { inherit publicKey; }) (
     builders.mkSshKnownHosts {
-      inherit (fleet) hosts;
       inherit (config.networking) hostName;
+      inherit (fleet) hosts;
     }
   );
 }

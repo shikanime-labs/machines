@@ -13,87 +13,9 @@
   programs = {
     k9s = {
       enable = true;
-      settings.k9s.ui.skin = "transparent";
 
       plugins = {
-        logs = {
-          shortCut = "Ctrl-L";
-          description = "Tail pod logs with stern";
-          scopes = [ "po" ];
-          command = "stern";
-          background = false;
-          args = [
-            "$NAME"
-            "-n"
-            "$NAMESPACE"
-            "--context"
-            "$CONTEXT"
-          ];
-        };
-
-        ks-toggle = {
-          shortCut = "Shift-T";
-          description = "Toggle Kustomization suspend";
-          scopes = [
-            "ks"
-            "kustomizations"
-          ];
-          command = "bash";
-          background = false;
-          confirm = true;
-          args = [
-            "-c"
-            ''
-              suspended=$(kubectl --context $CONTEXT get kustomizations -n $NAMESPACE $NAME -o=custom-columns=TYPE:.spec.suspend | tail -1);
-              verb=$([ $suspended = "true" ] && echo resume || echo suspend);
-              flux $verb kustomization --context $CONTEXT -n $NAMESPACE $NAME | less -K
-            ''
-          ];
-        };
-
-        ks-reconcile = {
-          shortCut = "Shift-R";
-          description = "Reconcile Kustomization";
-          scopes = [
-            "ks"
-            "kustomizations"
-          ];
-          command = "flux";
-          background = false;
-          args = [
-            "reconcile"
-            "kustomization"
-            "$NAME"
-            "-n"
-            "$NAMESPACE"
-            "--context"
-            "$CONTEXT"
-          ];
-        };
-
-        hr-toggle = {
-          shortCut = "Shift-T";
-          description = "Toggle HelmRelease suspend";
-          scopes = [ "helmreleases" ];
-          command = "bash";
-          background = false;
-          confirm = true;
-          args = [
-            "-c"
-            ''
-              suspended=$(kubectl --context $CONTEXT get helmreleases -n $NAMESPACE $NAME -o=custom-columns=TYPE:.spec.suspend | tail -1);
-              verb=$([ $suspended = "true" ] && echo resume || echo suspend);
-              flux $verb helmrelease --context $CONTEXT -n $NAMESPACE $NAME | less -K
-            ''
-          ];
-        };
-
         hr-reconcile = {
-          shortCut = "Shift-R";
-          description = "Reconcile HelmRelease";
-          scopes = [ "helmreleases" ];
-          command = "flux";
-          background = false;
           args = [
             "reconcile"
             "helmrelease"
@@ -103,14 +25,107 @@
             "--context"
             "$CONTEXT"
           ];
+          background = false;
+          command = "flux";
+          description = "Reconcile HelmRelease";
+          scopes = [ "helmreleases" ];
+          shortCut = "Shift-R";
+        };
+
+        hr-toggle = {
+          args = [
+            "-c"
+            ''
+              suspended=$(kubectl --context $CONTEXT get helmreleases -n $NAMESPACE $NAME -o=custom-columns=TYPE:.spec.suspend | tail -1);
+              verb=$([ $suspended = "true" ] && echo resume || echo suspend);
+              flux $verb helmrelease --context $CONTEXT -n $NAMESPACE $NAME | less -K
+            ''
+          ];
+          background = false;
+          command = "bash";
+          confirm = true;
+          description = "Toggle HelmRelease suspend";
+          scopes = [ "helmreleases" ];
+          shortCut = "Shift-T";
+        };
+
+        ks-reconcile = {
+          args = [
+            "reconcile"
+            "kustomization"
+            "$NAME"
+            "-n"
+            "$NAMESPACE"
+            "--context"
+            "$CONTEXT"
+          ];
+          background = false;
+          command = "flux";
+          description = "Reconcile Kustomization";
+          scopes = [
+            "ks"
+            "kustomizations"
+          ];
+          shortCut = "Shift-R";
+        };
+
+        ks-toggle = {
+          args = [
+            "-c"
+            ''
+              suspended=$(kubectl --context $CONTEXT get kustomizations -n $NAMESPACE $NAME -o=custom-columns=TYPE:.spec.suspend | tail -1);
+              verb=$([ $suspended = "true" ] && echo resume || echo suspend);
+              flux $verb kustomization --context $CONTEXT -n $NAMESPACE $NAME | less -K
+            ''
+          ];
+          background = false;
+          command = "bash";
+          confirm = true;
+          description = "Toggle Kustomization suspend";
+          scopes = [
+            "ks"
+            "kustomizations"
+          ];
+          shortCut = "Shift-T";
+        };
+
+        logs = {
+          args = [
+            "$NAME"
+            "-n"
+            "$NAMESPACE"
+            "--context"
+            "$CONTEXT"
+          ];
+          background = false;
+          command = "stern";
+          description = "Tail pod logs with stern";
+          scopes = [ "po" ];
+          shortCut = "Ctrl-L";
+        };
+
+        suspended = {
+          args = [
+            "-c"
+            ''
+              for kind in kustomizations.kustomize.toolkit.fluxcd.io helmreleases.helm.toolkit.fluxcd.io; do
+                kubectl get --context $CONTEXT --all-namespaces $kind -o json 2>/dev/null;
+              done | jq -s -r 'map(.items[]?) | .[] | select(.spec.suspend==true) | [.kind,.metadata.namespace,.metadata.name] | @tsv' | less -K
+            ''
+          ];
+          background = false;
+          command = "bash";
+          description = "List suspended Flux resources";
+          scopes = [
+            "ks"
+            "hr"
+            "kustomizations"
+            "helmreleases"
+          ];
+          shortCut = "Shift-S";
         };
 
         trace = {
-          shortCut = "Shift-Q";
-          description = "Flux trace";
-          scopes = [ "all" ];
-          command = "bash";
-          background = false;
           args = [
             "-c"
             ''
@@ -123,30 +138,16 @@
               flux trace --context $CONTEXT --kind $kind --api-version $api_version $namespace_arg $NAME |& less -K
             ''
           ];
-        };
-
-        suspended = {
-          shortCut = "Shift-S";
-          description = "List suspended Flux resources";
-          scopes = [
-            "ks"
-            "hr"
-            "kustomizations"
-            "helmreleases"
-          ];
-          command = "bash";
           background = false;
-          args = [
-            "-c"
-            ''
-              for kind in kustomizations.kustomize.toolkit.fluxcd.io helmreleases.helm.toolkit.fluxcd.io; do
-                kubectl get --context $CONTEXT --all-namespaces $kind -o json 2>/dev/null;
-              done | jq -s -r 'map(.items[]?) | .[] | select(.spec.suspend==true) | [.kind,.metadata.namespace,.metadata.name] | @tsv' | less -K
-            ''
-          ];
+          command = "bash";
+          description = "Flux trace";
+          scopes = [ "all" ];
+          shortCut = "Shift-Q";
         };
 
       };
+
+      settings.k9s.ui.skin = "transparent";
     };
 
     ssh.settings."ssh.dev.azure.com" = {

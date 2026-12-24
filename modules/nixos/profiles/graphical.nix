@@ -16,6 +16,25 @@ in
   environment = {
     # Niri's built-in default spawns `${env TERMINAL alacritty}` on Super+Enter.
     # Point it at Ghostty (provided by the home config) without a full config.kdl.
+    # Host polkit policy for Bitwarden's "Unlock with system authentication".
+    # Required so the in-session polkit agent (Noctalia) can surface the
+    # fingerprint/password gate for the native Bitwarden app.
+    # No XML prolog: Nix indented strings keep the leading indent, and a
+    # polkit/libxml2 declaration must sit at byte 0 or the policy is dropped.
+    etc."polkit-1/actions/com.bitwarden.Bitwarden.policy".text = ''
+      <policyconfig>
+          <action id="com.bitwarden.Bitwarden.unlock">
+              <description>Unlock Bitwarden</description>
+              <message>Authenticate to unlock Bitwarden</message>
+              <defaults>
+                  <allow_any>no</allow_any>
+                  <allow_inactive>no</allow_inactive>
+                  <allow_active>auth_self</allow_active>
+              </defaults>
+          </action>
+      </policyconfig>
+    '';
+
     sessionVariables.TERMINAL = "ghostty";
 
     # Gaming + laptop utilities the graphical session needs at the system level.
@@ -46,36 +65,16 @@ in
       ]
       ++ screenshot
       ++ wayland;
-
-    # Host polkit policy for Bitwarden's "Unlock with system authentication".
-    # Required so the in-session polkit agent (Noctalia) can surface the
-    # fingerprint/password gate for the native Bitwarden app.
-    # No XML prolog: Nix indented strings keep the leading indent, and a
-    # polkit/libxml2 declaration must sit at byte 0 or the policy is dropped.
-    etc."polkit-1/actions/com.bitwarden.Bitwarden.policy".text = ''
-      <policyconfig>
-          <action id="com.bitwarden.Bitwarden.unlock">
-              <description>Unlock Bitwarden</description>
-              <message>Authenticate to unlock Bitwarden</message>
-              <defaults>
-                  <allow_any>no</allow_any>
-                  <allow_inactive>no</allow_inactive>
-                  <allow_active>auth_self</allow_active>
-              </defaults>
-          </action>
-      </policyconfig>
-    '';
   };
 
   hardware = {
     # WiFi / Bluetooth firmware for the laptop radios.
+    bluetooth.enable = true;
     enableRedistributableFirmware = true;
 
     # Steam Input / Steam Controller udev rules (Valve's 60-steam-input.rules +
     # 60-steam-vr.rules) so gamepads grant the seated user uaccess without root.
     steam-hardware.enable = true;
-
-    bluetooth.enable = true;
   };
 
   programs = {
@@ -86,7 +85,6 @@ in
     gamemode = {
       enable = true;
       settings = {
-        general.renice = 10; # nice the game process while GameMode is active
         # Optional NVIDIA side: pin the dGPU to fixed-performance so it doesn't
         # clock-drop under load (fps for heat). Best-effort under Wayland — the
         # NV-CONTROL write can no-op if there's no X display; harmless if so.
@@ -97,9 +95,10 @@ in
           # fixed-performance so it doesn't clock-drop under load (fps for heat).
           # Best-effort under Wayland — the NV-CONTROL write can no-op without an
           # X display; harmless. Drop this block to keep adaptive PowerMizer.
-          start = "${config.hardware.nvidia.package.settings}/bin/nvidia-settings -a [gpu:0]/GPUPowerMizerMode=1";
           end = "${config.hardware.nvidia.package.settings}/bin/nvidia-settings -a [gpu:0]/GPUPowerMizerMode=0";
+          start = "${config.hardware.nvidia.package.settings}/bin/nvidia-settings -a [gpu:0]/GPUPowerMizerMode=1";
         };
+        general.renice = 10; # nice the game process while GameMode is active
       };
     };
 
@@ -107,8 +106,8 @@ in
     # Your steam `gamescopeSession` already wraps Steam in gamescope; this makes the
     # bare `gamescope` command also cap_sys_nice-capable. Needs prime-offload (on).
     gamescope = {
-      enable = true;
       capSysNice = true;
+      enable = true;
     };
 
     gnupg.agent = {
@@ -151,9 +150,6 @@ in
 
     steam = {
       enable = true;
-      localNetworkGameTransfers.openFirewall = true;
-      protontricks.enable = true;
-      remotePlay.openFirewall = true;
       # Make the Steam client itself enumerate the discrete NVIDIA GPU. On
       # prime-offload this laptop defaults Steam's client to the Intel iGPU (and
       # occasionally to the open-source NVK Mesa driver), so Steam's hardware
@@ -165,14 +161,22 @@ in
       gamescopeSession = {
         enable = true;
         env = {
+          __GLX_VENDOR_LIBRARY_NAME = "nvidia";
           __NV_PRIME_RENDER_OFFLOAD = "1";
           __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
-          __GLX_VENDOR_LIBRARY_NAME = "nvidia";
           __VK_LAYER_NV_optimus = "NVIDIA_only";
         };
       };
+      localNetworkGameTransfers.openFirewall = true;
+      protontricks.enable = true;
+      remotePlay.openFirewall = true;
     };
   };
+
+  # polkit authority daemon: required for the privilege prompts that
+  # pkexec/gparted raise. The in-session agent is hyprpolkitagent (home
+  # config, graphical-session target), so no external polkit-gnome agent.
+  security.polkit.enable = true;
 
   # greetd daemon. `default_session.user` defaults to "greeter" (auto-created by the module).
   # The Noctalia Greeter module sets default_session.command to its session binary.
@@ -223,29 +227,24 @@ in
     xserver.enable = true;
   };
 
-  xdg.portal.enable = true;
-
-  # polkit authority daemon: required for the privilege prompts that
-  # pkexec/gparted raise. The in-session agent is hyprpolkitagent (home
-  # config, graphical-session target), so no external polkit-gnome agent.
-  security.polkit.enable = true;
-
   # Expose LM Studio over Tailscale HTTPS (ts.net endpoint on :1234). Runs after
   # tailscaled is up; `serve` persists in tailscaled state after first apply.
   systemd.services.tailscale-serve-lmstudio = {
-    description = "Expose LM Studio over Tailscale serve";
     after = [ "tailscaled.service" ];
-    wants = [ "tailscaled.service" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      Restart = "on-failure";
-      RestartSec = "5s";
-      ExecStartPre = "+${tailscale-serve-wait}";
-    };
+    description = "Expose LM Studio over Tailscale serve";
     script = ''
       ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234
     '';
+    serviceConfig = {
+      ExecStartPre = "+${tailscale-serve-wait}";
+      RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = "5s";
+      Type = "oneshot";
+    };
+    wantedBy = [ "multi-user.target" ];
+    wants = [ "tailscaled.service" ];
   };
+
+  xdg.portal.enable = true;
 }

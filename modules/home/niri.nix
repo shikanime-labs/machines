@@ -3,6 +3,20 @@
 {
   # Niri compositor config: Omarchy-style keybinds on the small-tools stack
   # (vicinae palette, hyprlock, mako). Replaces the Noctalia integration.
+  # Polkit agent (replaces Noctalia's built-in agent).
+  systemd.user.services.hyprpolkitagent = {
+    Install.WantedBy = [ "graphical-session.target" ];
+    Service = {
+      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
+      Restart = "on-failure";
+    };
+    Unit = {
+      After = [ "graphical-session.target" ];
+      Description = "Hyprland polkit authentication agent";
+      PartOf = [ "graphical-session.target" ];
+    };
+  };
+
   xdg.configFile."niri/config.kdl".text = ''
     // Open the Firefox picture-in-picture player as floating by default.
     window-rule {
@@ -211,18 +225,4 @@
         }
     }
   '';
-
-  # Polkit agent (replaces Noctalia's built-in agent).
-  systemd.user.services.hyprpolkitagent = {
-    Unit = {
-      Description = "Hyprland polkit authentication agent";
-      After = [ "graphical-session.target" ];
-      PartOf = [ "graphical-session.target" ];
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-    Service = {
-      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
-      Restart = "on-failure";
-    };
-  };
 }

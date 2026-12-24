@@ -3,30 +3,70 @@
 {
   # Vicinae replaces the Noctalia launcher, panels, clipboard history,
   # emoji picker, and calculator.
-  programs.vicinae = {
-    enable = true;
-    systemd.enable = true;
-    settings.launcher_window.blur = true;
-  };
-
   catppuccin = {
-    waybar.enable = true;
+    hyprlock.enable = true;
     mako.enable = true;
     vicinae.enable = true;
-    hyprlock.enable = true;
+    waybar.enable = true;
+  };
+
+  # Scratchpad terminal bound to Super+grave.
+  home.packages = [ pkgs.nirius ];
+
+  # Hyprlock + hypridle replace the Noctalia session bits.
+  programs.hyprlock = {
+    enable = true;
+    settings = {
+      background = [
+        {
+          blur_passes = 2;
+          blur_size = 8;
+          path = "screenshot";
+        }
+      ];
+      general = {
+        grace = 5;
+        hide_cursor = true;
+      };
+      input-field = [
+        {
+          dots_center = true;
+          monitor = "";
+          outline_size = 2;
+          size = "300, 50";
+        }
+      ];
+    };
+  };
+
+  programs.vicinae = {
+    enable = true;
+    settings.launcher_window.blur = true;
+    systemd.enable = true;
   };
 
   # Waybar replaces the Noctalia bar.
   programs.waybar = {
     enable = true;
-    systemd = {
-      enable = true;
-      targets = [ "graphical-session.target" ];
-    };
     settings.mainBar = {
-      layer = "top";
-      position = "top";
+      backlight = {
+        device = "intel_backlight";
+        format = "{percent}% sun";
+      };
+      battery = {
+        format = "{capacity}% bat";
+        format-charging = "{capacity}%chg";
+        states = {
+          critical = 15;
+          warning = 30;
+        };
+      };
+      clock = {
+        format = "{:%H:%M}";
+        format-alt = "{:%a %d %b %H:%M}";
+      };
       height = 34;
+      layer = "top";
       margin = "8 12 0 12";
       modules-left = [
         "niri/workspaces"
@@ -39,42 +79,52 @@
         "battery"
         "clock"
       ];
-      "niri/workspaces" = {
-        format = "{index}";
-      };
       "niri/window" = {
         format = "{}";
         max-length = 60;
       };
+      "niri/workspaces" = {
+        format = "{index}";
+      };
+      position = "top";
       pulseaudio = {
         format = "{volume}% {icon}";
-        format-muted = "muted";
         format-icons.default = [
           "low"
           "mid"
           "high"
         ];
-      };
-      backlight = {
-        device = "intel_backlight";
-        format = "{percent}% sun";
-      };
-      battery = {
-        states = {
-          critical = 15;
-          warning = 30;
-        };
-        format = "{capacity}% bat";
-        format-charging = "{capacity}%chg";
-      };
-      clock = {
-        format = "{:%H:%M}";
-        format-alt = "{:%a %d %b %H:%M}";
+        format-muted = "muted";
       };
       tray = {
         icon-size = 18;
         spacing = 4;
       };
+    };
+    systemd = {
+      enable = true;
+      targets = [ "graphical-session.target" ];
+    };
+  };
+
+  services.hypridle = {
+    enable = true;
+    settings = {
+      general = {
+        before_sleep_cmd = "hyprlock";
+        lock_cmd = "hyprlock";
+      };
+      listener = [
+        {
+          on-timeout = "hyprlock";
+          timeout = 300;
+        }
+        {
+          on-resume = "niri msg action power-on-monitors";
+          on-timeout = "niri msg action power-off-monitors";
+          timeout = 600;
+        }
+      ];
     };
   };
 
@@ -85,73 +135,23 @@
       border-radius = 12;
       border-size = 2;
       default-timeout = 5000;
+      height = 200;
       layer = "top";
       width = 400;
-      height = 200;
     };
   };
 
   # Mako's HM module ships no systemd integration; run it as a session service.
   systemd.user.services.mako = {
-    Unit = {
-      Description = "mako notification daemon";
-      PartOf = [ "graphical-session.target" ];
-      After = [ "graphical-session.target" ];
-    };
+    Install.WantedBy = [ "graphical-session.target" ];
     Service = {
       ExecStart = "${lib.getExe pkgs.mako}";
       Restart = "on-failure";
     };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
-
-  # Hyprlock + hypridle replace the Noctalia session bits.
-  programs.hyprlock = {
-    enable = true;
-    settings = {
-      general = {
-        grace = 5;
-        hide_cursor = true;
-      };
-      background = [
-        {
-          path = "screenshot";
-          blur_passes = 2;
-          blur_size = 8;
-        }
-      ];
-      input-field = [
-        {
-          monitor = "";
-          size = "300, 50";
-          outline_size = 2;
-          dots_center = true;
-        }
-      ];
+    Unit = {
+      After = [ "graphical-session.target" ];
+      Description = "mako notification daemon";
+      PartOf = [ "graphical-session.target" ];
     };
   };
-
-  services.hypridle = {
-    enable = true;
-    settings = {
-      general = {
-        lock_cmd = "hyprlock";
-        before_sleep_cmd = "hyprlock";
-      };
-      listener = [
-        {
-          timeout = 300;
-          on-timeout = "hyprlock";
-        }
-        {
-          timeout = 600;
-          on-timeout = "niri msg action power-off-monitors";
-          on-resume = "niri msg action power-on-monitors";
-        }
-      ];
-    };
-  };
-
-  # Scratchpad terminal bound to Super+grave.
-  home.packages = [ pkgs.nirius ];
 }

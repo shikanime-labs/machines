@@ -3,14 +3,14 @@
 {
   # RKE2 kubelet reserves scaled to this hardware class; without them
   # allocatable equals physical RAM and a large pod can OOM system daemons.
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=1000m,memory=2Gi"
-    "system-reserved=cpu=500m,memory=1536Mi"
-    "eviction-hard=memory.available<3Gi"
-  ];
-
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
+
+    kernel.sysctl = {
+      "net.core.busy_poll" = 50;
+      "net.core.busy_read" = 50;
+      "vm.compact_unevictable_allowed" = 0;
+    };
 
     kernelModules = [ "thunderbolt-net" ];
 
@@ -26,12 +26,6 @@
       "iommu=pt"
     ];
 
-    kernel.sysctl = {
-      "net.core.busy_poll" = 50;
-      "net.core.busy_read" = 50;
-      "vm.compact_unevictable_allowed" = 0;
-    };
-
     loader = {
       efi.canTouchEfiVariables = true;
       systemd-boot.enable = true;
@@ -39,32 +33,38 @@
   };
 
   disko.devices.disk.main = {
-    type = "disk";
-    device = "/dev/nvme0n1";
     content = {
-      type = "gpt";
       partitions = {
         ESP = {
+          content = {
+            format = "vfat";
+            mountOptions = [ "umask=0077" ];
+            mountpoint = "/boot";
+            type = "filesystem";
+          };
           size = "1G";
           type = "EF00";
-          content = {
-            type = "filesystem";
-            format = "vfat";
-            mountpoint = "/boot";
-            mountOptions = [ "umask=0077" ];
-          };
         };
         root = {
-          size = "100%";
           content = {
-            type = "filesystem";
             format = "xfs";
             mountpoint = "/";
+            type = "filesystem";
           };
+          size = "100%";
         };
       };
+      type = "gpt";
     };
+    device = "/dev/nvme0n1";
+    type = "disk";
   };
+
+  # GPU observability and compute-verification tooling.
+  environment.systemPackages = with pkgs; [
+    rocmPackages.rocminfo
+    rocmPackages.rocm-smi
+  ];
 
   # OpenCL via the ROCm runtime ICD; firmware so compute reaches
   # /dev/dri/renderD128 (Mesa GL/Vulkan userspace comes from nixos-hardware's
@@ -74,24 +74,18 @@
     enableRedistributableFirmware = true;
   };
 
-  # GPU observability and compute-verification tooling.
-  environment.systemPackages = with pkgs; [
-    rocmPackages.rocminfo
-    rocmPackages.rocm-smi
-  ];
-
   networking = {
     bonds.bond0 = {
       # Realtek RTL8127. Names assumed to match the Beelink enumeration —
       # confirm with `ip -br link` on first boot before install.
+      driverOptions = {
+        miimon = "100";
+        mode = "balance-alb";
+      };
       interfaces = [
         "enp97s0"
         "enp98s0"
       ];
-      driverOptions = {
-        mode = "balance-alb";
-        miimon = "100";
-      };
     };
 
     bridges = {
@@ -106,10 +100,16 @@
 
   services.fstrim.enable = true;
 
+  services.knix.extraConfig.kubelet-arg = [
+    "kube-reserved=cpu=1000m,memory=2Gi"
+    "system-reserved=cpu=500m,memory=1536Mi"
+    "eviction-hard=memory.available<3Gi"
+  ];
+
   systemd = {
     network.networks."40-br1" = {
-      matchConfig.Name = "br1";
       linkConfig.RequiredForOnline = "no";
+      matchConfig.Name = "br1";
       networkConfig.ConfigureWithoutCarrier = "yes";
     };
 
@@ -128,10 +128,10 @@
         done
       '';
       serviceConfig = {
-        Type = "oneshot";
         RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5s";
+        Type = "oneshot";
       };
       wantedBy = [ "multi-user.target" ];
       wants = [ "network-online.target" ];

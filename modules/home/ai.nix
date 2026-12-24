@@ -11,7 +11,12 @@ with lib;
   services.hermes-agent = {
     enable = true;
 
-    gateway.enable = true;
+    extraDependencyGroups = [
+      "anthropic"
+      "computer-use"
+      "piper"
+      "voice"
+    ];
 
     extraPackages = with pkgs; [
       agent-browser
@@ -32,12 +37,7 @@ with lib;
       zls
     ];
 
-    extraDependencyGroups = [
-      "anthropic"
-      "computer-use"
-      "piper"
-      "voice"
-    ];
+    gateway.enable = true;
 
     hermesHomeFiles = {
       "profiles/coder/SOUL.md" = ''
@@ -422,10 +422,9 @@ with lib;
 
     settings = {
       agent.reasoning_effort = "max";
-
       bot_desktop.auto_start = true;
-
       context.engine = "lcm";
+
       curator = {
         consolidate = true;
         prune_builtins = true;
@@ -436,29 +435,14 @@ with lib;
         issuer = "https://accounts.i.shikanime.studio";
       };
 
-      privacy.redact_pii = true;
-
-      providers = {
-        shikanime = {
-          api = "https://inference.i.shikanime.studio/v1";
-          transport = "chat_completions";
-          key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
-          default_model = "shikanime/auto";
-        };
-      };
-
-      memory.provider = "honcho";
-
-      sessions = {
-        auto_archive = true;
-        auto_prune = true;
-      };
-
-      model = {
-        base_url = "https://inference.i.shikanime.studio/v1";
-        default = "z-ai/glm-latest";
-        provider = "custom:shikanime";
+      display = {
+        bell_on_complete = true;
+        bell_on_prompt = true;
+        busy_input_mode = "steer";
+        interface = "tui";
+        show_cost = true;
+        show_reasoning = true;
+        streaming = true;
       };
 
       fallback_providers = [
@@ -472,30 +456,89 @@ with lib;
         }
       ];
 
-      display = {
-        bell_on_complete = true;
-        bell_on_prompt = true;
-        busy_input_mode = "steer";
-        interface = "tui";
-        show_cost = true;
-        show_reasoning = true;
-        streaming = true;
+      lsp.servers.powershell.command = [
+        "${pkgs.powershell-editor-services}/lib/powershell-editor-services"
+      ];
+
+      memory.provider = "honcho";
+
+      moa = {
+        default_preset = "default";
+        presets = {
+          broad = {
+            aggregator = {
+              model = "z-ai/glm-latest";
+              provider = "shikanime";
+            };
+            enabled = true;
+            reference_models = [
+              {
+                model = "deepseek/deepseek-flash-latest";
+                provider = "shikanime";
+              }
+              {
+                model = "z-ai/glm-flash-latest";
+                provider = "shikanime";
+              }
+              {
+                model = "openai/gpt-luna-latest";
+                provider = "shikanime";
+              }
+              {
+                model = "mistralai/mistral-flash-latest";
+                provider = "shikanime";
+              }
+            ];
+          };
+          default = {
+            aggregator = {
+              model = "z-ai/glm-latest";
+              provider = "shikanime";
+            };
+            enabled = true;
+            fanout = "user_turn";
+            reference_models = [
+              {
+                model = "z-ai/glm-flash-latest";
+                provider = "shikanime";
+              }
+              {
+                model = "deepseek/deepseek-flash-latest";
+                provider = "shikanime";
+              }
+              {
+                model = "openai/gpt-luna-latest";
+                provider = "shikanime";
+              }
+              {
+                model = "mistralai/mistral-flash-latest";
+                provider = "shikanime";
+              }
+            ];
+          };
+        };
       };
 
-      platforms.a2a.enabled = true;
+      model = {
+        base_url = "https://inference.i.shikanime.studio/v1";
+        default = "z-ai/glm-latest";
+        provider = "custom:shikanime";
+      };
 
       platform_toolsets = {
-        cli = [
-          "hermes-cli"
-          "a2a"
-          "kanban"
-        ];
         api_server = [
           "hermes-api-server"
           "a2a"
           "kanban"
         ];
+        cli = [
+          "hermes-cli"
+          "a2a"
+          "kanban"
+        ];
       };
+
+      platforms.a2a.enabled = true;
 
       plugins = {
         enabled = [
@@ -514,78 +557,33 @@ with lib;
         };
       };
 
+      privacy.redact_pii = true;
+
+      providers = {
+        shikanime = {
+          api = "https://inference.i.shikanime.studio/v1";
+          default_model = "shikanime/auto";
+          key_env = "SKS_API_KEY";
+          session_affinity_header = "x-sks-session-id";
+          transport = "chat_completions";
+        };
+      };
+
+      sessions = {
+        auto_archive = true;
+        auto_prune = true;
+      };
+
       stt.local.model = "medium";
-      tts.provider = "piper";
 
       telemetry.shared_metrics = {
         enabled = false;
         send = false;
       };
 
+      tts.provider = "piper";
       vault.key_storage = "file";
-
       webapp.enabled = true;
-
-      lsp.servers.powershell.command = [
-        "${pkgs.powershell-editor-services}/lib/powershell-editor-services"
-      ];
-
-      moa = {
-        default_preset = "default";
-        presets = {
-          broad = {
-            reference_models = [
-              {
-                provider = "shikanime";
-                model = "deepseek/deepseek-flash-latest";
-              }
-              {
-                provider = "shikanime";
-                model = "z-ai/glm-flash-latest";
-              }
-              {
-                provider = "shikanime";
-                model = "openai/gpt-luna-latest";
-              }
-              {
-                provider = "shikanime";
-                model = "mistralai/mistral-flash-latest";
-              }
-            ];
-            aggregator = {
-              provider = "shikanime";
-              model = "z-ai/glm-latest";
-            };
-            enabled = true;
-          };
-          default = {
-            reference_models = [
-              {
-                provider = "shikanime";
-                model = "z-ai/glm-flash-latest";
-              }
-              {
-                provider = "shikanime";
-                model = "deepseek/deepseek-flash-latest";
-              }
-              {
-                provider = "shikanime";
-                model = "openai/gpt-luna-latest";
-              }
-              {
-                provider = "shikanime";
-                model = "mistralai/mistral-flash-latest";
-              }
-            ];
-            aggregator = {
-              provider = "shikanime";
-              model = "z-ai/glm-latest";
-            };
-            enabled = true;
-            fanout = "user_turn";
-          };
-        };
-      };
     };
   };
 }
