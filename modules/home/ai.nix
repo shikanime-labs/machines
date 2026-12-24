@@ -586,4 +586,9 @@ with lib;
       webapp.enabled = true;
     };
   };
+
+  programs = {
+    claude-code.enable = true;
+    codex.enable = true;
+  };
 }
