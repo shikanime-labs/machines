@@ -117,7 +117,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
         skills = {
@@ -261,7 +261,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
         skills = {
@@ -383,7 +383,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
         skills = {
@@ -564,7 +564,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
       };
