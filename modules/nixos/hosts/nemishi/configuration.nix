@@ -75,7 +75,6 @@
   nix.settings.build-dir = "/mnt/data/nix/builds";
 
   services = {
-
     knix = {
       labels = {
         "beta.kubernetes.io/instance-type" = "rpi5";

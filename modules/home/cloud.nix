@@ -144,7 +144,6 @@
           scopes = [ "all" ];
           shortCut = "Shift-Q";
         };
-
       };
 
       settings.k9s.ui.skin = "transparent";

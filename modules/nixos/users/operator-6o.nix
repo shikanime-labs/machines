@@ -3,10 +3,8 @@
 let
   peers = pkgs.callPackage ../../lib/peers.nix { };
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
-
 in
 {
-
   home-manager.users.operator-6o = { osConfig, pkgs, ... }: {
     imports = [
       ../../home/ai.nix
@@ -518,7 +516,6 @@ in
     ];
 
     sops.age.keyFile = osConfig.sops.secrets.operator-6o-age-key.path;
-
   };
 
   sops = {

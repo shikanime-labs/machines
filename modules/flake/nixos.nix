@@ -342,7 +342,6 @@ in
       sashina = mkSashinaNixosConfiguration "x86_64-linux";
       tulvash = mkTulvashNixosConfiguration "x86_64-linux";
     };
-
   };
 
   perSystem = { lib, system, ... }: {
