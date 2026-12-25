@@ -250,6 +250,8 @@ in
       wantedBy = [ "multi-user.target" ];
       wants = [ "tailscaled.service" ];
     };
+
+    vlagent.after = [ "systemd-tmpfiles-resetup.service" ];
   };
 
   systemd.tmpfiles.rules = [
