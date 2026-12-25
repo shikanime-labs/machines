@@ -141,11 +141,11 @@ let
       }
     ];
 
-  mkAutomataContainerdisk =
+  mkCatboxContainerdisk =
     system:
     (inputs.nixpkgs.lib.nixosSystem {
       modules = [
-        ../../modules/nixos/profiles/automata.nix
+        ../../modules/nixos/profiles/catbox.nix
         ../../modules/nixos/users/operator-6o.nix
       ]
       ++ (mkWorkstationsModules system);
@@ -346,7 +346,7 @@ in
 
   perSystem = { lib, system, ... }: {
     packages = lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
-      automata-oci-image = mkAutomataContainerdisk system;
+      catbox-oci-image = mkCatboxContainerdisk system;
     };
   };
 }

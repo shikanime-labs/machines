@@ -24,6 +24,12 @@ _:
       url = "https://a2a.automata.i.shikanime.studio";
     }
     {
+      capabilities = [ "command" ];
+      hostName = "catbox";
+      machineType = "qemu";
+      role = "worker";
+    }
+    {
       capabilities = [
         "build"
         "build-arm"

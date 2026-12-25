@@ -69,7 +69,7 @@
               kirvesh = [ "age1s04jts35dq6xws7czxz7mamppdfszhft8p7h75ufpkm6zzvws3xsnkaqy9" ];
               tulvash = [ "age1kx4u2pletaeycqxph9jtelrgfr0ykc3y8e7gcvl07c33lqd32c2qtx5rkn" ];
 
-              automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
+              catbox = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
               hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
               shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
 
@@ -99,7 +99,7 @@
                 path_regex = "secrets/fushi.enc.yaml";
               }
               {
-                age = automata ++ hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
+                age = catbox ++ hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
                 path_regex = "secrets/machine.enc.yaml";
               }
               {
@@ -119,8 +119,8 @@
                 path_regex = "secrets/nemishi.enc.yaml";
               }
               {
-                age = automata ++ identities;
-                path_regex = "secrets/automata.enc.yaml";
+                age = catbox ++ identities;
+                path_regex = "secrets/catbox.enc.yaml";
               }
               {
                 age = nixtar ++ identities;

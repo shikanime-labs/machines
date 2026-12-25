@@ -1,8 +1,8 @@
-# Hermes vault on automata
+# Hermes vault on catbox
 
 <!-- owner: shikanime-labs/core | zone: technical | purpose: key storage, external managers, seeding, headless limits -->
 
-How the Hermes credential vault is stored and operated on the automata host.
+How the Hermes credential vault is stored and operated on the catbox host.
 
 ## Key storage
 

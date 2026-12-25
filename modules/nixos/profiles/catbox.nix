@@ -7,9 +7,9 @@
   ];
 
   containerdisk = {
-    name = "ghcr.io/shikanime-labs/machines/automata";
+    name = "ghcr.io/shikanime-labs/machines/catbox";
     settings.LABELS = {
-      "org.opencontainers.image.description" = "automata KubeVirt containerdisk";
+      "org.opencontainers.image.description" = "catbox KubeVirt containerdisk";
       "org.opencontainers.image.licenses" = "AGPL-3.0-or-later";
       "org.opencontainers.image.source" = "https://github.com/shikanime-labs/machines";
     };
@@ -37,7 +37,7 @@
       9120
       9900
     ];
-    hostName = "automata";
+    hostName = "catbox";
   };
 
   # PR #2074 gives operator-6o passwordless sudo; keep it scoped to the agent
@@ -63,7 +63,7 @@
 
   sops = {
     age.keyFile = "/var/lib/sops-nix/key.txt";
-    defaultSopsFile = ../../../secrets/automata.enc.yaml;
+    defaultSopsFile = ../../../secrets/catbox.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

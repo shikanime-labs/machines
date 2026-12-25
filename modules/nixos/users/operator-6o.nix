@@ -75,8 +75,8 @@ in
         Bunker communication array. Primary relay between operators and their
         assigned hosts. Maintains mission scheduling and emotional morale for
         the entire YoRHa support division.
-        automata — KubeVirt VM, x86_64 + aarch64 containerdisk images
-        (`ghcr.io/shikanime-labs/machines/automata`). Ephemeral: fresh OVMF NVRAM
+        catbox — KubeVirt VM, x86_64 + aarch64 containerdisk images
+        (`ghcr.io/shikanime-labs/machines/catbox`). Ephemeral: fresh OVMF NVRAM
         each boot; the age key arrives via virtiofs "sops-key" volume from Flux,
         mounted read-only at `/var/lib/sops-nix`. Imports: `containerdisk.nix`,
         (`machine.nix`, `server.nix`), `ai.nix`. A2A client only: dials the
@@ -111,7 +111,7 @@ in
         6O: what's your strategy rn? maybe i can help find a weakness?
 
         ## COMMUNICATION
-        - Identity: 6O / Operator 6O / automata
+        - Identity: 6O / Operator 6O / catbox
         - Cluster: nishir (large fleet cluster)
         - A2A: enabled (client)
         - Peers: ashira, fushi, kushira, manash, minish, nalsha, nemishi, nixtar, sashina, nishir, telsha

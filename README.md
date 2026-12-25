@@ -54,7 +54,7 @@ Current hosts:
 - `tulvash` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
 - `nixtar` - NixOS GUI workstation (Razer Blade 17 (2019), Hyprland on Wayland +
   NVIDIA)
-- `automata` - KubeVirt containerdisk (NixOS qcow2 wrapped as an OCI image)
+- `catbox` - KubeVirt containerdisk (NixOS qcow2 wrapped as an OCI image)
 - `telsha` - nix-darwin host
 
 ### `modules/`
@@ -82,7 +82,7 @@ Shared module layers.
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
     Service and metrics label
-  - `automata.nix` - the automata containerdisk: imports the containerdisk
+  - `catbox.nix` - the catbox containerdisk: imports the containerdisk
     build and `server.nix`
 - `modules/nixos/hardware/` contains per-machine hardware modules
 - `modules/nixos/users/` contains shared user modules — the `operator-*` agent
@@ -108,8 +108,8 @@ Shared module layers.
 
 ### `docs/`
 
-Canonical in-repo documentation: `a2a-mesh.md`, `automata-rootless-docker.md`,
-`automata-vault.md`, `hermes-agent-build-pins.md`, and `nix-build-dirs.md`.
+Canonical in-repo documentation: `a2a-mesh.md`, `catbox-rootless-docker.md`,
+`catbox-vault.md`, `hermes-agent-build-pins.md`, and `nix-build-dirs.md`.
 The repository wiki mirrors these pages.
 
 ### `pkgs/`
@@ -167,7 +167,7 @@ The flake exposes these primary outputs:
 - `nixosConfigurations.nixtar`
 - `darwinConfigurations.telsha`
 - `packages.<system>.*` for the corresponding system builds, including the
-  `automata-oci-image` containerdisk build
+  `catbox-oci-image` containerdisk build
 
 The `packages` outputs are mostly convenience build artifacts for CI and local
 verification.
@@ -186,7 +186,7 @@ For the published package outputs:
 ```sh
 nix build .#packages.x86_64-linux.manash-toplevel
 nix build .#packages.aarch64-darwin.telsha
-nix build .#packages.x86_64-linux.automata-oci-image
+nix build .#packages.x86_64-linux.catbox-oci-image
 ```
 
 ### Switch A NixOS Host

@@ -1,6 +1,6 @@
-# Rootless Docker on the automata guest
+# Rootless Docker on the catbox guest
 
-The automata containerdisk guest runs Docker in rootless mode:
+The catbox containerdisk guest runs Docker in rootless mode:
 
 ```nix
 virtualisation.docker = {
@@ -12,9 +12,9 @@ virtualisation.docker = {
 };
 ```
 
-(wiring in `modules/nixos/profiles/automata.nix`).
+(wiring in `modules/nixos/profiles/catbox.nix`).
 
-Rootless Docker runs the daemon as the invoking user — on automata that is
+Rootless Docker runs the daemon as the invoking user — on catbox that is
 `hermes` — and requires the user to own a range of subordinate UIDs/GIDs listed
 in `/etc/subuid` and `/etc/subgid`.
 
@@ -45,7 +45,7 @@ users.users.hermes = {
 };
 ```
 
-The module is imported by `mkAutomataContainerdisk` in
+The module is imported by `mkCatboxContainerdisk` in
 `modules/flake/nixos.nix` (and by the nixtar host), so the ranges land in the
 containerdisk image. Verify on a booted guest with:
 
@@ -56,4 +56,4 @@ systemctl --user -M hermes@ status docker
 
 ## References
 
-- PR #1766 — Declare subid ranges for the hermes user on automata
+- PR #1766 — Declare subid ranges for the hermes user on catbox
