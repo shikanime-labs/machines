@@ -40,7 +40,7 @@ let
   });
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   share = pkgs.linkFarm "hermes-agent-share" (
-    lib.mapAttrs' (name: lib.nameValuePair "share/hermes/plugins/${name}") plugins
+    lib.mapAttrs' (name: lib.nameValuePair "usr/share/hermes/plugins/${name}") plugins
   );
 in
 
