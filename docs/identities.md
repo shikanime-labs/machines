@@ -2,8 +2,8 @@
 
 Home Manager modules for the personas this fleet commits as. Each one reads
 its name, email and SSH signing key from sops and writes config fragments for
-Git and Jujutsu, and for glab where the persona uses it. They do not enable the
-tools themselves.
+Git and Jujutsu, and for gh and glab where the persona uses them. They do not
+enable the tools themselves.
 
 ## Usage
 
@@ -33,6 +33,9 @@ identities = {
 - `identities.<name>.git.condition`: Git include condition
 - `identities.<name>.git.extraConfig` and `.jj.extraConfig`: extra settings;
   signing is fixed by the module
+- `identities.gh.enable` and `identities.automata.gh.enable`: sign `gh` in as
+  automata by writing `gh/hosts.yml`; off by default, since it replaces the
+  user's own login
 - `identities.shikanime.glab` and `identities.gouv.glab`: CLI credentials, off by
   default
 

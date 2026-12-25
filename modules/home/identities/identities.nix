@@ -32,6 +32,8 @@ with lib;
       };
     };
 
+    gh.enable = mkEnableOption "gh logins for all enabled identities";
+
     glab = {
       enable = mkEnableOption "glab config for all enabled identities" // {
         default = false;

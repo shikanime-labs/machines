@@ -16,6 +16,10 @@ in
   options.identities.automata = {
     enable = mkEnableOption "the automata identity";
 
+    gh.enable = mkEnableOption "gh login for automata" // {
+      default = config.identities.gh.enable;
+    };
+
     git = {
       enable = mkEnableOption "git identity includes for automata" // {
         default = config.identities.git.enable;
@@ -68,6 +72,9 @@ in
   config = mkIf (cfg.enable && cfg.automata.enable) {
     sops = {
       secrets = {
+        automata-github-token = mkIf cfg.automata.gh.enable {
+          sopsFile = ../../../secrets/identities/automata.enc.yaml;
+        };
         automata-username.sopsFile = ../../../secrets/identities/automata.enc.yaml;
         automata-email.sopsFile = ../../../secrets/identities/automata.enc.yaml;
         automata-name.sopsFile = ../../../secrets/identities/automata.enc.yaml;
@@ -76,22 +83,29 @@ in
       };
 
       templates = {
-        "automata-git-config" = mkIf cfg.automata.git.enable (
+        automata-gh-config = mkIf cfg.automata.gh.enable (
+          identities-lib.mkGhConfigTemplate {
+            token = config.sops.placeholder.automata-github-token;
+            username = config.sops.placeholder.automata-username;
+          }
+        );
+
+        automata-git-config = mkIf cfg.automata.git.enable (
           identities-lib.mkGitConfigTemplate {
-            name = config.sops.placeholder."automata-name";
-            email = config.sops.placeholder."automata-email";
-            username = config.sops.placeholder."automata-username";
-            signingKey = config.sops.secrets."automata-ssh-signing-key".path;
+            name = config.sops.placeholder.automata-name;
+            email = config.sops.placeholder.automata-email;
+            username = config.sops.placeholder.automata-username;
+            signingKey = config.sops.secrets.automata-ssh-signing-key.path;
             extraConfig = cfg.automata.git.extraConfig;
           }
         );
 
-        "automata-jj-config" = mkIf cfg.automata.jj.enable (
+        automata-jj-config = mkIf cfg.automata.jj.enable (
           identities-lib.mkJujutsuConfigTemplate {
-            name = config.sops.placeholder."automata-name";
-            email = config.sops.placeholder."automata-email";
-            username = config.sops.placeholder."automata-username";
-            signingKey = config.sops.secrets."automata-ssh-signing-key".path;
+            name = config.sops.placeholder.automata-name;
+            email = config.sops.placeholder.automata-email;
+            username = config.sops.placeholder.automata-username;
+            signingKey = config.sops.secrets.automata-ssh-signing-key.path;
             extraConfig = cfg.automata.jj.extraConfig;
           }
         );
@@ -101,14 +115,18 @@ in
     programs.git.includes = mkIf cfg.automata.git.enable [
       (
         {
-          path = config.lib.file.mkOutOfStoreSymlink config.sops.templates."automata-git-config".path;
+          path = config.lib.file.mkOutOfStoreSymlink config.sops.templates.automata-git-config.path;
         }
         // optionalAttrs (cfg.automata.git.condition != null) { condition = cfg.automata.git.condition; }
       )
     ];
 
+    xdg.configFile."gh/hosts.yml" = mkIf cfg.automata.gh.enable {
+      source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.automata-gh-config.path;
+    };
+
     xdg.configFile."jj/conf.d/${toString cfg.automata.jj.priority}-automata.toml" =
       mkIf cfg.automata.jj.enable
-        { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates."automata-jj-config".path; };
+        { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.automata-jj-config.path; };
   };
 }

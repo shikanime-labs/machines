@@ -96,7 +96,7 @@ in
             name = config.sops.placeholder.shikanime-name;
             email = config.sops.placeholder.shikanime-email;
             username = config.sops.placeholder.shikanime-username;
-            signingKey = config.sops.secrets."shikanime-ssh-signing-key".path;
+            signingKey = config.sops.secrets.shikanime-ssh-signing-key.path;
             extraConfig = cfg.shikanime.git.extraConfig;
           }
         );
@@ -106,12 +106,12 @@ in
             name = config.sops.placeholder.shikanime-name;
             email = config.sops.placeholder.shikanime-email;
             username = config.sops.placeholder.shikanime-username;
-            signingKey = config.sops.secrets."shikanime-ssh-signing-key".path;
+            signingKey = config.sops.secrets.shikanime-ssh-signing-key.path;
             extraConfig = cfg.shikanime.jj.extraConfig;
           }
         );
 
-        glab-cli-config = mkIf cfg.shikanime.glab.enable (
+        shikanime-glab-config = mkIf cfg.shikanime.glab.enable (
           identities-lib.mkGlabConfigTemplate {
             username = config.sops.placeholder.shikanime-username;
             hosts.gitlab.com = config.sops.placeholder.shikanime-gitlab-token;
@@ -136,7 +136,7 @@ in
 
     xdg.configFile."glab-cli/shikanime/config.yml" = mkIf cfg.shikanime.glab.enable {
       force = true;
-      source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.glab-cli-config.path;
+      source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.shikanime-glab-config.path;
     };
   };
 }
