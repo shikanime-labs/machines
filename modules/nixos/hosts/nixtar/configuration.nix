@@ -1,10 +1,9 @@
 {
   imports = [
-    ../../../../modules/nixos/profiles/leader.nix
     ../../../../modules/nixos/profiles/graphical.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
     ../../../../modules/nixos/users/meika.nix
-    ../../../../modules/nixos/users/nishir.nix
+    ../../../../modules/nixos/users/shikanime.nix
     ../../../../modules/nixos/users/shika.nix
     ../../../../modules/nixos/users/operator-13o.nix
   ];
@@ -49,6 +48,7 @@
 
   services = {
     knix = {
+      enable = true;
       interface = "tailscale0";
       labels = {
         "beta.kubernetes.io/instance-type" = "razer-blade-17";

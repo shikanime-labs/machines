@@ -10,7 +10,7 @@ full directory layout.
 
 - Nix flakes (`nixos-unstable`) — system configuration
 - flake-parts + devlib — flake composition
-- sops-nix — encrypted secrets (`secrets/*.enc.yaml`)
+- sops-nix — encrypted secrets (`secrets/**/*.enc.yaml`)
 - devenv — repository dev shell
 - treefmt-nix — formatting (`nix fmt`)
 - Nix style: dotted assignment (`a.b.c = v;`) for a single leaf under a shared
