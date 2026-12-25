@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 with lib;
 
@@ -74,6 +79,16 @@ in
           url = "https://forgejo.i.shikanime.studio/shikanime-labs/machines.git";
         }
       ];
+    };
+
+    journald.upload = {
+      enable = true;
+      settings.Upload = {
+        ServerCertificateFile = "-";
+        ServerKeyFile = "-";
+        TrustedCertificateFile = config.security.pki.caBundle;
+        URL = "https://logs.i.shikanime.studio:443/insert/journald";
+      };
     };
 
     knix = {
