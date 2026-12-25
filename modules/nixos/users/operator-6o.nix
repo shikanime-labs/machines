@@ -5,7 +5,7 @@ let
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
 in
 {
-  home-manager.users.operator-6o = { osConfig, pkgs, ... }: {
+  home-manager.users.operator-6o = { osConfig, ... }: {
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
@@ -57,23 +57,13 @@ in
       environment = {
         A2A_HOST = "0.0.0.0";
         A2A_PUBLIC_URL = "https://a2a.automata.i.shikanime.studio";
-        AGENT_BROWSER_ARGS = "--no-sandbox,--disable-gpu";
-        AGENT_BROWSER_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
         API_SERVER_HOST = "0.0.0.0";
-        KUBECONFIG = "/home/operator-6o/.hermes/kube/config";
       };
 
       extraDependencyGroups = [
         "matrix"
         "messaging"
       ];
-
-      extraPackages = [
-        pkgs.bitwarden-cli
-        pkgs.kubectl
-      ];
-
-      gateway.enable = true;
 
       hermesHomeFiles."SOUL.md" = ''
         # Operator 6O
@@ -130,34 +120,6 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
-
-      hermesHomeFiles."kube/config" = builtins.toJSON {
-        apiVersion = "v1";
-        clusters = [
-          {
-            cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
-            name = "nishir-k8s-operator.taila659a.ts.net";
-          }
-        ];
-        contexts = [
-          {
-            context = {
-              cluster = "nishir-k8s-operator.taila659a.ts.net";
-              namespace = "shikanime";
-              user = "tailscale-auth";
-            };
-            name = "nishir-k8s-operator.taila659a.ts.net";
-          }
-        ];
-        current-context = "nishir-k8s-operator.taila659a.ts.net";
-        kind = "Config";
-        users = [
-          {
-            name = "tailscale-auth";
-            user.token = "unused";
-          }
-        ];
-      };
 
       settings = {
         a2a_agents = peers.mkHermesA2aAgents (
