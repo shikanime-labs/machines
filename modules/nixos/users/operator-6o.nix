@@ -52,7 +52,11 @@ in
       userName = "operator6o.automata@gmail.com";
     };
 
-    identities.automata.enable = true;
+    identities = {
+      automata.enable = true;
+      enable = true;
+    };
+
     programs.himalaya.enable = true;
 
     services.hermes-agent = {

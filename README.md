@@ -86,6 +86,7 @@ Shared module layers.
   - `base.nix`, `workstation.nix`, `distributed.nix`
 - `modules/home/` contains shared Home Manager modules
   - shell, editor, font, VCS, and workstation-specific settings
+  - `identities/` - Git and Jujutsu personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
 
 ### Theming
@@ -117,6 +118,7 @@ repository wiki.
 Encrypted secrets managed by `sops-nix`.
 
 - files use the `*.enc.yaml` naming convention
+- `secrets/identities/` holds the persona secrets
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 

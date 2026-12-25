@@ -78,7 +78,7 @@ let
       inputs.skills.nixosModules.skills
       {
         home-manager.sharedModules = [
-          inputs.identities.homeModules.default
+          ../home/identities/default.nix
           inputs.skills.homeModules.skills
         ];
       }
@@ -135,7 +135,7 @@ let
       {
         home-manager.sharedModules = [
           inputs.devlib.homeModules.default
-          inputs.identities.homeModules.default
+          ../home/identities/default.nix
           inputs.noctalia.homeModules.default
         ];
       }

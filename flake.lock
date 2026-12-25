@@ -664,41 +664,6 @@
         "type": "github"
       }
     },
-    "identities": {
-      "inputs": {
-        "devenv": [
-          "devenv"
-        ],
-        "devlib": [
-          "devlib"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "git-hooks": [
-          "git-hooks"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798017295,
-        "narHash": "sha256-qSv1PdTwxm0QIjx5NZm8KXUg/7LywhdgS7miUC6b70Y=",
-        "owner": "shikanime-labs",
-        "repo": "identities",
-        "rev": "834fdefbcb4410036f7c5bb41f5c774207f8a4ae",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shikanime-labs",
-        "repo": "identities",
-        "type": "github"
-      }
-    },
     "impermanence": {
       "inputs": {
         "home-manager": [
@@ -1128,7 +1093,6 @@
         "git-hooks": "git-hooks",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
-        "identities": "identities",
         "impermanence": "impermanence",
         "knix": "knix",
         "nix-darwin": "nix-darwin",

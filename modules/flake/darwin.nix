@@ -28,7 +28,7 @@ let
         inputs.catppuccin.homeModules.default
         inputs.colemak.homeModules.default
         inputs.devlib.homeModules.default
-        inputs.identities.homeModules.default
+        ../home/identities/default.nix
         inputs.skills.homeModules.skills
         inputs.sops-nix.homeModules.default
       ]

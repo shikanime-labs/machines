@@ -76,18 +76,6 @@
       url = "github:nix-community/home-manager";
     };
 
-    identities = {
-      inputs = {
-        devenv.follows = "devenv";
-        devlib.follows = "devlib";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-      url = "github:shikanime-labs/identities";
-    };
-
     impermanence = {
       inputs = {
         home-manager.follows = "home-manager";
