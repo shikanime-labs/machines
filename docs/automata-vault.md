@@ -7,14 +7,14 @@ How the Hermes credential vault is stored and operated on the automata host.
 ## Key storage
 
 The vault key lives in **file mode**: an AES-GCM key at
-`/var/lib/hermes/.hermes/vault/vault.key` (0600, 44 bytes), beside the
+`/home/operator-6o/.hermes/vault/vault.key` (0600, 44 bytes), beside the
 encrypted vault database in the same directory. This is the default
 (`vault.key_storage = file`); nothing in the Nix config sets a different
 mode.
 
 ```console
 $ hermes vault key
-Vault key: file /var/lib/hermes/.hermes/vault/vault.key (0600, beside the
+Vault key: file /home/operator-6o/.hermes/vault/vault.key (0600, beside the
 encrypted vault)
 New vaults use: vault.key_storage = file
 OS keychain here: unavailable: the keychain feature is not installed (`hermes pm
@@ -42,7 +42,7 @@ Do not re-add keychain wiring without solving both problems upstream.
 
 ## Persistence
 
-`/var/lib/hermes` is a dedicated persistent disk (`/dev/vdb`, ext4) that
+`/home/operator-6o` is a dedicated persistent disk (`/dev/vdb`, ext4) that
 survives image rebuilds and VM rolls; only the root filesystem is ephemeral.
 The vault database and key live there, so they survive every roll. The
 guarantee was established by the rebuild-survival probe in
