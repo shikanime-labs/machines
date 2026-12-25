@@ -62,22 +62,6 @@ in
       };
     };
 
-    ghstack = {
-      enable = mkEnableOption "ghstack config for shikanime" // {
-        default = config.identities.ghstack.enable;
-      };
-
-      extraConfig = mkOption {
-        default = config.identities.ghstack.extraConfig;
-        description = ''
-          Extra ghstack config merged into the generated config.
-          The GitHub identity fields are fixed by the module and cannot be
-          overridden.
-        '';
-        type = types.attrs;
-      };
-    };
-
     glab = {
       enable = mkEnableOption "glab config for shikanime" // {
         default = config.identities.glab.enable;
@@ -98,7 +82,6 @@ in
   config = mkIf (cfg.enable && cfg.shikanime.enable) {
     sops = {
       secrets = {
-        shikanime-github-token.sopsFile = ../../../secrets/identities/shikanime.enc.yaml;
         shikanime-gitlab-token.sopsFile = ../../../secrets/identities/shikanime.enc.yaml;
         shikanime-email.sopsFile = ../../../secrets/identities/shikanime.enc.yaml;
         shikanime-gpg-key.sopsFile = ../../../secrets/identities/shikanime.enc.yaml;
@@ -128,14 +111,6 @@ in
           }
         );
 
-        ghstack-config = mkIf cfg.shikanime.ghstack.enable (
-          identities-lib.mkGhstackConfigTemplate {
-            username = config.sops.placeholder.shikanime-username;
-            token = config.sops.placeholder.shikanime-github-token;
-            extraConfig = cfg.shikanime.ghstack.extraConfig;
-          }
-        );
-
         glab-cli-config = mkIf cfg.shikanime.glab.enable (
           identities-lib.mkGlabConfigTemplate {
             username = config.sops.placeholder.shikanime-username;
@@ -158,10 +133,6 @@ in
     xdg.configFile."jj/conf.d/${toString cfg.shikanime.jj.priority}-shikanime.toml" =
       mkIf cfg.shikanime.jj.enable
         { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.shikanime-jj-config.path; };
-
-    home.sessionVariables = mkIf cfg.shikanime.ghstack.enable {
-      GHSTACKRC_PATH = config.lib.file.mkOutOfStoreSymlink config.sops.templates.ghstack-config.path;
-    };
 
     xdg.configFile."glab-cli/shikanime/config.yml" = mkIf cfg.shikanime.glab.enable {
       force = true;

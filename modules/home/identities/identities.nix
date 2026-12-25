@@ -32,17 +32,6 @@ with lib;
       };
     };
 
-    ghstack = {
-      enable = mkEnableOption "ghstack config for all enabled identities" // {
-        default = false;
-      };
-      extraConfig = mkOption {
-        type = types.attrs;
-        default = { };
-        description = "Extra configuration options for ghstack identity";
-      };
-    };
-
     glab = {
       enable = mkEnableOption "glab config for all enabled identities" // {
         default = false;

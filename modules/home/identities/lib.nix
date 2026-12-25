@@ -4,7 +4,6 @@ with lib;
 
 let
   gitIni = pkgs.formats.gitIni { };
-  ini = pkgs.formats.ini { };
   toml = pkgs.formats.toml { };
   yaml = pkgs.formats.yaml { };
 in
@@ -52,25 +51,6 @@ in
           user = { inherit email name; };
         } extraConfig
       );
-    };
-
-  mkGhstackConfigTemplate =
-    {
-      username,
-      token,
-      extraConfig,
-    }:
-    {
-      file = ini.generate "${username}-ghstackrc" (
-        recursiveUpdate {
-          ghstack = {
-            github_oauth = token;
-            github_url = "github.com";
-            github_username = username;
-          };
-        } extraConfig
-      );
-      mode = "0640";
     };
 
   mkGlabConfigTemplate =
