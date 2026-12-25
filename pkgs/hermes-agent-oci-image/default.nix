@@ -1,14 +1,15 @@
 {
   pkgs,
   lib,
-  hermes-agent,
+  package,
+  plugins,
   ...
 }:
 
 let
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''
     root:x:0:0::/root:${pkgs.runtimeShell}
-    hermes:x:65532:65532::/var/empty:
+    hermes:x:65532:65532::/var/hermes:${pkgs.runtimeShell}
   '';
   etcGroup = pkgs.writeTextDir "etc/group" ''
     root:x:0:
@@ -22,11 +23,28 @@ let
     root:x::
     hermes:x::
   '';
+  hermesAgent = package.override {
+    extraDependencyGroups = [
+      "computer-use"
+      "piper"
+    ];
+    extraPythonPackages = [ honchoAi ];
+  };
+  hermesAgentWithPlugins = hermesAgent.overrideAttrs (previousAttrs: {
+    postInstall = (previousAttrs.postInstall or "") + ''
+      rm $out/share/hermes-agent/plugins
+      cp --no-preserve=mode -rL ${package}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
+      substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
+        --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
+    '';
+  });
+  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+  share = pkgs.linkFarm "hermes-agent-share" (
+    lib.mapAttrs' (name: lib.nameValuePair "usr/share/hermes/plugins/${name}") plugins
+  );
 in
 
 pkgs.dockerTools.buildLayeredImage {
-  # No User: the gateway binds the privileged webhook port (8644); the
-  # hermes user is kept for a future securityContext + NET_BIND_SERVICE.
   config = {
     Entrypoint = [
       "hermes"
@@ -36,13 +54,16 @@ pkgs.dockerTools.buildLayeredImage {
     ExposedPorts = {
       "8644/tcp" = { };
     };
+    User = "65532:65532";
   };
 
   contents = [
     pkgs.dockerTools.caCertificates
     pkgs.dockerTools.usrBinEnv
+    pkgs.bash
     pkgs.busybox
-    hermes-agent
+    hermesAgentWithPlugins
+    share
     etcPasswd
     etcGroup
     etcShadow
@@ -50,7 +71,8 @@ pkgs.dockerTools.buildLayeredImage {
   ];
 
   fakeRootCommands = ''
-    mkdir -p ./var/hermes
+    mkdir -p ./tmp ./var/hermes
+    chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
   '';
 
