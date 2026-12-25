@@ -34,24 +34,14 @@ ignored revs and delete the ignore entries.
 
 ## Fleet plugins without a fork
 
-`pkgs/hermes-agent/default.nix` wraps the input package with
-`hermes-agent.overrideAttrs` and extends `postInstall`. The upstream package
-installs `$out/share/hermes-agent/plugins` as a read-only store symlink, so
-the wrapper:
+Hosts use the upstream package. The Hermes modules link the fleet's plugins
+(`extraPlugins`) and add the `honcho-ai` SDK (`extraPythonPackages`).
 
-1. removes the symlink and copies the bundled plugins in (`cp -rL`, since
-   plugin discovery scans the bundled root),
-2. copies the fleet's directory plugins into the same root: `hermes-lcm`,
-   `memory-wiki`, `ponytail`,
-3. points the Discord audio adapter at an absolute `libopus` path, because
-   `ldconfig` is absent on NixOS and `ctypes.util.find_library("opus")`
-   resolves nothing.
-
-The `libopus` substitution is conditional on which adapter file the pinned
-revision ships: the opus lookup moved from `adapter.py` to `adapter_opus.py`
-between revisions, so the build patches whichever file exists instead of
-failing when the other one is absent. This kept the adapter build working
-across pin moves without a fork.
+`pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
+container image. It also points the Discord audio adapter at an absolute
+`libopus` path, because `ctypes.util.find_library("opus")` resolves nothing
+without `ldconfig`. NixOS hosts don't carry that fix, so Discord voice
+playback is off there.
 
 ## cua-driver zstd input
 
@@ -65,5 +55,5 @@ inputs restores the `.pc` lookup.
 
 - PR #1866 — fix the hermes-agent and cua-driver builds without forks.
 - PRs #1870, #1872 — Renovate ignores for the known-broken input revs.
-- `pkgs/hermes-agent/default.nix` — the `overrideAttrs` wrapper.
+- `pkgs/hermes-agent-oci-image/default.nix` — the image's override.
 - `.github/renovate.json` — the `allowedVersions` exclusion rules.

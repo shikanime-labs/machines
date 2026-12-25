@@ -47,7 +47,6 @@ let
           inputs.self.packages.${system}.hermes-plugin-memory-wiki
           inputs.self.packages.${system}.hermes-plugin-ponytail
         ];
-        package = inputs.self.packages.${system}.hermes-agent;
       };
     }
   ];
@@ -67,7 +66,6 @@ let
           inputs.self.packages.${system}.hermes-plugin-memory-wiki
           inputs.self.packages.${system}.hermes-plugin-ponytail
         ];
-        package = inputs.self.packages.${system}.hermes-agent;
       };
     }
   ];

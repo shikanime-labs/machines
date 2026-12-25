@@ -72,7 +72,7 @@ Shared module layers.
   - `cluster.nix` - shared cluster-node substrate: tailscale, wifi, comin
     auto-deploy, bridge firewalling
   - `monitoring.nix` (lib) - wraps the local metrics pipeline
-    (node_exporter/vmagent/vlagent); each cluster profile calls it with its
+    (node_exporter/vmagent); each cluster profile calls it with its
     cluster label
   - `agent.nix` - RKE2 agent that joins the leader
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,

@@ -7,6 +7,9 @@
 
 with lib;
 
+let
+  honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
+in
 {
   services.hermes-agent = {
     enable = true;
@@ -36,6 +39,8 @@ with lib;
       yarn
       zls
     ];
+
+    extraPythonPackages = [ honchoAi ];
 
     gateway.enable = true;
 
@@ -117,7 +122,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
         skills = {
@@ -261,7 +266,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
         skills = {
@@ -383,7 +388,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
         skills = {
@@ -564,7 +569,7 @@ with lib;
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/auto";
           key_env = "SKS_API_KEY";
-          session_affinity_header = "x-sks-session-id";
+          session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };
       };
@@ -585,5 +590,10 @@ with lib;
       vault.key_storage = "file";
       webapp.enabled = true;
     };
+  };
+
+  programs = {
+    claude-code.enable = true;
+    codex.enable = true;
   };
 }

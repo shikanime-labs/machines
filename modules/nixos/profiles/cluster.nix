@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 with lib;
 
@@ -74,6 +79,16 @@ in
           url = "https://forgejo.i.shikanime.studio/shikanime-labs/machines.git";
         }
       ];
+    };
+
+    journald.upload = {
+      enable = true;
+      settings.Upload = {
+        ServerCertificateFile = "-";
+        ServerKeyFile = "-";
+        TrustedCertificateFile = config.security.pki.caBundle;
+        URL = "https://logs.i.shikanime.studio:443/insert/journald";
+      };
     };
 
     knix = {
@@ -153,12 +168,15 @@ in
         };
       };
 
-      multus.extraConfig.pod.resources = {
-        enabled = true;
-        multus.requests = {
-          cpu = "50m";
-          memory = "16Mi";
+      multus.extraConfig = {
+        pod.resources = {
+          enabled = true;
+          multus.requests = {
+            cpu = "50m";
+            memory = "16Mi";
+          };
         };
+        rke2-whereabouts.priorityClassName = "system-node-critical";
       };
     };
 
@@ -188,17 +206,6 @@ in
       process.enable = true;
       smartctl.enable = true;
       systemd.enable = true;
-    };
-
-    vlagent = {
-      enable = true;
-      # Collect host logs incl. /var/log/pods/** (k8s container stdout: envoy
-      # dataplane, controllers). Without a glob the file collector ingests nothing.
-      extraArgs = [
-        "-fileCollector.glob=/var/log/**/*.log"
-        "-tmpDataPath=/var/cache/vlagent"
-      ];
-      remoteWrite.url = "https://logs.i.shikanime.studio/insert/native";
     };
 
     vmagent = {
@@ -252,9 +259,5 @@ in
     };
   };
 
-  systemd.tmpfiles.rules = [
-    "a+ /var/log/pods - - - - user:vlagent:rX"
-    "a+ /var/log/pods - - - - default:user:vlagent:rX"
-    "d /var/lib/node_exporter/textfile_collector 0755 root root -"
-  ];
+  systemd.tmpfiles.rules = [ "d /var/lib/node_exporter/textfile_collector 0755 root root -" ];
 }
