@@ -190,17 +190,6 @@ in
       systemd.enable = true;
     };
 
-    vlagent = {
-      enable = true;
-      # Collect host logs incl. /var/log/pods/** (k8s container stdout: envoy
-      # dataplane, controllers). Without a glob the file collector ingests nothing.
-      extraArgs = [
-        "-fileCollector.glob=/var/log/**/*.log"
-        "-tmpDataPath=/var/cache/vlagent"
-      ];
-      remoteWrite.url = "https://logs.i.shikanime.studio/insert/native";
-    };
-
     vmagent = {
       enable = true;
       extraArgs = [ "-enableTCP6" ];
@@ -252,9 +241,5 @@ in
     };
   };
 
-  systemd.tmpfiles.rules = [
-    "a+ /var/log/pods - - - - user:vlagent:rX"
-    "a+ /var/log/pods - - - - default:user:vlagent:rX"
-    "d /var/lib/node_exporter/textfile_collector 0755 root root -"
-  ];
+  systemd.tmpfiles.rules = [ "d /var/lib/node_exporter/textfile_collector 0755 root root -" ];
 }
