@@ -1,4 +1,9 @@
-{ ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -13,6 +18,21 @@
       "org.opencontainers.image.licenses" = "AGPL-3.0-or-later";
       "org.opencontainers.image.source" = "https://github.com/shikanime-labs/machines";
     };
+  };
+
+  environment = {
+    sessionVariables = {
+      AGENT_BROWSER_ARGS = "--no-sandbox,--disable-gpu";
+      AGENT_BROWSER_EXECUTABLE_PATH = lib.getExe pkgs.brave;
+      inherit (config.home-manager.users.operator-6o.services.hermes-agent.environment) KUBECONFIG;
+    };
+
+    systemPackages = with pkgs; [
+      agent-browser
+      kubectl
+      nodejs
+      yarn
+    ];
   };
 
   fileSystems = {
@@ -30,15 +50,7 @@
     };
   };
 
-  networking = {
-    firewall.allowedTCPPorts = [
-      8642
-      8644
-      9120
-      9900
-    ];
-    hostName = "catbox";
-  };
+  networking.hostName = "catbox";
 
   # PR #2074 gives operator-6o passwordless sudo; keep it scoped to the agent
   # user instead of the blanket wheel exemption on this internet-facing VM.
@@ -68,6 +80,11 @@
   };
 
   systemd.services.linger-users.after = [ "home-manager-operator\\x2d6o.service" ];
+
+  users = {
+    groups.qemu.gid = 107;
+    users.operator-6o.extraGroups = [ "qemu" ];
+  };
 
   virtualisation = {
     diskSize = 32768;
