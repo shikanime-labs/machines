@@ -9,10 +9,46 @@ with lib;
 
 let
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
+
+  json = pkgs.formats.json { };
 in
 {
   services.hermes-agent = {
     enable = true;
+
+    environment = {
+      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--no-sandbox,--disable-gpu";
+      AGENT_BROWSER_EXECUTABLE_PATH = getExe pkgs.brave;
+      KUBECONFIG = toString (
+        json.generate "kubeconfig" {
+          apiVersion = "v1";
+          clusters = [
+            {
+              cluster.server = "https://nishir-k8s-operator.taila659a.ts.net";
+              name = "nishir-k8s-operator.taila659a.ts.net";
+            }
+          ];
+          contexts = [
+            {
+              context = {
+                cluster = "nishir-k8s-operator.taila659a.ts.net";
+                namespace = "shikanime";
+                user = "tailscale-auth";
+              };
+              name = "nishir-k8s-operator.taila659a.ts.net";
+            }
+          ];
+          current-context = "nishir-k8s-operator.taila659a.ts.net";
+          kind = "Config";
+          users = [
+            {
+              name = "tailscale-auth";
+              user.token = "unused";
+            }
+          ];
+        }
+      );
+    };
 
     extraDependencyGroups = [
       "anthropic"
@@ -23,13 +59,14 @@ in
 
     extraPackages = with pkgs; [
       agent-browser
+      bitwarden-cli
       curl
       dart
       gleam
       gh
-      git
       gopls
       intelephense
+      kubectl
       nixd
       nodejs
       powershell
