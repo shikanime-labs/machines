@@ -253,8 +253,17 @@ in
   };
 
   systemd.tmpfiles.rules = [
-    "a+ /var/log/pods - - - - user:vlagent:rX"
-    "a+ /var/log/pods - - - - default:user:vlagent:rX"
+    "A+ /var/log/pods - - - - default:user:vlagent:rX"
+    "A+ /var/log/pods - - - - user:vlagent:rX"
     "d /var/lib/node_exporter/textfile_collector 0755 root root -"
+    "d /var/log/pods 0750 root root -"
   ];
+
+  users = {
+    groups.vlagent = { };
+    users.vlagent = {
+      group = "vlagent";
+      isSystemUser = true;
+    };
+  };
 }
