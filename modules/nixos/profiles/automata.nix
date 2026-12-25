@@ -67,6 +67,8 @@
     defaultSopsFormat = "yaml";
   };
 
+  systemd.services.linger-users.after = [ "home-manager-operator\\x2d6o.service" ];
+
   virtualisation = {
     diskSize = 32768;
     docker = {
