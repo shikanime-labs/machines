@@ -153,12 +153,15 @@ in
         };
       };
 
-      multus.extraConfig.pod.resources = {
-        enabled = true;
-        multus.requests = {
-          cpu = "50m";
-          memory = "16Mi";
+      multus.extraConfig = {
+        pod.resources = {
+          enabled = true;
+          multus.requests = {
+            cpu = "50m";
+            memory = "16Mi";
+          };
         };
+        rke2-whereabouts.priorityClassName = "system-node-critical";
       };
     };
 
