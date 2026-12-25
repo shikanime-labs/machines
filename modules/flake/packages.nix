@@ -31,13 +31,13 @@
       // lib.optionalAttrs isLinux {
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
           package = inputs'.hermes-agent.packages.default;
-          plugins = [
-            self'.packages.hermes-plugin-hermes-mobile-app-connector
-            self'.packages.hermes-plugin-honcho
-            self'.packages.hermes-plugin-lcm
-            self'.packages.hermes-plugin-memory-wiki
-            self'.packages.hermes-plugin-ponytail
-          ];
+          plugins = {
+            hermes-lcm = self'.packages.hermes-plugin-lcm;
+            hermes-mobile-app-connector = self'.packages.hermes-plugin-hermes-mobile-app-connector;
+            honcho = self'.packages.hermes-plugin-honcho;
+            memory-wiki = self'.packages.hermes-plugin-memory-wiki;
+            ponytail = self'.packages.hermes-plugin-ponytail;
+          };
         };
         huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };
       }
