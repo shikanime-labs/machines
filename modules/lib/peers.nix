@@ -158,9 +158,9 @@ rec {
           )
         )
         [
+          "github-token"
           "hermes-agent-desktop-token"
           "hermes-agent-sks-api-key"
-          "hermes-agent-github-token"
         ]
     );
 
@@ -173,6 +173,13 @@ rec {
       ownerAttrs = lib.optionalAttrs (owner != null) { inherit owner; };
     in
     {
+      github-hosts = {
+        content = ''
+          github.com:
+            oauth_token: ${placeholder."github-token"}
+        '';
+      }
+      // ownerAttrs;
       hermes-agent-desktop-token-env = {
         content = ''
           HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
@@ -182,7 +189,7 @@ rec {
       hermes-agent-providers-env = {
         content = ''
           SKS_API_KEY=${placeholder."hermes-agent-sks-api-key"}
-          GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
+          GITHUB_TOKEN=${placeholder."github-token"}
         '';
       }
       // ownerAttrs;
