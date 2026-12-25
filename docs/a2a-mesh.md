@@ -17,7 +17,8 @@ Two modules share one peer table:
 their local `:9900` through Tailscale serve, so peers dial them at
 `https://<host>.taila659a.ts.net:9900`. The hub is the exception: it is
 dialed at `https://a2a.automata.i.shikanime.studio`, an ingress route
-owned by `manifests`.
+owned by `manifests`. automata is not a machine: it is the pod that
+`manifests` runs from `apps/hermes-agent`, with catbox as its terminal.
 
 ## Directional boundary
 

@@ -74,7 +74,7 @@ in
               { name = "errors"; }
               {
                 name = "rewrite";
-                parameters = "name a2a.automata.i.shikanime.studio automata-gateway.taila659a.ts.net";
+                parameters = "name a2a.automata.i.shikanime.studio hermes-agent-gateway.taila659a.ts.net";
               }
               {
                 name = "rewrite";
@@ -82,7 +82,7 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name api.automata.i.shikanime.studio automata-gateway.taila659a.ts.net";
+                parameters = "name api.automata.i.shikanime.studio hermes-agent-gateway.taila659a.ts.net";
               }
               {
                 name = "rewrite";
@@ -90,7 +90,7 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name automata.i.shikanime.studio automata-gateway.taila659a.ts.net";
+                parameters = "name automata.i.shikanime.studio hermes-agent-gateway.taila659a.ts.net";
               }
               {
                 name = "rewrite";

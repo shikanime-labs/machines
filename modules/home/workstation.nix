@@ -98,7 +98,7 @@ in
       enableDefaultConfig = false;
       settings = {
         "ashira.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "automata.i.shikanime.studio" = mkSshHeadlessHost "shika";
+        "catbox.taila659a.ts.net" = mkSshHeadlessHost "operator-6o";
         "fushi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "krensha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";

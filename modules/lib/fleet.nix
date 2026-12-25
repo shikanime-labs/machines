@@ -19,7 +19,7 @@ _:
         "workstation"
       ];
       hostName = "automata";
-      machineType = "qemu";
+      machineType = "kubernetes";
       role = "hub";
       url = "https://a2a.automata.i.shikanime.studio";
     }
