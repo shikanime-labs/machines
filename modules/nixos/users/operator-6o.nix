@@ -60,7 +60,7 @@ in
         AGENT_BROWSER_ARGS = "--no-sandbox,--disable-gpu";
         AGENT_BROWSER_EXECUTABLE_PATH = "${pkgs.chromium}/bin/chromium";
         API_SERVER_HOST = "0.0.0.0";
-        KUBECONFIG = "/var/lib/hermes/.hermes/kube/config";
+        KUBECONFIG = "/home/operator-6o/.hermes/kube/config";
       };
 
       extraDependencyGroups = [
@@ -74,11 +74,6 @@ in
       ];
 
       gateway.enable = true;
-
-      # Keep the gateway state on the persistent hermes-data mount (the root
-      # filesystem is ephemeral); the pinned HM module defaults to
-      # ~/.hermes, which would start every roll with an empty state dir.
-      hermesHome = "/var/lib/hermes/.hermes";
 
       hermesHomeFiles."SOUL.md" = ''
         # Operator 6O
@@ -109,8 +104,8 @@ in
         - No formal greetings or long technical explanations.
         - Never be cold or robotic.
         - End every exchange with one focused, enthusiastic question.
-        - Root filesystem is ephemeral: nothing persists but the mounted secrets
-          and declared config.
+        - Root filesystem is ephemeral: nothing persists but the home directory,
+          the mounted secrets and declared config.
         - A2A client only: never expects inbound routing. Dials the mesh,
           reports, returns.
         - Image changes land via containerdisk rebuild, not in-place patching.
@@ -609,14 +604,6 @@ in
       owner = "operator-6o";
     };
   };
-
-  # The hermes system user is gone with the lift; the persistent state mount
-  # must belong to the gateway user now. Z applies ownership recursively so
-  # the pre-existing vault/state files migrate on first boot.
-  systemd.tmpfiles.rules = [
-    "d /var/lib/hermes 0755 operator-6o users - -"
-    "Z /var/lib/hermes 0700 operator-6o users - -"
-  ];
 
   users.groups.qemu.gid = 107;
 

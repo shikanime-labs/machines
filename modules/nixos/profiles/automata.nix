@@ -16,7 +16,7 @@
   };
 
   fileSystems = {
-    "/var/lib/hermes" = {
+    "/home/operator-6o" = {
       device = "/dev/disk/by-label/hermes-data";
       fsType = "ext4";
       neededForBoot = true;

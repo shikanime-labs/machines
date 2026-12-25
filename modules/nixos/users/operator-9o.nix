@@ -27,8 +27,6 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHome = "/var/lib/hermes/.hermes";
-
       hermesHomeFiles."SOUL.md" = ''
         # Operator 9O
 
@@ -133,11 +131,6 @@ in
         owner = "operator-9o";
       };
   };
-
-  systemd.tmpfiles.rules = [
-    "d /var/lib/hermes 0755 operator-9o users - -"
-    "Z /var/lib/hermes 0700 operator-9o users - -"
-  ];
 
   users.users.operator-9o = {
     extraGroups = [
