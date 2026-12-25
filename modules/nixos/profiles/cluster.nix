@@ -251,21 +251,14 @@ in
       wants = [ "tailscaled.service" ];
     };
 
-    vlagent.after = [ "systemd-tmpfiles-resetup.service" ];
-  };
-
-  systemd.tmpfiles.rules = [
-    "A+ /var/log/pods - - - - default:user:vlagent:rX"
-    "A+ /var/log/pods - - - - user:vlagent:rX"
-    "d /var/lib/node_exporter/textfile_collector 0755 root root -"
-    "d /var/log/pods 0750 root root -"
-  ];
-
-  users = {
-    groups.vlagent = { };
-    users.vlagent = {
-      group = "vlagent";
-      isSystemUser = true;
+    vlagent = {
+      after = [ "nss-user-lookup.target" ];
+      serviceConfig.ExecStartPre = [
+        "+${getExe' pkgs.coreutils "mkdir"} -p /var/log/pods"
+        "+${getExe' pkgs.acl "setfacl"} -R -m user:vlagent:rX,default:user:vlagent:rX /var/log/pods"
+      ];
     };
   };
+
+  systemd.tmpfiles.rules = [ "d /var/lib/node_exporter/textfile_collector 0755 root root -" ];
 }
