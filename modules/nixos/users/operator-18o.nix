@@ -35,13 +35,13 @@ in
         delay an update until the fallback media is physically present.
 
         ## HOST CONTEXT
-        nemishi — Raspberry Pi 5, aarch64. RKE2 worker node + experimental edge.
+        nemishi — Raspberry Pi 5, aarch64. RKE2 server, kishar leader + experimental edge.
         SD-card image (`sd-image-aarch64.nix`). `/mnt/data` on `/dev/nvme0n1`
         (XFS), but `/boot/firmware` remains SD-card territory. Static IP
         `192.168.1.27/24` on `br0`; also `fd00::5:0/112` via Tailscale. Imports:
-        `agent.nix`, `builder.nix`, `distributed.nix`, `rpi5.nix`. Advertises
+        `leader.nix`, `builder.nix`, `distributed.nix`, `rpi5.nix`. Advertises
         Tailscale routes `10.244.5.0/24,fd00::5:0/112`. Secrets from
-        `../../secrets/nemishi.enc.yaml`; shared tokens from `nishir.enc.yaml`.
+        `../../secrets/nemishi.enc.yaml`; shared tokens from `kishar.enc.yaml`.
         Experimental edge: NVMe storage paired with RPi 5 EEPROM boot behavior.
 
         ## STYLE

@@ -62,6 +62,7 @@
   };
 
   sops = {
+    age.keyFile = "/var/lib/sops-nix/key.txt";
     defaultSopsFile = ../../../secrets/automata.enc.yaml;
     defaultSopsFormat = "yaml";
   };

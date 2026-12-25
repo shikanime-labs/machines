@@ -1,13 +1,13 @@
 {
-  home-manager.users.nishir.imports = [
+  home-manager.users.shikanime.imports = [
     ../../../modules/home/base.nix
     ../../../modules/home/helix.nix
     ../../../modules/home/starship.nix
   ];
 
-  users.users.nishir = {
+  users.users.shikanime = {
     extraGroups = [ "wheel" ];
-    home = "/home/nishir";
+    home = "/home/shikanime";
     initialHashedPassword = "$y$j9T$HB1msXB0DEq00J48zRpB20$/3rhVrTzGrv1j/cPvZ0clOM2gEe1TeylUG39wgD0C42";
     isNormalUser = true;
     linger = true;

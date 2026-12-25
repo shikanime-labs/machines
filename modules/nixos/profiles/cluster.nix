@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ lib, pkgs, ... }:
 
 with lib;
 
@@ -29,8 +24,12 @@ let
 in
 {
   imports = [
+    ./distributed.nix
+    ./forgejo.nix
     ./server.nix
     ./wifi.nix
+    ../users/builder.nix
+    ../users/shikanime.nix
   ];
 
   networking = {
@@ -78,8 +77,6 @@ in
     };
 
     knix = {
-      addons.flux.operator.extraConfig.web.configSecretName = "flux-operator-web";
-
       auditPolicy = {
         apiVersion = "audit.k8s.io/v1";
         kind = "Policy";
@@ -126,6 +123,43 @@ in
           { level = "None"; }
         ];
       };
+
+      canal = {
+        backend = "host-gw";
+        extraConfig.flannel.resources.requests = {
+          cpu = "100m";
+          memory = "64Mi";
+        };
+      };
+
+      enable = true;
+
+      # Bridge interface — flannel, firewall, and sysctl rules all target br0.
+      # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
+      interface = "br0";
+
+      manifests.rke2-snapshot-controller-config.content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-snapshot-controller";
+          namespace = "kube-system";
+        };
+        spec.valuesContent = builtins.toJSON {
+          controller.resources.requests = {
+            cpu = "10m";
+            memory = "64Mi";
+          };
+        };
+      };
+
+      multus.extraConfig.pod.resources = {
+        enabled = true;
+        multus.requests = {
+          cpu = "50m";
+          memory = "16Mi";
+        };
+      };
     };
 
     # Local host metrics pipeline: node_exporter -> vmagent -> vminsert.
@@ -171,48 +205,6 @@ in
       enable = true;
       extraArgs = [ "-enableTCP6" ];
       remoteWrite.url = "https://metrics.i.shikanime.studio/insert/0/prometheus";
-    };
-  };
-
-  sops = {
-    secrets.flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
-      restartUnits = [ "systemd-tmpfiles-setup.service" ];
-      sopsFile = ../../../secrets/nishir.enc.yaml;
-    };
-
-    templates = mkIf (config.services.knix.role == "server") {
-      "flux-operator-config.json".file = (pkgs.formats.json { }).generate "flux-operator-config.json" {
-        apiVersion = "v1";
-        kind = "Secret";
-        metadata = {
-          name = "flux-operator-web";
-          namespace = "flux-system";
-        };
-        stringData."config.yaml" = builtins.toJSON {
-          apiVersion = "web.fluxcd.controlplane.io/v1";
-          kind = "Config";
-          spec = {
-            authentication = {
-              oauth2 = {
-                clientID = "flux";
-                clientSecret = config.sops.placeholder."flux-operator-web-client-secret";
-                issuerURL = "https://accounts.i.shikanime.studio";
-                provider = "OIDC";
-                scopes = [
-                  "openid"
-                  "profile"
-                  "email"
-                  "groups"
-                  "offline_access"
-                ];
-              };
-              type = "OAuth2";
-            };
-            baseURL = "https://flux.i.shikanime.studio";
-          };
-        };
-        type = "Opaque";
-      };
     };
   };
 
@@ -264,10 +256,5 @@ in
     "a+ /var/log/pods - - - - user:vlagent:rX"
     "a+ /var/log/pods - - - - default:user:vlagent:rX"
     "d /var/lib/node_exporter/textfile_collector 0755 root root -"
-  ]
-  ++ optionals (config.services.knix.role == "server") [
-    "L+ /var/lib/rancher/rke2/server/manifests/flux-operator-config.json - - - - ${
-      config.sops.templates."flux-operator-config.json".path
-    }"
   ];
 }

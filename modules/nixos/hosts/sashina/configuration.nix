@@ -27,6 +27,7 @@
         "node.kubernetes.io/instance-type" = "minisforum-ms-s1";
       };
       nodeIP = "192.168.1.79,2a02:8424:7899:f201:e49a:eff:fea8:2c2e";
+      serverAddr = "https://192.168.1.28:9345";
     };
   };
 

@@ -11,14 +11,6 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  imports = [
-    ./cluster.nix
-    ./distributed.nix
-    ./forgejo.nix
-    ../users/builder.nix
-    ../users/nishir.nix
-  ];
-
   services = {
     knix = {
       addons.flux.instance.extraConfig.instance.sync = {
@@ -27,14 +19,6 @@ in
         path = "clusters/nishir/overlays/tailnet";
         ref = "refs/heads/main";
         url = "https://github.com/shikanime-labs/manifests.git";
-      };
-
-      canal = {
-        backend = "host-gw";
-        extraConfig.flannel.resources.requests = {
-          cpu = "100m";
-          memory = "64Mi";
-        };
       };
 
       coredns.extraConfig = {
@@ -289,47 +273,38 @@ in
           }
         ];
       };
+    };
 
-      # Bridge interface — flannel, firewall, and sysctl rules all target br0.
-      # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
-      interface = "br0";
-
-      manifests.rke2-snapshot-controller-config.content = {
-        apiVersion = "helm.cattle.io/v1";
-        kind = "HelmChartConfig";
-        metadata = {
-          name = "rke2-snapshot-controller";
-          namespace = "kube-system";
-        };
-        spec.valuesContent = builtins.toJSON {
-          controller.resources.requests = {
-            cpu = "10m";
-            memory = "64Mi";
-          };
-        };
-      };
-
-      multus.extraConfig.pod.resources = {
-        enabled = true;
-        multus.requests = {
-          cpu = "50m";
-          memory = "16Mi";
-        };
+    tailscale.serve.services.nishir = {
+      advertised = true;
+      endpoints = {
+        "tcp:6443" = "tcp://127.0.0.1:6443";
+        "tcp:9345" = "tcp://127.0.0.1:9345";
       };
     };
+
+    vmagent.prometheusConfig.scrape_configs =
+      let
+        labels = {
+          cluster = "nishir";
+          hostName = config.networking.hostName;
+        };
+      in
+      [
+        (monitoring.mkCominScrapeConfig labels)
+        (monitoring.mkNodeScrapeConfig labels)
+      ];
   };
 
-  services.vmagent.prometheusConfig.scrape_configs =
-    let
-      labels = {
-        cluster = "nishir";
-        hostName = config.networking.hostName;
-      };
-    in
-    [
-      (monitoring.mkCominScrapeConfig labels)
-      (monitoring.mkNodeScrapeConfig labels)
-    ];
+  sops.secrets = {
+    flux-age-key = mkIf (config.services.knix.role == "server") {
+      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+    };
 
-  sops.secrets.rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
+    flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+    };
+
+    rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
+  };
 }

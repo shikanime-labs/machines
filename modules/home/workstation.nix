@@ -97,20 +97,20 @@ in
       enable = true;
       enableDefaultConfig = false;
       settings = {
-        "ashira.taila659a.ts.net" = mkSshHeadlessHost "nishir";
+        "ashira.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "automata.i.shikanime.studio" = mkSshHeadlessHost "shika";
-        "fushi.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "krensha.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "kushira.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "manash.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "minish.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "nalsha.taila659a.ts.net" = mkSshHeadlessHost "nishir";
-        "nemishi.taila659a.ts.net" = mkSshHeadlessHost "nishir";
+        "fushi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "krensha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "kushira.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "manash.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "minish.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "nalsha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "nemishi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shika";
-        "sashina.taila659a.ts.net" = mkSshHeadlessHost "nishir";
+        "sashina.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "thinkcentre-m710t.tailfb4bb2.ts.net" = mkSshWorkstationHost "william-phetsinorath";
-        "tulvash.taila659a.ts.net" = mkSshHeadlessHost "nishir";
+        "tulvash.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
       };
     };
 
