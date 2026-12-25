@@ -66,20 +66,19 @@ Shared module layers.
   - `base.nix` - common NixOS defaults, `comin`, Nix access token wiring, GC,
     auto-upgrade, and Home Manager defaults
   - `workstation.nix` - workstation-oriented tooling and desktop defaults
-  - `follower.nix` - server defaults shared by cluster nodes
+  - `follower.nix` - RKE2 server that joins the leader
+  - `leader.nix` - settings of every RKE2 server
   - `distributed.nix` - remote build machines and distributed build settings
   - `cluster.nix` - shared cluster-node substrate: tailscale, wifi, comin
     auto-deploy, bridge firewalling
   - `monitoring.nix` (lib) - wraps the local metrics pipeline
     (node_exporter/vmagent/vlagent); each cluster profile calls it with its
     cluster label
-  - `nishir.nix` - nishir cluster node profile on top of `cluster.nix`: knix
-    server wiring (coredns, canal, multus, manifests), distributed builds, the
-    forgejo runner, the hermes serve exposure, and the builder/nishir users
-  - `kishar.nix` - kishar cluster node profile on top of `cluster.nix`: comin
-    auto-deploy, tailscale, monitoring labelled `kishar`, the nishir admin
-    user, the rke2 agent token from `kishar.enc.yaml`, distributed builds, the
-    forgejo runner, and the builder user — the fushi/minish/nemishi profile
+  - `agent.nix` - RKE2 agent that joins the leader
+  - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
+    Tailscale Service and metrics label
+  - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
+    Service and metrics label
   - `ai.nix` - hermes-agent service, computer-use wiring; the `cua-driver`
     binary (AT-SPI/D-Bus) is installed fleet-wide via `flake/nixos.nix` so
     hermes-agent's `computer-use` extra can drive computer automation
@@ -193,6 +192,9 @@ for build and workflow tasks.
 ## Secret Handling
 
 Most hosts consume encrypted data from `secrets/<host>.enc.yaml`.
+Every node of a cluster can decrypt `secrets/<cluster>.enc.yaml`. Only its
+servers can decrypt `secrets/<cluster>/server.enc.yaml`. The identity keys can
+decrypt both.
 
 - host configs point `sops.defaultSopsFile` at their matching secret file
 - secrets are restarted through systemd unit hooks where required
