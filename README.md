@@ -35,7 +35,7 @@ Per-machine entry points.
   definition
 - `modules/darwin/hosts/<name>/darwin-configuration.nix` is the nix-darwin host
   definition
-- host definitions import shared user modules from `modules/nixos/users/`
+- NixOS host definitions import shared user modules from `modules/nixos/users/`
 - `modules/nixos/hosts/<name>/facter.json` stores hardware facts for hosts that
   rely on `nixos-facter`
 
@@ -61,7 +61,7 @@ Current hosts:
 
 Shared module layers.
 
-- `modules/nixos/` contains Linux host profiles
+- `modules/nixos/profiles/` contains Linux host profiles
   - `base.nix` - common NixOS defaults, `comin`, Nix access token wiring, GC,
     auto-upgrade, and Home Manager defaults
   - `machine.nix` - machine-level defaults above `base.nix`
@@ -95,13 +95,13 @@ Shared module layers.
   - `monitoring.nix` - wraps the local metrics pipeline
     (node_exporter/vmagent); each cluster profile calls it with its
     cluster label
-- `modules/darwin/` contains macOS host profiles
+- `modules/darwin/profiles/` contains macOS host profiles
   - `base.nix`, `workstation.nix`, `distributed.nix`, `minimal.nix`
-  - plus the `users/shikanimedeva.nix` user module
+- `modules/darwin/users/` contains the `shikanimedeva.nix` user module
 - `modules/home/` contains shared Home Manager modules
-  — `modules/home/ai.nix` carries the hermes-agent service and the fleet
-  plugin defaults, `modules/home/graphical.nix` the Wayland session stack,
-  alongside shell, editor, font, VCS, and workstation settings
+  — `modules/home/ai.nix` carries the hermes-agent service config,
+  `modules/home/graphical.nix` the Wayland session stack, alongside shell,
+  editor, font, VCS, and workstation settings
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
     `packages.nix` the package outputs, and `devenv.nix` the dev shell
