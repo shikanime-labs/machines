@@ -35,8 +35,7 @@ Per-machine entry points.
   definition
 - `modules/darwin/hosts/<name>/darwin-configuration.nix` is the nix-darwin host
   definition
-- `modules/nixos/hosts/<name>/users/<user>/home-configuration.nix` contains
-  host-specific Home Manager config
+- NixOS host definitions import shared user modules from `modules/nixos/users/`
 - `modules/nixos/hosts/<name>/facter.json` stores hardware facts for hosts that
   rely on `nixos-facter`
 
@@ -62,55 +61,65 @@ Current hosts:
 
 Shared module layers.
 
-- `modules/nixos/` contains Linux host profiles
+- `modules/nixos/profiles/` contains Linux host profiles
   - `base.nix` - common NixOS defaults, `comin`, Nix access token wiring, GC,
     auto-upgrade, and Home Manager defaults
+  - `machine.nix` - machine-level defaults above `base.nix`
+  - `server.nix` - server nodes: tailscale join through the sops auth key
+  - `wifi.nix` - wireless network configuration
   - `workstation.nix` - workstation-oriented tooling and desktop defaults
+  - `graphical.nix` - Wayland graphical sessions: compositor, greeter, and
+    screen recording
+  - `minimal.nix` - minimal Home Manager defaults
   - `follower.nix` - RKE2 server that joins the leader
   - `leader.nix` - settings of every RKE2 server
+  - `agent.nix` - RKE2 agent that joins the leader
   - `distributed.nix` - remote build machines and distributed build settings
   - `cluster.nix` - shared cluster-node substrate: tailscale, wifi, comin
     auto-deploy, bridge firewalling
-  - `monitoring.nix` (lib) - wraps the local metrics pipeline
-    (node_exporter/vmagent); each cluster profile calls it with its
-    cluster label
-  - `agent.nix` - RKE2 agent that joins the leader
+  - `forgejo.nix` - Forgejo runner instances
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
     Service and metrics label
-  - `ai.nix` - hermes-agent service, computer-use wiring; the `cua-driver`
-    binary (AT-SPI/D-Bus) is installed fleet-wide via `flake/nixos.nix` so
-    hermes-agent's `computer-use` extra can drive computer automation
-- `modules/darwin/` contains macOS host profiles
-  - `base.nix`, `workstation.nix`, `distributed.nix`
+  - `automata.nix` - the automata containerdisk: imports the containerdisk
+    build and `server.nix`
+- `modules/nixos/hardware/` contains per-machine hardware modules
+- `modules/nixos/users/` contains shared user modules — the `operator-*` agent
+  users and the human users — imported by host definitions
+- `modules/nixos/virtualisation/` contains the containerdisk build module
+- `modules/lib/` contains shared Nix libraries
+  - `builders.nix` - remote build machine declarations
+  - `fleet.nix` - the host table with per-node capabilities
+  - `peers.nix` - the A2A peer dial list, self excluded
+  - `monitoring.nix` - wraps the local metrics pipeline
+    (node_exporter/vmagent); each cluster profile calls it with its
+    cluster label
+- `modules/darwin/profiles/` contains macOS host profiles
+  - `base.nix`, `workstation.nix`, `distributed.nix`, `minimal.nix`
+- `modules/darwin/users/` contains the `shikanimedeva.nix` user module
 - `modules/home/` contains shared Home Manager modules
-  - shell, editor, font, VCS, and workstation-specific settings
+  — `modules/home/ai.nix` carries the hermes-agent service config,
+  `modules/home/graphical.nix` the Wayland session stack, alongside shell,
+  editor, font, VCS, and workstation settings
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
+  - `nixos.nix` and `darwin.nix` wire the host configurations,
+    `packages.nix` the package outputs, and `devenv.nix` the dev shell
 
-### Theming
+### `docs/`
 
-Noctalia (the Wayland shell/bar) is configured entirely through Nix — there is
-no repo-owned theme schema or UI component to edit. The theme is set per user in
-`modules/nixos/hosts/<host>/users/<user>/home-configuration.nix` under
-`programs.noctalia.settings`:
+Canonical in-repo documentation: `a2a-mesh.md`, `automata-rootless-docker.md`,
+`automata-vault.md`, `hermes-agent-build-pins.md`, and `nix-build-dirs.md`.
+The repository wiki mirrors these pages.
 
-- `theme.mode` — the auto-mode flag. `"auto"` follows the day/night schedule;
-  set it to `"dark"` or `"light"` to disable auto and pin a fixed theme.
-- `location.auto_locate` — when `true` (current nixtar setting), the schedule is
-  derived from runtime IP geolocation. For a fixed-location, offline setup use
-  `location.latitude`/`longitude` instead, or `location.custom_schedule` with
-  explicit `sunrise`/`sunset` times.
+### `pkgs/`
 
-Plugins (e.g. `noctalia/translator`, the launcher `/tr` provider) are enabled
-under the same `programs.noctalia.settings.plugins.enabled` attrset — setup
-lives in the repository wiki.
+Package derivations for the `packages` flake outputs, including the
+hermes-agent build, its plugins, and the OCI images.
 
-### Bitwarden biometric unlock
+### `infra/`
 
-Graphical NixOS hosts wire Bitwarden's fingerprint/PAM unlock and relocate its
-SSH agent socket — setup, enrollment, and troubleshooting live in the
-repository wiki.
+Terraform roots for the org's GitHub, Google Cloud, and HCP infrastructure.
 
 ### `secrets/`
 
@@ -123,6 +132,22 @@ Encrypted secrets managed by `sops-nix`.
 ### `skaffold.yaml`
 
 Repository automation for render/build workflows.
+
+## Host Configuration
+
+### Theming
+
+The graphical stack replaced the Noctalia shell: vicinae carries the launcher,
+waybar the bar, mako the notifications, and hyprlock with hypridle the session
+lock, all themed through the catppuccin module in `modules/home/graphical.nix`.
+The Noctalia greeter stays as a transitional login screen, configured in
+`modules/nixos/profiles/graphical.nix`.
+
+### Bitwarden biometric unlock
+
+Graphical NixOS hosts wire Bitwarden's fingerprint/PAM unlock and relocate its
+SSH agent socket — setup, enrollment, and troubleshooting live in the
+repository wiki.
 
 ## Flake Outputs
 
@@ -141,7 +166,8 @@ The flake exposes these primary outputs:
 - `nixosConfigurations.tulvash`
 - `nixosConfigurations.nixtar`
 - `darwinConfigurations.telsha`
-- `packages.<system>.*` for the corresponding system builds, including `automata`
+- `packages.<system>.*` for the corresponding system builds, including the
+  `automata-oci-image` containerdisk build
 
 The `packages` outputs are mostly convenience build artifacts for CI and local
 verification.
@@ -158,9 +184,9 @@ nix build .#darwinConfigurations.telsha.system
 For the published package outputs:
 
 ```sh
-nix build .#packages.x86_64-linux.manash
+nix build .#packages.x86_64-linux.manash-toplevel
 nix build .#packages.aarch64-darwin.telsha
-nix build .#packages.x86_64-linux.automata
+nix build .#packages.x86_64-linux.automata-oci-image
 ```
 
 ### Switch A NixOS Host
@@ -169,8 +195,8 @@ nix build .#packages.x86_64-linux.automata
 sudo nixos-rebuild switch --flake .#manash
 ```
 
-Replace `manash` with `ashira`, `nalsha`, `fushi`, `minish`, `nemishi`,
-`krensha`, `kirvesh`, `tulvash`, or `nixtar` as needed.
+Replace `manash` with `ashira`, `nalsha`, `kushira`, `sashina`, `fushi`,
+`minish`, `nemishi`, `krensha`, `kirvesh`, `tulvash`, or `nixtar` as needed.
 
 ### Switch A Darwin Host
 
@@ -200,17 +226,16 @@ decrypt both.
 
 ## Cluster And Build Topology
 
-The Linux server nodes are split between cluster-oriented machines and general
-workstation-style machines:
+The Linux nodes run two RKE2 clusters over Tailscale:
 
-- `ashira`, `manash`, and `nalsha` are x86_64 Linux nodes with Tailscale,
-  distributed build settings, and cluster runner duties
-- `fushi`, `minish`, and `nemishi` are ARM Linux nodes with the same shared
-  cluster profile shape
-- `nixtar` is a bare-metal GUI workstation (Hyprland on Wayland + NVIDIA)
-- `telsha` is the Darwin workstation profile
+- nishir is the main cluster: `manash` leads, `ashira` and `nalsha` follow,
+  and the inference nodes `kushira`, `sashina`, `krensha`, `kirvesh`, and
+  `tulvash` join as agents
+- kishar is the Raspberry Pi cluster: `nemishi` leads, `fushi` and `minish`
+  follow
 
-Several hosts share remote build configuration through
+`nixtar` is the standalone graphical workstation and `telsha` the Darwin
+workstation profile. Several hosts share remote build configuration through
 `modules/nixos/profiles/distributed.nix`, which lets local builds offload work
 to the other machines.
 
