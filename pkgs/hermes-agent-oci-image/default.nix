@@ -1,7 +1,7 @@
 {
   pkgs,
   lib,
-  hermesAgent,
+  package,
   plugins,
   ...
 }:
@@ -23,22 +23,22 @@ let
     root:x::
     hermes:x::
   '';
-  hermesAgentWithPlugins =
-    (hermesAgent.override {
-      extraDependencyGroups = [
-        "computer-use"
-        "piper"
-      ];
-      extraPythonPackages = [ (hermesAgent.python.pkgs.callPackage ../honcho-ai { }) ];
-    }).overrideAttrs
-      (previousAttrs: {
-        postInstall = (previousAttrs.postInstall or "") + ''
-          rm $out/share/hermes-agent/plugins
-          cp --no-preserve=mode -rL ${hermesAgent}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
-          substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
-            --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
-        '';
-      });
+  hermesAgent = package.override {
+    extraDependencyGroups = [
+      "computer-use"
+      "piper"
+    ];
+    extraPythonPackages = [ honchoAi ];
+  };
+  hermesAgentWithPlugins = hermesAgent.overrideAttrs (previousAttrs: {
+    postInstall = (previousAttrs.postInstall or "") + ''
+      rm $out/share/hermes-agent/plugins
+      cp --no-preserve=mode -rL ${package}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
+      substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
+        --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
+    '';
+  });
+  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   share = pkgs.linkFarm "hermes-agent-share" (
     map (plugin: {
       name = "share/hermes/plugins/${lib.getName plugin}";

@@ -30,7 +30,7 @@
       }
       // lib.optionalAttrs isLinux {
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
-          hermesAgent = inputs'.hermes-agent.packages.default;
+          package = inputs'.hermes-agent.packages.default;
           plugins = [
             self'.packages.hermes-plugin-hermes-mobile-app-connector
             self'.packages.hermes-plugin-honcho

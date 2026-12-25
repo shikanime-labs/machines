@@ -7,6 +7,9 @@
 
 with lib;
 
+let
+  honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
+in
 {
   services.hermes-agent = {
     enable = true;
@@ -37,9 +40,7 @@ with lib;
       zls
     ];
 
-    extraPythonPackages = [
-      (config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { })
-    ];
+    extraPythonPackages = [ honchoAi ];
 
     gateway.enable = true;
 
