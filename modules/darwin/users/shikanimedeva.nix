@@ -60,8 +60,6 @@ in
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     programs = {
-      bash.enable = true;
-
       docker-cli = {
         contexts.rancher-desktop = {
           Endpoints = {
