@@ -15,7 +15,7 @@ in
   services.hermes-agent = {
     enable = true;
     environment = {
-      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--no-sandbox,--disable-gpu";
+      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--use-angle=gl-egl";
       AGENT_BROWSER_EXECUTABLE_PATH = getExe pkgs.brave;
       KUBECONFIG = toString (
         json.generate "kubeconfig" {
