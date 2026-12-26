@@ -15,7 +15,7 @@ in
   services.hermes-agent = {
     enable = true;
     environment = {
-      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--no-sandbox,--disable-gpu";
+      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--use-angle=gl-egl";
       AGENT_BROWSER_EXECUTABLE_PATH = getExe pkgs.brave;
       KUBECONFIG = toString (
         json.generate "kubeconfig" {
@@ -100,7 +100,7 @@ in
           provider = "shikanime";
         }
         {
-          model = "shikanime/auto";
+          model = "shikanime/flash-auto";
           provider = "shikanime";
         }
       ];
@@ -196,7 +196,7 @@ in
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
-          default_model = "shikanime/auto";
+          default_model = "shikanime/flash-auto";
           key_env = "INFERENCE_API_KEY";
           session_affinity_header = "x-session-id";
           transport = "chat_completions";

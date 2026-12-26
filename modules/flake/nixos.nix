@@ -32,7 +32,6 @@ let
     { services.cua-driver.package = inputs.cua.packages.${system}.default; }
   ];
   hermesAgentModules = [
-    inputs.hermes-agent.nixosModules.default
     { home-manager.sharedModules = [ inputs.hermes-agent.homeManagerModules.default ]; }
   ];
   mkAiModules =
@@ -40,7 +39,6 @@ let
     [
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
-      inputs.skills.nixosModules.skills
       {
         home-manager.sharedModules = [
           inputs.identities.homeModules.default
@@ -158,10 +156,6 @@ let
         config.allowUnfree = true;
       };
     };
-  # MS-S1 Max (Strix Halo, gfx1151): x86_64 worker + ROCm inference. The
-  # package set is instantiated here (not via module nixpkgs.config), so the
-  # ROCm knob lives beside allowUnfree — module-level nixpkgs.config would
-  # not reach this instance.
   mkSashinaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
