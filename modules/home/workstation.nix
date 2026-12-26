@@ -12,7 +12,6 @@ let
     SetEnv.TERM = "xterm-256color";
     User = user;
   };
-
   mkSshWorkstationHost = user: {
     ForwardX11 = true;
     SetEnv.TERM = "xterm-256color";
@@ -25,7 +24,6 @@ in
     enable = true;
     flavor = "latte";
   };
-
   home = {
     packages = with pkgs; [
       cachix
@@ -39,31 +37,21 @@ in
     ];
     sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
   };
-
   programs = {
     bat.enable = true;
-
     btop.enable = true;
-
     carapace.enable = true;
-
     command-not-found.enable = true;
-
     dircolors.enable = true;
-
     direnv = {
       config.global.load_dotenv = true;
       enable = true;
       mise.enable = true;
       nix-direnv.enable = true;
     };
-
     docker-cli.enable = true;
-
     gpg.enable = true;
-
     jujutsu.settings."merge-tools".mergiraf."merge-tool-edits-conflict-markers" = true;
-
     mergiraf = {
       enable = true;
       enableGitIntegration = true;
@@ -77,9 +65,7 @@ in
         };
       });
     };
-
     mise.enable = true;
-
     nushell = {
       enable = true;
       extraConfig = ''
@@ -88,17 +74,13 @@ in
         source ${pkgs.nu_scripts}/share/nu_scripts/custom-completions/vscode/vscode-completions.nu
       '';
     };
-
     pay-respects.enable = true;
-
     ripgrep.enable = true;
-
     ssh = {
       enable = true;
       enableDefaultConfig = false;
       settings = {
         "ashira.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "automata.i.shikanime.studio" = mkSshHeadlessHost "shika";
         "fushi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "krensha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
@@ -113,9 +95,7 @@ in
         "tulvash.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
       };
     };
-
     zoxide.enable = true;
   };
-
   xdg.enable = true;
 }

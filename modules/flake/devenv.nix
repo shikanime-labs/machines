@@ -1,6 +1,4 @@
-{ inputs, ... }:
-
-{
+{ inputs, ... }: {
   perSystem =
     {
       config,
@@ -22,7 +20,6 @@
           nixtar.enable = true;
           telsha.enable = true;
         };
-
         # Pin prek to the last release whose installer writes hook shim files.
         # prek 0.6.1 only registers hook configs via git's config-backend, which
         # the devenv git-hooks verifier rejects: no hook files are created.
@@ -40,7 +37,6 @@
             });
           })
         ];
-
         packages =
           with pkgs;
           [
@@ -49,7 +45,6 @@
             inputs.wharf.packages.${pkgs.system}.default
           ]
           ++ lib.optional stdenv.hostPlatform.isLinux nixos-facter;
-
         sops = {
           enable = true;
           settings.creation_rules =
@@ -68,19 +63,12 @@
               krensha = [ "age1t7cpsjvxpmumytcy2s3uwsyqw76xu9sjxzdwccnl46d80r5fm9msqrttxl" ];
               kirvesh = [ "age1s04jts35dq6xws7czxz7mamppdfszhft8p7h75ufpkm6zzvws3xsnkaqy9" ];
               tulvash = [ "age1kx4u2pletaeycqxph9jtelrgfr0ykc3y8e7gcvl07c33lqd32c2qtx5rkn" ];
-
-              automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
               hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
               shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
-
               nishir = ashira ++ manash ++ nalsha ++ sashina ++ kushira ++ krensha ++ kirvesh ++ tulvash;
-
               kishar = fushi ++ minish ++ nemishi;
-
               nishirServers = ashira ++ manash ++ nalsha;
-
               workstations = ishtar ++ nixtar ++ telsha;
-
               identities =
                 config.devenv.shells.default.identities.nixtar.ageKeys
                 ++ config.devenv.shells.default.identities.telsha.ageKeys;
@@ -99,7 +87,7 @@
                 path_regex = "secrets/fushi.enc.yaml";
               }
               {
-                age = automata ++ hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
+                age = hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
                 path_regex = "secrets/machine.enc.yaml";
               }
               {
@@ -117,10 +105,6 @@
               {
                 age = identities ++ nemishi;
                 path_regex = "secrets/nemishi.enc.yaml";
-              }
-              {
-                age = automata ++ identities;
-                path_regex = "secrets/automata.enc.yaml";
               }
               {
                 age = nixtar ++ identities;
