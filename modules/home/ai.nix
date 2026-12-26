@@ -101,7 +101,7 @@ in
           provider = "shikanime";
         }
         {
-          model = "shikanime/auto";
+          model = "shikanime/flash-auto";
           provider = "shikanime";
         }
       ];
@@ -203,7 +203,7 @@ in
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
-          default_model = "shikanime/auto";
+          default_model = "shikanime/flash-auto";
           key_env = "SKS_API_KEY";
           session_affinity_header = "x-session-id";
           transport = "chat_completions";
