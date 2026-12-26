@@ -77,7 +77,6 @@ in
     settings = {
       agent.reasoning_effort = "max";
       bot_desktop.auto_start = true;
-      context.engine = "lcm";
       curator = {
         consolidate = true;
         prune_builtins = true;
@@ -186,25 +185,19 @@ in
       plugins = {
         enabled = [
           "disk-cleanup"
-          "hermes-lcm"
-          "hermes-mobile-app-connector"
           "honcho"
-          "memory-wiki"
           "platforms/a2a-platform"
           "ponytail"
           "security-guidance"
         ];
-        entries = {
-          hermes-lcm.allow_tool_override = true;
-          ponytail.allow_tool_override = true;
-        };
+        entries.ponytail.allow_tool_override = true;
       };
       privacy.redact_pii = true;
       providers = {
         shikanime = {
           api = "https://inference.i.shikanime.studio/v1";
           default_model = "shikanime/flash-auto";
-          key_env = "SKS_API_KEY";
+          key_env = "INFERENCE_API_KEY";
           session_affinity_header = "x-session-id";
           transport = "chat_completions";
         };

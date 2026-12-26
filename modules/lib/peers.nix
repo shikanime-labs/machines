@@ -159,7 +159,7 @@ rec {
         )
         [
           "hermes-agent-desktop-token"
-          "hermes-agent-sks-api-key"
+          "hermes-agent-inference-api-key"
           "hermes-agent-github-token"
         ]
     );
@@ -181,7 +181,7 @@ rec {
       // ownerAttrs;
       hermes-agent-providers-env = {
         content = ''
-          SKS_API_KEY=${placeholder."hermes-agent-sks-api-key"}
+          INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
           GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
         '';
       }
