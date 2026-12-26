@@ -13,10 +13,14 @@
         imports = [
           inputs.devlib.devenvModules.git
           inputs.devlib.devenvModules.nix
-          inputs.devlib.devenvModules.opentofu
           inputs.devlib.devenvModules.shell
           inputs.identities.devenvModules.default
         ];
+        gitignore = {
+          content = [ ".alchemy/" ];
+          templates = [ "gh:Node" ];
+        };
+
         identities = {
           enable = true;
           nixtar.enable = true;
@@ -45,6 +49,8 @@
           with pkgs;
           [
             age
+            nodejs
+            pnpm
             skaffold
             inputs.wharf.packages.${pkgs.system}.default
           ]

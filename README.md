@@ -119,7 +119,17 @@ hermes-agent build, its plugins, and the OCI images.
 
 ### `infra/`
 
-Terraform roots for the org's GitHub, Google Cloud, and HCP infrastructure.
+[Alchemy](https://alchemy.run) stacks for the org's GitHub repositories and
+Google Cloud projects, with their state in Cloudflare. They are deployed by
+hand, from `infra/`:
+
+- `pnpm install`
+- `pnpm alchemy plan <stack>/alchemy.run.ts --stage prod` previews the changes
+- `pnpm alchemy deploy <stack>/alchemy.run.ts --stage prod` applies them
+
+Add `--adopt` on the first run to take over resources that already exist.
+`shikanime-github` reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`,
+`GPG_PRIVATE_KEY` and `OPERATOR_PRIVATE_KEY` from the environment.
 
 ### `secrets/`
 
