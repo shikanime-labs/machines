@@ -11,6 +11,8 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
+  imports = [ ./seccomp.nix ];
+
   services = {
     knix = {
       addons.flux.instance.extraConfig.instance.sync = {
