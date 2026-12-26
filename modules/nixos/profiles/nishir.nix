@@ -144,7 +144,7 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^(mautrix-)?([a-z0-9-]+)\\.i\\.shikanime\\.studio\\.$ {2}.${gateways} answer auto";
+                parameters = "name regex ^([a-z0-9-]+)(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ {1}.${gateways} answer auto";
               }
               {
                 name = "cache";
