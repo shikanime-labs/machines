@@ -111,7 +111,7 @@ mirrors these pages.
 ### `pkgs/`
 
 Package derivations for the `packages` flake outputs, including the
-hermes-agent build, its plugins, and the OCI images.
+hermes-agent build and the OCI images.
 
 ### `infra/`
 
