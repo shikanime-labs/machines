@@ -102,11 +102,11 @@ in
     }
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
-      restartUnits = [ "home-manager-operator-8o.service" ];
+      restartUnits = [ "home-manager-operator\\x2d8o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
-      restartUnits = [ "home-manager-operator-8o.service" ];
+      restartUnits = [ "home-manager-operator\\x2d8o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
     templates =
