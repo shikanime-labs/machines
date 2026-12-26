@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, self, ... }:
 
 let
   baseHomeModules = [
@@ -31,9 +31,14 @@ let
     inputs.cua.nixosModules.cua-driver
     { services.cua-driver.package = inputs.cua.packages.${system}.default; }
   ];
-  hermesAgentModules = [
+  mkHermesAgentModules = system: [
     inputs.hermes-agent.nixosModules.default
-    { home-manager.sharedModules = [ inputs.hermes-agent.homeManagerModules.default ]; }
+    {
+      home-manager.sharedModules = [
+        inputs.hermes-agent.homeManagerModules.default
+        { services.hermes-agent.package = self.packages.${system}.hermes-agent; }
+      ];
+    }
   ];
   mkAiModules =
     system:
@@ -48,8 +53,8 @@ let
         ];
       }
     ]
-    ++ hermesAgentModules
-    ++ (mkCuaDriverModules system);
+    ++ (mkCuaDriverModules system)
+    ++ (mkHermesAgentModules system);
   mkBeelinkClusterModules =
     system:
     [

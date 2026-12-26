@@ -13,10 +13,17 @@ let
         inputs.catppuccin.homeModules.default
         inputs.colemak.homeModules.default
         inputs.devlib.homeModules.default
-        inputs.hermes-agent.homeManagerModules.default
         inputs.identities.homeModules.default
         inputs.skills.homeModules.skills
         inputs.sops-nix.homeModules.default
+      ];
+    }
+  ];
+  mkHermesAgentModules = system: [
+    {
+      home-manager.sharedModules = [
+        inputs.hermes-agent.homeManagerModules.default
+        { services.hermes-agent.package = self.packages.${system}.hermes-agent; }
       ];
     }
   ];
@@ -27,6 +34,7 @@ let
       inputs.home-manager.darwinModules.default
     ]
     ++ baseHomeModules
+    ++ (mkHermesAgentModules system)
     ++ (mkCominModules system);
 in
 {

@@ -1,16 +1,22 @@
-{ self, ... }: {
+{ inputs, self, ... }: {
   perSystem =
     {
       inputs',
+      self',
       pkgs,
       lib,
       system,
       ...
     }:
-    lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
+    {
       packages = {
+        hermes-agent = inputs'.hermes-agent.packages.default.override {
+          inherit ((lib.importTOML "${inputs.hermes-agent}/pyproject.toml").project) version;
+        };
+      }
+      // lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
-          package = inputs'.hermes-agent.packages.default;
+          package = self'.packages.hermes-agent;
         };
         huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };
       }
