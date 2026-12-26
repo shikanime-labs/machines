@@ -2,7 +2,6 @@
   pkgs,
   lib,
   package,
-  plugins,
   ...
 }:
 
@@ -38,13 +37,29 @@ let
         --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
     '';
   });
-  graphicsDriver = pkgs.linkFarm "hermes-agent-graphics-driver" { "run/opengl-driver" = pkgs.mesa; };
-  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
-  share = pkgs.linkFarm "hermes-agent-share" (
-    lib.mapAttrs' (name: lib.nameValuePair "usr/share/hermes/plugins/${name}") plugins
+  fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
+    "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
+  };
+  gh = pkgs.symlinkJoin {
+    name = "hermes-agent-gh";
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    paths = [ pkgs.gh ];
+    postBuild = ''
+      wrapProgram $out/bin/gh --set XDG_DATA_HOME ${ghData}
+    '';
+  };
+  ghData = pkgs.linkFarm "hermes-agent-gh-data" {
+    "gh/extensions/gh-stack/gh-stack" = lib.getExe pkgs.gh-stack;
+  };
+  gitConfig = pkgs.writeTextDir "etc/gitconfig" (
+    lib.generators.toGitINI {
+      credential = lib.genAttrs [ "https://gist.github.com" "https://github.com" ] (_: {
+        helper = "!gh auth git-credential";
+      });
+    }
   );
+  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
 in
-
 pkgs.dockerTools.buildLayeredImage {
   config = {
     Entrypoint = [
@@ -54,15 +69,13 @@ pkgs.dockerTools.buildLayeredImage {
     Env = [
       "AGENT_BROWSER_ARGS=--no-sandbox"
       "AGENT_BROWSER_EXECUTABLE_PATH=${lib.getExe pkgs.brave}"
-      "FONTCONFIG_FILE=${pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; }}"
-      "HOME=/var/hermes"
+      "HERMES_HOME=/var/hermes"
     ];
     ExposedPorts = {
       "8644/tcp" = { };
     };
     User = "65532:65532";
   };
-
   contents = [
     pkgs.dockerTools.caCertificates
     pkgs.dockerTools.usrBinEnv
@@ -76,8 +89,6 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.ffmpeg-headless
     pkgs.findutils
     pkgs.gawk
-    pkgs.gh
-    pkgs.gh-stack
     pkgs.git
     pkgs.git-lfs
     pkgs.gnugrep
@@ -92,24 +103,22 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.openssh
     pkgs.python3
     pkgs.ripgrep
-    pkgs.whisper-cpp-vulkan
     pkgs.yarn
     pkgs.busybox
-    graphicsDriver
+    fontsConf
+    gh
+    gitConfig
     hermesAgentWithPlugins
-    share
     etcPasswd
     etcGroup
     etcShadow
     etcGshadow
   ];
-
   fakeRootCommands = ''
     mkdir -p ./tmp ./var/hermes
     chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
   '';
-
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
     platforms = [
@@ -117,7 +126,6 @@ pkgs.dockerTools.buildLayeredImage {
       "aarch64-linux"
     ];
   };
-
   name = "hermes-agent";
   tag = "latest";
 }
