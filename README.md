@@ -117,19 +117,18 @@ The repository wiki mirrors these pages.
 Package derivations for the `packages` flake outputs, including the
 hermes-agent build, its plugins, and the OCI images.
 
-### `infra/`
+### `alchemy.run.ts`
 
-[Alchemy](https://alchemy.run) stacks for the org's GitHub repositories and
-Google Cloud projects, with their state in Cloudflare. They are deployed by
-hand, from `infra/`:
+[Alchemy](https://alchemy.run) stack for the org's GitHub repositories and
+Google Cloud projects, with its state in Cloudflare. It is deployed by hand:
 
 - `pnpm install`
-- `pnpm alchemy plan <stack>/alchemy.run.ts --stage prod` previews the changes
-- `pnpm alchemy deploy <stack>/alchemy.run.ts --stage prod` applies them
+- `pnpm alchemy plan --stage prod` previews the changes
+- `pnpm alchemy deploy --stage prod` applies them
 
 Add `--adopt` on the first run to take over resources that already exist.
-`shikanime-github` reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`,
-`GPG_PRIVATE_KEY` and `OPERATOR_PRIVATE_KEY` from the environment.
+The stack reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`, `GPG_PRIVATE_KEY` and
+`OPERATOR_PRIVATE_KEY` from the environment.
 
 ### `secrets/`
 

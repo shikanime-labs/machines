@@ -6,7 +6,7 @@ importers:
   .:
     devDependencies:
       '@alchemy.run/cloudflare':
-        version: 2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)(typescript@5.9.3)
+        version: 2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)
         specifier: 2.0.0-beta.85
       '@alchemy.run/gcp':
         version: 2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)
@@ -26,9 +26,6 @@ importers:
       effect:
         version: 4.1.2
         specifier: 4.1.2
-      typescript:
-        version: 5.9.3
-        specifier: 5.9.3
 packages:
   '@alchemy.run/acme@2.0.0-beta.85':
     resolution: {integrity: sha512-hOV18VHG6ivrbPnk35hoqlCQPc6bR8b9soGmHlSkbnPIgVZUg7jpliF9AztSSJbJK4GHcBFc9hWetwCRHzGYAg==}
@@ -625,10 +622,6 @@ packages:
     engines: {node: '>=12.0.0'}
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
-    engines: {node: '>=14.17'}
-    hasBin: true
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
   undici@8.14.1:
@@ -676,13 +669,13 @@ snapshots:
       '@distilled.cloud/acme': 1.0.0-rc.18(effect@4.1.2)
       alchemy: 2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4)
       effect: 4.1.2
-  ? '@alchemy.run/cloudflare-runtime@2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.1.2))(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(rolldown@1.2.13)(typescript@5.9.3)'
+  ? '@alchemy.run/cloudflare-runtime@2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.1.2))(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(rolldown@1.2.13)'
   : dependencies:
       '@alchemy.run/node-utils': 2.0.0-beta.85
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.25)(workerd@1.20261026.1)
       '@distilled.cloud/cloudflare': 1.0.0-rc.18(effect@4.1.2)
       '@puppeteer/browsers': 3.3.3(yauzl@3.4.0)
-      capnp-es: 0.0.16(typescript@5.9.3)
+      capnp-es: 0.0.16
       effect: 4.1.2
       magic-string: 0.30.21
       mime: 4.1.2
@@ -697,10 +690,10 @@ snapshots:
       - '@types/node'
       - proxy-agent
       - typescript
-  ? '@alchemy.run/cloudflare@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)(typescript@5.9.3)'
+  ? '@alchemy.run/cloudflare@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)'
   : dependencies:
       '@alchemy.run/acme': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)
-      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.1.2))(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(rolldown@1.2.13)(typescript@5.9.3)
+      '@alchemy.run/cloudflare-runtime': 2.0.0-beta.85(@distilled.cloud/cloudflare@1.0.0-rc.18(effect@4.1.2))(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(rolldown@1.2.13)
       '@alchemy.run/docker': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)
       '@alchemy.run/sql': 2.0.0-beta.85(alchemy@2.0.0-beta.85(@effect/platform-node@4.1.2(effect@4.1.2)(redis@6.4.0))(effect@4.1.2)(ws@8.23.4))(effect@4.1.2)
       '@distilled.cloud/aws': 1.0.0-rc.18(effect@4.1.2)
@@ -1007,9 +1000,7 @@ snapshots:
       - react-devtools-core
   ansi-regex@6.6.0: {}
   ansi-styles@6.2.3: {}
-  capnp-es@0.0.16(typescript@5.9.3):
-    optionalDependencies:
-      typescript: 5.9.3
+  capnp-es@0.0.16: {}
   capnweb@0.12.0: {}
   chokidar@5.0.0:
     dependencies:
@@ -1122,7 +1113,6 @@ snapshots:
       picomatch: 4.0.7
   tslib@2.9.1:
     optional: true
-  typescript@5.9.3: {}
   undici-types@8.9.0: {}
   undici@8.14.1: {}
   unenv@2.0.0-rc.25:

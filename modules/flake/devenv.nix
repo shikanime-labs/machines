@@ -12,14 +12,12 @@
       devenv.shells.default = {
         imports = [
           inputs.devlib.devenvModules.git
+          inputs.devlib.devenvModules.javascript
           inputs.devlib.devenvModules.nix
           inputs.devlib.devenvModules.shell
           inputs.identities.devenvModules.default
         ];
-        gitignore = {
-          content = [ ".alchemy/" ];
-          templates = [ "gh:Node" ];
-        };
+        gitignore.content = [ ".alchemy/" ];
 
         identities = {
           enable = true;
@@ -49,8 +47,6 @@
           with pkgs;
           [
             age
-            nodejs
-            pnpm
             skaffold
             inputs.wharf.packages.${pkgs.system}.default
           ]
@@ -182,6 +178,8 @@
               }
             ];
         };
+
+        treefmt.config.settings.global.excludes = [ "pnpm-lock.yaml" ];
       };
     };
 }
