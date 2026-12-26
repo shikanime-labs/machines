@@ -136,7 +136,7 @@ in
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen-35b-a3b-latest";
+            model = "mistralai/mistral-nano-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -271,7 +271,7 @@ in
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen-35b-a3b-latest";
+            model = "mistralai/mistral-nano-latest";
             provider = "custom:shikanime";
           }
         ];
@@ -402,7 +402,7 @@ in
             provider = "custom:shikanime";
           }
           {
-            model = "qwen/qwen-35b-a3b-latest";
+            model = "mistralai/mistral-nano-latest";
             provider = "custom:shikanime";
           }
         ];
