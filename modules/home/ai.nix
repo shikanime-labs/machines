@@ -17,7 +17,7 @@ in
     enable = true;
 
     environment = {
-      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--disable-gpu";
+      AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--use-angle=gl-egl";
       AGENT_BROWSER_EXECUTABLE_PATH = getExe pkgs.brave;
       KUBECONFIG = toString (
         json.generate "kubeconfig" {
