@@ -58,6 +58,9 @@ let
       });
     }
   );
+  graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
+    "run/opengl-driver" = pkgs.mesa;
+  };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
 in
 pkgs.dockerTools.buildLayeredImage {
@@ -108,6 +111,7 @@ pkgs.dockerTools.buildLayeredImage {
     fontsConf
     gh
     gitConfig
+    graphicsDrivers
     hermesAgentWithPlugins
     etcPasswd
     etcGroup
