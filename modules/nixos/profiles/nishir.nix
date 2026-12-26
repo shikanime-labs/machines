@@ -8,7 +8,6 @@
 with lib;
 
 let
-  gateways = "envoy-gateway-system.svc.cluster.local";
   json = pkgs.formats.json { };
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
@@ -116,35 +115,35 @@ in
               { name = "errors"; }
               {
                 name = "rewrite";
-                parameters = "name regex ^(accounts|authelia)\\.i\\.shikanime\\.studio\\.$ authelia.${gateways} answer auto";
+                parameters = "name regex ^(accounts|authelia)\\.i\\.shikanime\\.studio\\.$ authelia.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^((a2a|api)\\.)?automata\\.i\\.shikanime\\.studio\\.$ hermes-agent.${gateways} answer auto";
+                parameters = "name regex ^((a2a|api)\\.)?automata\\.i\\.shikanime\\.studio\\.$ hermes-agent.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "rewrite";
-                parameters = "name exact dns.i.shikanime.studio blocky.${gateways}";
+                parameters = "name exact dns.i.shikanime.studio blocky.envoy-gateway-system.svc.cluster.local";
               }
               {
                 name = "rewrite";
-                parameters = "name exact flux.i.shikanime.studio flux-operator.${gateways}";
+                parameters = "name exact flux.i.shikanime.studio flux-operator.envoy-gateway-system.svc.cluster.local";
               }
               {
                 name = "rewrite";
-                parameters = "name exact logs.i.shikanime.studio victoria-logs.${gateways}";
+                parameters = "name exact logs.i.shikanime.studio victoria-logs.envoy-gateway-system.svc.cluster.local";
               }
               {
                 name = "rewrite";
-                parameters = "name exact metrics.i.shikanime.studio grafana.${gateways}";
+                parameters = "name exact metrics.i.shikanime.studio grafana.envoy-gateway-system.svc.cluster.local";
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^matrix(-discord-media)?\\.i\\.shikanime\\.studio\\.$ synapse.${gateways} answer auto";
+                parameters = "name regex ^matrix(-discord-media)?\\.i\\.shikanime\\.studio\\.$ synapse.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^([a-z0-9-]+)(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ {1}.${gateways} answer auto";
+                parameters = "name regex ^([a-z0-9-]+)(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "cache";
