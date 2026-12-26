@@ -31,37 +31,9 @@ let
     inputs.cua.nixosModules.cua-driver
     { services.cua-driver.package = inputs.cua.packages.${system}.default; }
   ];
-  mkHermesAgentHomeModules = system: [
-    inputs.hermes-agent.homeManagerModules.default
-    {
-      services.hermes-agent = {
-        extraPlugins = [
-          inputs.self.packages.${system}.hermes-plugin-hermes-mobile-app-connector
-          inputs.self.packages.${system}.hermes-plugin-honcho
-          inputs.self.packages.${system}.hermes-plugin-lcm
-          inputs.self.packages.${system}.hermes-plugin-memory-wiki
-          inputs.self.packages.${system}.hermes-plugin-ponytail
-        ];
-      };
-    }
-  ];
-  mkHermesAgentModules = system: [
+  hermesAgentModules = [
     inputs.hermes-agent.nixosModules.default
-    {
-      home-manager.sharedModules = mkHermesAgentHomeModules system;
-      services.hermes-agent = {
-        extraPlugins = [
-          inputs.self.packages.${system}.hermes-plugin-advanced-delegation
-          inputs.self.packages.${system}.hermes-plugin-honcho
-          inputs.self.packages.${system}.hermes-plugin-hermes-security
-          inputs.self.packages.${system}.hermes-plugin-hermes-mobile-app-connector
-          inputs.self.packages.${system}.hermes-plugin-lcm
-          inputs.self.packages.${system}.hermes-plugin-mcp-serve
-          inputs.self.packages.${system}.hermes-plugin-memory-wiki
-          inputs.self.packages.${system}.hermes-plugin-ponytail
-        ];
-      };
-    }
+    { home-manager.sharedModules = [ inputs.hermes-agent.homeManagerModules.default ]; }
   ];
   mkAiModules =
     system:
@@ -76,8 +48,8 @@ let
         ];
       }
     ]
-    ++ (mkCuaDriverModules system)
-    ++ (mkHermesAgentModules system);
+    ++ hermesAgentModules
+    ++ (mkCuaDriverModules system);
   mkBeelinkClusterModules =
     system:
     [
