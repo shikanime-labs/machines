@@ -1,43 +1,16 @@
-{ self, ... }:
-
-{
+{ self, ... }: {
   perSystem =
     {
       inputs',
       pkgs,
       lib,
-      self',
       system,
       ...
     }:
-    let
-      isLinux = system == "x86_64-linux" || system == "aarch64-linux";
-    in
-    lib.optionalAttrs (isLinux || system == "aarch64-darwin") {
+    lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
       packages = {
-        hermes-plugin-advanced-delegation =
-          pkgs.callPackage ../../pkgs/hermes-plugin-advanced-delegation
-            { };
-        hermes-plugin-hermes-mobile-app-connector =
-          pkgs.callPackage ../../pkgs/hermes-plugin-hermes-mobile-app-connector
-            { };
-        hermes-plugin-hermes-security = pkgs.callPackage ../../pkgs/hermes-plugin-hermes-security { };
-        hermes-plugin-honcho = pkgs.callPackage ../../pkgs/hermes-plugin-honcho { };
-        hermes-plugin-lcm = pkgs.callPackage ../../pkgs/hermes-plugin-lcm { };
-        hermes-plugin-mcp-serve = pkgs.callPackage ../../pkgs/hermes-plugin-mcp-serve { };
-        hermes-plugin-memory-wiki = pkgs.callPackage ../../pkgs/hermes-plugin-memory-wiki { };
-        hermes-plugin-ponytail = pkgs.callPackage ../../pkgs/hermes-plugin-ponytail { };
-      }
-      // lib.optionalAttrs isLinux {
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
           package = inputs'.hermes-agent.packages.default;
-          plugins = {
-            hermes-lcm = self'.packages.hermes-plugin-lcm;
-            hermes-mobile-app-connector = self'.packages.hermes-plugin-hermes-mobile-app-connector;
-            honcho = self'.packages.hermes-plugin-honcho;
-            memory-wiki = self'.packages.hermes-plugin-memory-wiki;
-            ponytail = self'.packages.hermes-plugin-ponytail;
-          };
         };
         huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };
       }

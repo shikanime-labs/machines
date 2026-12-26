@@ -610,11 +610,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798030098,
-        "narHash": "sha256-y4XFrAoUiNZULzd+A0e2hg9j76uOXyxsTu3DPRsIIHk=",
-        "owner": "NousResearch",
+        "lastModified": 1798302144,
+        "narHash": "sha256-sq2/DYSBWzQZ6p3WfI2KIIcNoKulUBCLYa/rHSFKf2A=",
+        "owner": "shikanime",
         "repo": "hermes-agent",
-        "rev": "07c2ef476c310cc5768844fceb2b970170f3665a",
+        "rev": "8f42f08fc4811592398c8c56ac35c697daaffcb4",
         "type": "github"
       },
       "original": {
