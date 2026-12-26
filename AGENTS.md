@@ -45,6 +45,9 @@ full directory layout.
   review comments, so apply the verdict at review time (approve and arm clean PRs,
   fix or close broken ones) instead of commenting and waiting.
 - One logical change per commit/PR.
+- Titles of commits and PRs are plain English, imperative and capitalized, at
+  most 72 characters, with no `feat:`/`fix:` prefix and no trailing period.
+  The PR title equals the commit subject.
 
 ## Gotchas
 
