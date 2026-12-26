@@ -117,9 +117,18 @@ The repository wiki mirrors these pages.
 Package derivations for the `packages` flake outputs, including the
 hermes-agent build, its plugins, and the OCI images.
 
-### `infra/`
+### `alchemy.run.ts`
 
-Terraform roots for the org's GitHub, Google Cloud, and HCP infrastructure.
+[Alchemy](https://alchemy.run) stack for the org's GitHub repositories and
+Google Cloud projects, with its state in Cloudflare. It is deployed by hand:
+
+- `pnpm install`
+- `pnpm alchemy plan --stage prod` previews the changes
+- `pnpm alchemy deploy --stage prod` applies them
+
+Add `--adopt` on the first run to take over resources that already exist.
+The stack reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`, `GPG_PRIVATE_KEY` and
+`OPERATOR_PRIVATE_KEY` from the environment.
 
 ### `secrets/`
 

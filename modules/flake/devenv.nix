@@ -12,11 +12,13 @@
       devenv.shells.default = {
         imports = [
           inputs.devlib.devenvModules.git
+          inputs.devlib.devenvModules.javascript
           inputs.devlib.devenvModules.nix
-          inputs.devlib.devenvModules.opentofu
           inputs.devlib.devenvModules.shell
           inputs.identities.devenvModules.default
         ];
+        gitignore.content = [ ".alchemy/" ];
+
         identities = {
           enable = true;
           nixtar.enable = true;
@@ -176,6 +178,8 @@
               }
             ];
         };
+
+        treefmt.config.settings.formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
       };
     };
 }
