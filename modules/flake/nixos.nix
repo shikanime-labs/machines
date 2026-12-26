@@ -10,12 +10,10 @@ let
       ];
     }
   ];
-
   mkCominModules = system: [
     inputs.comin.nixosModules.comin
     { services.comin.package = inputs.comin.packages.${system}.comin; }
   ];
-
   mkBaseModules =
     system:
     [
@@ -25,17 +23,14 @@ let
     ]
     ++ baseHomeModules
     ++ (mkCominModules system);
-
   clusterModules = [
     inputs.disko.nixosModules.default
     inputs.knix.nixosModules.default
   ];
-
   mkCuaDriverModules = system: [
     inputs.cua.nixosModules.cua-driver
     { services.cua-driver.package = inputs.cua.packages.${system}.default; }
   ];
-
   mkHermesAgentHomeModules = system: [
     inputs.hermes-agent.homeManagerModules.default
     {
@@ -50,7 +45,6 @@ let
       };
     }
   ];
-
   mkHermesAgentModules = system: [
     inputs.hermes-agent.nixosModules.default
     {
@@ -69,7 +63,6 @@ let
       };
     }
   ];
-
   mkAiModules =
     system:
     [
@@ -85,7 +78,6 @@ let
     ]
     ++ (mkCuaDriverModules system)
     ++ (mkHermesAgentModules system);
-
   mkBeelinkClusterModules =
     system:
     [
@@ -95,7 +87,6 @@ let
     ++ (mkAiModules system)
     ++ (mkBaseModules system)
     ++ clusterModules;
-
   mkAmdGpuClusterModules =
     system:
     [
@@ -106,7 +97,6 @@ let
     ++ (mkAiModules system)
     ++ (mkBaseModules system)
     ++ clusterModules;
-
   mkRpi4ClusterModules =
     system:
     [
@@ -116,7 +106,6 @@ let
     ++ (mkAiModules system)
     ++ (mkBaseModules system)
     ++ clusterModules;
-
   mkRpi5ClusterModules =
     system:
     [
@@ -126,7 +115,6 @@ let
     ++ (mkAiModules system)
     ++ (mkBaseModules system)
     ++ clusterModules;
-
   mkWorkstationsModules =
     system:
     (mkAiModules system)
@@ -140,21 +128,6 @@ let
         ];
       }
     ];
-
-  mkAutomataContainerdisk =
-    system:
-    (inputs.nixpkgs.lib.nixosSystem {
-      modules = [
-        ../../modules/nixos/profiles/automata.nix
-        ../../modules/nixos/users/operator-6o.nix
-      ]
-      ++ (mkWorkstationsModules system);
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
-    }).config.system.build.containerdiskImage;
-
   mkAshiraNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -167,7 +140,6 @@ let
         config.allowUnfree = true;
       };
     };
-
   mkFushiNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -177,7 +149,6 @@ let
         config.allowUnfree = true;
       };
     };
-
   mkNixtarNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -194,7 +165,6 @@ let
         config.allowUnfree = true;
       };
     };
-
   mkManashNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -207,7 +177,6 @@ let
         config.allowUnfree = true;
       };
     };
-
   mkMinishNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -217,7 +186,6 @@ let
         config.allowUnfree = true;
       };
     };
-
   # MS-S1 Max (Strix Halo, gfx1151): x86_64 worker + ROCm inference. The
   # package set is instantiated here (not via module nixpkgs.config), so the
   # ROCm knob lives beside allowUnfree — module-level nixpkgs.config would
@@ -237,7 +205,6 @@ let
         };
       };
     };
-
   mkKushiraNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -253,7 +220,6 @@ let
         };
       };
     };
-
   mkTulvashNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -269,7 +235,6 @@ let
         };
       };
     };
-
   mkKirveshNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -285,7 +250,6 @@ let
         };
       };
     };
-
   mkKrenshaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -301,7 +265,6 @@ let
         };
       };
     };
-
   mkNalshaNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -314,7 +277,6 @@ let
         config.allowUnfree = true;
       };
     };
-
   mkNemishiNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -324,7 +286,6 @@ let
         config.allowUnfree = true;
       };
     };
-
 in
 {
   flake = {
@@ -341,12 +302,6 @@ in
       nixtar = mkNixtarNixosConfiguration "x86_64-linux";
       sashina = mkSashinaNixosConfiguration "x86_64-linux";
       tulvash = mkTulvashNixosConfiguration "x86_64-linux";
-    };
-  };
-
-  perSystem = { lib, system, ... }: {
-    packages = lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
-      automata-oci-image = mkAutomataContainerdisk system;
     };
   };
 }

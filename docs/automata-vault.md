@@ -2,19 +2,20 @@
 
 <!-- owner: shikanime-labs/core | zone: technical | purpose: key storage, external managers, seeding, headless limits -->
 
-How the Hermes credential vault is stored and operated on the automata host.
+How the Hermes credential vault is stored and operated in the automata pod
+(`apps/hermes-agent` in `manifests`).
 
 ## Key storage
 
 The vault key lives in **file mode**: an AES-GCM key at
-`/home/operator-6o/.hermes/vault/vault.key` (0600, 44 bytes), beside the
+`/var/hermes/.hermes/vault/vault.key` (0600, 44 bytes), beside the
 encrypted vault database in the same directory. This is the default
 (`vault.key_storage = file`); nothing in the Nix config sets a different
 mode.
 
 ```console
 $ hermes vault key
-Vault key: file /home/operator-6o/.hermes/vault/vault.key (0600, beside the
+Vault key: file /var/hermes/.hermes/vault/vault.key (0600, beside the
 encrypted vault)
 New vaults use: vault.key_storage = file
 OS keychain here: unavailable: the keychain feature is not installed (`hermes pm
@@ -25,7 +26,7 @@ install --extra keychain`)
 before the old copy is removed). On this fleet the keychain destination is
 **intentionally unavailable**: machines#1849 dropped the `keychain`
 dependency group and the gnome-keyring service, because the dbus-activated
-keyring on a headless VM arrives locked with no unlock path, and upstream's
+keyring on a headless host arrives locked with no unlock path, and upstream's
 `keychain` extra is declared in pyproject.toml but absent from its
 `pm/uv.lock` (so the dependency group rendered empty on every pin —
 machines#1844 proved a pin bump cannot fix it). `migrate --to keychain`
@@ -42,11 +43,9 @@ Do not re-add keychain wiring without solving both problems upstream.
 
 ## Persistence
 
-`/home/operator-6o` is a dedicated persistent disk (`/dev/vdb`, ext4) that
-survives image rebuilds and VM rolls; only the root filesystem is ephemeral.
-The vault database and key live there, so they survive every roll. The
-guarantee was established by the rebuild-survival probe in
-machines#1774 (state files intact across a forced image reimport).
+`/var/hermes` is the pod's persistent volume and survives image updates; only
+the root filesystem is ephemeral. The vault database and key live there, so
+they survive every roll.
 
 ## External password managers
 
@@ -59,7 +58,7 @@ $ hermes vault sources
 Managers are picked up automatically when their CLI is installed and signed in.
 ```
 
-Bitwarden (`bw` CLI, shipped in the hermes package since machines#1789)
+Bitwarden (`bw` CLI, shipped in the hermes-agent image)
 points at the cluster Vaultwarden at `https://vaultwarden.i.shikanime.studio`.
 A locked manager is not silently worked around: in a session where nobody
 can unlock it, the fill attempt reports the manager unavailable rather than
