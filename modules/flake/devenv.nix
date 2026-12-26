@@ -179,7 +179,7 @@
             ];
         };
 
-        treefmt.config.settings.global.excludes = [ "pnpm-lock.yaml" ];
+        treefmt.config.settings.formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
       };
     };
 }
