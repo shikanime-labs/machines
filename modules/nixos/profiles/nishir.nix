@@ -8,6 +8,7 @@
 with lib;
 
 let
+  json = pkgs.formats.json { };
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
@@ -273,6 +274,11 @@ in
           }
         ];
       };
+
+      extraConfig = mkIf (config.services.knix.role == "server") {
+        etcd-s3 = true;
+        etcd-s3-config-secret = "rke2-etcd-snapshot-s3-config";
+      };
     };
 
     tailscale.serve.services.nishir = {
@@ -296,15 +302,67 @@ in
       ];
   };
 
-  sops.secrets = {
-    flux-age-key = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+  sops = {
+    secrets = {
+      etcd-s3-access-key = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir.enc.yaml;
+      };
+
+      etcd-s3-bucket = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir.enc.yaml;
+      };
+
+      etcd-s3-endpoint = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir.enc.yaml;
+      };
+
+      etcd-s3-region = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir.enc.yaml;
+      };
+
+      etcd-s3-secret-key = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir.enc.yaml;
+      };
+
+      flux-age-key = mkIf (config.services.knix.role == "server") {
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+
+      flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+
+      rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
     };
 
-    flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+    templates."rke2-etcd-snapshot-s3-config.json" = mkIf (config.services.knix.role == "server") {
+      file = json.generate "rke2-etcd-snapshot-s3-config.json" {
+        apiVersion = "v1";
+        kind = "Secret";
+        metadata = {
+          name = "rke2-etcd-snapshot-s3-config";
+          namespace = "kube-system";
+        };
+        stringData = {
+          etcd-s3-access-key = config.sops.placeholder.etcd-s3-access-key;
+          etcd-s3-bucket = config.sops.placeholder.etcd-s3-bucket;
+          etcd-s3-endpoint = config.sops.placeholder.etcd-s3-endpoint;
+          etcd-s3-region = config.sops.placeholder.etcd-s3-region;
+          etcd-s3-secret-key = config.sops.placeholder.etcd-s3-secret-key;
+        };
+        type = "etcd.k3s.cattle.io/s3-config-secret";
+      };
     };
-
-    rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
   };
+
+  systemd.tmpfiles.rules = mkIf (config.services.knix.role == "server") [
+    "L+ /var/lib/rancher/rke2/server/manifests/rke2-etcd-snapshot-s3-config.json - - - - ${
+      config.sops.templates."rke2-etcd-snapshot-s3-config.json".path
+    }"
+  ];
 }
