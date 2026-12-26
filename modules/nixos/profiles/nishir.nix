@@ -115,7 +115,7 @@ in
               { name = "errors"; }
               {
                 name = "rewrite";
-                parameters = "name regex ^(accounts|authelia)\\.i\\.shikanime\\.studio\\.$ authelia.envoy-gateway-system.svc.cluster.local answer auto";
+                parameters = "name exact accounts.i.shikanime.studio authelia.envoy-gateway-system.svc.cluster.local";
               }
               {
                 name = "rewrite";
@@ -139,7 +139,7 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^matrix(-discord-media)?\\.i\\.shikanime\\.studio\\.$ synapse.envoy-gateway-system.svc.cluster.local answer auto";
+                parameters = "name regex ^(media\\.discord\\.)?matrix\\.i\\.shikanime\\.studio\\.$ synapse.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "rewrite";
