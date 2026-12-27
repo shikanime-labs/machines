@@ -6,6 +6,8 @@
     ../../../../modules/nixos/users/operator-22o.nix
   ];
 
+  hardware.gufo-usb4-rdma.address = "10.66.0.1/29";
+
   networking = {
     defaultGateway = {
       address = "192.168.1.1";
@@ -37,5 +39,4 @@
   };
 
   system.stateVersion = "26.05";
-  systemd.network.networks."40-br1".address = [ "10.66.0.1/29" ];
 }

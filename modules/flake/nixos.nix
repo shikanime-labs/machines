@@ -62,6 +62,8 @@ let
     ++ (mkAiModules system)
     ++ (mkBaseModules system)
     ++ clusterModules;
+  mkStrixHaloClusterModules =
+    system: [ inputs.gufo.nixosModules.usb4-rdma ] ++ (mkAmdGpuClusterModules system);
   mkRpi4ClusterModules =
     system:
     [
@@ -157,7 +159,7 @@ let
       modules = [
         ../../modules/nixos/hosts/sashina/configuration.nix
       ]
-      ++ (mkAmdGpuClusterModules system);
+      ++ (mkStrixHaloClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -172,7 +174,7 @@ let
       modules = [
         ../../modules/nixos/hosts/kushira/configuration.nix
       ]
-      ++ (mkAmdGpuClusterModules system);
+      ++ (mkStrixHaloClusterModules system);
       pkgs = import inputs.nixpkgs {
         inherit system;
         config = {

@@ -12,7 +12,7 @@
       "vm.compact_unevictable_allowed" = 0;
     };
 
-    kernelModules = [ "thunderbolt-net" ];
+    kernelPackages = pkgs.linuxPackages_7_3;
 
     # Strix Halo has no dedicated VRAM: the iGPU carves its working set out of
     # the 128GB unified LPDDR5X via GTT. The defaults cap GTT at roughly half
@@ -72,6 +72,7 @@
   hardware = {
     amdgpu.opencl.enable = true;
     enableRedistributableFirmware = true;
+    gufo-usb4-rdma.enable = true;
   };
 
   networking = {
@@ -88,10 +89,7 @@
       ];
     };
 
-    bridges = {
-      br0.interfaces = [ "bond0" ];
-      br1.interfaces = [ "thunderbolt0" ];
-    };
+    bridges.br0.interfaces = [ "bond0" ];
 
     # balance-alb (mode 6): aggregates both 10G NICs without switch-side LACP,
     # same reason as the Beelinks — the NETGEAR MS308 is unmanaged.
@@ -106,15 +104,9 @@
     "eviction-hard=memory.available<3Gi"
   ];
 
-  systemd = {
-    network.networks."40-br1" = {
-      linkConfig.RequiredForOnline = "no";
-      matchConfig.Name = "br1";
-      networkConfig.ConfigureWithoutCarrier = "yes";
-    };
-
+  systemd.services = {
     # NIC performance tuning: hardware offloads + RPS for both RTL8127 ports.
-    services.network-nic-performance = {
+    network-nic-performance = {
       after = [ "network-online.target" ];
       description = "Enable NIC hardware offloads and RPS";
       script = ''
@@ -136,5 +128,7 @@
       wantedBy = [ "multi-user.target" ];
       wants = [ "network-online.target" ];
     };
+
+    rke2-agent.serviceConfig.LimitMEMLOCK = "infinity";
   };
 }

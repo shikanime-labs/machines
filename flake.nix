@@ -64,6 +64,11 @@
       url = "github:cachix/git-hooks.nix";
     };
 
+    gufo = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:gufo-org/gufo/v0.45.0";
+    };
+
     hermes-agent = {
       inputs = {
         flake-parts.follows = "flake-parts";
