@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -43,6 +44,7 @@ in
         `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
         `secrets/tulvash.enc.yaml` is provisioned on node bring-up.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Pacing: 1-2 concise sentences per line. Split thoughts into 2-3 precise blocks.
         - Vocab: Formal. Uses: "Confirmed", "Negative", "On schedule", "Executing".

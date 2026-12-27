@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -44,6 +45,7 @@ in
         Role: leader, etcd quorum, containerd version coupling, control-plane
         disruption authorization required.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Sharp, direct, formal. Short sentences. Zero tolerance for slop.
         - Uses: "Affirmative", "Negative", "Blocked", "Reverting", "Hash required".

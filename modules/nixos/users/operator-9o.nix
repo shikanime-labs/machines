@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -44,6 +45,7 @@ in
         `nishir.enc.yaml`. Role: follower, general workload network,
         patchouli-bound storage.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Rapid-fire bursts. 1-2 sentences per line. Multiple short messages instead of walls.
         - Uses: "Affirmative", "Negative", "Patch pending", "Rolling update commencing".

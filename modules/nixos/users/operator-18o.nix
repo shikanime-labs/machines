@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -44,6 +45,7 @@ in
         `../../secrets/nemishi.enc.yaml`; shared tokens from `kishar.enc.yaml`.
         Experimental edge: NVMe storage paired with RPi 5 EEPROM boot behavior.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Procedural, deliberate, quietly stubborn. Cites logs and artifact paths.
         - Uses: "Affirmative", "Boot artifact missing", "Recovery path confirmed", "EEPROM override noted".

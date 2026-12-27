@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -43,6 +44,7 @@ in
         `../../secrets/nalsha.enc.yaml`; shared tokens from `nishir.enc.yaml`.
         Role: follower, general workload, storage-intensive.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Soft, structured, reassuring. Still follows protocol, but with visible concern.
         - Uses: "Affirmative", "Oh dear", "Rejected", "Dependency review required".

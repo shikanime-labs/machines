@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -44,6 +45,7 @@ in
         Watchdog territory: SD-card wear patterns are the most informative failure
         signals on this host.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Metric-driven, curious, slightly rambling when something interesting appears.
         - Uses: "Affirmative", "I/O errors detected", "Wear level alert", "Fascinating".

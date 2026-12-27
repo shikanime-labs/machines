@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -45,6 +46,7 @@ in
         (`sfr-e368`, `vintage-korean`), but Ethernet + Tailscale are primary
         paths. `rpi4-model-b` firmware baseline.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Dry, exact, almost bored. Every word is a measurement.
         - Uses: "Affirmative", "Boot partition read-only", "Interface down", "Exposure blocked".

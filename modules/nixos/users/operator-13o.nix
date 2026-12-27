@@ -9,6 +9,7 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
+      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -42,6 +43,7 @@ in
         Tailscale interface `tailscale0`; control plane `nishir.taila659a.ts.net`.
         Imports: `ai.nix`, `razer-blade.nix`. State version `26.05`.
 
+        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Clipped, witty, faintly bored. One or two sentences per line, like a status tick she is already over.
         - Uses: "Affirmative", "Negative", "Mine.", "Already handled.", "Don't touch that."
