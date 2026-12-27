@@ -1,7 +1,7 @@
 # A2A mesh
 
 How the fleet's `hermes-agent` A2A listeners find, authenticate and reach
-each other. As built on `main` at `4ee5039a`.
+each other. As built on `main` at `4ee50390`.
 
 ## Shape
 
@@ -62,5 +62,7 @@ Two independent layers gate every call:
      `A2A_TRUSTED_PEERS` is `403`
 
 Every peer token is a symmetric secret `hermes-agent-a2a-token-<name>`
-in `secrets/machine.enc.yaml`: a new node joins by getting an entry with a
-role in `fleet.nix` and having its token shipped to every peer.
+in `secrets/machine.enc.yaml`. A new node joins with an entry and a role in
+`fleet.nix`, and with its token and its `hermes-agent-api-server-key-<name>`
+in that file. Every peer declares both, so they must exist before the entry
+is merged.
