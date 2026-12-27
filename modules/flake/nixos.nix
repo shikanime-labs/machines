@@ -39,12 +39,7 @@ let
     [
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
-      {
-        home-manager.sharedModules = [
-          inputs.identities.homeModules.default
-          inputs.skills.homeModules.skills
-        ];
-      }
+      { home-manager.sharedModules = [ inputs.identities.homeModules.default ]; }
     ]
     ++ hermesAgentModules
     ++ (mkCuaDriverModules system);

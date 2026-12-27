@@ -105,6 +105,7 @@ in
           provider = "shikanime";
         }
       ];
+      kanban.orchestrator_profile = "orchestrator";
       lsp.servers.powershell.command = [
         "${pkgs.powershell-editor-services}/lib/powershell-editor-services"
       ];
