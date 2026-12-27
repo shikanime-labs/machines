@@ -76,7 +76,10 @@ in
         };
       };
 
-      hermes-agent.enable = true;
+      hermes-agent = {
+        desktop.enable = true;
+        enable = true;
+      };
       zsh.enable = true;
     };
 
