@@ -153,17 +153,30 @@ in
       # Bonded on Beelink (bond0 -> br0), single-NIC on RPi (end0 -> br0).
       interface = "br0";
 
-      manifests.rke2-snapshot-controller-config.content = {
-        apiVersion = "helm.cattle.io/v1";
-        kind = "HelmChartConfig";
-        metadata = {
-          name = "rke2-snapshot-controller";
-          namespace = "kube-system";
+      manifests = {
+        # RKE2 1.36.7 retries this chart forever: it forces conflicts without
+        # server-side apply, which Helm refuses. Fixed in RKE2 1.36.8.
+        rke2-runtimeclasses-config.content = {
+          apiVersion = "helm.cattle.io/v1";
+          kind = "HelmChartConfig";
+          metadata = {
+            name = "rke2-runtimeclasses";
+            namespace = "kube-system";
+          };
+          spec.forceConflicts = false;
         };
-        spec.valuesContent = builtins.toJSON {
-          controller.resources.requests = {
-            cpu = "10m";
-            memory = "64Mi";
+        rke2-snapshot-controller-config.content = {
+          apiVersion = "helm.cattle.io/v1";
+          kind = "HelmChartConfig";
+          metadata = {
+            name = "rke2-snapshot-controller";
+            namespace = "kube-system";
+          };
+          spec.valuesContent = builtins.toJSON {
+            controller.resources.requests = {
+              cpu = "10m";
+              memory = "64Mi";
+            };
           };
         };
       };
