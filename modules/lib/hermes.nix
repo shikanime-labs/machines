@@ -2,7 +2,6 @@ _:
 
 {
   orchestrationSoul = ''
-
     ## ORCHESTRATION
 
     This conversation holds requests, your answers and the results. Everything in
