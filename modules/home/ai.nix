@@ -13,18 +13,6 @@ let
 in
 {
   home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
-  launchd.agents.dsh-telemetry = {
-    config = {
-      ProgramArguments = [
-        "/bin/launchctl"
-        "setenv"
-        "DSH_TELEMETRY_DISABLED"
-        "1"
-      ];
-      RunAtLoad = true;
-    };
-    enable = true;
-  };
   services.hermes-agent = {
     enable = true;
     environment = {
