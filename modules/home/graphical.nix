@@ -9,10 +9,8 @@
     vicinae.enable = true;
     waybar.enable = true;
   };
-
   # Scratchpad terminal bound to Super+grave.
   home.packages = [ pkgs.nirius ];
-
   # Hyprlock + hypridle replace the Noctalia session bits.
   programs.hyprlock = {
     enable = true;
@@ -38,7 +36,6 @@
       ];
     };
   };
-
   programs.vicinae = {
     enable = true;
     settings = {
@@ -47,7 +44,6 @@
     };
     systemd.enable = true;
   };
-
   # Waybar replaces the Noctalia bar.
   programs.waybar = {
     enable = true;
@@ -109,7 +105,6 @@
       targets = [ "graphical-session.target" ];
     };
   };
-
   services.hypridle = {
     enable = true;
     settings = {
@@ -130,7 +125,6 @@
       ];
     };
   };
-
   # Mako replaces Noctalia notifications.
   services.mako = {
     enable = true;
@@ -143,7 +137,6 @@
       width = 400;
     };
   };
-
   # Mako's HM module ships no systemd integration; run it as a session service.
   systemd.user.services.mako = {
     Install.WantedBy = [ "graphical-session.target" ];

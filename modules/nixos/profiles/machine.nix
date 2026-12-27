@@ -5,12 +5,10 @@ let
 in
 {
   imports = [ ./base.nix ];
-
   environment = {
     etc."codex/config.toml".source = toml.generate "codex-config.toml" { analytics.enabled = false; };
     variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
   };
-
   # Force glibc to prefer IPv4 over IPv6 for dual-stack destinations.
   networking.getaddrinfo.precedence = {
     "2002::/16" = 30;
@@ -19,7 +17,6 @@ in
     "::1/128" = 50;
     "::ffff:0:0/96" = 100;
   };
-
   programs = {
     chromium = {
       enable = true;
@@ -29,7 +26,6 @@ in
         MetricsReportingEnabled = false;
       };
     };
-
     nix-ld = {
       enable = true;
       libraries = [
@@ -38,7 +34,6 @@ in
       ];
     };
   };
-
   services = {
     avahi = {
       enable = true;
@@ -50,16 +45,12 @@ in
         publish-workstation = true;
       };
     };
-
     cua-driver.enable = true;
-
     fail2ban.enable = true;
-
     openssh = {
       enable = true;
       openFirewall = true;
     };
-
     tailscale = {
       enable = true;
       extraUpFlags = [
@@ -69,7 +60,6 @@ in
       openFirewall = true;
       useRoutingFeatures = "both";
     };
-
     # Userspace hardware watchdog + system resource monitor
     watchdogd = {
       enable = true;
@@ -79,14 +69,12 @@ in
       };
     };
   };
-
   systemd = {
     # XFS no longer panics on I/O errors: on USB-backed nodes a transient
     # enclosure I/O error was panicking the kernel and reboot-looping. Let XFS
     # remount read-only and ride out the hiccup instead.
     oomd.enable = true;
   };
-
   # zram swap so the kernel OOM-killer isn't the first responder on small nodes.
   # PSI is enabled by default on NixOS std kernel; that also lets systemd-oomd run.
   zramSwap.enable = true;

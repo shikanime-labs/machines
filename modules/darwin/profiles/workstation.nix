@@ -5,12 +5,10 @@ let
 in
 {
   imports = [ ./base.nix ];
-
   environment = {
     etc."codex/config.toml".source = toml.generate "codex-config.toml" { analytics.enabled = false; };
     variables.HOMEBREW_NO_ANALYTICS = "1";
   };
-
   homebrew = {
     brews = [
       "mas"
@@ -56,7 +54,6 @@ in
       Xcode = 497799835;
     };
   };
-
   launchd.daemons.tailscale-serve-a2a = {
     command = pkgs.writeShellScript "tailscale-serve-a2a" ''
       until /Applications/Tailscale.app/Contents/MacOS/Tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
@@ -72,15 +69,12 @@ in
       StandardOutPath = "/var/log/tailscale-serve-a2a.log";
     };
   };
-
   launchd.user.envVariables.DSH_TELEMETRY_DISABLED = "1";
-
   programs = {
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
     };
-
     zsh.enable = true;
   };
 }

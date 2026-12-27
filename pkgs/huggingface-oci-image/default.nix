@@ -18,7 +18,6 @@ let
     huggingface:x::
   '';
 in
-
 pkgs.dockerTools.buildLayeredImage {
   config = {
     Entrypoint = [ "/bin/sh" ];
@@ -28,7 +27,6 @@ pkgs.dockerTools.buildLayeredImage {
     ];
     User = "65532:65532";
   };
-
   contents = [
     pkgs.dockerTools.caCertificates
     pkgs.dockerTools.usrBinEnv
@@ -39,12 +37,10 @@ pkgs.dockerTools.buildLayeredImage {
     etcShadow
     etcGshadow
   ];
-
   fakeRootCommands = ''
     mkdir -p ./var/huggingface
     chown 65532:65532 ./var/huggingface
   '';
-
   meta = with lib; {
     description = "Hugging Face CLI downloader container";
     platforms = [
@@ -52,7 +48,6 @@ pkgs.dockerTools.buildLayeredImage {
       "aarch64-linux"
     ];
   };
-
   name = "huggingface";
   tag = "latest";
 }
