@@ -184,16 +184,12 @@ in
         ];
       };
       platforms.a2a.enabled = true;
-      plugins = {
-        enabled = [
-          "disk-cleanup"
-          "honcho"
-          "platforms/a2a-platform"
-          "ponytail"
-          "security-guidance"
-        ];
-        entries.ponytail.allow_tool_override = true;
-      };
+      plugins.enabled = [
+        "disk-cleanup"
+        "honcho"
+        "platforms/a2a-platform"
+        "security-guidance"
+      ];
       privacy.redact_pii = true;
       providers = {
         shikanime = {
