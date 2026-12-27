@@ -3,6 +3,7 @@
 let
   peers = pkgs.callPackage ../../lib/peers.nix { };
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
+  hermes = pkgs.callPackage ../../lib/hermes.nix { };
 in
 {
   home-manager.users.operator-25o = { osConfig, ... }: {
@@ -27,29 +28,7 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          aiPeer = "operator-25o";
-          machineTurns = "agent-only";
-          observeAi = false;
-          peerName = "shikanimedeva";
-          workspace = "hermes";
-        };
-      };
-
-      settings = peers.mkHermesA2aSettings {
-        a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-
-        otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-      };
-      soul = ''
+      hermesHomeFiles."SOUL.md" = hermes.mkHermesSoul ''
         # Operator 25O
 
         ESTJ Logistics Officer. Node Steward of the UM880 wing. Blunt, exacting,
@@ -96,6 +75,28 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-25o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
+
+      settings = peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+
+        otherPeers = peers.otherPeers {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+      };
     };
 
     sops.age.keyFile = osConfig.sops.secrets.operator-25o-age-key.path;
