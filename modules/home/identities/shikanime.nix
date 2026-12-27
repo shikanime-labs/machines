@@ -12,15 +12,12 @@ let
 in
 {
   imports = [ ./identities.nix ];
-
   options.identities.shikanime = {
     enable = mkEnableOption "the shikanime identity";
-
     git = {
       enable = mkEnableOption "git identity includes for shikanime" // {
         default = config.identities.git.enable;
       };
-
       condition = mkOption {
         default = null;
         description = ''
@@ -28,7 +25,6 @@ in
         '';
         type = types.nullOr types.str;
       };
-
       extraConfig = mkOption {
         default = config.identities.git.extraConfig;
         description = ''
@@ -38,12 +34,10 @@ in
         type = types.attrs;
       };
     };
-
     jj = {
       enable = mkEnableOption "Jujutsu identity config for shikanime" // {
         default = config.identities.jj.enable;
       };
-
       priority = mkOption {
         default = 10;
         description = ''
@@ -51,7 +45,6 @@ in
         '';
         type = types.int;
       };
-
       extraConfig = mkOption {
         default = config.identities.jj.extraConfig;
         description = ''
@@ -61,12 +54,10 @@ in
         type = types.attrs;
       };
     };
-
     glab = {
       enable = mkEnableOption "glab config for shikanime" // {
         default = config.identities.glab.enable;
       };
-
       extraConfig = mkOption {
         default = config.identities.glab.extraConfig;
         description = ''
@@ -78,7 +69,6 @@ in
       };
     };
   };
-
   config = mkIf (cfg.enable && cfg.shikanime.enable) {
     sops = {
       secrets = {
@@ -89,7 +79,6 @@ in
         shikanime-ssh-signing-key.sopsFile = ../../../secrets/identities/shikanime.enc.yaml;
         shikanime-username.sopsFile = ../../../secrets/identities/shikanime.enc.yaml;
       };
-
       templates = {
         shikanime-git-config = mkIf cfg.shikanime.git.enable (
           identities-lib.mkGitConfigTemplate {
@@ -100,7 +89,6 @@ in
             extraConfig = cfg.shikanime.git.extraConfig;
           }
         );
-
         shikanime-jj-config = mkIf cfg.shikanime.jj.enable (
           identities-lib.mkJujutsuConfigTemplate {
             name = config.sops.placeholder.shikanime-name;
@@ -110,7 +98,6 @@ in
             extraConfig = cfg.shikanime.jj.extraConfig;
           }
         );
-
         shikanime-glab-config = mkIf cfg.shikanime.glab.enable (
           identities-lib.mkGlabConfigTemplate {
             username = config.sops.placeholder.shikanime-username;
@@ -120,7 +107,6 @@ in
         );
       };
     };
-
     programs.git.includes = mkIf cfg.shikanime.git.enable [
       (
         {
@@ -129,11 +115,9 @@ in
         // optionalAttrs (cfg.shikanime.git.condition != null) { condition = cfg.shikanime.git.condition; }
       )
     ];
-
     xdg.configFile."jj/conf.d/${toString cfg.shikanime.jj.priority}-shikanime.toml" =
       mkIf cfg.shikanime.jj.enable
         { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.shikanime-jj-config.path; };
-
     xdg.configFile."glab-cli/shikanime/config.yml" = mkIf cfg.shikanime.glab.enable {
       force = true;
       source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.shikanime-glab-config.path;

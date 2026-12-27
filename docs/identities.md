@@ -43,7 +43,8 @@ identities = {
 
 The encrypted values live in `secrets/identities/<name>.enc.yaml`. The files in
 `secrets/` can have the same name but hold different values: for example,
-`secrets/shikanime.enc.yaml` belongs to the `shika` user on nixtar.
+`secrets/shikanime.enc.yaml` holds the Nix settings secrets of `shika` and
+`shikanimedeva`.
 
 Each file needs its own creation rule in `modules/flake/devenv.nix`. When a
 user that loads an identity gets a new age key, add its public key to that

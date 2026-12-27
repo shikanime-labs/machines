@@ -12,6 +12,5 @@ in
     ./automata.nix
     ./shikanime.nix
   ];
-
   _module.args.identities-lib = identities-lib;
 }

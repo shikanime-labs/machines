@@ -12,19 +12,15 @@ let
 in
 {
   imports = [ ./identities.nix ];
-
   options.identities.automata = {
     enable = mkEnableOption "the automata identity";
-
     gh.enable = mkEnableOption "gh login for automata" // {
       default = config.identities.gh.enable;
     };
-
     git = {
       enable = mkEnableOption "git identity includes for automata" // {
         default = config.identities.git.enable;
       };
-
       condition = mkOption {
         default = null;
         description = ''
@@ -32,7 +28,6 @@ in
         '';
         type = types.nullOr types.str;
       };
-
       extraConfig = mkOption {
         default = config.identities.git.extraConfig;
         description = ''
@@ -42,12 +37,10 @@ in
         type = types.attrs;
       };
     };
-
     jj = {
       enable = mkEnableOption "Jujutsu identity config for automata" // {
         default = config.identities.jj.enable;
       };
-
       priority = mkOption {
         default = 20;
         description = ''
@@ -55,7 +48,6 @@ in
         '';
         type = types.int;
       };
-
       extraConfig = mkOption {
         default = config.identities.jj.extraConfig;
         description = ''
@@ -66,7 +58,6 @@ in
       };
     };
   };
-
   # yohra-operator is the GitHub login (automata taken, formerly yorha-automata);
   # the option and docs stay on the public name automata.
   config = mkIf (cfg.enable && cfg.automata.enable) {
@@ -81,7 +72,6 @@ in
         automata-gpg-key.sopsFile = ../../../secrets/identities/automata.enc.yaml;
         automata-ssh-signing-key.sopsFile = ../../../secrets/identities/automata.enc.yaml;
       };
-
       templates = {
         automata-gh-config = mkIf cfg.automata.gh.enable (
           identities-lib.mkGhConfigTemplate {
@@ -89,7 +79,6 @@ in
             username = config.sops.placeholder.automata-username;
           }
         );
-
         automata-git-config = mkIf cfg.automata.git.enable (
           identities-lib.mkGitConfigTemplate {
             name = config.sops.placeholder.automata-name;
@@ -99,7 +88,6 @@ in
             extraConfig = cfg.automata.git.extraConfig;
           }
         );
-
         automata-jj-config = mkIf cfg.automata.jj.enable (
           identities-lib.mkJujutsuConfigTemplate {
             name = config.sops.placeholder.automata-name;
@@ -111,7 +99,6 @@ in
         );
       };
     };
-
     programs.git.includes = mkIf cfg.automata.git.enable [
       (
         {
@@ -120,11 +107,9 @@ in
         // optionalAttrs (cfg.automata.git.condition != null) { condition = cfg.automata.git.condition; }
       )
     ];
-
     xdg.configFile."gh/hosts.yml" = mkIf cfg.automata.gh.enable {
       source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.automata-gh-config.path;
     };
-
     xdg.configFile."jj/conf.d/${toString cfg.automata.jj.priority}-automata.toml" =
       mkIf cfg.automata.jj.enable
         { source = config.lib.file.mkOutOfStoreSymlink config.sops.templates.automata-jj-config.path; };

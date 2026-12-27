@@ -28,7 +28,6 @@ in
         } extraConfig
       );
     };
-
   mkJujutsuConfigTemplate =
     {
       name,
@@ -52,7 +51,6 @@ in
         } extraConfig
       );
     };
-
   mkGhConfigTemplate = { token, username }: {
     file = yaml.generate "${username}-gh-config" {
       "github.com" = {
@@ -63,7 +61,6 @@ in
       };
     };
   };
-
   mkGlabConfigTemplate =
     {
       username,
