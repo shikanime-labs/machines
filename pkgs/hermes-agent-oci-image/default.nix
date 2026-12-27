@@ -59,17 +59,22 @@ let
       "piper"
     ];
     extraPythonPackages = [ honchoAi ];
+    lib = lib // {
+      cleanSourceWith =
+        args:
+        if baseNameOf args.src == "plugins" then
+          pkgs.applyPatches {
+            name = "hermes-agent-plugins";
+            postPatch = ''
+              substituteInPlace platforms/discord/adapter.py \
+                --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
+            '';
+            src = lib.cleanSourceWith args;
+          }
+        else
+          lib.cleanSourceWith args;
+    };
   };
-  hermesAgentWithPlugins = hermesAgent.overrideAttrs (previousAttrs: {
-    postInstall = (previousAttrs.postInstall or "") + ''
-      rm $out/share/hermes-agent/plugins
-      cp --no-preserve=mode -rL ${package}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
-      substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter.py \
-        --replace-fail 'from plugins.platforms.discord.adapter_opus import' 'from .adapter_opus import'
-      substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
-        --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
-    '';
-  });
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
   };
@@ -148,7 +153,7 @@ pkgs.dockerTools.buildLayeredImage {
     gh
     gitConfig
     graphicsDrivers
-    hermesAgentWithPlugins
+    hermesAgent
     etcPasswd
     etcGroup
     etcShadow
