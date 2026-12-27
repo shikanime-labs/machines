@@ -1136,7 +1136,6 @@
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
-        "skills": "skills",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix_3",
         "wharf": "wharf"
@@ -1160,41 +1159,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "skills": {
-      "inputs": {
-        "devenv": [
-          "devenv"
-        ],
-        "devlib": [
-          "devlib"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "git-hooks": [
-          "git-hooks"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798375441,
-        "narHash": "sha256-txWhZE9Eb9grKloJst1TIz+Ww9ivzaQtWEO3qneaIJI=",
-        "owner": "shikanime-labs",
-        "repo": "skills",
-        "rev": "fc419a74a6822984a1f6e5a24bf5e9020ef71e3a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shikanime-labs",
-        "repo": "skills",
         "type": "github"
       }
     },
