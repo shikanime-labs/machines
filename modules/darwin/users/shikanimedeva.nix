@@ -229,6 +229,11 @@ in
         '';
       };
     };
+
+    targets.darwin = {
+      copyApps.enable = false;
+      linkApps.enable = true;
+    };
   };
 
   sops = {
