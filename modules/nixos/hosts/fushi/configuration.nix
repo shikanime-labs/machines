@@ -75,7 +75,6 @@
   nix.settings.build-dir = "/mnt/marisa/nix/builds";
 
   services = {
-
     knix = {
       labels = {
         "beta.kubernetes.io/instance-type" = "rpi4-model-b";

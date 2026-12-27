@@ -118,18 +118,6 @@
       url = "github:noctalia-dev/noctalia-greeter";
     };
 
-    skills = {
-      inputs = {
-        devenv.follows = "devenv";
-        devlib.follows = "devlib";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-      url = "github:shikanime-labs/skills";
-    };
-
     sops-nix = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:mic92/sops-nix";

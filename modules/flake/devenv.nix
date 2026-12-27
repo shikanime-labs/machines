@@ -1,12 +1,10 @@
-{ inputs, ... }:
-
-{
+{ inputs, ... }: {
   perSystem = { lib, pkgs, ... }: {
     devenv.shells.default = {
       imports = [
+        inputs.devlib.devenvModules.alchemy
         inputs.devlib.devenvModules.git
         inputs.devlib.devenvModules.nix
-        inputs.devlib.devenvModules.opentofu
         inputs.devlib.devenvModules.shell
       ];
       # Pin prek to the last release whose installer writes hook shim files.
@@ -26,7 +24,6 @@
           });
         })
       ];
-
       packages =
         with pkgs;
         [
@@ -35,7 +32,6 @@
           inputs.wharf.packages.${pkgs.system}.default
         ]
         ++ lib.optional stdenv.hostPlatform.isLinux nixos-facter;
-
       sops = {
         enable = true;
         settings.creation_rules =
@@ -54,8 +50,6 @@
             krensha = [ "age1t7cpsjvxpmumytcy2s3uwsyqw76xu9sjxzdwccnl46d80r5fm9msqrttxl" ];
             kirvesh = [ "age1s04jts35dq6xws7czxz7mamppdfszhft8p7h75ufpkm6zzvws3xsnkaqy9" ];
             tulvash = [ "age1kx4u2pletaeycqxph9jtelrgfr0ykc3y8e7gcvl07c33lqd32c2qtx5rkn" ];
-
-            automata = [ "age1etnd6hnt6776vqsnadny72t55whnlav8xp8e7rx3fd4lz7ms8dfsjsrnul" ];
             hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
             operatorUsers = [
               "age1yzt4anyy6maj8z5heykam54s359gy7jadx8v3ke6vsjzzdlp0yjqm7pm28"
@@ -70,15 +64,10 @@
               "age1q5406vkjstzpr5xvawsc2maz45dhlwuq4xxefujjm8n6gtam3yysy75qqj"
             ];
             shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
-
             nishir = ashira ++ manash ++ nalsha ++ sashina ++ kushira ++ krensha ++ kirvesh ++ tulvash;
-
             kishar = fushi ++ minish ++ nemishi;
-
             nishirServers = ashira ++ manash ++ nalsha;
-
             workstations = ishtar ++ nixtar ++ telsha;
-
             identities = [
               "age1um232l0h8wn9mtha2qf4f4mnf7ucjayvf5qxjvynatmasg8qg5mshekvjl"
               "age1pwl9yz4k4255a4h8qz7lafce8wxhsul0cnqwmr8528fqgujlfshshv3z3g"
@@ -86,7 +75,7 @@
           in
           [
             {
-              age = automata ++ identities ++ operatorUsers ++ shikanimeUser;
+              age = identities ++ operatorUsers ++ shikanimeUser;
               path_regex = "secrets/identities/automata.enc.yaml";
             }
             {
@@ -106,7 +95,7 @@
               path_regex = "secrets/fushi.enc.yaml";
             }
             {
-              age = automata ++ hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
+              age = hermesUser ++ identities ++ kishar ++ nishir ++ workstations;
               path_regex = "secrets/machine.enc.yaml";
             }
             {
@@ -124,10 +113,6 @@
             {
               age = identities ++ nemishi;
               path_regex = "secrets/nemishi.enc.yaml";
-            }
-            {
-              age = automata ++ identities;
-              path_regex = "secrets/automata.enc.yaml";
             }
             {
               age = nixtar ++ identities;
@@ -184,6 +169,7 @@
           ];
       };
 
+      treefmt.config.settings.formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
     };
   };
 }

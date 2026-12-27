@@ -2,7 +2,7 @@
 
 {
   imports = [ ./base.nix ];
-
+  environment.variables.HOMEBREW_NO_ANALYTICS = "1";
   homebrew = {
     brews = [
       "mas"
@@ -48,7 +48,6 @@
       Xcode = 497799835;
     };
   };
-
   launchd.daemons.tailscale-serve-a2a = {
     command = pkgs.writeShellScript "tailscale-serve-a2a" ''
       until /Applications/Tailscale.app/Contents/MacOS/Tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
@@ -64,13 +63,11 @@
       StandardOutPath = "/var/log/tailscale-serve-a2a.log";
     };
   };
-
   programs = {
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
     };
-
     zsh.enable = true;
   };
 }

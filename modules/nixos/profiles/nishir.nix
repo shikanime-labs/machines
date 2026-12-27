@@ -8,6 +8,7 @@
 with lib;
 
 let
+  json = pkgs.formats.json { };
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
@@ -20,13 +21,11 @@ in
         ref = "refs/heads/main";
         url = "https://github.com/shikanime-labs/manifests.git";
       };
-
       coredns.extraConfig = {
         nodelocal.extraClusterDomains = [
           "ts.net"
           "i.shikanime.studio"
         ];
-
         servers = [
           {
             plugins = [
@@ -73,172 +72,13 @@ in
             plugins = [
               { name = "errors"; }
               {
-                name = "rewrite";
-                parameters = "name a2a.automata.i.shikanime.studio automata-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name accounts.i.shikanime.studio authelia-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name api.automata.i.shikanime.studio automata-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name authelia.i.shikanime.studio authelia-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name automata.i.shikanime.studio automata-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name bazarr.i.shikanime.studio bazarr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name copyparty.i.shikanime.studio copyparty-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name dns.i.shikanime.studio blocky.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name flux.i.shikanime.studio flux-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name forgejo.i.shikanime.studio forgejo-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name gitea-mirror.i.shikanime.studio gitea-mirror-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name grafana.i.shikanime.studio grafana-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name honcho.i.shikanime.studio honcho-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name immich.i.shikanime.studio immich-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name inference.i.shikanime.studio inference-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name jellyfin.i.shikanime.studio jellyfin-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name lidarr.i.shikanime.studio lidarr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name llama-cpp.i.shikanime.studio llama-cpp-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name lldap.i.shikanime.studio lldap-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name logs.i.shikanime.studio logs-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name longhorn.i.shikanime.studio longhorn-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name maintainerr.i.shikanime.studio maintainerr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name matrix-discord-media.i.shikanime.studio matrix-discord-media.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name matrix.i.shikanime.studio matrix.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-discord.i.shikanime.studio mautrix-discord-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-googlechat.i.shikanime.studio mautrix-googlechat-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-linkedin.i.shikanime.studio mautrix-linkedin-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-meta.i.shikanime.studio mautrix-meta-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-signal.i.shikanime.studio mautrix-signal-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-slack.i.shikanime.studio mautrix-slack-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-twitter.i.shikanime.studio mautrix-twitter-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name mautrix-whatsapp.i.shikanime.studio mautrix-whatsapp-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name metatube.i.shikanime.studio metatube-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name metrics.i.shikanime.studio grafana-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name prowlarr.i.shikanime.studio prowlarr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name qbittorrent.i.shikanime.studio qbittorrent-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name radarr.i.shikanime.studio radarr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name seerr.i.shikanime.studio seerr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name sonarr.i.shikanime.studio sonarr-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name syncthing.i.shikanime.studio syncthing-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name vaultwarden.i.shikanime.studio vaultwarden-gateway.taila659a.ts.net";
-              }
-              {
-                name = "rewrite";
-                parameters = "name whisparr.i.shikanime.studio whisparr-gateway.taila659a.ts.net";
+                configBlock = ''
+                  match \.i\.shikanime\.studio\.taila659a\.ts\.net\.$
+                  rcode NXDOMAIN
+                  fallthrough
+                '';
+                name = "template";
+                parameters = "ANY ANY";
               }
               {
                 configBlock = ''
@@ -266,15 +106,67 @@ in
               { name = "loop"; }
             ];
             port = 53;
-            zones = [
-              { zone = "ts.net"; }
-              { zone = "i.shikanime.studio"; }
+            zones = [ { zone = "ts.net"; } ];
+          }
+          {
+            plugins = [
+              { name = "errors"; }
+              {
+                name = "rewrite";
+                parameters = "name exact accounts.i.shikanime.studio authelia.envoy-gateway-system.svc.cluster.local";
+              }
+              {
+                name = "rewrite";
+                parameters = "name regex ^((a2a|api)\\.)?automata\\.i\\.shikanime\\.studio\\.$ hermes-agent.envoy-gateway-system.svc.cluster.local answer auto";
+              }
+              {
+                name = "rewrite";
+                parameters = "name exact dns.i.shikanime.studio blocky.envoy-gateway-system.svc.cluster.local";
+              }
+              {
+                name = "rewrite";
+                parameters = "name exact flux.i.shikanime.studio flux-operator.envoy-gateway-system.svc.cluster.local";
+              }
+              {
+                name = "rewrite";
+                parameters = "name exact logs.i.shikanime.studio victoria-logs.envoy-gateway-system.svc.cluster.local";
+              }
+              {
+                name = "rewrite";
+                parameters = "name exact metrics.i.shikanime.studio grafana.envoy-gateway-system.svc.cluster.local";
+              }
+              {
+                name = "rewrite";
+                parameters = "name regex ^(media\\.discord\\.)?matrix\\.i\\.shikanime\\.studio\\.$ synapse.envoy-gateway-system.svc.cluster.local answer auto";
+              }
+              {
+                name = "rewrite";
+                parameters = "name regex ^([a-z0-9-]+)(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
+              }
+              {
+                name = "cache";
+                parameters = 30;
+              }
+              {
+                name = "kubernetes";
+                parameters = "cluster.local";
+              }
+              {
+                name = "forward";
+                parameters = ". /etc/resolv.conf";
+              }
+              { name = "loop"; }
             ];
+            port = 53;
+            zones = [ { zone = "i.shikanime.studio"; } ];
           }
         ];
       };
+      extraConfig = mkIf (config.services.knix.role == "server") {
+        etcd-s3 = true;
+        etcd-s3-config-secret = "rke2-etcd-snapshot-s3-config";
+      };
     };
-
     tailscale.serve.services.nishir = {
       advertised = true;
       endpoints = {
@@ -282,7 +174,6 @@ in
         "tcp:9345" = "tcp://127.0.0.1:9345";
       };
     };
-
     vmagent.prometheusConfig.scrape_configs =
       let
         labels = {
@@ -295,16 +186,639 @@ in
         (monitoring.mkNodeScrapeConfig labels)
       ];
   };
-
-  sops.secrets = {
-    flux-age-key = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+  sops = {
+    secrets = {
+      etcd-s3-access-key = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      etcd-s3-bucket = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      etcd-s3-endpoint = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      etcd-s3-region = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      etcd-s3-secret-key = mkIf (config.services.knix.role == "server") {
+        restartUnits = [ "systemd-tmpfiles-setup.service" ];
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      flux-age-key = mkIf (config.services.knix.role == "server") {
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+      };
+      rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
     };
-
-    flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/nishir/server.enc.yaml;
+    templates."rke2-etcd-snapshot-s3-config.json" = mkIf (config.services.knix.role == "server") {
+      file = json.generate "rke2-etcd-snapshot-s3-config.json" {
+        apiVersion = "v1";
+        kind = "Secret";
+        metadata = {
+          name = "rke2-etcd-snapshot-s3-config";
+          namespace = "kube-system";
+        };
+        stringData = {
+          etcd-s3-access-key = config.sops.placeholder.etcd-s3-access-key;
+          etcd-s3-bucket = config.sops.placeholder.etcd-s3-bucket;
+          etcd-s3-endpoint = config.sops.placeholder.etcd-s3-endpoint;
+          etcd-s3-region = config.sops.placeholder.etcd-s3-region;
+          etcd-s3-secret-key = config.sops.placeholder.etcd-s3-secret-key;
+        };
+        type = "etcd.k3s.cattle.io/s3-config-secret";
+      };
     };
-
-    rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
+  };
+  systemd.tmpfiles = {
+    rules = mkIf (config.services.knix.role == "server") [
+      "L+ /var/lib/rancher/rke2/server/manifests/rke2-etcd-snapshot-s3-config.json - - - - ${
+        config.sops.templates."rke2-etcd-snapshot-s3-config.json".path
+      }"
+    ];
+    settings.seccomp."/var/lib/kubelet/seccomp/browser.json"."L+".argument = "${json.generate
+      "browser.json"
+      {
+        architectures = [
+          "SCMP_ARCH_X86_64"
+          "SCMP_ARCH_X86"
+          "SCMP_ARCH_X32"
+        ];
+        defaultAction = "SCMP_ACT_ERRNO";
+        syscalls = [
+          {
+            action = "SCMP_ACT_ALLOW";
+            names = [
+              "accept"
+              "accept4"
+              "access"
+              "adjtimex"
+              "alarm"
+              "bind"
+              "brk"
+              "cachestat"
+              "capget"
+              "capset"
+              "chdir"
+              "chmod"
+              "chown"
+              "chown32"
+              "clock_adjtime"
+              "clock_adjtime64"
+              "clock_getres"
+              "clock_getres_time64"
+              "clock_gettime"
+              "clock_gettime64"
+              "clock_nanosleep"
+              "clock_nanosleep_time64"
+              "close"
+              "close_range"
+              "connect"
+              "copy_file_range"
+              "creat"
+              "dup"
+              "dup2"
+              "dup3"
+              "epoll_create"
+              "epoll_create1"
+              "epoll_ctl"
+              "epoll_ctl_old"
+              "epoll_pwait"
+              "epoll_pwait2"
+              "epoll_wait"
+              "epoll_wait_old"
+              "eventfd"
+              "eventfd2"
+              "execve"
+              "execveat"
+              "exit"
+              "exit_group"
+              "faccessat"
+              "faccessat2"
+              "fadvise64"
+              "fadvise64_64"
+              "fallocate"
+              "fanotify_mark"
+              "fchdir"
+              "fchmod"
+              "fchmodat"
+              "fchmodat2"
+              "fchown"
+              "fchown32"
+              "fchownat"
+              "fcntl"
+              "fcntl64"
+              "fdatasync"
+              "fgetxattr"
+              "flistxattr"
+              "flock"
+              "fork"
+              "fremovexattr"
+              "fsetxattr"
+              "fstat"
+              "fstat64"
+              "fstatat64"
+              "fstatfs"
+              "fstatfs64"
+              "fsync"
+              "ftruncate"
+              "ftruncate64"
+              "futex"
+              "futex_requeue"
+              "futex_time64"
+              "futex_wait"
+              "futex_waitv"
+              "futex_wake"
+              "futimesat"
+              "getcpu"
+              "getcwd"
+              "getdents"
+              "getdents64"
+              "getegid"
+              "getegid32"
+              "geteuid"
+              "geteuid32"
+              "getgid"
+              "getgid32"
+              "getgroups"
+              "getgroups32"
+              "getitimer"
+              "getpeername"
+              "getpgid"
+              "getpgrp"
+              "getpid"
+              "getppid"
+              "getpriority"
+              "getrandom"
+              "getresgid"
+              "getresgid32"
+              "getresuid"
+              "getresuid32"
+              "getrlimit"
+              "get_robust_list"
+              "getrusage"
+              "getsid"
+              "getsockname"
+              "getsockopt"
+              "get_thread_area"
+              "gettid"
+              "gettimeofday"
+              "getuid"
+              "getuid32"
+              "getxattr"
+              "getxattrat"
+              "inotify_add_watch"
+              "inotify_init"
+              "inotify_init1"
+              "inotify_rm_watch"
+              "io_cancel"
+              "ioctl"
+              "io_destroy"
+              "io_getevents"
+              "io_pgetevents"
+              "io_pgetevents_time64"
+              "ioprio_get"
+              "ioprio_set"
+              "io_setup"
+              "io_submit"
+              "ipc"
+              "kill"
+              "landlock_add_rule"
+              "landlock_create_ruleset"
+              "landlock_restrict_self"
+              "lchown"
+              "lchown32"
+              "lgetxattr"
+              "link"
+              "linkat"
+              "listen"
+              "listmount"
+              "listxattr"
+              "listxattrat"
+              "llistxattr"
+              "_llseek"
+              "lremovexattr"
+              "lseek"
+              "lsetxattr"
+              "lsm_get_self_attr"
+              "lsm_list_modules"
+              "lsm_set_self_attr"
+              "lstat"
+              "lstat64"
+              "madvise"
+              "membarrier"
+              "memfd_create"
+              "memfd_secret"
+              "mincore"
+              "mkdir"
+              "mkdirat"
+              "mknod"
+              "mknodat"
+              "mlock"
+              "mlock2"
+              "mlockall"
+              "map_shadow_stack"
+              "mmap"
+              "mmap2"
+              "mprotect"
+              "mq_getsetattr"
+              "mq_notify"
+              "mq_open"
+              "mq_timedreceive"
+              "mq_timedreceive_time64"
+              "mq_timedsend"
+              "mq_timedsend_time64"
+              "mq_unlink"
+              "mremap"
+              "mseal"
+              "msgctl"
+              "msgget"
+              "msgrcv"
+              "msgsnd"
+              "msync"
+              "munlock"
+              "munlockall"
+              "munmap"
+              "name_to_handle_at"
+              "nanosleep"
+              "newfstatat"
+              "_newselect"
+              "open"
+              "openat"
+              "openat2"
+              "pause"
+              "pidfd_open"
+              "pidfd_send_signal"
+              "pipe"
+              "pipe2"
+              "pkey_alloc"
+              "pkey_free"
+              "pkey_mprotect"
+              "poll"
+              "ppoll"
+              "ppoll_time64"
+              "prctl"
+              "pread64"
+              "preadv"
+              "preadv2"
+              "prlimit64"
+              "process_mrelease"
+              "pselect6"
+              "pselect6_time64"
+              "pwrite64"
+              "pwritev"
+              "pwritev2"
+              "read"
+              "readahead"
+              "readlink"
+              "readlinkat"
+              "readv"
+              "recv"
+              "recvfrom"
+              "recvmmsg"
+              "recvmmsg_time64"
+              "recvmsg"
+              "remap_file_pages"
+              "removexattr"
+              "removexattrat"
+              "rename"
+              "renameat"
+              "renameat2"
+              "restart_syscall"
+              "rmdir"
+              "rseq"
+              "rt_sigaction"
+              "rt_sigpending"
+              "rt_sigprocmask"
+              "rt_sigqueueinfo"
+              "rt_sigreturn"
+              "rt_sigsuspend"
+              "rt_sigtimedwait"
+              "rt_sigtimedwait_time64"
+              "rt_tgsigqueueinfo"
+              "sched_getaffinity"
+              "sched_getattr"
+              "sched_getparam"
+              "sched_get_priority_max"
+              "sched_get_priority_min"
+              "sched_getscheduler"
+              "sched_rr_get_interval"
+              "sched_rr_get_interval_time64"
+              "sched_setaffinity"
+              "sched_setattr"
+              "sched_setparam"
+              "sched_setscheduler"
+              "sched_yield"
+              "seccomp"
+              "select"
+              "semctl"
+              "semget"
+              "semop"
+              "semtimedop"
+              "semtimedop_time64"
+              "send"
+              "sendfile"
+              "sendfile64"
+              "sendmmsg"
+              "sendmsg"
+              "sendto"
+              "setfsgid"
+              "setfsgid32"
+              "setfsuid"
+              "setfsuid32"
+              "setgid"
+              "setgid32"
+              "setgroups"
+              "setgroups32"
+              "setitimer"
+              "setpgid"
+              "setpriority"
+              "setregid"
+              "setregid32"
+              "setresgid"
+              "setresgid32"
+              "setresuid"
+              "setresuid32"
+              "setreuid"
+              "setreuid32"
+              "setrlimit"
+              "set_robust_list"
+              "setsid"
+              "setsockopt"
+              "set_thread_area"
+              "set_tid_address"
+              "setuid"
+              "setuid32"
+              "setxattr"
+              "setxattrat"
+              "shmat"
+              "shmctl"
+              "shmdt"
+              "shmget"
+              "shutdown"
+              "sigaltstack"
+              "signalfd"
+              "signalfd4"
+              "sigprocmask"
+              "sigreturn"
+              "socketcall"
+              "socketpair"
+              "splice"
+              "stat"
+              "stat64"
+              "statfs"
+              "statfs64"
+              "statmount"
+              "statx"
+              "symlink"
+              "symlinkat"
+              "sync"
+              "sync_file_range"
+              "syncfs"
+              "sysinfo"
+              "tee"
+              "tgkill"
+              "time"
+              "timer_create"
+              "timer_delete"
+              "timer_getoverrun"
+              "timer_gettime"
+              "timer_gettime64"
+              "timer_settime"
+              "timer_settime64"
+              "timerfd_create"
+              "timerfd_gettime"
+              "timerfd_gettime64"
+              "timerfd_settime"
+              "timerfd_settime64"
+              "times"
+              "tkill"
+              "truncate"
+              "truncate64"
+              "ugetrlimit"
+              "umask"
+              "uname"
+              "unlink"
+              "unlinkat"
+              "uretprobe"
+              "utime"
+              "utimensat"
+              "utimensat_time64"
+              "utimes"
+              "vfork"
+              "vmsplice"
+              "wait4"
+              "waitid"
+              "waitpid"
+              "write"
+              "writev"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_LT";
+                value = 38;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 39;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 41;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 42;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 43;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 44;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 45;
+              }
+            ];
+            names = [
+              "socket"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 0;
+              }
+            ];
+            names = [
+              "personality"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 8;
+              }
+            ];
+            names = [
+              "personality"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 131072;
+              }
+            ];
+            names = [
+              "personality"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 131080;
+              }
+            ];
+            names = [
+              "personality"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_EQ";
+                value = 4294967295;
+              }
+            ];
+            names = [
+              "personality"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            names = [
+              "process_vm_readv"
+              "process_vm_writev"
+              "ptrace"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            names = [
+              "arch_prctl"
+              "modify_ldt"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ERRNO";
+            errnoRet = 38;
+            names = [
+              "clone3"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            args = [
+              {
+                index = 0;
+                op = "SCMP_CMP_MASKED_EQ";
+                value = 235012096;
+              }
+            ];
+            names = [
+              "clone"
+              "unshare"
+            ];
+          }
+          {
+            action = "SCMP_ACT_ALLOW";
+            names = [
+              "chroot"
+            ];
+          }
+        ];
+      }
+    }";
   };
 }

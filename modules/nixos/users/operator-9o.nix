@@ -3,6 +3,7 @@
 let
   peers = pkgs.callPackage ../../lib/peers.nix { };
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
+  hermes = pkgs.callPackage ../../lib/hermes.nix { };
 in
 {
   home-manager.users.operator-9o = { osConfig, ... }: {
@@ -26,8 +27,6 @@ in
         osConfig.sops.templates.hermes-agent-providers-env.path
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
-
-      hermesHome = "/var/lib/hermes/.hermes";
 
       hermesHomeFiles."SOUL.md" = ''
         # Operator 9O
@@ -76,7 +75,19 @@ in
         - Announces on startup; responds to direct queries.
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
+
+        ${hermes.orchestrationSoul}
       '';
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-9o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
 
       settings = peers.mkHermesA2aSettings {
         a2aTargets = peers.a2aTargets {
@@ -103,11 +114,11 @@ in
     }
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
-      restartUnits = [ "home-manager-operator-9o.service" ];
+      restartUnits = [ "home-manager-operator\\x2d9o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
-      restartUnits = [ "home-manager-operator-9o.service" ];
+      restartUnits = [ "home-manager-operator\\x2d9o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
     templates =
@@ -133,11 +144,6 @@ in
         owner = "operator-9o";
       };
   };
-
-  systemd.tmpfiles.rules = [
-    "d /var/lib/hermes 0755 operator-9o users - -"
-    "Z /var/lib/hermes 0700 operator-9o users - -"
-  ];
 
   users.users.operator-9o = {
     extraGroups = [

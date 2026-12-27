@@ -24,7 +24,6 @@
       download-buffer-size = 524288000;
       trusted-users = [ "@wheel" ];
     };
-
   };
 
   # This value determines the NixOS release from which the default

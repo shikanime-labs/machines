@@ -39,7 +39,6 @@
   };
 
   services = {
-
     knix = {
       labels = {
         "beta.kubernetes.io/instance-type" = "beelink-eq14";

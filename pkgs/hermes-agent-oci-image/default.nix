@@ -1,12 +1,49 @@
 {
   pkgs,
   lib,
+  cuaDriver,
   package,
-  plugins,
   ...
 }:
 
 let
+  bravePolicies = pkgs.linkFarm "brave-policies" {
+    "etc/brave/policies/managed/telemetry.json" = json.generate "brave-telemetry.json" {
+      BraveP3AEnabled = false;
+      BraveStatsPingEnabled = false;
+      MetricsReportingEnabled = false;
+    };
+  };
+  desktop = pkgs.buildEnv {
+    name = "hermes-agent-desktop";
+    extraPrefix = "/usr";
+    paths = [
+      pkgs.adwaita-icon-theme
+      pkgs.dbus
+      pkgs.gnome-themes-extra
+      pkgs.hicolor-icon-theme
+      pkgs.setxkbmap
+      pkgs.tigervnc
+      pkgs.xauth
+      pkgs.xdpyinfo
+      pkgs.xfce4-panel
+      pkgs.xfce4-settings
+      pkgs.xfce4-terminal
+      pkgs.xfconf
+      pkgs.xfdesktop
+      pkgs.xfwm4
+      pkgs.xprop
+      pkgs.xset
+      pkgs.xsetroot
+    ];
+    pathsToLink = [
+      "/bin"
+      "/share"
+    ];
+  };
+  dbusConf = pkgs.linkFarm "hermes-agent-dbus-conf" {
+    "etc/dbus-1" = pkgs.makeDBusConf.override { serviceDirectories = [ pkgs.xfconf ]; };
+  };
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''
     root:x:0:0::/root:${pkgs.runtimeShell}
     hermes:x:65532:65532::/var/hermes:${pkgs.runtimeShell}
@@ -29,53 +66,114 @@ let
       "piper"
     ];
     extraPythonPackages = [ honchoAi ];
+    lib = lib // {
+      cleanSourceWith =
+        args:
+        if baseNameOf args.src == "plugins" then
+          pkgs.applyPatches {
+            name = "hermes-agent-plugins";
+            postPatch = ''
+              substituteInPlace platforms/discord/adapter.py \
+                --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
+            '';
+            src = lib.cleanSourceWith args;
+          }
+        else
+          lib.cleanSourceWith args;
+    };
   };
-  hermesAgentWithPlugins = hermesAgent.overrideAttrs (previousAttrs: {
-    postInstall = (previousAttrs.postInstall or "") + ''
-      rm $out/share/hermes-agent/plugins
-      cp --no-preserve=mode -rL ${package}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
-      substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
-        --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
+  fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
+    "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
+  };
+  gh = pkgs.symlinkJoin {
+    name = "hermes-agent-gh";
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    paths = [ pkgs.gh ];
+    postBuild = ''
+      wrapProgram $out/bin/gh --set XDG_DATA_HOME ${ghData}
     '';
-  });
-  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
-  share = pkgs.linkFarm "hermes-agent-share" (
-    lib.mapAttrs' (name: lib.nameValuePair "usr/share/hermes/plugins/${name}") plugins
+  };
+  ghData = pkgs.linkFarm "hermes-agent-gh-data" {
+    "gh/extensions/gh-stack/gh-stack" = lib.getExe pkgs.gh-stack;
+  };
+  gitConfig = pkgs.writeTextDir "etc/gitconfig" (
+    lib.generators.toGitINI {
+      credential = lib.genAttrs [ "https://gist.github.com" "https://github.com" ] (_: {
+        helper = "!gh auth git-credential";
+      });
+    }
   );
+  graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
+    "run/opengl-driver" = pkgs.mesa;
+  };
+  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+  json = pkgs.formats.json { };
 in
-
 pkgs.dockerTools.buildLayeredImage {
   config = {
     Entrypoint = [
       "hermes"
       "gateway"
     ];
-    Env = [ "HOME=/var/hermes" ];
+    Env = [
+      "AGENT_BROWSER_ARGS=--no-sandbox"
+      "AGENT_BROWSER_EXECUTABLE_PATH=${lib.getExe pkgs.brave}"
+      "DO_NOT_TRACK=1"
+      "HERMES_CUA_DRIVER_CMD=${lib.getExe' cuaDriver "cua-driver"}"
+      "HERMES_HOME=/var/hermes"
+    ];
     ExposedPorts = {
       "8644/tcp" = { };
     };
     User = "65532:65532";
   };
-
   contents = [
     pkgs.dockerTools.caCertificates
     pkgs.dockerTools.usrBinEnv
+    pkgs.agent-browser
     pkgs.bash
+    pkgs.bitwarden-cli
+    pkgs.brave
+    pkgs.coreutils
+    pkgs.curl
+    pkgs.diffutils
+    pkgs.ffmpeg-headless
+    pkgs.findutils
+    pkgs.gawk
+    pkgs.git
+    pkgs.git-lfs
+    pkgs.gnugrep
+    pkgs.gnupg
+    pkgs.gnused
+    pkgs.gnutar
+    pkgs.gzip
+    pkgs.himalaya
+    pkgs.jq
+    pkgs.kubectl
+    pkgs.nodejs
+    pkgs.openssh
+    pkgs.python3
+    pkgs.ripgrep
+    pkgs.yarn
     pkgs.busybox
-    hermesAgentWithPlugins
-    share
+    bravePolicies
+    dbusConf
+    desktop
+    fontsConf
+    gh
+    gitConfig
+    graphicsDrivers
+    hermesAgent
     etcPasswd
     etcGroup
     etcShadow
     etcGshadow
   ];
-
   fakeRootCommands = ''
     mkdir -p ./tmp ./var/hermes
     chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
   '';
-
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
     platforms = [
@@ -83,7 +181,6 @@ pkgs.dockerTools.buildLayeredImage {
       "aarch64-linux"
     ];
   };
-
   name = "hermes-agent";
   tag = "latest";
 }

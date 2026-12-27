@@ -287,11 +287,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798116363,
-        "narHash": "sha256-yymNYUGjhEKp8heuDWKuzQL1pR3999yG+psHZBwPbVg=",
+        "lastModified": 1798398244,
+        "narHash": "sha256-86/EG2mSQdongFcOEjEuzzuvIw0UNHVwL6nhD5TXykw=",
         "owner": "shikanime-labs",
         "repo": "devlib",
-        "rev": "5e4adcf5cb8233d5c020f65984664304070ece3a",
+        "rev": "8b5222b276f31e04c1cf7ae3b628e83399571ddc",
         "type": "github"
       },
       "original": {
@@ -610,11 +610,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798030098,
-        "narHash": "sha256-y4XFrAoUiNZULzd+A0e2hg9j76uOXyxsTu3DPRsIIHk=",
-        "owner": "NousResearch",
+        "lastModified": 1798302144,
+        "narHash": "sha256-sq2/DYSBWzQZ6p3WfI2KIIcNoKulUBCLYa/rHSFKf2A=",
+        "owner": "shikanime",
         "repo": "hermes-agent",
-        "rev": "07c2ef476c310cc5768844fceb2b970170f3665a",
+        "rev": "8f42f08fc4811592398c8c56ac35c697daaffcb4",
         "type": "github"
       },
       "original": {
@@ -709,11 +709,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797994056,
-        "narHash": "sha256-95cLwcNYMSjSn4d9LaSbqSNPyX/zTN7PpGCocpPr3jM=",
+        "lastModified": 1798371710,
+        "narHash": "sha256-w8wnjbdh3NUM10odxWKWB1fgZ7Yw0Lb07ASB1z5KcKk=",
         "owner": "shikanime-labs",
         "repo": "knix",
-        "rev": "c2b14a64a0d0c8e97528483f2adeb0e85d0a69b9",
+        "rev": "8077134aef2f6fcea00a758cfe7dedf2b15b36d6",
         "type": "github"
       },
       "original": {
@@ -1100,7 +1100,6 @@
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
-        "skills": "skills",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix_3",
         "wharf": "wharf"
@@ -1124,41 +1123,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "skills": {
-      "inputs": {
-        "devenv": [
-          "devenv"
-        ],
-        "devlib": [
-          "devlib"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "git-hooks": [
-          "git-hooks"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797950580,
-        "narHash": "sha256-Bp6AKz0TZWueGNB4OonJyDXwUTlSvO9hhdk/uq+228U=",
-        "owner": "shikanime-labs",
-        "repo": "skills",
-        "rev": "02c37eba49a7274729c463a934ac45f48336c275",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shikanime-labs",
-        "repo": "skills",
         "type": "github"
       }
     },

@@ -49,8 +49,6 @@ in
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
 
     programs = {
-      bash.enable = true;
-
       hermes-agent = {
         desktop.enable = true;
         enable = true;
