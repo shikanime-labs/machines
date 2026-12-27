@@ -1,14 +1,8 @@
 { pkgs, ... }:
 
-let
-  toml = pkgs.formats.toml { };
-in
 {
   imports = [ ./base.nix ];
-  environment = {
-    etc."codex/config.toml".source = toml.generate "codex-config.toml" { analytics.enabled = false; };
-    variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
-  };
+  environment.variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
   # Force glibc to prefer IPv4 over IPv6 for dual-stack destinations.
   networking.getaddrinfo.precedence = {
     "2002::/16" = 30;
