@@ -65,7 +65,10 @@ let
       "computer-use"
       "piper"
     ];
-    extraPythonPackages = [ honchoAi ];
+    extraPythonPackages = [
+      honchoAi
+      ponytail
+    ];
     lib = lib // {
       cleanSourceWith =
         args:
@@ -75,7 +78,6 @@ let
             postPatch = ''
               substituteInPlace platforms/discord/adapter.py \
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
-              cp -r ${ponytail} ponytail
             '';
             src = lib.cleanSourceWith args;
           }
@@ -109,12 +111,7 @@ let
   };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
-  ponytail = pkgs.fetchFromGitHub {
-    hash = "sha256-kNRJM+H0I8UQxFu32lFKUZIgwU7jwZzi5vlVH7XzuAg=";
-    owner = "DietrichGebert";
-    repo = "ponytail";
-    tag = "v5.4.0";
-  };
+  ponytail = package.python.pkgs.callPackage ../ponytail { };
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
