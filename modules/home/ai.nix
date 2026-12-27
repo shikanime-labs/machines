@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -17,7 +18,6 @@ in
     environment = {
       AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--use-angle=gl-egl";
       AGENT_BROWSER_EXECUTABLE_PATH = getExe pkgs.brave;
-      HONCHO_BASE_URL = "https://honcho.i.shikanime.studio";
       KUBECONFIG = toString (
         json.generate "kubeconfig" {
           apiVersion = "v1";
@@ -75,6 +75,12 @@ in
     ];
     extraPythonPackages = [ honchoAi ];
     gateway.enable = true;
+    hermesHomeFiles = mkIf pkgs.stdenv.hostPlatform.isLinux {
+      "honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes.peerName = osConfig.networking.hostName;
+      };
+    };
     settings = {
       agent.reasoning_effort = "max";
       bot_desktop.auto_start = true;
