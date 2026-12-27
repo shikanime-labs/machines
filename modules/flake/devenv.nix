@@ -9,14 +9,12 @@
     {
       devenv.shells.default = {
         imports = [
+          inputs.devlib.devenvModules.alchemy
           inputs.devlib.devenvModules.git
-          inputs.devlib.devenvModules.javascript
           inputs.devlib.devenvModules.nix
           inputs.devlib.devenvModules.shell
           inputs.identities.devenvModules.default
         ];
-        gitignore.content = [ ".alchemy/" ];
-
         identities = {
           enable = true;
           nixtar.enable = true;
