@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  osConfig,
   pkgs,
   ...
 }:
@@ -75,12 +74,6 @@ in
     ];
     extraPythonPackages = [ honchoAi ];
     gateway.enable = true;
-    hermesHomeFiles = mkIf pkgs.stdenv.hostPlatform.isLinux {
-      "honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes.peerName = osConfig.networking.hostName;
-      };
-    };
     settings = {
       agent.reasoning_effort = "max";
       bot_desktop.auto_start = true;
