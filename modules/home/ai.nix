@@ -17,6 +17,7 @@ in
     environment = {
       AGENT_BROWSER_ARGS = mkIf pkgs.stdenv.hostPlatform.isLinux "--use-angle=gl-egl";
       AGENT_BROWSER_EXECUTABLE_PATH = getExe pkgs.brave;
+      HONCHO_BASE_URL = "https://honcho.i.shikanime.studio";
       KUBECONFIG = toString (
         json.generate "kubeconfig" {
           apiVersion = "v1";
