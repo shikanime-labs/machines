@@ -190,23 +190,23 @@ in
     secrets = {
       etcd-s3-access-key = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir.enc.yaml;
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
       };
       etcd-s3-bucket = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir.enc.yaml;
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
       };
       etcd-s3-endpoint = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir.enc.yaml;
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
       };
       etcd-s3-region = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir.enc.yaml;
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
       };
       etcd-s3-secret-key = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir.enc.yaml;
+        sopsFile = ../../../secrets/nishir/server.enc.yaml;
       };
       flux-age-key = mkIf (config.services.knix.role == "server") {
         sopsFile = ../../../secrets/nishir/server.enc.yaml;
