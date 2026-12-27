@@ -80,7 +80,7 @@ in
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
           aiPeer = "operator-8o";
-          peerName = "shikanime";
+          peerName = "shikanimedeva";
           workspace = "operator-8o";
         };
       };
