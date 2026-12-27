@@ -80,8 +80,10 @@ in
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
           aiPeer = "operator-16o";
+          machineTurns = "agent-only";
+          observeAi = false;
           peerName = "shikanimedeva";
-          workspace = "operator-16o";
+          workspace = "hermes";
         };
       };
 
