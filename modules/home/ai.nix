@@ -12,6 +12,7 @@ let
   json = pkgs.formats.json { };
 in
 {
+  home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
   services.hermes-agent = {
     enable = true;
     environment = {

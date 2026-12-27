@@ -3,10 +3,13 @@
 {
   imports = [ ./base.nix ];
 
-  environment.etc."codex/config.toml".text = ''
-    [analytics]
-    enabled = false
-  '';
+  environment = {
+    etc."codex/config.toml".text = ''
+      [analytics]
+      enabled = false
+    '';
+    variables.HOMEBREW_NO_ANALYTICS = "1";
+  };
 
   homebrew = {
     brews = [
@@ -70,7 +73,6 @@
     };
   };
 
-  # DeepSeek Harness is a graphical app, so it doesn't see shell variables.
   launchd.user.envVariables.DSH_TELEMETRY_DISABLED = "1";
 
   programs = {

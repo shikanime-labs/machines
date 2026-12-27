@@ -5,10 +5,13 @@
 
   catppuccin.k9s.enable = false;
 
-  home.packages = with pkgs; [
-    fluxcd
-    stern
-  ];
+  home = {
+    packages = with pkgs; [
+      fluxcd
+      stern
+    ];
+    sessionVariables.ALCHEMY_TELEMETRY_DISABLED = "1";
+  };
 
   programs = {
     k9s = {

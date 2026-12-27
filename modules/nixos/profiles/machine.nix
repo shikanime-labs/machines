@@ -3,16 +3,12 @@
 {
   imports = [ ./base.nix ];
 
-  environment.etc = {
-    "brave/policies/managed/telemetry.json".text = builtins.toJSON {
-      BraveP3AEnabled = false;
-      BraveStatsPingEnabled = false;
-      MetricsReportingEnabled = false;
-    };
-    "codex/config.toml".text = ''
+  environment = {
+    etc."codex/config.toml".text = ''
       [analytics]
       enabled = false
     '';
+    variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
   };
 
   # Force glibc to prefer IPv4 over IPv6 for dual-stack destinations.
@@ -24,12 +20,23 @@
     "::ffff:0:0/96" = 100;
   };
 
-  programs.nix-ld = {
-    enable = true;
-    libraries = [
-      pkgs.stdenv.cc.cc.lib
-      pkgs.zlib
-    ];
+  programs = {
+    chromium = {
+      enable = true;
+      extraOpts = {
+        BraveP3AEnabled = false;
+        BraveStatsPingEnabled = false;
+        MetricsReportingEnabled = false;
+      };
+    };
+
+    nix-ld = {
+      enable = true;
+      libraries = [
+        pkgs.stdenv.cc.cc.lib
+        pkgs.zlib
+      ];
+    };
   };
 
   services = {
