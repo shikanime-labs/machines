@@ -1,13 +1,13 @@
 { pkgs, ... }:
 
+let
+  toml = pkgs.formats.toml { };
+in
 {
   imports = [ ./base.nix ];
 
   environment = {
-    etc."codex/config.toml".text = ''
-      [analytics]
-      enabled = false
-    '';
+    etc."codex/config.toml".source = toml.generate "codex-config.toml" { analytics.enabled = false; };
     variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
   };
 

@@ -7,13 +7,13 @@
 }:
 
 let
-  bravePolicies = pkgs.writeTextDir "etc/brave/policies/managed/telemetry.json" (
-    builtins.toJSON {
+  bravePolicies = pkgs.linkFarm "brave-policies" {
+    "etc/brave/policies/managed/telemetry.json" = json.generate "brave-telemetry.json" {
       BraveP3AEnabled = false;
       BraveStatsPingEnabled = false;
       MetricsReportingEnabled = false;
-    }
-  );
+    };
+  };
   desktop = pkgs.buildEnv {
     name = "hermes-agent-desktop";
     extraPrefix = "/usr";
@@ -107,6 +107,7 @@ let
     "run/opengl-driver" = pkgs.mesa;
   };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+  json = pkgs.formats.json { };
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
