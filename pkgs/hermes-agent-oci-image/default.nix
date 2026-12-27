@@ -64,6 +64,8 @@ let
     postInstall = (previousAttrs.postInstall or "") + ''
       rm $out/share/hermes-agent/plugins
       cp --no-preserve=mode -rL ${package}/share/hermes-agent/plugins $out/share/hermes-agent/plugins
+      substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter.py \
+        --replace-fail 'from plugins.platforms.discord.adapter_opus import' 'from .adapter_opus import'
       substituteInPlace $out/share/hermes-agent/plugins/platforms/discord/adapter_opus.py \
         --replace-fail 'ctypes.util.find_library("opus")' '"${lib.getLib pkgs.libopus}/lib/libopus.so.0"'
     '';
