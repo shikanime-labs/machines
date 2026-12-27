@@ -1,0 +1,12 @@
+diff --git a/internal/json/json.go b/internal/json/json.go
+index 2cb1caf..957b92d 100644
+--- a/internal/json/json.go
++++ b/internal/json/json.go
+@@ -14,6 +14,7 @@ import (
+ var (
+ 	config = sonicjson.Config{
+ 		CaseSensitive: true,
++		SortMapKeys:   true,
+ 	}.Froze()
+ 
+ 	// Unmarshal is equivalent to encoding/json.Unmarshal.

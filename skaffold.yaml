@@ -5,6 +5,9 @@ metadata:
 build:
   artifacts:
     - custom:
+        buildCommand: wharf skaffold build --flake .#ai-gateway-extproc-oci-image --option accept-flake-config=true
+      image: ghcr.io/shikanime-labs/machines/ai-gateway-extproc
+    - custom:
         buildCommand: wharf skaffold build --flake .#huggingface-oci-image --option accept-flake-config=true
       image: ghcr.io/shikanime-labs/machines/huggingface
     - custom:
