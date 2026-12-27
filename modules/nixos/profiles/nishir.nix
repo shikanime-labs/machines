@@ -12,10 +12,6 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
-  networking.nameservers = [
-    "192.168.1.1"
-    "1.1.1.1"
-  ];
   services = {
     knix = {
       addons.flux.instance.extraConfig.instance.sync = {
@@ -239,7 +235,6 @@ in
       };
     };
   };
-  systemd.network.networks."40-br0".ipv6AcceptRAConfig.UseDNS = false;
   systemd.tmpfiles = {
     rules = mkIf (config.services.knix.role == "server") [
       "L+ /var/lib/rancher/rke2/server/manifests/rke2-etcd-snapshot-s3-config.json - - - - ${
