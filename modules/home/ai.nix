@@ -217,10 +217,6 @@ in
         auto_archive = true;
         auto_prune = true;
       };
-      skills = {
-        auto_load = [ ];
-        external_dirs = [ ];
-      };
       stt.local.model = "medium";
       telemetry.shared_metrics = {
         enabled = false;
