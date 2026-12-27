@@ -10,6 +10,7 @@
     lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
       packages = {
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
+          cuaDriver = inputs'.cua.packages.default;
           package = inputs'.hermes-agent.packages.default;
         };
         huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };

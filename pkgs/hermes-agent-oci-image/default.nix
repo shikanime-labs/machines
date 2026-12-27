@@ -1,11 +1,42 @@
 {
   pkgs,
   lib,
+  cuaDriver,
   package,
   ...
 }:
 
 let
+  desktop = pkgs.buildEnv {
+    name = "hermes-agent-desktop";
+    extraPrefix = "/usr";
+    paths = [
+      pkgs.adwaita-icon-theme
+      pkgs.dbus
+      pkgs.gnome-themes-extra
+      pkgs.hicolor-icon-theme
+      pkgs.setxkbmap
+      pkgs.tigervnc
+      pkgs.xauth
+      pkgs.xdpyinfo
+      pkgs.xfce4-panel
+      pkgs.xfce4-settings
+      pkgs.xfce4-terminal
+      pkgs.xfconf
+      pkgs.xfdesktop
+      pkgs.xfwm4
+      pkgs.xprop
+      pkgs.xset
+      pkgs.xsetroot
+    ];
+    pathsToLink = [
+      "/bin"
+      "/share"
+    ];
+  };
+  dbusConf = pkgs.linkFarm "hermes-agent-dbus-conf" {
+    "etc/dbus-1" = pkgs.makeDBusConf.override { serviceDirectories = [ pkgs.xfconf ]; };
+  };
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''
     root:x:0:0::/root:${pkgs.runtimeShell}
     hermes:x:65532:65532::/var/hermes:${pkgs.runtimeShell}
@@ -69,6 +100,7 @@ pkgs.dockerTools.buildLayeredImage {
     Env = [
       "AGENT_BROWSER_ARGS=--no-sandbox"
       "AGENT_BROWSER_EXECUTABLE_PATH=${lib.getExe pkgs.brave}"
+      "HERMES_CUA_DRIVER_CMD=${lib.getExe' cuaDriver "cua-driver"}"
       "HERMES_HOME=/var/hermes"
     ];
     ExposedPorts = {
@@ -105,6 +137,8 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.ripgrep
     pkgs.yarn
     pkgs.busybox
+    dbusConf
+    desktop
     fontsConf
     gh
     gitConfig
