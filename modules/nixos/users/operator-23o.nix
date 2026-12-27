@@ -76,7 +76,11 @@ in
       '';
       hermesHomeFiles."honcho.json" = builtins.toJSON {
         baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes.peerName = osConfig.networking.hostName;
+        hosts.hermes = {
+          aiPeer = "operator-23o";
+          peerName = "shikanime";
+          workspace = "operator-23o";
+        };
       };
 
       settings = peers.mkHermesA2aSettings {
