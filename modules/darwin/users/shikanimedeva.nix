@@ -31,7 +31,10 @@ in
       file."cachix/cachix.dhall".source =
         config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
 
-      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+      sessionVariables = {
+        HOMEBREW_NO_ANALYTICS = "1";
+        SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+      };
     };
 
     identities = {

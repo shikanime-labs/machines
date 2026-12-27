@@ -22,7 +22,10 @@ in
 pkgs.dockerTools.buildLayeredImage {
   config = {
     Entrypoint = [ "/bin/sh" ];
-    Env = [ "HOME=/var/huggingface" ];
+    Env = [
+      "HF_HUB_DISABLE_TELEMETRY=1"
+      "HOME=/var/huggingface"
+    ];
     User = "65532:65532";
   };
 

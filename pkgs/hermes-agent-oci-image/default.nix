@@ -7,6 +7,13 @@
 }:
 
 let
+  bravePolicies = pkgs.writeTextDir "etc/brave/policies/managed/telemetry.json" (
+    builtins.toJSON {
+      BraveP3AEnabled = false;
+      BraveStatsPingEnabled = false;
+      MetricsReportingEnabled = false;
+    }
+  );
   desktop = pkgs.buildEnv {
     name = "hermes-agent-desktop";
     extraPrefix = "/usr";
@@ -110,6 +117,7 @@ pkgs.dockerTools.buildLayeredImage {
     Env = [
       "AGENT_BROWSER_ARGS=--no-sandbox"
       "AGENT_BROWSER_EXECUTABLE_PATH=${lib.getExe pkgs.brave}"
+      "DO_NOT_TRACK=1"
       "HERMES_CUA_DRIVER_CMD=${lib.getExe' cuaDriver "cua-driver"}"
       "HERMES_HOME=/var/hermes"
     ];
@@ -147,6 +155,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.ripgrep
     pkgs.yarn
     pkgs.busybox
+    bravePolicies
     dbusConf
     desktop
     fontsConf

@@ -41,7 +41,10 @@
 
   programs.vicinae = {
     enable = true;
-    settings.launcher_window.blur = true;
+    settings = {
+      launcher_window.blur = true;
+      telemetry.system_info = false;
+    };
     systemd.enable = true;
   };
 

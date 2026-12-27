@@ -3,6 +3,18 @@
 {
   imports = [ ./base.nix ];
 
+  environment.etc = {
+    "brave/policies/managed/telemetry.json".text = builtins.toJSON {
+      BraveP3AEnabled = false;
+      BraveStatsPingEnabled = false;
+      MetricsReportingEnabled = false;
+    };
+    "codex/config.toml".text = ''
+      [analytics]
+      enabled = false
+    '';
+  };
+
   # Force glibc to prefer IPv4 over IPv6 for dual-stack destinations.
   networking.getaddrinfo.precedence = {
     "2002::/16" = 30;

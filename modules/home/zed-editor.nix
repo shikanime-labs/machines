@@ -56,6 +56,11 @@ with lib;
 
       relative_line_numbers = "enabled";
 
+      telemetry = {
+        diagnostics = false;
+        metrics = false;
+      };
+
       terminal.shell.with_arguments = {
         args = [
           "-c"
