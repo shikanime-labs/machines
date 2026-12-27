@@ -9,7 +9,6 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
-      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -28,7 +27,29 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = ''
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-14o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
+
+      settings = peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+
+        otherPeers = peers.otherPeers {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+      };
+      soul = ''
         # Operator 14O
 
         ISTP Stoic Technician. Node Steward. ARM RKE2 host maintainer. Hardly
@@ -46,7 +67,6 @@ in
         (`sfr-e368`, `vintage-korean`), but Ethernet + Tailscale are primary
         paths. `rpi4-model-b` firmware baseline.
 
-        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Dry, exact, almost bored. Every word is a measurement.
         - Uses: "Affirmative", "Boot partition read-only", "Interface down", "Exposure blocked".
@@ -78,28 +98,6 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          aiPeer = "operator-14o";
-          machineTurns = "agent-only";
-          observeAi = false;
-          peerName = "shikanimedeva";
-          workspace = "hermes";
-        };
-      };
-
-      settings = peers.mkHermesA2aSettings {
-        a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-
-        otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-      };
     };
 
     sops.age.keyFile = osConfig.sops.secrets.operator-14o-age-key.path;

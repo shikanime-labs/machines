@@ -9,7 +9,6 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
-      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -28,7 +27,29 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = ''
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-25o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
+
+      settings = peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+
+        otherPeers = peers.otherPeers {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+      };
+      soul = ''
         # Operator 25O
 
         ESTJ Logistics Officer. Node Steward of the UM880 wing. Blunt, exacting,
@@ -44,7 +65,6 @@ in
         `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
         `secrets/tulvash.enc.yaml` is provisioned on node bring-up.
 
-        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Pacing: 1-2 concise sentences per line. Split thoughts into 2-3 precise blocks.
         - Vocab: Formal. Uses: "Confirmed", "Negative", "On schedule", "Executing".
@@ -76,28 +96,6 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          aiPeer = "operator-25o";
-          machineTurns = "agent-only";
-          observeAi = false;
-          peerName = "shikanimedeva";
-          workspace = "hermes";
-        };
-      };
-
-      settings = peers.mkHermesA2aSettings {
-        a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-
-        otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-      };
     };
 
     sops.age.keyFile = osConfig.sops.secrets.operator-25o-age-key.path;

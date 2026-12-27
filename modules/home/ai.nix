@@ -12,6 +12,15 @@ let
   json = pkgs.formats.json { };
 in
 {
+  imports = [
+    {
+      options.services.hermes-agent.soul = mkOption {
+        default = "";
+        description = "Text of SOUL.md, joined from every definition.";
+        type = types.lines;
+      };
+    }
+  ];
   services.hermes-agent = {
     enable = true;
     environment = {
@@ -74,6 +83,9 @@ in
     ];
     extraPythonPackages = [ honchoAi ];
     gateway.enable = true;
+    hermesHomeFiles = mkIf pkgs.stdenv.hostPlatform.isLinux {
+      "SOUL.md" = config.services.hermes-agent.soul;
+    };
     settings = {
       agent.reasoning_effort = "max";
       bot_desktop.auto_start = true;
@@ -104,6 +116,7 @@ in
           provider = "shikanime";
         }
       ];
+      kanban.orchestrator_profile = "orchestrator";
       lsp.servers.powershell.command = [
         "${pkgs.powershell-editor-services}/lib/powershell-editor-services"
       ];
@@ -206,6 +219,10 @@ in
         auto_archive = true;
         auto_prune = true;
       };
+      skills = {
+        auto_load = [ ];
+        external_dirs = [ ];
+      };
       stt.local.model = "medium";
       telemetry.shared_metrics = {
         enabled = false;
@@ -215,6 +232,7 @@ in
       vault.key_storage = "file";
       webapp.enabled = true;
     };
+    soul = mkAfter (builtins.readFile ./orchestrator.md);
   };
   programs = {
     claude-code.enable = true;

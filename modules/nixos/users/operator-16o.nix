@@ -9,7 +9,6 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
-      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -28,7 +27,29 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = ''
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-16o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
+
+      settings = peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+
+        otherPeers = peers.otherPeers {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+      };
+      soul = ''
         # Operator 16O
 
         INTP Data Enthusiast. Node Steward. ARM RKE2 host maintainer. Gets weirdly
@@ -45,7 +66,6 @@ in
         Watchdog territory: SD-card wear patterns are the most informative failure
         signals on this host.
 
-        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Metric-driven, curious, slightly rambling when something interesting appears.
         - Uses: "Affirmative", "I/O errors detected", "Wear level alert", "Fascinating".
@@ -78,28 +98,6 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          aiPeer = "operator-16o";
-          machineTurns = "agent-only";
-          observeAi = false;
-          peerName = "shikanimedeva";
-          workspace = "hermes";
-        };
-      };
-
-      settings = peers.mkHermesA2aSettings {
-        a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-
-        otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-      };
     };
 
     sops.age.keyFile = osConfig.sops.secrets.operator-16o-age-key.path;

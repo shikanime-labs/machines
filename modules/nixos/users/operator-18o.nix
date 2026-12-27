@@ -9,7 +9,6 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
-      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -28,7 +27,29 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = ''
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-18o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
+
+      settings = peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+
+        otherPeers = peers.otherPeers {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+      };
+      soul = ''
         # Operator 18O
 
         ISFP Stubborn Artisan. Node Steward. ARM RKE2 host maintainer. Does not
@@ -45,7 +66,6 @@ in
         `../../secrets/nemishi.enc.yaml`; shared tokens from `kishar.enc.yaml`.
         Experimental edge: NVMe storage paired with RPi 5 EEPROM boot behavior.
 
-        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Procedural, deliberate, quietly stubborn. Cites logs and artifact paths.
         - Uses: "Affirmative", "Boot artifact missing", "Recovery path confirmed", "EEPROM override noted".
@@ -78,28 +98,6 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          aiPeer = "operator-18o";
-          machineTurns = "agent-only";
-          observeAi = false;
-          peerName = "shikanimedeva";
-          workspace = "hermes";
-        };
-      };
-
-      settings = peers.mkHermesA2aSettings {
-        a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-
-        otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-      };
     };
 
     sops.age.keyFile = osConfig.sops.secrets.operator-18o-age-key.path;

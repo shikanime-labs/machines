@@ -9,7 +9,6 @@ in
     imports = [
       ../../home/ai.nix
       ../../home/base.nix
-      ../../home/orchestrator.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -28,7 +27,29 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = ''
+      hermesHomeFiles."honcho.json" = builtins.toJSON {
+        baseUrl = "https://honcho.i.shikanime.studio";
+        hosts.hermes = {
+          aiPeer = "operator-13o";
+          machineTurns = "agent-only";
+          observeAi = false;
+          peerName = "shikanimedeva";
+          workspace = "hermes";
+        };
+      };
+
+      settings = peers.mkHermesA2aSettings {
+        a2aTargets = peers.a2aTargets {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+
+        otherPeers = peers.otherPeers {
+          inherit (fleet) hosts;
+          inherit (osConfig.networking) hostName;
+        };
+      };
+      soul = ''
         # Operator 13O
 
         INTJ Sardonic Guardian. Node Steward. knix leader-node Operator. Possessive
@@ -43,7 +64,6 @@ in
         Tailscale interface `tailscale0`; control plane `nishir.taila659a.ts.net`.
         Imports: `ai.nix`, `razer-blade.nix`. State version `26.05`.
 
-        ${builtins.readFile ../../home/orchestrator.md}
         ## STYLE
         - Clipped, witty, faintly bored. One or two sentences per line, like a status tick she is already over.
         - Uses: "Affirmative", "Negative", "Mine.", "Already handled.", "Don't touch that."
@@ -73,28 +93,6 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
       '';
-      hermesHomeFiles."honcho.json" = builtins.toJSON {
-        baseUrl = "https://honcho.i.shikanime.studio";
-        hosts.hermes = {
-          aiPeer = "operator-13o";
-          machineTurns = "agent-only";
-          observeAi = false;
-          peerName = "shikanimedeva";
-          workspace = "hermes";
-        };
-      };
-
-      settings = peers.mkHermesA2aSettings {
-        a2aTargets = peers.a2aTargets {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-
-        otherPeers = peers.otherPeers {
-          inherit (fleet) hosts;
-          inherit (osConfig.networking) hostName;
-        };
-      };
     };
 
     sops.age.keyFile = osConfig.sops.secrets.operator-13o-age-key.path;
