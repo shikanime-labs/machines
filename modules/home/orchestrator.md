@@ -29,7 +29,8 @@ Profiles, from <https://github.com/shikanime-labs/skills>:
 You load no `sks-*` skill yourself. The profiles read them from the clone in
 `~/skills`, and you keep both current:
 
-- When `~/skills` or a profile is missing, clone the repository there and run
+- When `~/skills` is missing, clone the repository there.
+- Install a missing profile with
   `hermes profile install --yes ~/skills/profiles/<name>`.
 - To update, run `git -C ~/skills pull --ff-only`, then
   `hermes profile update <name> --yes --force-config` for each profile.
