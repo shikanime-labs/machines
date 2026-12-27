@@ -2,17 +2,18 @@
 
 {
   imports = [ ./krew.nix ];
+
   catppuccin.k9s.enable = false;
-  home = {
-    packages = with pkgs; [
-      fluxcd
-      stern
-    ];
-    sessionVariables.ALCHEMY_TELEMETRY_DISABLED = "1";
-  };
+
+  home.packages = with pkgs; [
+    fluxcd
+    stern
+  ];
+
   programs = {
     k9s = {
       enable = true;
+
       plugins = {
         hr-reconcile = {
           args = [
@@ -30,6 +31,7 @@
           scopes = [ "helmreleases" ];
           shortCut = "Shift-R";
         };
+
         hr-toggle = {
           args = [
             "-c"
@@ -46,6 +48,7 @@
           scopes = [ "helmreleases" ];
           shortCut = "Shift-T";
         };
+
         ks-reconcile = {
           args = [
             "reconcile"
@@ -65,6 +68,7 @@
           ];
           shortCut = "Shift-R";
         };
+
         ks-toggle = {
           args = [
             "-c"
@@ -84,6 +88,7 @@
           ];
           shortCut = "Shift-T";
         };
+
         logs = {
           args = [
             "$NAME"
@@ -98,6 +103,7 @@
           scopes = [ "po" ];
           shortCut = "Ctrl-L";
         };
+
         suspended = {
           args = [
             "-c"
@@ -118,6 +124,7 @@
           ];
           shortCut = "Shift-S";
         };
+
         trace = {
           args = [
             "-c"
@@ -138,13 +145,16 @@
           shortCut = "Shift-Q";
         };
       };
+
       settings.k9s.ui.skin = "transparent";
     };
+
     ssh.settings."ssh.dev.azure.com" = {
       HostkeyAlgorithms = "+ssh-rsa";
       PubkeyAcceptedKeyTypes = "+ssh-rsa";
     };
   };
+
   xdg.configFile."containers/policy.json".source =
     let
       format = pkgs.formats.json { };
