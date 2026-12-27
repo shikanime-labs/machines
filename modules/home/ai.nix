@@ -12,6 +12,7 @@ let
   json = pkgs.formats.json { };
 in
 {
+  home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
   services.hermes-agent = {
     enable = true;
     environment = {
@@ -218,6 +219,10 @@ in
   };
   programs = {
     claude-code.enable = true;
-    codex.enable = true;
+    codex = {
+      enable = true;
+      mutableSettings = true;
+      settings.analytics.enabled = false;
+    };
   };
 }

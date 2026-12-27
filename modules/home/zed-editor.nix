@@ -5,7 +5,6 @@ with lib;
 {
   programs.zed-editor = {
     enable = true;
-
     userSettings = {
       agent = {
         default_model = {
@@ -14,7 +13,6 @@ with lib;
           provider = "Hermes Agent";
         };
       };
-
       agent_servers = {
         "Hermes Agent" = {
           args = [ "acp" ];
@@ -22,15 +20,12 @@ with lib;
           type = "custom";
         };
       };
-
       helix_mode = true;
-
       icon_theme = mkForce {
         dark = mkForce "Catppuccin Frappé";
         light = mkForce "Catppuccin Latte";
         mode = "system";
       };
-
       language_models = {
         openai_compatible = {
           "Hermes Agent" = {
@@ -53,9 +48,11 @@ with lib;
           };
         };
       };
-
       relative_line_numbers = "enabled";
-
+      telemetry = {
+        diagnostics = false;
+        metrics = false;
+      };
       terminal.shell.with_arguments = {
         args = [
           "-c"
@@ -63,13 +60,11 @@ with lib;
         ];
         program = "${getExe pkgs.zsh}";
       };
-
       theme = {
         dark = mkForce "Catppuccin Frappé";
         light = mkForce "Catppuccin Latte";
         mode = "system";
       };
-
       vim_mode = true;
     };
   };

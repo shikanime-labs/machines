@@ -7,6 +7,13 @@
 }:
 
 let
+  bravePolicies = pkgs.linkFarm "brave-policies" {
+    "etc/brave/policies/managed/telemetry.json" = json.generate "brave-telemetry.json" {
+      BraveP3AEnabled = false;
+      BraveStatsPingEnabled = false;
+      MetricsReportingEnabled = false;
+    };
+  };
   desktop = pkgs.buildEnv {
     name = "hermes-agent-desktop";
     extraPrefix = "/usr";
@@ -100,6 +107,7 @@ let
     "run/opengl-driver" = pkgs.mesa;
   };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+  json = pkgs.formats.json { };
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
@@ -110,6 +118,7 @@ pkgs.dockerTools.buildLayeredImage {
     Env = [
       "AGENT_BROWSER_ARGS=--no-sandbox"
       "AGENT_BROWSER_EXECUTABLE_PATH=${lib.getExe pkgs.brave}"
+      "DO_NOT_TRACK=1"
       "HERMES_CUA_DRIVER_CMD=${lib.getExe' cuaDriver "cua-driver"}"
       "HERMES_HOME=/var/hermes"
     ];
@@ -147,6 +156,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.ripgrep
     pkgs.yarn
     pkgs.busybox
+    bravePolicies
     dbusConf
     desktop
     fontsConf

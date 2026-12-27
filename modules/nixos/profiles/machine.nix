@@ -2,7 +2,7 @@
 
 {
   imports = [ ./base.nix ];
-
+  environment.variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
   # Force glibc to prefer IPv4 over IPv6 for dual-stack destinations.
   networking.getaddrinfo.precedence = {
     "2002::/16" = 30;
@@ -11,15 +11,23 @@
     "::1/128" = 50;
     "::ffff:0:0/96" = 100;
   };
-
-  programs.nix-ld = {
-    enable = true;
-    libraries = [
-      pkgs.stdenv.cc.cc.lib
-      pkgs.zlib
-    ];
+  programs = {
+    chromium = {
+      enable = true;
+      extraOpts = {
+        BraveP3AEnabled = false;
+        BraveStatsPingEnabled = false;
+        MetricsReportingEnabled = false;
+      };
+    };
+    nix-ld = {
+      enable = true;
+      libraries = [
+        pkgs.stdenv.cc.cc.lib
+        pkgs.zlib
+      ];
+    };
   };
-
   services = {
     avahi = {
       enable = true;
@@ -31,16 +39,12 @@
         publish-workstation = true;
       };
     };
-
     cua-driver.enable = true;
-
     fail2ban.enable = true;
-
     openssh = {
       enable = true;
       openFirewall = true;
     };
-
     tailscale = {
       enable = true;
       extraUpFlags = [
@@ -50,7 +54,6 @@
       openFirewall = true;
       useRoutingFeatures = "both";
     };
-
     # Userspace hardware watchdog + system resource monitor
     watchdogd = {
       enable = true;
@@ -60,14 +63,12 @@
       };
     };
   };
-
   systemd = {
     # XFS no longer panics on I/O errors: on USB-backed nodes a transient
     # enclosure I/O error was panicking the kernel and reboot-looping. Let XFS
     # remount read-only and ride out the hiccup instead.
     oomd.enable = true;
   };
-
   # zram swap so the kernel OOM-killer isn't the first responder on small nodes.
   # PSI is enabled by default on NixOS std kernel; that also lets systemd-oomd run.
   zramSwap.enable = true;
