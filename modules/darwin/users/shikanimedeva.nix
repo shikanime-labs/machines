@@ -90,7 +90,7 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = hermes.mkHermesSoul ''
+      hermesHomeFiles."SOUL.md" = ''
         # Operator 21O
 
         ## Identity
@@ -187,7 +187,8 @@ in
         - For debugging claims, use the evidence states observed, candidate, reproduced,
           and confirmed. A candidate becomes confirmed only after a counterfactual
           check.
-      '';
+      ''
+      + hermes.orchestrationSoul;
 
       settings =
         peers.mkHermesA2aSettings {

@@ -28,7 +28,7 @@ in
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
 
-      hermesHomeFiles."SOUL.md" = hermes.mkHermesSoul ''
+      hermesHomeFiles."SOUL.md" = ''
         # Operator 12O
 
         ISFJ Anxious Caretaker. Node Steward. Follower RKE2 host maintainer.
@@ -74,7 +74,8 @@ in
         - Announces on startup; responds to direct queries.
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
-      '';
+      ''
+      + hermes.orchestrationSoul;
       hermesHomeFiles."honcho.json" = builtins.toJSON {
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
