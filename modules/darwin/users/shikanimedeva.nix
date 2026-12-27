@@ -188,7 +188,8 @@ in
           and confirmed. A candidate becomes confirmed only after a counterfactual
           check.
 
-        ${hermes.orchestrationSoul}'';
+        ${hermes.orchestrationSoul}
+      '';
 
       settings =
         peers.mkHermesA2aSettings {

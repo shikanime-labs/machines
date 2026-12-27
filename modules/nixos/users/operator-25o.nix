@@ -75,7 +75,8 @@ in
         - Allowed topics: status, patches, deployments, incidents.
         - Forbidden: credentials, plaintext-secrets.
 
-        ${hermes.orchestrationSoul}'';
+        ${hermes.orchestrationSoul}
+      '';
       hermesHomeFiles."honcho.json" = builtins.toJSON {
         baseUrl = "https://honcho.i.shikanime.studio";
         hosts.hermes = {
