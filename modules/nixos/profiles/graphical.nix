@@ -69,10 +69,8 @@ in
         bitwarden-desktop # password manager
         brightnessctl # backlight/brightness keys under Niri
         ddcutil # DDC/CI external monitor brightness/control
-        element-desktop # Matrix client
         gparted-full # disk partition GUI (full FS tool set: resize/move any fs)
         nautilus # file manager GUI
-        pavucontrol # audio mixer GUI (volume keys only step, no panel)
         playerctl # media-key control for MPRIS players
       ]
       ++ screenshot
@@ -208,8 +206,6 @@ in
       logs.save = true;
     };
 
-    # Flatpak sandboxing for graphical hosts. The module asserts xdg.portal.enable,
-    # so the portal must be on or the build fails.
     flatpak.enable = true;
 
     # Fingerprint reader stack. Wires pam_fprintd into the auth path so the
