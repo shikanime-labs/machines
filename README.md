@@ -81,6 +81,9 @@ Shared module layers.
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
     Service and metrics label
+  - `anshar.nix` - what only anshar has: Flux sync, without decryption, and
+    metrics label
+  - `monitoring.nix` - metrics and log upload of cluster nodes and workstations
 - `modules/nixos/hardware/` contains per-machine hardware modules
 - `modules/nixos/users/` contains shared user modules — the `operator-*` agent
   users and the human users — imported by host definitions
@@ -231,13 +234,14 @@ decrypt both.
 
 ## Cluster And Build Topology
 
-The Linux nodes run two RKE2 clusters over Tailscale:
+The Linux nodes run three RKE2 clusters over Tailscale:
 
 - nishir is the main cluster: `manash` leads, `ashira` and `nalsha` follow,
   and the inference nodes `kushira`, `sashina`, `krensha`, `kirvesh`, and
   `tulvash` join as agents
 - kishar is the Raspberry Pi cluster: `nemishi` leads, `fushi` and `minish`
   follow
+- anshar is the development cluster: `nixtar` runs it alone, without secrets
 
 `nixtar` is the standalone graphical workstation and `telsha` the Darwin
 workstation profile. Several hosts share remote build configuration through

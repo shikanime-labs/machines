@@ -1,5 +1,6 @@
 {
   imports = [
+    ../../../../modules/nixos/profiles/anshar.nix
     ../../../../modules/nixos/profiles/graphical.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
     ../../../../modules/nixos/users/meika.nix
