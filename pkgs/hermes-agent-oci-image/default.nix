@@ -65,32 +65,16 @@ let
     inherit (pkgs) applyPatches libopus;
     inherit lib package;
   };
-  hermesAgent = patchedPackage.override (previous: {
-    extraDependencyGroups = [
-      "computer-use"
-      "piper"
-    ];
-    extraPythonPackages = [ honchoAi ] ++ hermesPlugins;
-    lib = previous.lib // {
-      cleanSourceWith =
-        args:
-        if baseNameOf args.src == "plugins" then
-          pkgs.applyPatches {
-            name = "hermes-agent-plugins";
-            # Hermes reads the dashboard pages of plugins only from this folder.
-            postPatch = ''
-              for plugin in ${toString hermesPlugins}; do
-                if [ -d $plugin/share/hermes-agent/plugins ]; then
-                  ln -s $plugin/share/hermes-agent/plugins/* .
-                fi
-              done
-            '';
-            src = previous.lib.cleanSourceWith args;
-          }
-        else
-          previous.lib.cleanSourceWith args;
+  hermesAgent = pkgs.callPackage ../hermes-agent-with-plugins {
+    package = patchedPackage.override {
+      extraDependencyGroups = [
+        "computer-use"
+        "piper"
+      ];
+      extraPythonPackages = [ honchoAi ];
     };
-  });
+    plugins = hermesPlugins;
+  };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
   };

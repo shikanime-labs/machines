@@ -47,11 +47,12 @@ plugins.
 Each `pkgs/hermes-agent-plugins-*` package turns one of them into a Python
 package for `extraPythonPackages`, without the minimum version, through
 `pkgs/build-hermes-agent-plugin`. Hermes finds them through their
-`hermes_agent.plugins` entry points. It reads dashboard pages only from its
-plugins folder, so the image links those there. Eight packages pin the same
-`hermes-official-plugins` commit: update them together. `rea` registers its MCP
-server through a private Hermes function, because there is no public one. Check
-that it still loads after a Hermes update.
+`hermes_agent.plugins` entry points. `pkgs/hermes-agent-with-plugins` adds a
+list of them to a Hermes package. It also links their dashboard pages into the
+plugins folder of Hermes, the only place Hermes reads those from. Eight
+packages pin the same `hermes-official-plugins` commit: update them together.
+`rea` registers its MCP server through a private Hermes function, because there
+is no public one. Check that it still loads after a Hermes update.
 
 `pkgs/hermes-agent` patches the upstream package. It points the Discord audio
 adapter at an absolute `libopus` path, because
