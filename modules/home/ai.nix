@@ -75,7 +75,6 @@ in
     ];
     extraPythonPackages = [ honchoAi ];
     settings = {
-      agent.reasoning_effort = "max";
       bot_desktop.auto_start = true;
       curator = {
         consolidate = true;
