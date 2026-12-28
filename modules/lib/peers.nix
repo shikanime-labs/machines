@@ -133,7 +133,7 @@ rec {
           API_SERVER_KEY=${placeholder.${mkSopsA2aApiKeyName hostName}}
         '';
       };
-      "hermes-agent-peer-keys-${owner}-env" = {
+      "hermes-agent-peer-${owner}-env" = {
         inherit owner;
         content = toString (mkHermesPeerKeyEnvs otherPeers);
       };
