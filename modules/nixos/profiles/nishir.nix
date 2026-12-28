@@ -167,6 +167,7 @@ in
         ];
       };
       extraConfig = mkIf (config.services.knix.role == "server") {
+        control-plane-resource-requests = [ "kube-apiserver-memory=3Gi" ];
         etcd-s3 = true;
         etcd-s3-config-secret = "rke2-etcd-snapshot-s3-config";
       };

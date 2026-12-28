@@ -40,7 +40,6 @@
 
   services = {
     knix = {
-      extraConfig.control-plane-resource-requests = [ "kube-apiserver-memory=3Gi" ];
       labels = {
         "beta.kubernetes.io/instance-type" = "beelink-eq14";
         "node.kubernetes.io/instance-type" = "beelink-eq14";
