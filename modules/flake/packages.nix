@@ -1,4 +1,4 @@
-{ inputs, self, ... }: {
+{ self, ... }: {
   perSystem =
     {
       inputs',
@@ -7,18 +7,11 @@
       system,
       ...
     }:
-    {
+    lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
       packages = {
-        # Upstream's flake leaves the version at 0.0.0, and Hermes then refuses
-        # every plugin that asks for a minimum version.
-        hermes-agent = inputs'.hermes-agent.packages.default.override {
-          inherit ((lib.importTOML "${inputs.hermes-agent}/pyproject.toml").project) version;
-        };
-      }
-      // lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
           cuaDriver = inputs'.cua.packages.default;
-          package = self.packages.${system}.hermes-agent;
+          package = inputs'.hermes-agent.packages.default;
         };
         huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };
       }

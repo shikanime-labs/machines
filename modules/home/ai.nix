@@ -10,9 +10,6 @@ with lib;
 
 let
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
-  hermesPlaywright =
-    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-playwright
-      { };
   json = pkgs.formats.json { };
   peers = pkgs.callPackage ../lib/peers.nix { };
 in
@@ -63,47 +60,30 @@ in
       "piper"
       "voice"
     ];
-    extraPackages =
-      with pkgs;
-      [
-        agent-browser
-        bitwarden-cli
-        curl
-        dart
-        defuddle
-        elan
-        gleam
-        gh
-        gopls
-        intelephense
-        kubectl
-        nixd
-        nodejs
-        obsidian-headless
-        poppler-utils
-        powershell
-        prisma_7
-        pyright
-        (python3.withPackages (ps: [
-          ps.mpmath
-          ps.numpy
-          ps.scipy
-          ps.sympy
-          ps.z3-solver
-        ]))
-        shellcheck
-        tectonic
-        yarn
-        zls
-      ]
-      ++ optionals stdenv.hostPlatform.isLinux [ bubblewrap ];
-    extraPythonPackages = [
-      honchoAi
-      hermesPlaywright
+    extraPackages = with pkgs; [
+      agent-browser
+      bitwarden-cli
+      curl
+      dart
+      defuddle
+      gleam
+      gh
+      gopls
+      intelephense
+      kubectl
+      nixd
+      nodejs
+      obsidian-headless
+      powershell
+      prisma_7
+      pyright
+      shellcheck
+      yarn
+      zls
     ];
+    extraPythonPackages = [ honchoAi ];
     settings = {
       bot_desktop.auto_start = true;
-      browser.executable_path = getExe pkgs.brave;
       curator = {
         consolidate = true;
         prune_builtins = true;
@@ -211,19 +191,10 @@ in
       };
       platforms.a2a.enabled = true;
       plugins.enabled = [
-        "advanced-delegation"
         "disk-cleanup"
-        "google"
-        "google-meet"
-        "hermes-mobile-app-connector"
-        "hermes-security"
         "honcho"
-        "mcp-serve"
-        "memory-wiki"
         "obsidian"
         "platforms/a2a-platform"
-        "proof-finder"
-        "rea"
         "security-guidance"
       ];
       privacy.redact_pii = true;

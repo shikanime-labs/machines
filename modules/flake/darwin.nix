@@ -21,7 +21,6 @@ let
         inputs.colemak.homeModules.default
         inputs.devlib.homeModules.default
         inputs.hermes-agent.homeManagerModules.default
-        { services.hermes-agent.package = self.packages.aarch64-darwin.hermes-agent; }
         inputs.identities.homeModules.default
         inputs.sops-nix.homeModules.default
       ];

@@ -34,32 +34,22 @@ ignored revs and delete the ignore entries.
 
 ## Fleet profiles and plugins
 
-Hosts use the upstream package with its version set from upstream's
-`pyproject.toml` (`modules/flake/packages.nix`). Upstream's flake leaves it at
-`0.0.0`, and Hermes then refuses every plugin that asks for a minimum version.
+Hosts use the upstream package. Nix adds only the `honcho-ai` SDK
+(`extraPythonPackages`), which the honcho plugin needs, and lists the enabled
+plugins. The profiles live in `shikanime-labs/skills` and the plugins in
+Hermes's catalog. Each agent installs and updates both with the `sks-curate`
+skill.
 
-Nix lists the enabled plugins and adds what they need to run, because a plugin
-cannot install Python packages into a Nix build:
-
-- `extraPythonPackages`: `honcho-ai` for honcho, `playwright` for google-meet.
-  google-meet pins an exact `playwright` version. When nixpkgs moves past it,
-  the plugin's install names the version it wants.
-- `extraPackages`: `elan`, `bubblewrap`, `tectonic`, `poppler-utils` and a
-  Python with the math packages for proof-finder; `nodejs` for rea; `defuddle`
-  and `obsidian-headless` for obsidian.
-
-The plugins come from Hermes's catalog and the profiles from
-`shikanime-labs/skills`. Each agent installs and updates both with the
-`sks-curate` skill.
+Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
+plugin that asks for a minimum version. The hosts do without those plugins.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. It carries its own google-meet, patched to accept a newer
-`playwright` than the one the plugin pins (`pkgs/hermes-plugin-google-meet`),
-so the pod must not install that plugin from the catalog: an installed copy
-replaces the patched one. It also points the Discord audio adapter at an
-absolute `libopus` path, because `ctypes.util.find_library("opus")` resolves
-nothing without `ldconfig`. NixOS hosts don't carry that fix, so Discord voice
-playback is off there.
+container image. It adds the plugins of `pkgs/hermes-plugins`, patched to ask
+for no minimum version, and what they need to run. An installed copy of one of
+them replaces the patched one, so the pod must not install them. It also points
+the Discord audio adapter at an absolute `libopus` path, because
+`ctypes.util.find_library("opus")` resolves nothing without `ldconfig`. NixOS
+hosts don't carry that fix, so Discord voice playback is off there.
 
 ## cua-driver zstd input
 

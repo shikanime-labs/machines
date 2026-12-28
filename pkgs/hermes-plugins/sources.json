@@ -1,0 +1,20 @@
+{
+  "obsidian": {
+    "hash": "sha256-CBBR/Q9DlnSIypdWtaF+usOjHb8Pt0NP+E+LUgAoaIg=",
+    "owner": "obsidianmd",
+    "repo": "obsidian-skills",
+    "rev": "a53f5910cd68e7bad88ea52f2f4eb95b9aa40800"
+  },
+  "official": {
+    "hash": "sha256-uOMkZdB13x4WEmrQE94TqFfQHhouyMkiyY74DWz3ek4=",
+    "owner": "NousResearch",
+    "repo": "hermes-official-plugins",
+    "rev": "1b6b4148f3c6d11617caa9bca7b5ad634cba7df6"
+  },
+  "proof-finder": {
+    "hash": "sha256-9McW4MGWN50DhTjBvWsPvroNuJfF88mkHMkRHXfddMs=",
+    "owner": "NousResearch",
+    "repo": "proof-finder",
+    "rev": "9af4e538baa56ed38b1f233ebc0c1c6be8415817"
+  }
+}
