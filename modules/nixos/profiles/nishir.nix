@@ -141,7 +141,7 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^(copyparty|dsh|forgejo|gitea-mirror|grafana|inference|lldap|qbittorrent|syncthing)\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
+                parameters = "name regex ^(copyparty|forgejo|gitea-mirror|grafana|inference|lldap|qbittorrent|syncthing)\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "rewrite";
