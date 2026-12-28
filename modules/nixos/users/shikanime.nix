@@ -53,7 +53,6 @@ in
     services.hermes-agent = {
       environmentFiles = [ osConfig.sops.templates.shikanime-hermes-agent-env.path ];
       settings = {
-        agent.reasoning_effort = "";
         local_runtime.enabled = true;
         model.default = "shikanime/flash-auto";
       };
