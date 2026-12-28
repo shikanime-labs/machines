@@ -26,6 +26,7 @@ in
   imports = [
     ./machine.nix
     ./monitoring.nix
+    ../users/commander.nix
     ../users/shikanime.nix
   ];
 
