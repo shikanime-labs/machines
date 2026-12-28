@@ -6,13 +6,14 @@
     ../../../modules/home/helix.nix
     ../../../modules/home/starship.nix
   ];
-  sops.secrets.shikanime-password = {
+  sops.secrets.shikanime-hashed-password = {
+    key = "hashed-password";
     neededForUsers = true;
     sopsFile = ../../../secrets/cluster.enc.yaml;
   };
   users.users.shikanime = {
     extraGroups = [ "wheel" ];
-    hashedPasswordFile = config.sops.secrets.shikanime-password.path;
+    hashedPasswordFile = config.sops.secrets.shikanime-hashed-password.path;
     home = "/home/shikanime";
     isNormalUser = true;
     linger = true;

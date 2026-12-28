@@ -10,7 +10,8 @@
       ../../../modules/home/workstation.nix
     ];
   };
-  sops.secrets.meika-password = {
+  sops.secrets.meika-hashed-password = {
+    key = "hashed-password";
     neededForUsers = true;
     sopsFile = ../../../secrets/meika.enc.yaml;
   };
@@ -19,7 +20,7 @@
       "audio"
       "video"
     ];
-    hashedPasswordFile = config.sops.secrets.meika-password.path;
+    hashedPasswordFile = config.sops.secrets.meika-hashed-password.path;
     home = "/home/meika";
     isNormalUser = true;
     openssh.authorizedKeys.keys = [
