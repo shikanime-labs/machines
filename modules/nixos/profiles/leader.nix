@@ -4,7 +4,7 @@ let
   json = pkgs.formats.json { };
 in
 {
-  imports = [ ./cluster.nix ];
+  imports = [ ./node.nix ];
 
   services = {
     knix = {

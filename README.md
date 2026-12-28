@@ -74,8 +74,10 @@ Shared module layers.
   - `leader.nix` - settings of every RKE2 server
   - `agent.nix` - RKE2 agent that joins the leader
   - `distributed.nix` - remote build machines and distributed build settings
-  - `cluster.nix` - shared cluster-node substrate: tailscale, wifi, comin
-    auto-deploy, bridge firewalling
+  - `cluster.nix` - what every cluster shares, nixtar included: RKE2 settings,
+    monitoring and the Hermes endpoints on Tailscale
+  - `node.nix` - what every server node adds: comin auto-deploy, bridge
+    firewalling, wifi, runners and remote builds
   - `forgejo.nix` - Forgejo runner instances
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
