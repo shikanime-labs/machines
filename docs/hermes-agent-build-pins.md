@@ -51,9 +51,7 @@ audio adapter at an absolute `libopus` path, because
 `modules/lib/hermes-agent.nix` has the functions for plugins.
 `mkHermesAgentPlugin` turns a plugin into a Python package for
 `extraPythonPackages`, without the minimum version. Hermes finds it through its
-`hermes_agent.plugins` entry point. `withPlugins` adds a list of plugins to a
-Hermes package. It also links their dashboard pages into the plugins folder of
-Hermes, the only place Hermes reads those from.
+`hermes_agent.plugins` entry point.
 
 The plugins are in `pkgs/hermes-agent-plugins-*`. Eight of them use
 `mkHermesOfficialPlugin`, which pins the commit of `hermes-official-plugins`
@@ -63,9 +61,11 @@ Hermes function, because there is no public one. Check that it still loads
 after a Hermes update.
 
 `pkgs/hermes-agent-oci-image/default.nix` puts Hermes and the plugins in the
-container image. An installed copy of one of those plugins replaces the
-packaged one, so the pod must not install them. NixOS hosts use the upstream
-package without the audio fix, so Discord voice playback is off there.
+container image. It also links their dashboard pages into the plugins folder of
+Hermes, the only place Hermes reads those from. An installed copy of one of
+those plugins replaces the packaged one, so the pod must not install them.
+NixOS hosts use the upstream package without the audio fix, so Discord voice
+playback is off there.
 
 ## cua-driver zstd input
 

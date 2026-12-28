@@ -1,5 +1,4 @@
 {
-  applyPatches,
   buildPythonPackage,
   fetchFromGitHub,
   lib,
@@ -81,30 +80,4 @@ rec {
       }
       // args
     );
-
-  # Add plugins to a Hermes package. Hermes reads the dashboard pages of plugins
-  # only from its plugins folder, so link them there.
-  withPlugins =
-    package: plugins:
-    package.override (previous: {
-      extraPythonPackages = (previous.extraPythonPackages or [ ]) ++ plugins;
-      lib = previous.lib // {
-        cleanSourceWith =
-          args:
-          if baseNameOf args.src == "plugins" then
-            applyPatches {
-              name = "hermes-agent-plugins";
-              postPatch = ''
-                for plugin in ${toString plugins}; do
-                  if [ -d $plugin/share/hermes-agent/plugins ]; then
-                    ln -s $plugin/share/hermes-agent/plugins/* .
-                  fi
-                done
-              '';
-              src = previous.lib.cleanSourceWith args;
-            }
-          else
-            previous.lib.cleanSourceWith args;
-      };
-    });
 }
