@@ -1,11 +1,19 @@
+{ config, ... }:
+
 {
   home-manager.users.commander.imports = [
     ../../../modules/home/base.nix
     ../../../modules/home/helix.nix
     ../../../modules/home/starship.nix
   ];
+  sops.secrets.commander-hashed-password = {
+    key = "hashed-password";
+    neededForUsers = true;
+    sopsFile = ../../../secrets/commander.enc.yaml;
+  };
   users.users.commander = {
     extraGroups = [ "wheel" ];
+    hashedPasswordFile = config.sops.secrets.commander-hashed-password.path;
     home = "/home/commander";
     isNormalUser = true;
     openssh.authorizedKeys.keys = [

@@ -87,6 +87,10 @@
                 path_regex = "secrets/cluster.enc.yaml";
               }
               {
+                age = identities ++ kishar ++ nishir ++ nixtar;
+                path_regex = "secrets/commander.enc.yaml";
+              }
+              {
                 age = fushi ++ identities;
                 path_regex = "secrets/fushi.enc.yaml";
               }
