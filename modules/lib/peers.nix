@@ -165,29 +165,31 @@ rec {
     );
 
   mkSopsGatewayTemplates =
-    {
-      owner ? null,
-      placeholder,
-    }:
-    let
-      ownerAttrs = lib.optionalAttrs (owner != null) { inherit owner; };
-    in
-    {
+    { owner, placeholder }:
+    mkSopsInferenceTemplates { inherit owner placeholder; }
+    // {
       hermes-agent-desktop-token-env = {
+        inherit owner;
         content = ''
           HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
         '';
-      }
-      // ownerAttrs;
+      };
       hermes-agent-providers-env = {
+        inherit owner;
         content = ''
-          INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
           GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
         '';
-      }
-      // ownerAttrs;
+      };
     };
 
+  mkSopsInferenceTemplates = { owner, placeholder }: {
+    "hermes-agent-inference-env-${owner}" = {
+      inherit owner;
+      content = ''
+        INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
+      '';
+    };
+  };
   otherPeers = { hostName, hosts, ... }: withoutSelf hostName hosts;
   withoutSelf = hostName: builtins.filter (peer: !isSelf hostName peer);
 }
