@@ -1,13 +1,12 @@
 {
   buildPythonPackage,
-  fetchFromGitHub,
   lib,
   python,
   setuptools,
   writers,
 }:
 
-rec {
+{
   # Turn a Hermes plugin folder into a Python package that Hermes finds through
   # its entry point.
   mkHermesAgentPlugin =
@@ -68,16 +67,5 @@ rec {
 
         pyproject = true;
       }
-    );
-
-  # Build a plugin of NousResearch/hermes-official-plugins, all from one commit.
-  mkHermesOfficialPlugin =
-    { name, ... }@args:
-    mkHermesAgentPlugin (
-      {
-        sourceRoot = "source/${name}";
-        src = fetchFromGitHub (lib.importJSON ./hermes-official-plugins.json);
-      }
-      // args
     );
 }

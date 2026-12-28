@@ -1,6 +1,15 @@
-{ mkHermesOfficialPlugin }:
+{
+  fetchFromGitHub,
+  lib,
+  mkHermesAgentPlugin,
+}:
 
-mkHermesOfficialPlugin {
+let
+  version = lib.importJSON ./version.json;
+in
+mkHermesAgentPlugin {
+  inherit (version) version;
   name = "hermes-security";
-  version = "0.1.9";
+  sourceRoot = "source/hermes-security";
+  src = fetchFromGitHub version;
 }

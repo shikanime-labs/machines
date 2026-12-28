@@ -1,4 +1,9 @@
-{ mkHermesOfficialPlugin, python }:
+{
+  fetchFromGitHub,
+  lib,
+  mkHermesAgentPlugin,
+  python,
+}:
 
 let
   # Hermes ships typing-extensions and refuses to build with a second copy.
@@ -10,9 +15,12 @@ let
       pythonImportsCheck = [ ];
     };
   };
+  version = lib.importJSON ./version.json;
 in
-mkHermesOfficialPlugin {
+mkHermesAgentPlugin {
+  inherit (version) version;
   dependencies = [ playwright ];
   name = "google-meet";
-  version = "0.5.1";
+  sourceRoot = "source/google-meet";
+  src = fetchFromGitHub version;
 }

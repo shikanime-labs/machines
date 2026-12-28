@@ -1,6 +1,14 @@
-{ mkHermesOfficialPlugin }:
+{
+  fetchFromGitHub,
+  lib,
+  mkHermesAgentPlugin,
+}:
 
-mkHermesOfficialPlugin {
+let
+  version = lib.importJSON ./version.json;
+in
+mkHermesAgentPlugin {
+  inherit (version) version;
   # Hermes imports every packaged plugin while it looks for model providers. That
   # is too early for the gateway modules this one needs.
   postPatch = ''
@@ -14,5 +22,6 @@ mkHermesOfficialPlugin {
         note_installed_legacy_plugins()'
   '';
   name = "hermes-mobile-app-connector";
-  version = "2.0.5";
+  sourceRoot = "source/hermes-mobile-app-connector";
+  src = fetchFromGitHub version;
 }
