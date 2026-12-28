@@ -60,14 +60,16 @@ let
     root:x::
     hermes:x::
   '';
-  hermes = pkgs.callPackage ../hermes-agent { inherit package; };
-  hermesAgent = hermes.withPlugins (hermes.hermesAgent.override {
-    extraDependencyGroups = [
-      "computer-use"
-      "piper"
-    ];
-    extraPythonPackages = [ honchoAi ];
-  }) hermesPlugins;
+  hermesAgent = pkgs.callPackage ../hermes-agent {
+    package = hermesLib.withPlugins (package.override {
+      extraDependencyGroups = [
+        "computer-use"
+        "piper"
+      ];
+      extraPythonPackages = [ honchoAi ];
+    }) hermesPlugins;
+  };
+  hermesLib = package.python.pkgs.callPackage ../../modules/lib/hermes-agent.nix { };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
   };
@@ -95,7 +97,7 @@ let
   hermesPlugins =
     let
       callPackage = package.python.pkgs.newScope {
-        inherit (hermes) mkHermesAgentPlugin mkHermesOfficialPlugin;
+        inherit (hermesLib) mkHermesAgentPlugin mkHermesOfficialPlugin;
       };
     in
     [

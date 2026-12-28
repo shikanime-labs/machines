@@ -44,18 +44,20 @@ Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
 plugin that asks for a minimum version. Only the container image carries such
 plugins.
 
-`pkgs/hermes-agent/default.nix` holds everything we add to Hermes.
-`hermesAgent` is the upstream package with the Discord audio adapter pointed at
-an absolute `libopus` path, because `ctypes.util.find_library("opus")` resolves
-nothing without `ldconfig`. `mkHermesAgentPlugin` turns a plugin into a Python
-package for `extraPythonPackages`, without the minimum version. Hermes finds it
-through its `hermes_agent.plugins` entry point. `withPlugins` adds a list of
-plugins to a Hermes package. It also links their dashboard pages into the
-plugins folder of Hermes, the only place Hermes reads those from.
+`pkgs/hermes-agent` is the upstream package with one fix. It points the Discord
+audio adapter at an absolute `libopus` path, because
+`ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
+
+`modules/lib/hermes-agent.nix` has the functions for plugins.
+`mkHermesAgentPlugin` turns a plugin into a Python package for
+`extraPythonPackages`, without the minimum version. Hermes finds it through its
+`hermes_agent.plugins` entry point. `withPlugins` adds a list of plugins to a
+Hermes package. It also links their dashboard pages into the plugins folder of
+Hermes, the only place Hermes reads those from.
 
 The plugins are in `pkgs/hermes-agent-plugins-*`. Eight of them use
 `mkHermesOfficialPlugin`, which pins the commit of `hermes-official-plugins`
-once, in `pkgs/hermes-agent/official-plugins.json`. After changing it, update
+once, in `modules/lib/hermes-official-plugins.json`. After changing it, update
 the `version` of each plugin. `rea` registers its MCP server through a private
 Hermes function, because there is no public one. Check that it still loads
 after a Hermes update.
