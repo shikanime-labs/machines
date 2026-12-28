@@ -33,5 +33,8 @@
     platformTheme.name = "kvantum";
     style.name = "kvantum";
   };
+  systemd.user.tmpfiles.rules = [
+    "f ${config.xdg.dataHome}/flatpak/overrides/global - - - - [Context]\\nfilesystems=/nix/store:ro;xdg-config/gtk-3.0:ro;xdg-config/gtk-4.0:ro;\\n"
+  ];
   xdg.configFile."obs-studio/themes".source = config.catppuccin.sources.obs;
 }
