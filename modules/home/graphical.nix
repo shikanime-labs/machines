@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   osConfig,
   pkgs,
   ...
@@ -33,8 +34,16 @@
     platformTheme.name = "kvantum";
     style.name = "kvantum";
   };
-  systemd.user.tmpfiles.rules = [
-    "f ${config.xdg.dataHome}/flatpak/overrides/global - - - - [Context]\\nfilesystems=/nix/store:ro;xdg-config/gtk-3.0:ro;xdg-config/gtk-4.0:ro;\\n"
-  ];
+  sops.templates.flatpak-overrides = {
+    content = lib.generators.toINI { } {
+      Context.filesystems = lib.concatStringsSep ";" [
+        "/nix/store:ro"
+        "xdg-config/gtk-3.0:ro"
+        "xdg-config/gtk-4.0:ro"
+      ];
+    };
+    mode = "0600";
+    path = "${config.xdg.dataHome}/flatpak/overrides/global";
+  };
   xdg.configFile."obs-studio/themes".source = config.catppuccin.sources.obs;
 }
