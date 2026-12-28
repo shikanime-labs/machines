@@ -101,7 +101,10 @@ let
   };
   hermesPlugins =
     let
-      inherit (package.python.pkgs) callPackage;
+      callPackage = package.python.pkgs.newScope { inherit mkHermesAgentPlugin; };
+      mkHermesAgentPlugin =
+        package.python.pkgs.callPackage ../../modules/lib/mk-hermes-agent-plugin.nix
+          { };
     in
     [
       (callPackage ../hermes-agent-plugins-advanced-delegation { })

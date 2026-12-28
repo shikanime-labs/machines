@@ -1,13 +1,13 @@
 {
-  callPackage,
   fetchFromGitHub,
   lib,
+  mkHermesAgentPlugin,
 }:
 
 let
   version = lib.importJSON ./version.json;
 in
-callPackage ../../modules/lib/build-hermes-agent-plugin.nix { } {
+mkHermesAgentPlugin {
   inherit (version) version;
   # Hermes recognizes a packaged model provider by this name in its source.
   postPatch = ''

@@ -1,13 +1,13 @@
 {
-  callPackage,
   fetchFromGitHub,
   lib,
+  mkHermesAgentPlugin,
 }:
 
 let
   version = lib.importJSON ./version.json;
 in
-callPackage ../../modules/lib/build-hermes-agent-plugin.nix { } {
+mkHermesAgentPlugin {
   inherit (version) version;
   # Hermes imports every packaged plugin while it looks for model providers. That
   # is too early for the gateway modules this one needs.

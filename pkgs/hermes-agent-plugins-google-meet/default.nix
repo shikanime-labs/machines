@@ -1,7 +1,7 @@
 {
-  callPackage,
   fetchFromGitHub,
   lib,
+  mkHermesAgentPlugin,
   python,
 }:
 
@@ -17,7 +17,7 @@ let
   };
   version = lib.importJSON ./version.json;
 in
-callPackage ../../modules/lib/build-hermes-agent-plugin.nix { } {
+mkHermesAgentPlugin {
   inherit (version) version;
   dependencies = [ playwright ];
   name = "google-meet";
