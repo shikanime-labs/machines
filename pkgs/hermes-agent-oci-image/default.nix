@@ -78,6 +78,7 @@ let
             postPatch = ''
               substituteInPlace platforms/discord/adapter.py \
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
+              cp -r ${googleMeetPlugin} google-meet
             '';
             src = lib.cleanSourceWith args;
           }
@@ -106,6 +107,7 @@ let
       });
     }
   );
+  googleMeetPlugin = pkgs.callPackage ../hermes-plugin-google-meet { };
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };

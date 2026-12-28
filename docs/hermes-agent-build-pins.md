@@ -53,9 +53,12 @@ The plugins come from Hermes's catalog and the profiles from
 `sks-curate` skill.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. It also points the Discord audio adapter at an absolute
-`libopus` path, because `ctypes.util.find_library("opus")` resolves nothing
-without `ldconfig`. NixOS hosts don't carry that fix, so Discord voice
+container image. It carries its own google-meet, patched to accept a newer
+`playwright` than the one the plugin pins (`pkgs/hermes-plugin-google-meet`),
+so the pod must not install that plugin from the catalog: an installed copy
+replaces the patched one. It also points the Discord audio adapter at an
+absolute `libopus` path, because `ctypes.util.find_library("opus")` resolves
+nothing without `ldconfig`. NixOS hosts don't carry that fix, so Discord voice
 playback is off there.
 
 ## cua-driver zstd input
