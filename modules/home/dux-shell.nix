@@ -47,7 +47,13 @@ let
   palette = lib.importJSON "${config.catppuccin.sources.palette}/palette.json";
   session = {
     isLightMode = true;
+    nightModeAutoEnabled = true;
+    nightModeAutoMode = "location";
+    nightModeEnabled = true;
+    nightModeUseIPLocation = true;
     perModeWallpaper = true;
+    themeModeAutoEnabled = true;
+    themeModeAutoMode = "location";
     wallpaperPath = "${config.xdg.dataHome}/wallpapers/light.svg";
     wallpaperPathDark = "${config.xdg.dataHome}/wallpapers/dark.svg";
     wallpaperPathLight = "${config.xdg.dataHome}/wallpapers/light.svg";
@@ -101,6 +107,9 @@ let
     enableFprint = true;
     fixedRadius = 0;
     fontFamily = "Fira Code";
+    iconThemeDark = "Papirus-Dark";
+    iconThemeLight = "Papirus-Light";
+    iconThemePerMode = true;
     interfaceStyle = "classic";
     lockBeforeSuspend = true;
     monoFontFamily = "Fira Code";
