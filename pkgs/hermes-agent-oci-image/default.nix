@@ -110,7 +110,15 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
-  hermesPlaywright = package.python.pkgs.callPackage ../hermes-playwright { };
+  # Hermes ships typing-extensions and refuses to build with a second copy.
+  hermesPlaywright = package.python.pkgs.playwright.override {
+    pyee = package.python.pkgs.pyee.overridePythonAttrs {
+      doCheck = false;
+      dontCheckRuntimeDeps = true;
+      propagatedBuildInputs = [ ];
+      pythonImportsCheck = [ ];
+    };
+  };
   hermesPlugins = pkgs.callPackage ../hermes-plugins { };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
