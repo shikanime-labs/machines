@@ -1,13 +1,13 @@
 {
+  buildHermesPlugin,
   fetchFromGitHub,
   lib,
-  mkHermesAgentPlugin,
 }:
 
 let
   version = lib.importJSON ./version.json;
 in
-mkHermesAgentPlugin {
+buildHermesPlugin {
   inherit (version) version;
   # The plugin has no Python code.
   postPatch = ''

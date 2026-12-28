@@ -1,15 +1,6 @@
-{
-  fetchFromGitHub,
-  lib,
-  mkHermesAgentPlugin,
-}:
+{ buildHermesOfficialPlugin }:
 
-let
-  version = lib.importJSON ./version.json;
-in
-mkHermesAgentPlugin {
-  inherit (version) version;
+buildHermesOfficialPlugin {
   name = "memory-wiki";
-  sourceRoot = "source/memory-wiki";
-  src = fetchFromGitHub version;
+  version = "1.1.6";
 }

@@ -1,15 +1,6 @@
-{
-  fetchFromGitHub,
-  lib,
-  mkHermesAgentPlugin,
-}:
+{ buildHermesOfficialPlugin }:
 
-let
-  version = lib.importJSON ./version.json;
-in
-mkHermesAgentPlugin {
-  inherit (version) version;
+buildHermesOfficialPlugin {
   name = "mcp-serve";
-  sourceRoot = "source/mcp-serve";
-  src = fetchFromGitHub version;
+  version = "1.0.5";
 }

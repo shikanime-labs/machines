@@ -1,19 +1,10 @@
-{
-  fetchFromGitHub,
-  lib,
-  mkHermesAgentPlugin,
-}:
+{ buildHermesOfficialPlugin }:
 
-let
-  version = lib.importJSON ./version.json;
-in
-mkHermesAgentPlugin {
-  inherit (version) version;
+buildHermesOfficialPlugin {
   # The plugin has no Python code.
   postPatch = ''
     cp ${./register.py} __init__.py
   '';
   name = "rea";
-  sourceRoot = "source/rea";
-  src = fetchFromGitHub version;
+  version = "0.4.1";
 }

@@ -1,14 +1,6 @@
-{
-  fetchFromGitHub,
-  lib,
-  mkHermesAgentPlugin,
-}:
+{ buildHermesOfficialPlugin }:
 
-let
-  version = lib.importJSON ./version.json;
-in
-mkHermesAgentPlugin {
-  inherit (version) version;
+buildHermesOfficialPlugin {
   # Hermes recognizes a packaged model provider by this name in its source.
   postPatch = ''
     substituteInPlace __init__.py \
@@ -16,6 +8,5 @@ mkHermesAgentPlugin {
         'from providers import ProviderProfile, register_provider'
   '';
   name = "google";
-  sourceRoot = "source/google";
-  src = fetchFromGitHub version;
+  version = "1.2.2";
 }
