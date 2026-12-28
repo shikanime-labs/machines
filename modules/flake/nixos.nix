@@ -4,9 +4,17 @@ let
   baseHomeModules = [
     {
       home-manager.sharedModules = [
-        inputs.catppuccin.homeModules.default
         inputs.colemak.homeModules.default
         inputs.sops-nix.homeModules.default
+      ];
+    }
+  ];
+  mkCatppuccinModules = _: [
+    inputs.catppuccin.nixosModules.default
+    {
+      catppuccin.sources.palette = inputs.catppuccin-palette.outPath;
+      home-manager.sharedModules = [
+        inputs.catppuccin.homeModules.default
         { catppuccin.sources.palette = inputs.catppuccin-palette.outPath; }
       ];
     }
@@ -18,13 +26,12 @@ let
   mkBaseModules =
     system:
     [
-      inputs.catppuccin.nixosModules.default
       inputs.sops-nix.nixosModules.default
       inputs.home-manager.nixosModules.default
       inputs.colemak.nixosModules.default
-      { catppuccin.sources.palette = inputs.catppuccin-palette.outPath; }
     ]
     ++ baseHomeModules
+    ++ (mkCatppuccinModules system)
     ++ (mkCominModules system);
   clusterModules = [
     inputs.disko.nixosModules.default
