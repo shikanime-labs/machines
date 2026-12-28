@@ -83,6 +83,10 @@
                 path_regex = "secrets/builder.enc.yaml";
               }
               {
+                age = identities ++ kishar ++ nishir ++ nixtar;
+                path_regex = "secrets/cluster.enc.yaml";
+              }
+              {
                 age = fushi ++ identities;
                 path_regex = "secrets/fushi.enc.yaml";
               }
@@ -93,6 +97,10 @@
               {
                 age = identities ++ manash;
                 path_regex = "secrets/manash.enc.yaml";
+              }
+              {
+                age = identities ++ nixtar;
+                path_regex = "secrets/meika.enc.yaml";
               }
               {
                 age = identities ++ minish;
