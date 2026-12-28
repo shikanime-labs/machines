@@ -2,7 +2,6 @@
   imports = [
     ./cluster.nix
     ./distributed.nix
-    ./forgejo.nix
     ./server.nix
     ./wifi.nix
     ../users/builder.nix
@@ -33,11 +32,13 @@
       exporter.listen_address = "127.0.0.1";
       remotes = [
         {
+          branches.testing.name = "";
           name = "github";
           poller.period = 600;
           url = "https://github.com/shikanime-labs/machines.git";
         }
         {
+          branches.testing.name = "";
           name = "forgejo";
           url = "https://forgejo.i.shikanime.studio/shikanime-labs/machines.git";
         }

@@ -11,7 +11,6 @@
         settings.runner.labels = [
           "docker:docker://node:22-bookworm"
           "nixos-latest:docker://nixos/nix"
-          "native:host"
         ];
         settings.server.connections.default = {
           url = "https://codeberg.org";
@@ -24,7 +23,6 @@
         settings.runner.labels = [
           "docker:docker://node:22-bookworm"
           "nixos-latest:docker://nixos/nix"
-          "native:host"
         ];
         settings.server.connections.default = {
           url = "https://forgejo.i.shikanime.studio";

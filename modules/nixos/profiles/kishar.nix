@@ -52,4 +52,9 @@ in
 
     rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
   };
+
+  systemd.services.rke2-server.unitConfig.RequiresMountsFor = [
+    "/var/lib/kubelet"
+    "/var/lib/rancher"
+  ];
 }

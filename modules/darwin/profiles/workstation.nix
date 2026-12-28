@@ -63,6 +63,10 @@
       StandardOutPath = "/var/log/tailscale-serve-a2a.log";
     };
   };
+  networking.applicationFirewall = {
+    enable = true;
+    enableStealthMode = true;
+  };
   programs = {
     gnupg.agent = {
       enable = true;
