@@ -65,12 +65,7 @@ let
       "computer-use"
       "piper"
     ];
-    extraPythonPackages = [
-      honchoAi
-      obsidianPlugin
-      officialPlugins
-      proofFinder
-    ];
+    extraPythonPackages = [ honchoAi ] ++ hermesPlugins;
     lib = lib // {
       cleanSourceWith =
         args:
@@ -82,8 +77,11 @@ let
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
 
               # Hermes reads the dashboard pages of plugins only from this folder.
-              ln -s ${officialPlugins}/share/hermes-agent/plugins/* .
-              ln -s ${proofFinder}/share/hermes-agent/plugins/* .
+              for plugin in ${toString hermesPlugins}; do
+                if [ -d $plugin/share/hermes-agent/plugins ]; then
+                  ln -s $plugin/share/hermes-agent/plugins/* .
+                fi
+              done
             '';
             src = lib.cleanSourceWith args;
           }
@@ -124,13 +122,24 @@ let
       pythonImportsCheck = [ ];
     };
   };
+  hermesPlugins =
+    let
+      inherit (package.python.pkgs) callPackage;
+    in
+    [
+      (callPackage ../hermes-agent-plugins-advanced-delegation { })
+      (callPackage ../hermes-agent-plugins-google { })
+      (callPackage ../hermes-agent-plugins-google-meet { playwright = hermesPlaywright; })
+      (callPackage ../hermes-agent-plugins-hermes-mobile-app-connector { })
+      (callPackage ../hermes-agent-plugins-hermes-security { })
+      (callPackage ../hermes-agent-plugins-mcp-serve { })
+      (callPackage ../hermes-agent-plugins-memory-wiki { })
+      (callPackage ../hermes-agent-plugins-obsidian { })
+      (callPackage ../hermes-agent-plugins-proof-finder { })
+      (callPackage ../hermes-agent-plugins-rea { })
+    ];
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
-  obsidianPlugin = package.python.pkgs.callPackage ../hermes-agent-plugins-obsidian { };
-  officialPlugins = package.python.pkgs.callPackage ../hermes-agent-plugins-official {
-    playwright = hermesPlaywright;
-  };
-  proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
   python = pkgs.python3.withPackages (ps: [
     ps.mpmath
     ps.numpy
