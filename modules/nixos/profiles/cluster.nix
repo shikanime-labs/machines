@@ -27,7 +27,6 @@ in
     ./machine.nix
     ./monitoring.nix
     ../users/commander.nix
-    ../users/shikanime.nix
   ];
 
   networking.firewall.allowedTCPPorts = [

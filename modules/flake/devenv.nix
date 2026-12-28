@@ -84,10 +84,6 @@
               }
               {
                 age = identities ++ kishar ++ nishir ++ nixtar;
-                path_regex = "secrets/cluster.enc.yaml";
-              }
-              {
-                age = identities ++ kishar ++ nishir ++ nixtar;
                 path_regex = "secrets/commander.enc.yaml";
               }
               {
@@ -121,6 +117,10 @@
               {
                 age = nixtar ++ identities;
                 path_regex = "secrets/nixtar.enc.yaml";
+              }
+              {
+                age = identities ++ nixtar;
+                path_regex = "secrets/nixtar/shikanime.enc.yaml";
               }
               {
                 age = identities ++ nishir ++ shikanimeUser;
