@@ -50,6 +50,7 @@
       };
       nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
     };
+    tzupdate.enable = true;
   };
 
   sops = {
@@ -58,6 +59,4 @@
   };
 
   system.stateVersion = "26.05";
-
-  time.timeZone = "Europe/Paris";
 }
