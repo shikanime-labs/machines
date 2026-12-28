@@ -27,7 +27,7 @@ in
         osConfig.sops.templates.hermes-agent-providers-env.path
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
-
+      gateway.enable = true;
       hermesHomeFiles."SOUL.md" = ''
         # Operator 23O
 

@@ -44,6 +44,8 @@
   # CPU/device power management + suspend-on-lid-close.
   powerManagement.enable = true;
 
+  programs.nix-ld.libraries = [ config.hardware.nvidia.package ];
+
   services = {
     fstrim.enable = true;
 
