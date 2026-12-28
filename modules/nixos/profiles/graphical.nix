@@ -171,20 +171,18 @@ in
     };
   };
 
+  networking.networkmanager.enable = true;
+
   security = {
     pam.services.dankshell.fprintAuth = false;
     polkit.enable = true;
+    rtkit.enable = true;
   };
 
   services = {
     # Comin declarative remote deployment — enables the systemd user service
     # that applies NixOS configurations from a remote builder.
     comin.desktop.enable = true;
-
-    # GNOME desktop session — selectable at the greetd greeter
-    # as an alternative to Niri. The .desktop file lands in
-    # wayland-sessions and the greeter picks it up.
-    desktopManager.gnome.enable = true;
 
     displayManager.dux-greeter = {
       compositor = {
@@ -220,14 +218,16 @@ in
     # Secret Service daemon so Thunderbird's login manager stores credentials
     # encrypted (Niri ships no keyring today).
     gnome = {
+      glib-networking.enable = true;
       gnome-keyring.enable = true;
-      gnome-online-accounts.enable = true;
       gnome-software.enable = true;
       sushi.enable = true;
     };
 
     # GVfs: trash, removable-media mount, and network shares for nautilus.
     gvfs.enable = true;
+
+    hardware.bolt.enable = true;
 
     # Let niri own the lid-close action (lock-and-suspend) instead of logind's
     # default suspend, which would race with niri's switch-events rule.
@@ -237,6 +237,10 @@ in
     };
 
     pcscd.enable = true;
+
+    power-profiles-daemon.enable = true;
+
+    upower.enable = true;
 
     # XWayland for the rare X11 app under Niri. Keep xserver on for the XWayland socket.
     # videoDrivers = [ "nvidia" ] is supplied by nixos-hardware's common-gpu-nvidia.
