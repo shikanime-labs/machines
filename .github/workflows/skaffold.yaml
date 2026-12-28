@@ -29,7 +29,7 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/checkout@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
@@ -37,7 +37,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
           registry: ghcr.io
           username: ${{ github.actor }}
-      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: shikanime-studio
@@ -47,9 +47,9 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+        uses: shikanime-labs/actions/direnv@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
       - id: skaffold
-        uses: shikanime-labs/actions/skaffold/integration@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+        uses: shikanime-labs/actions/skaffold/integration@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           push: ${{ inputs.push }}
   build-render-profile:
@@ -73,7 +73,7 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/checkout@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
@@ -81,7 +81,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
           registry: ghcr.io
           username: ${{ github.actor }}
-      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: shikanime-studio
@@ -91,8 +91,8 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
-      - uses: shikanime-labs/actions/skaffold/integration@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+        uses: shikanime-labs/actions/direnv@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: shikanime-labs/actions/skaffold/integration@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           profile: ${{ matrix.name }}
           push: ${{ inputs.push }}
@@ -110,10 +110,10 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/checkout@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
           cachix-name: shikanime-studio
@@ -123,4 +123,4 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-profiles-jobs
-        uses: shikanime-labs/actions/skaffold/setup-profiles-jobs@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+        uses: shikanime-labs/actions/skaffold/setup-profiles-jobs@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
