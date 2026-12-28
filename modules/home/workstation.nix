@@ -73,6 +73,7 @@ in
 
         source ${pkgs.nu_scripts}/share/nu_scripts/custom-completions/vscode/vscode-completions.nu
       '';
+      loadSessionVariables = true;
     };
     pay-respects.enable = true;
     ripgrep.enable = true;
