@@ -1,6 +1,6 @@
-{ buildHermesOfficialPlugin }:
+{ mkHermesOfficialPlugin }:
 
-buildHermesOfficialPlugin {
+mkHermesOfficialPlugin {
   # Hermes recognizes a packaged model provider by this name in its source.
   postPatch = ''
     substituteInPlace __init__.py \

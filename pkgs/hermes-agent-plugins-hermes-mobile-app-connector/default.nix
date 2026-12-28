@@ -1,6 +1,6 @@
-{ buildHermesOfficialPlugin }:
+{ mkHermesOfficialPlugin }:
 
-buildHermesOfficialPlugin {
+mkHermesOfficialPlugin {
   # Hermes imports every packaged plugin while it looks for model providers. That
   # is too early for the gateway modules this one needs.
   postPatch = ''

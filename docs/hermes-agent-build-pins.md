@@ -46,11 +46,11 @@ plugins.
 
 Each `pkgs/hermes-agent-plugins-*` package turns one of them into a Python
 package for `extraPythonPackages`, without the minimum version, through
-`buildHermesAgentPlugin` in `modules/lib/hermes-agent.nix`. Hermes finds them
+`mkHermesAgentPlugin` in `modules/lib/hermes-agent.nix`. Hermes finds them
 through their `hermes_agent.plugins` entry points.
 `pkgs/hermes-agent-with-plugins` adds a list of them to a Hermes package. It
 also links their dashboard pages into the plugins folder of Hermes, the only
-place Hermes reads those from. Eight of them use `buildHermesOfficialPlugin`,
+place Hermes reads those from. Eight of them use `mkHermesOfficialPlugin`,
 which pins the commit of `hermes-official-plugins` once, in
 `modules/lib/hermes-official-plugins.json`. After changing it, update the
 `version` of each plugin. `rea` registers its MCP server through a private

@@ -1,6 +1,6 @@
-{ buildHermesOfficialPlugin }:
+{ mkHermesOfficialPlugin }:
 
-buildHermesOfficialPlugin {
+mkHermesOfficialPlugin {
   # The plugin has no Python code.
   postPatch = ''
     cp ${./register.py} __init__.py

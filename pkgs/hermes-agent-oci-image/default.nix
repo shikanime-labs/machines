@@ -103,8 +103,8 @@ let
     let
       callPackage = package.python.pkgs.newScope {
         inherit (package.python.pkgs.callPackage ../../modules/lib/hermes-agent.nix { })
-          buildHermesAgentPlugin
-          buildHermesOfficialPlugin
+          mkHermesAgentPlugin
+          mkHermesOfficialPlugin
           ;
       };
     in

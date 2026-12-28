@@ -4,7 +4,7 @@
   plugins,
 }:
 
-# Add plugins built with buildHermesAgentPlugin to a Hermes package.
+# Add plugins built with mkHermesAgentPlugin to a Hermes package.
 package.override (previous: {
   extraPythonPackages = (previous.extraPythonPackages or [ ]) ++ plugins;
   lib = previous.lib // {

@@ -1,4 +1,4 @@
-{ buildHermesOfficialPlugin, python }:
+{ mkHermesOfficialPlugin, python }:
 
 let
   # Hermes ships typing-extensions and refuses to build with a second copy.
@@ -11,7 +11,7 @@ let
     };
   };
 in
-buildHermesOfficialPlugin {
+mkHermesOfficialPlugin {
   dependencies = [ playwright ];
   name = "google-meet";
   version = "0.5.1";
