@@ -49,6 +49,28 @@ in
       </policyconfig>
     '';
 
+    gnome.excludePackages = with pkgs; [
+      decibels
+      epiphany
+      gnome-calculator
+      gnome-calendar
+      gnome-characters
+      gnome-clocks
+      gnome-connections
+      gnome-contacts
+      gnome-font-viewer
+      gnome-logs
+      gnome-maps
+      gnome-music
+      gnome-text-editor
+      gnome-weather
+      loupe
+      papers
+      showtime
+      simple-scan
+      snapshot
+    ];
+
     sessionVariables.TERMINAL = "ghostty";
 
     # Gaming + laptop utilities the graphical session needs at the system level.
@@ -69,10 +91,8 @@ in
         bitwarden-desktop # password manager
         brightnessctl # backlight/brightness keys under Niri
         ddcutil # DDC/CI external monitor brightness/control
-        element-desktop # Matrix client
         gparted-full # disk partition GUI (full FS tool set: resize/move any fs)
         nautilus # file manager GUI
-        pavucontrol # audio mixer GUI (volume keys only step, no panel)
         playerctl # media-key control for MPRIS players
       ]
       ++ screenshot
@@ -208,9 +228,38 @@ in
       logs.save = true;
     };
 
-    # Flatpak sandboxing for graphical hosts. The module asserts xdg.portal.enable,
-    # so the portal must be on or the build fails.
-    flatpak.enable = true;
+    flatpak = {
+      enable = true;
+      overrides.settings.global.Context.filesystems = [
+        "/nix/store:ro"
+        "xdg-config/gtk-3.0:ro"
+        "xdg-config/gtk-4.0:ro"
+      ];
+      packages = [
+        "im.riot.Riot"
+        "org.gnome.Calculator"
+        "org.gnome.Calendar"
+        "org.gnome.Characters"
+        "org.gnome.Connections"
+        "org.gnome.Contacts"
+        "org.gnome.Decibels"
+        "org.gnome.Epiphany"
+        "org.gnome.Logs"
+        "org.gnome.Loupe"
+        "org.gnome.Maps"
+        "org.gnome.Music"
+        "org.gnome.Papers"
+        "org.gnome.Showtime"
+        "org.gnome.SimpleScan"
+        "org.gnome.Snapshot"
+        "org.gnome.TextEditor"
+        "org.gnome.Weather"
+        "org.gnome.clocks"
+        "org.gnome.font-viewer"
+        "org.pulseaudio.pavucontrol"
+      ];
+      update.auto.enable = true;
+    };
 
     # Fingerprint reader stack. Wires pam_fprintd into the auth path so the
     # polkit agent can surface a fingerprint gate for Bitwarden's

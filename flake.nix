@@ -118,6 +118,8 @@
       url = "github:nix-darwin/nix-darwin";
     };
 
+    nix-flatpak.url = "github:gmodena/nix-flatpak/latest";
+
     nixos-hardware = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:NixOS/nixos-hardware";
