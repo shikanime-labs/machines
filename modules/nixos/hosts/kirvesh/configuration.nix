@@ -1,6 +1,7 @@
 {
   imports = [
     ../../../../modules/nixos/profiles/agent.nix
+    ../../../../modules/nixos/profiles/forgejo.nix
     ../../../../modules/nixos/profiles/nishir.nix
     ../../../../modules/nixos/hardware/minisforum-um880-plus.nix
     ../../../../modules/nixos/users/operator-24o.nix

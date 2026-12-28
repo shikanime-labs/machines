@@ -44,6 +44,10 @@
     openssh = {
       enable = true;
       openFirewall = true;
+      settings = {
+        KbdInteractiveAuthentication = false;
+        PasswordAuthentication = false;
+      };
     };
     tailscale = {
       enable = true;
