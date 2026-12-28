@@ -48,6 +48,18 @@
 
   services = {
     knix = {
+      addons.flux.instance.extraConfig.instance = {
+        # knix's default patch makes Flux need a decryption key, which nixtar
+        # doesn't have.
+        kustomize.patches = [ ];
+        sync = {
+          interval = "1m";
+          kind = "GitRepository";
+          path = "clusters/anshar/overlays/local";
+          ref = "refs/heads/main";
+          url = "https://github.com/shikanime-labs/manifests.git";
+        };
+      };
       enable = true;
       interface = "tailscale0";
       labels = {
