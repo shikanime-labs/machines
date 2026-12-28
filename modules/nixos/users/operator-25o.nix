@@ -8,8 +8,8 @@ in
 {
   home-manager.users.operator-25o = { osConfig, ... }: {
     imports = [
-      ../../home/ai.nix
       ../../home/base.nix
+      ../../home/gateway.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -18,14 +18,6 @@ in
       enable = true;
     };
     services.hermes-agent = {
-      environmentFiles = [
-        osConfig.sops.templates.hermes-agent-env.path
-        osConfig.sops.templates.hermes-agent-peer-keys-env.path
-        osConfig.sops.templates.hermes-agent-a2a-env.path
-        osConfig.sops.templates.hermes-agent-providers-env.path
-        osConfig.sops.templates.hermes-agent-desktop-token-env.path
-      ];
-      gateway.enable = true;
       hermesHomeFiles."SOUL.md" = ''
         # Operator 25O
 
