@@ -115,15 +115,6 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
-  # Hermes ships typing-extensions and refuses to build with a second copy.
-  hermesPlaywright = package.python.pkgs.playwright.override {
-    pyee = package.python.pkgs.pyee.overridePythonAttrs {
-      doCheck = false;
-      dontCheckRuntimeDeps = true;
-      propagatedBuildInputs = [ ];
-      pythonImportsCheck = [ ];
-    };
-  };
   hermesPlugins =
     let
       inherit (package.python.pkgs) callPackage;
@@ -131,7 +122,7 @@ let
     [
       (callPackage ../hermes-agent-plugins-advanced-delegation { })
       (callPackage ../hermes-agent-plugins-google { })
-      (callPackage ../hermes-agent-plugins-google-meet { playwright = hermesPlaywright; })
+      (callPackage ../hermes-agent-plugins-google-meet { })
       (callPackage ../hermes-agent-plugins-hermes-mobile-app-connector { })
       (callPackage ../hermes-agent-plugins-hermes-security { })
       (callPackage ../hermes-agent-plugins-mcp-serve { })
