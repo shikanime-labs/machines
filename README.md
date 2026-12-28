@@ -81,7 +81,9 @@ Shared module layers.
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
     Service and metrics label
-  - `anshar.nix` - what only anshar has: Flux sync, without decryption
+  - `anshar.nix` - what only anshar has: Flux sync, without decryption, and
+    metrics label
+  - `monitoring.nix` - metrics and log upload of cluster nodes and workstations
 - `modules/nixos/hardware/` contains per-machine hardware modules
 - `modules/nixos/users/` contains shared user modules — the `operator-*` agent
   users and the human users — imported by host definitions

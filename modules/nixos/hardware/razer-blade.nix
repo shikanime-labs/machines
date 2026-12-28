@@ -64,7 +64,7 @@
             target_label = "instance";
           }
           {
-            replacement = "nishir";
+            replacement = "anshar";
             target_label = "cluster";
           }
         ];
