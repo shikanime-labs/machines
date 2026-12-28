@@ -53,12 +53,13 @@ plugins folder, so the image links those there. Eight packages pin the same
 server through a private Hermes function, because there is no public one. Check
 that it still loads after a Hermes update.
 
-`pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. An installed copy of one of its plugins replaces the packaged
-one, so the pod must not install them. It also points the Discord audio adapter
-at an absolute `libopus` path, because `ctypes.util.find_library("opus")`
-resolves nothing without `ldconfig`. NixOS hosts don't carry that fix, so
-Discord voice playback is off there.
+`pkgs/hermes-agent` patches the upstream package. It points the Discord audio
+adapter at an absolute `libopus` path, because
+`ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
+`pkgs/hermes-agent-oci-image/default.nix` adds the plugins to that package for
+the container image. An installed copy of one of those plugins replaces the
+packaged one, so the pod must not install them. NixOS hosts use the upstream
+package without the audio fix, so Discord voice playback is off there.
 
 ## cua-driver zstd input
 

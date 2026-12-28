@@ -60,35 +60,37 @@ let
     root:x::
     hermes:x::
   '';
-  hermesAgent = package.override {
+  # Not callPackage: it would replace the override function of the package.
+  patchedPackage = import ../hermes-agent {
+    inherit (pkgs) applyPatches libopus;
+    inherit lib package;
+  };
+  hermesAgent = patchedPackage.override (previous: {
     extraDependencyGroups = [
       "computer-use"
       "piper"
     ];
     extraPythonPackages = [ honchoAi ] ++ hermesPlugins;
-    lib = lib // {
+    lib = previous.lib // {
       cleanSourceWith =
         args:
         if baseNameOf args.src == "plugins" then
           pkgs.applyPatches {
             name = "hermes-agent-plugins";
+            # Hermes reads the dashboard pages of plugins only from this folder.
             postPatch = ''
-              substituteInPlace platforms/discord/adapter.py \
-                --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
-
-              # Hermes reads the dashboard pages of plugins only from this folder.
               for plugin in ${toString hermesPlugins}; do
                 if [ -d $plugin/share/hermes-agent/plugins ]; then
                   ln -s $plugin/share/hermes-agent/plugins/* .
                 fi
               done
             '';
-            src = lib.cleanSourceWith args;
+            src = previous.lib.cleanSourceWith args;
           }
         else
-          lib.cleanSourceWith args;
+          previous.lib.cleanSourceWith args;
     };
-  };
+  });
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
   };
