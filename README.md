@@ -134,11 +134,11 @@ Encrypted secrets managed by `sops-nix`.
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 
-#### `wallpapers/`
+### `wallpapers/`
 
 Desktop wallpapers, one light and one dark SVG per Catppuccin accent.
 
-## `skaffold.yaml`
+### `skaffold.yaml`
 
 Repository automation for render/build workflows.
 
