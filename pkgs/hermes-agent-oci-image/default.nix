@@ -61,6 +61,17 @@ let
     hermes:x::
   '';
   hermesAgent = package.override {
+    callPackage =
+      path: args:
+      pkgs.callPackage path (
+        args
+        // lib.optionalAttrs (baseNameOf path == "python.nix") {
+          lib = lib // {
+            composeManyExtensions =
+              extensions: lib.composeManyExtensions (extensions ++ [ persistentConversations ]);
+          };
+        }
+      );
     extraDependencyGroups = [
       "computer-use"
       "piper"
@@ -108,6 +119,11 @@ let
   };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
+  persistentConversations = _: prev: {
+    hermes-agent = prev.hermes-agent.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./persistent-conversations.patch ];
+    });
+  };
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {

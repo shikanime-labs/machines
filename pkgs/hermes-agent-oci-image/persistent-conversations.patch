@@ -1,0 +1,247 @@
+diff --git a/cron/conversation.py b/cron/conversation.py
+new file mode 100644
+index 000000000..e9b102375
+--- /dev/null
++++ b/cron/conversation.py
+@@ -0,0 +1,56 @@
++"""One lasting conversation per cron job (``cron.reuse_conversation``).
++
++Every fire keeps its own session, which the admission ledger needs, but starts from the messages the
++job's last successful run ended with, compaction included. The in-flight guard allows one run per job,
++so nothing else writes the file. Deleting it starts the job's conversation over."""
++import hashlib
++import json
++import logging
++
++from utils import atomic_json_write
++
++logger = logging.getLogger(__name__)
++
++# Store identity of the run that wrote the message; the next run has a session of its own.
++_ROW_KEYS = frozenset({"message_uid", "absorbed_message_uids", "tool_call_uid", "tool_call_uids"})
++
++
++def _path(job_id: str):
++    from cron.jobs import get_cron_output_dir
++    return get_cron_output_dir() / job_id / "conversation.json"
++
++
++def enabled(cfg: dict) -> bool:
++    return ((cfg or {}).get("cron") or {}).get("reuse_conversation") is True
++
++
++def cache_scope(job_id: str) -> str:
++    """The affinity key all runs of the job send, so that they reach the same prompt cache."""
++    from agent.prompt_cache_scope import _DECLARED_SCOPE_PREFIX
++    return _DECLARED_SCOPE_PREFIX + hashlib.sha256(f"cron|{job_id}".encode()).hexdigest()[:24]
++
++
++def load(job_id: str) -> list[dict]:
++    path = _path(job_id)
++    try:
++        messages = json.loads(path.read_text(encoding="utf-8"))
++    except FileNotFoundError:
++        return []
++    except (OSError, ValueError):
++        logger.warning("Job '%s': saved conversation unreadable, starting a new one", job_id, exc_info=True)
++        return []
++    return messages if isinstance(messages, list) else []
++
++
++def save(job_id: str, messages: list[dict]) -> None:
++    """A failed save only costs the next run its memory of this one."""
++    kept = [{k: v for k, v in m.items() if not k.startswith("_") and k not in _ROW_KEYS}
++            for m in messages if m.get("role") != "system"]
++    if not kept:
++        return
++    try:
++        path = _path(job_id)
++        path.parent.mkdir(parents=True, exist_ok=True)
++        atomic_json_write(path, kept, mode=0o600)
++    except (OSError, TypeError, ValueError):
++        logger.warning("Job '%s': conversation not saved", job_id, exc_info=True)
+diff --git a/cron/scheduler.py b/cron/scheduler.py
+index 711026cc9..d180cbed6 100644
+--- a/cron/scheduler.py
++++ b/cron/scheduler.py
+@@ -1857,7 +1857,7 @@ def _open_cron_session_db(job: dict):
+ 
+ def _run_agent_with_watchdog(
+     agent, prompt: str, job: dict, job_id: str, job_name: str, task_id: str, cancel_event,
+-    worker_state: Optional[dict] = None,
++    worker_state: Optional[dict] = None, conversation_history: Optional[list[dict]] = None,
+ ) -> dict:
+     """Run ``agent.run_conversation`` on a worker thread under the inactivity (not wall-clock)
+     watchdog: default 600s, override HERMES_CRON_TIMEOUT, 0 = unlimited."""
+@@ -1904,7 +1904,8 @@ def _run_agent_with_watchdog(
+     # Carry scheduler-scoped ContextVar state (e.g. env passthrough) into the worker thread.
+     _cron_context = contextvars.copy_context()
+     _cron_future = _cron_pool.submit(
+-        _cron_context.run, agent.run_conversation, prompt, task_id=task_id)
++        _cron_context.run, agent.run_conversation, prompt, task_id=task_id,
++        **({"conversation_history": conversation_history} if conversation_history else {}))
+     if worker_state is not None:
+         worker_state["future"] = _cron_future
+     _inactivity_timeout = False
+@@ -2441,10 +2442,16 @@ def run_job(
+                                       session_db=_session_db, persistence=_session_db)
+         _audit = _FireAudit(job, job_id, model)
+ 
++        from cron import conversation
++        _reuse = conversation.enabled(_cfg)
++        if _reuse:
++            agent._inherited_cache_scope = conversation.cache_scope(job_id)
+         result = _run_agent_with_watchdog(
+             agent, prompt, job, job_id, job_name, scope.task_id, cancel_event,
+-            worker_state=_worker_state)
++            worker_state=_worker_state, conversation_history=conversation.load(job_id) if _reuse else None)
+         final_response = _final_response_from_result(result, job_id, job_name, AIAgent)
++        if _reuse:
++            conversation.save(job_id, result.get("messages") or [])
+         if (setup.fallback_notice and final_response.strip() and not _is_cron_silence_response(final_response)
+                 and _cron_failure_marker_error(final_response) is None):
+             # Pre-agent provider switch (#74349) rides with the delivered report; silence and the
+diff --git a/gateway/platforms/webhook.py b/gateway/platforms/webhook.py
+index 8489d00ba..2e41fb295 100644
+--- a/gateway/platforms/webhook.py
++++ b/gateway/platforms/webhook.py
+@@ -160,6 +160,19 @@ class _WebhookDeliveryIdentity:
+         token = base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
+         return f"webhook:v2:{token}"
+ 
++    @property
++    def route_chat_id(self) -> str:
++        """The one chat of a ``reuse_session`` route. No delivery id is empty."""
++        return type(self)(self.profile, self.route, "").session_chat_id
++
++    @staticmethod
++    def is_route_chat_id(chat_id: str) -> bool:
++        prefix = "webhook:v2:"
++        if not chat_id.startswith(prefix):
++            return False
++        token = chat_id[len(prefix):]
++        return json.loads(base64.urlsafe_b64decode(token + "=" * (-len(token) % 4)))[2] == ""
++
+     @staticmethod
+     def route_from_chat_id(chat_id: str) -> str:
+         """The route a delivery chat id names: decoded from a ``webhook:v2:`` token, else the legacy
+@@ -172,6 +185,10 @@ class _WebhookDeliveryIdentity:
+         return chat_id.split(":", 2)[1]
+ 
+ 
++def _reuses_session(route: Optional[dict]) -> bool:
++    return isinstance(route, dict) and route.get("reuse_session") is True
++
++
+ def _is_loopback_host(host: Optional[str]) -> bool:
+     """True when `host` binds only to the local machine (falsy → non-loopback: usually a public default bind)."""
+     return bool(host) and host.strip().lower() in _LOOPBACK_HOSTS
+@@ -336,6 +353,11 @@ class WebhookAdapter(BasePlatformAdapter):
+                                  f"an existing cron job (which handles its own delivery).")
+         validate_coalesce_config(name, route)
+         validate_batch_config(name, route)
++        if _reuses_session(route) and (
++                route.get("deliver", "log") != "log" or route.get("deliver_only") or route.get("cron_job")):
++            # A reply finds its destination by chat id, and here every delivery shares one.
++            raise ValueError(f"[webhook] Route '{name}' sets reuse_session, which only agent routes with "
++                             f"deliver: log support.")
+ 
+     async def connect(self, *, is_reconnect: bool = False) -> bool:
+         self._reload_dynamic_routes()
+@@ -394,6 +416,8 @@ class WebhookAdapter(BasePlatformAdapter):
+         if is_autonomous_silence_response(content):
+             logger.info("[webhook] Response for %s is a silence marker — not delivering", chat_id)
+             return SendResult(success=True)
++        if _WebhookDeliveryIdentity.is_route_chat_id(chat_id):
++            return await self._deliver_to({"deliver": "log"}, chat_id, content)
+         from gateway.platforms.webhook_delivery import retained_destination
+         try:
+             delivery = retained_destination(self, chat_id)
+@@ -931,12 +955,16 @@ class WebhookAdapter(BasePlatformAdapter):
+         task.add_done_callback(self._background_tasks.discard)
+         return task
+ 
++    def _chat_id(self, identity: _WebhookDeliveryIdentity) -> str:
++        reuse = _reuses_session(self._routes.get(identity.route))
++        return identity.route_chat_id if reuse else identity.session_chat_id
++
+     def _admission_source(self, route_name: str, profile, delivery_id: str):
+         """The ``SessionSource`` admission builds for one delivery, ``profile_routes`` resolved on it.
+         The edge's coalesced-route check (``parked_profile_refusal``) asks this same source, so a
+         route rule matches there exactly when it matches at admission."""
+         identity = _WebhookDeliveryIdentity.from_parts(profile, route_name, delivery_id)
+-        source = self.build_source(chat_id=identity.session_chat_id, chat_name=f"webhook/{route_name}",
++        source = self.build_source(chat_id=self._chat_id(identity), chat_name=f"webhook/{route_name}",
+                                    chat_type="webhook", user_id=f"webhook:{route_name}", user_name=route_name)
+         if profile and isinstance(profile, str):
+             # The ``/p/<profile>/`` prefix names the profile and wins over ``profile_routes``; the
+@@ -954,7 +982,8 @@ class WebhookAdapter(BasePlatformAdapter):
+         *pre_upgrade_id* (``_pre_upgrade_delivery_id``) finds a receipt an earlier build committed."""
+         # (profile, route, delivery_id) in the session key → concurrent webhooks get independent runs.
+         identity = _WebhookDeliveryIdentity.from_parts(profile, route_name, delivery_id)
+-        session_chat_id = identity.session_chat_id
++        # A ``reuse_session`` route has one session instead, whose FIFO runs its deliveries in turn.
++        session_chat_id = self._chat_id(identity)
+         # ``profile`` rides along so the reply leg (``send`` → ``_deliver_cross_platform``) egresses through
+         # THIS profile's adapter, home channel and secrets — not the first profile that has the platform.
+         self._delivery_info[session_chat_id] = {
+@@ -1024,7 +1053,7 @@ class WebhookAdapter(BasePlatformAdapter):
+         binding = getattr(event, '_webhook_receipt', None)
+         if binding is not None:
+             authority, receipt = binding
+-            finalize_webhook(authority, receipt)
++            finalize_webhook(authority, receipt, session_chat_id)
+ 
+     # --- Signature validation ---
+ 
+diff --git a/gateway/platforms/webhook_ingress.py b/gateway/platforms/webhook_ingress.py
+index 7f45d4f44..631eb187b 100644
+--- a/gateway/platforms/webhook_ingress.py
++++ b/gateway/platforms/webhook_ingress.py
+@@ -336,7 +336,7 @@ def _same_delivery(row, payload, event):
+ def _duplicate(authority, event, row):
+     event._webhook_duplicate = True
+     receipt = authority._receipt(row)
+-    finalize_webhook(authority, receipt)
++    finalize_webhook(authority, receipt, event.source.chat_id)
+     return receipt
+ 
+ 
+@@ -388,8 +388,12 @@ def _received_forms(payload):
+     return payload, earlier
+ 
+ 
+-def finalize_webhook(authority, receipt):
+-    """End only the settled admitted generation, atomically with the epoch fence."""
++def finalize_webhook(authority, receipt, chat_id):
++    """End only the settled admitted generation, atomically with the epoch fence. A ``reuse_session``
++    route's session stays open for its next delivery."""
++    from gateway.platforms.webhook import _WebhookDeliveryIdentity
++    if _WebhookDeliveryIdentity.is_route_chat_id(chat_id):
++        return False
+     if receipt.status != 'terminal' or receipt.execution_generation is None:
+         return False
+     return authority_store(authority).runtime.end_after_settlement(
+@@ -419,7 +423,7 @@ async def recover_webhook_finalizations(authority):
+             target = authority.physical_target(SessionRef(authority.profile_id, sid))
+             await check_native_route(authority.runner, row['payload'], target, entry.origin, adapter)
+             results[sid] = 'finalized' if finalize_webhook(
+-                authority, authority._receipt(row)) else 'unchanged'
++                authority, authority._receipt(row), envelope['source']['chat_id']) else 'unchanged'
+         except (KeyError, AuthorityRefusal):
+             results[sid] = 'unavailable'
+     return results
+diff --git a/hermes_cli/config_defaults.py b/hermes_cli/config_defaults.py
+index 0bd14b171..691903d70 100644
+--- a/hermes_cli/config_defaults.py
++++ b/hermes_cli/config_defaults.py
+@@ -1779,6 +1779,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
+         # Max due jobs run in parallel per tick. None/0 = unbounded (thread count only); 1 = serial.
+         # Env override: HERMES_CRON_MAX_PARALLEL.
+         "max_parallel_jobs": None,
++        # Start each run from the messages the job's last successful run ended with, instead of an
++        # empty conversation.
++        "reuse_conversation": False,
+         # save_job_output keeps the N most recent .md files per job; 0 or negative disables pruning
+         # (for externally managed cleanup).
+         "output_retention": 50,
