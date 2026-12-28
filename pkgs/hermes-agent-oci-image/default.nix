@@ -102,8 +102,10 @@ let
   hermesPlugins =
     let
       buildHermesOfficialPlugin = callPackage ../../modules/lib/build-hermes-official-plugin.nix { };
-      buildHermesPlugin = callPackage ../../modules/lib/build-hermes-plugin.nix { };
-      callPackage = package.python.pkgs.newScope { inherit buildHermesOfficialPlugin buildHermesPlugin; };
+      buildHermesAgentPlugin = callPackage ../../modules/lib/build-hermes-agent-plugin.nix { };
+      callPackage = package.python.pkgs.newScope {
+        inherit buildHermesOfficialPlugin buildHermesAgentPlugin;
+      };
     in
     [
       (callPackage ../hermes-agent-plugins-advanced-delegation { })

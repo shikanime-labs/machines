@@ -1,5 +1,5 @@
 {
-  buildHermesPlugin,
+  buildHermesAgentPlugin,
   fetchFromGitHub,
   lib,
 }:
@@ -7,7 +7,7 @@
 let
   version = lib.importJSON ./version.json;
 in
-buildHermesPlugin {
+buildHermesAgentPlugin {
   inherit (version) version;
   name = "proof-finder";
   src = fetchFromGitHub version;
