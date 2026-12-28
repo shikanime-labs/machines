@@ -167,7 +167,7 @@ rec {
     { owner, placeholder }:
     mkSopsInferenceTemplates { inherit owner placeholder; }
     // {
-      "hermes-agent-desktop-token-${owner}-env" = {
+      "hermes-agent-desktop-${owner}-env" = {
         inherit owner;
         content = ''
           HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
