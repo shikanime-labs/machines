@@ -92,7 +92,7 @@ rec {
   mkSopsA2aTemplates =
     {
       hostName,
-      owner ? null,
+      owner,
       otherPeers,
       a2aTargets,
       hubTrust,
@@ -100,7 +100,6 @@ rec {
       ...
     }:
     let
-      ownerAttrs = if owner == null then { } else { inherit owner; };
       mkHermesA2aPeerTokens =
         peers:
         lib.concatStringsSep "," (
@@ -117,7 +116,8 @@ rec {
         );
     in
     {
-      hermes-agent-a2a-env = {
+      "hermes-agent-a2a-${owner}-env" = {
+        inherit owner;
         content = ''
           A2A_PORT=9900
           A2A_AGENT_NAME=${hostName}
@@ -125,19 +125,18 @@ rec {
           A2A_PEER_TOKENS=${mkHermesA2aPeerTokens otherPeers}
           A2A_TRUSTED_PEERS=${mkHermesA2aTrustedPeers (a2aTargets ++ hubTrust)}
         '';
-      }
-      // ownerAttrs;
-      hermes-agent-env = {
+      };
+      "hermes-agent-${owner}-env" = {
+        inherit owner;
         content = ''
           API_SERVER_ENABLED=true
           API_SERVER_KEY=${placeholder.${mkSopsA2aApiKeyName hostName}}
         '';
-      }
-      // ownerAttrs;
-      hermes-agent-peer-keys-env = {
+      };
+      "hermes-agent-peer-keys-${owner}-env" = {
+        inherit owner;
         content = toString (mkHermesPeerKeyEnvs otherPeers);
-      }
-      // ownerAttrs;
+      };
     };
 
   mkSopsA2aTokenName = peer: "hermes-agent-a2a-token-${peer}";
@@ -168,13 +167,13 @@ rec {
     { owner, placeholder }:
     mkSopsInferenceTemplates { inherit owner placeholder; }
     // {
-      hermes-agent-desktop-token-env = {
+      "hermes-agent-desktop-token-${owner}-env" = {
         inherit owner;
         content = ''
           HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
         '';
       };
-      hermes-agent-providers-env = {
+      "hermes-agent-providers-${owner}-env" = {
         inherit owner;
         content = ''
           GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
