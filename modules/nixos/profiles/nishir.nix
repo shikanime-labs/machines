@@ -145,7 +145,7 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^[a-z0-9-]+(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ apps.envoy-gateway-system.svc.cluster.local answer auto";
+                parameters = "name regex ^[a-z0-9-]+(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ nishir.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "cache";
