@@ -82,17 +82,8 @@ let
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
 
               # Hermes reads the dashboard pages of plugins only from this folder.
-              link_dashboard() {
-                mkdir $1
-                ln -s $2/dashboard $1/dashboard
-                test -f $1/dashboard/manifest.json
-              }
-              official=${officialPlugins}/${package.python.sitePackages}/hermes_agent_plugins_official
-              link_dashboard advanced-delegation $official/advanced_delegation
-              link_dashboard hermes-mobile-app-connector $official/hermes_mobile_app_connector
-              link_dashboard hermes-security $official/hermes_security
-              link_dashboard memory-wiki $official/memory_wiki
-              link_dashboard proof-finder ${proofFinder}/${package.python.sitePackages}/hermes_agent_plugins_proof_finder
+              ln -s ${officialPlugins}/share/hermes-agent/plugins/* .
+              ln -s ${proofFinder}/share/hermes-agent/plugins/* .
             '';
             src = lib.cleanSourceWith args;
           }

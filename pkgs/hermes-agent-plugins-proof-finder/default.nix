@@ -2,6 +2,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   lib,
+  python,
   setuptools,
   writers,
 }:
@@ -30,6 +31,13 @@ buildPythonPackage {
   inherit version;
   build-system = [ setuptools ];
   pname = "hermes-agent-plugins-proof-finder";
+
+  # Dashboard pages, laid out like the plugins folder of Hermes.
+  postInstall = ''
+    mkdir -p $out/share/hermes-agent/plugins/proof-finder
+    ln -s $out/${python.sitePackages}/hermes_agent_plugins_proof_finder/dashboard \
+      $out/share/hermes-agent/plugins/proof-finder/dashboard
+  '';
 
   # Hermes reads the version check from plugin.yaml only for plugins installed
   # as directories. Remove it anyway, so the plugin loads either way.

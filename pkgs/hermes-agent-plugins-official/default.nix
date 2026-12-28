@@ -3,6 +3,7 @@
   fetchFromGitHub,
   lib,
   playwright,
+  python,
   setuptools,
   writers,
 }:
@@ -44,6 +45,15 @@ buildPythonPackage {
   build-system = [ setuptools ];
   dependencies = [ playwright ];
   pname = "hermes-agent-plugins-official";
+
+  # Dashboard pages, laid out like the plugins folder of Hermes.
+  postInstall = ''
+    for dashboard in $out/${python.sitePackages}/hermes_agent_plugins_official/*/dashboard; do
+      name=$(basename $(dirname $dashboard))
+      mkdir -p $out/share/hermes-agent/plugins/''${name//_/-}
+      ln -s $dashboard $out/share/hermes-agent/plugins/''${name//_/-}/dashboard
+    done
+  '';
 
   # Hermes reads the version check from plugin.yaml only for plugins installed
   # as directories. Remove it anyway, so the plugins load either way.
