@@ -87,6 +87,7 @@ in
   users.users.shikanime = {
     extraGroups = [
       "audio"
+      "gamemode"
       "plugdev"
       "video"
       "wheel"
