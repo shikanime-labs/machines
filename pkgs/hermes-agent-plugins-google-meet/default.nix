@@ -21,6 +21,7 @@ mkHermesAgentPlugin {
   inherit (version) version;
   dependencies = [ playwright ];
   name = "google-meet";
+  pname = "hermes-agent-plugins-google-meet";
   sourceRoot = "source/google-meet";
   src = fetchFromGitHub version;
 }

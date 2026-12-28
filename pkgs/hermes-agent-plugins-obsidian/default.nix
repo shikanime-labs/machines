@@ -14,6 +14,7 @@ mkHermesAgentPlugin {
     cp ${./register.py} __init__.py
   '';
   name = "obsidian";
+  pname = "hermes-agent-plugins-obsidian";
   sourceRoot = "source/plugins/obsidian";
   src = fetchFromGitHub version;
 }

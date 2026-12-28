@@ -16,6 +16,7 @@ mkHermesAgentPlugin {
         'from providers import ProviderProfile, register_provider'
   '';
   name = "google";
+  pname = "hermes-agent-plugins-google";
   sourceRoot = "source/google";
   src = fetchFromGitHub version;
 }

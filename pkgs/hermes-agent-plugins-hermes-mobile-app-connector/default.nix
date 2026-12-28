@@ -22,6 +22,7 @@ mkHermesAgentPlugin {
         note_installed_legacy_plugins()'
   '';
   name = "hermes-mobile-app-connector";
+  pname = "hermes-agent-plugins-hermes-mobile-app-connector";
   sourceRoot = "source/hermes-mobile-app-connector";
   src = fetchFromGitHub version;
 }

@@ -12,6 +12,7 @@
   mkHermesAgentPlugin =
     {
       name,
+      pname,
       postPatch ? "",
       version,
       ...
@@ -19,7 +20,6 @@
 
     let
       module = lib.replaceStrings [ "-" ] [ "_" ] pname;
-      pname = "hermes-agent-plugins-${name}";
       pyproject = writers.writeTOML "pyproject.toml" {
         build-system = {
           build-backend = "setuptools.build_meta";
@@ -40,7 +40,6 @@
     buildPythonPackage (
       removeAttrs args [ "name" ]
       // {
-        inherit pname;
         build-system = [ setuptools ];
 
         # Hermes reads dashboard pages only from its plugins folder, so lay them out

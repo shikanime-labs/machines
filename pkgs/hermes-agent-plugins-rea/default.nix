@@ -14,6 +14,7 @@ mkHermesAgentPlugin {
     cp ${./register.py} __init__.py
   '';
   name = "rea";
+  pname = "hermes-agent-plugins-rea";
   sourceRoot = "source/rea";
   src = fetchFromGitHub version;
 }
