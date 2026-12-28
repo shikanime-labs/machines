@@ -141,7 +141,11 @@ in
               }
               {
                 name = "rewrite";
-                parameters = "name regex ^([a-z0-9-]+)(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
+                parameters = "name regex ^(copyparty|dsh|forgejo|gitea-mirror|grafana|inference|lldap|qbittorrent|syncthing)\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
+              }
+              {
+                name = "rewrite";
+                parameters = "name regex ^[a-z0-9-]+(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ apps.envoy-gateway-system.svc.cluster.local answer auto";
               }
               {
                 name = "cache";
