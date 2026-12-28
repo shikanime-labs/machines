@@ -14,7 +14,6 @@ in
       ../../../modules/home/ghostty.nix
       ../../../modules/home/graphical.nix
       ../../../modules/home/helix.nix
-      ../../../modules/home/niri.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/vcs.nix
       ../../../modules/home/workstation.nix
@@ -73,6 +72,8 @@ in
     xdg.configFile."cachix/cachix.dhall".source =
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
   };
+
+  services.displayManager.dux-greeter.configHome = "/home/shika";
 
   sops.secrets.shikanime-age-keys = {
     group = "users";

@@ -1,22 +1,6 @@
-{ pkgs, ... }:
+{ config, ... }:
 
 {
-  # Niri compositor config: Omarchy-style keybinds on the small-tools stack
-  # (vicinae palette, hyprlock, mako). Replaces the Noctalia integration.
-  # Polkit agent (replaces Noctalia's built-in agent).
-  systemd.user.services.hyprpolkitagent = {
-    Install.WantedBy = [ "graphical-session.target" ];
-    Service = {
-      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
-      Restart = "on-failure";
-    };
-    Unit = {
-      After = [ "graphical-session.target" ];
-      Description = "Hyprland polkit authentication agent";
-      PartOf = [ "graphical-session.target" ];
-    };
-  };
-
   xdg.configFile."niri/config.kdl".text = ''
     // Open the Firefox picture-in-picture player as floating by default.
     window-rule {
@@ -26,7 +10,7 @@
 
     // Rounded corners for all windows.
     window-rule {
-        geometry-corner-radius 20
+        geometry-corner-radius 0
         clip-to-geometry true
     }
 
@@ -40,35 +24,50 @@
         honor-xdg-activation-with-invalid-serial
     }
 
-    spawn-at-startup "xwayland-satellite"
+    prefer-no-csd
+
+    cursor {
+        xcursor-theme "${config.home.pointerCursor.name}"
+        xcursor-size ${toString config.home.pointerCursor.size}
+    }
+
+    layout {
+        gaps 4
+        focus-ring {
+            width 2
+        }
+    }
+
+    include optional=true "dms/colors.kdl"
+    include optional=true "dms/outputs.kdl"
 
     binds {
         Mod+Shift+Slash { show-hotkey-overlay; }
 
         Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-        Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
 
-        // Vicinae palette (replaces the Noctalia launcher).
-        Mod+Space { spawn "vicinae" "toggle"; }
+        Mod+Space hotkey-overlay-title="Launcher" { spawn "dms" "ipc" "call" "launcher" "toggle"; }
+        Mod+N hotkey-overlay-title="Notifications" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+        Mod+S hotkey-overlay-title="Quick settings" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+        Mod+P hotkey-overlay-title="Clipboard history" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+        Mod+X hotkey-overlay-title="Power menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
 
         Alt+Tab { focus-window-or-workspace-down; }
 
-        // Lock the screen (replaces Noctalia session lock).
-        Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "hyprlock"; }
+        Super+Alt+L hotkey-overlay-title="Lock the Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
 
-        // Plain wpctl/brightnessctl (replaces Noctalia msg controls).
-        XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"; }
-        XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%-"; }
-        XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-        XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+        XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "5"; }
+        XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "5"; }
+        XF86AudioMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+        XF86AudioMicMute allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
 
-        XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-        XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
-        XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
-        XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+        XF86AudioPlay allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+        XF86AudioStop allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "stop"; }
+        XF86AudioPrev allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+        XF86AudioNext allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
 
-        XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "brightnessctl set +5%"; }
-        XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl set 5%-"; }
+        XF86MonBrightnessUp allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "increment" "5" ""; }
+        XF86MonBrightnessDown allow-when-locked=true { spawn "dms" "ipc" "call" "brightness" "decrement" "5" ""; }
 
         Mod+O repeat=false { toggle-overview; }
 
@@ -204,17 +203,13 @@
         Mod+Shift+P { power-off-monitors; }
     }
 
-    // Laptop: suspend on lid close; hypridle locks before sleep.
-    // logind HandleLidSwitch=ignore is set at the NixOS level.
     switch-events {
         lid-close { spawn "systemctl" "suspend"; }
     }
 
-    xwayland-satellite {}
-
     // Keyboard layouts: Colemak default, QWERTY + AZERTY switchable.
-    // Right-Win toggles the active group (Mod+Space is the Vicinae
-    // launcher, so avoid grp:win_space_toggle).
+    // Right-Win toggles the active group (Mod+Space is the launcher,
+    // so avoid grp:win_space_toggle).
     input {
         keyboard {
             xkb {

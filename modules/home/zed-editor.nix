@@ -1,7 +1,15 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 with lib;
 
+let
+  accent = optionalString (config.catppuccin.accent != "mauve") " (${config.catppuccin.accent})";
+in
 {
   programs.zed-editor = {
     enable = true;
@@ -61,8 +69,8 @@ with lib;
         program = "${getExe pkgs.zsh}";
       };
       theme = {
-        dark = mkForce "Catppuccin Frappé";
-        light = mkForce "Catppuccin Latte";
+        dark = mkForce "Catppuccin Frappé${accent}";
+        light = mkForce "Catppuccin Latte${accent}";
         mode = "system";
       };
       vim_mode = true;

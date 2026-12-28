@@ -139,6 +139,10 @@ Encrypted secrets managed by `sops-nix`.
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 
+### `wallpapers/`
+
+Desktop wallpapers, one light and one dark SVG per Catppuccin accent.
+
 ### `skaffold.yaml`
 
 Repository automation for render/build workflows.
@@ -147,11 +151,19 @@ Repository automation for render/build workflows.
 
 ### Theming
 
-The graphical stack replaced the Noctalia shell: vicinae carries the launcher,
-waybar the bar, mako the notifications, and hyprlock with hypridle the session
-lock, all themed through the catppuccin module in `modules/home/graphical.nix`.
-The Noctalia greeter stays as a transitional login screen, configured in
-`modules/nixos/profiles/graphical.nix`.
+The desktop is niri with Dux Shell, which draws the bar, launcher,
+notifications, quick settings and session lock. The login screen is Dux Greeter
+with the same theme. Everything follows Catppuccin, through its Nix modules and
+`modules/home/dux-shell.nix`.
+
+`catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
+and its wallpaper from `wallpapers/`: `red` for Kurumi and `green` for Mobius.
+To use your own picture, run `dms ipc call wallpaper set <file>`.
+
+The bar and other settings start from `modules/home/dux-shell.nix` and can then
+be changed in the shell's settings window. Rebuilds keep those changes. To start
+again from the repository's settings, delete `~/.config/dms/settings.json` and
+log in again.
 
 ### Bitwarden biometric unlock
 
