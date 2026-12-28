@@ -21,7 +21,7 @@ in
     ];
     plymouth = {
       enable = true;
-      logo = ../../../wallpapers/nixos-logo.png;
+      logo = ../../../wallpapers/shikanime-logo.png;
     };
   };
 
