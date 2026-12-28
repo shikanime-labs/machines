@@ -41,18 +41,22 @@ Hermes's catalog. Each agent installs and updates both with the `sks-curate`
 skill.
 
 Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
-plugin that asks for a minimum version. Only the container
-image carries such plugins.
+plugin that asks for a minimum version. Only the container image carries such
+plugins.
+
+`pkgs/hermes-agent-plugins-official` and
+`pkgs/hermes-agent-plugins-proof-finder` turn them into Python packages for
+`extraPythonPackages`, without the minimum version. Hermes finds them through
+their `hermes_agent.plugins` entry points. It reads dashboard pages, and
+plugins without Python code (`obsidian`, `rea`), only from its plugins folder,
+so the image adds those there.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. It adds the plugins from `pkgs/hermes-agent-plugins-official`,
-`pkgs/hermes-agent-plugins-obsidian` and
-`pkgs/hermes-agent-plugins-proof-finder`, patched to ask for no minimum
-version, and what they need to run. An installed copy of one of them replaces
-the patched one, so the pod must not install them. It also points the Discord
-audio adapter at an absolute `libopus` path, because
-`ctypes.util.find_library("opus")` resolves nothing without `ldconfig`. NixOS
-hosts don't carry that fix, so Discord voice playback is off there.
+container image. An installed copy of one of its plugins replaces the packaged
+one, so the pod must not install them. It also points the Discord audio adapter
+at an absolute `libopus` path, because `ctypes.util.find_library("opus")`
+resolves nothing without `ldconfig`. NixOS hosts don't carry that fix, so
+Discord voice playback is off there.
 
 ## cua-driver zstd input
 

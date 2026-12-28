@@ -67,7 +67,8 @@ let
     ];
     extraPythonPackages = [
       honchoAi
-      hermesPlaywright
+      officialPlugins
+      proofFinder
     ];
     lib = lib // {
       cleanSourceWith =
@@ -78,7 +79,7 @@ let
             postPatch = ''
               substituteInPlace platforms/discord/adapter.py \
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
-              cp -r ${hermesPlugins}/. .
+              cp -r ${hermesPluginFiles}/. .
             '';
             src = lib.cleanSourceWith args;
           }
@@ -119,31 +120,31 @@ let
       pythonImportsCheck = [ ];
     };
   };
-  # Upstream's Nix build of Hermes reports version 0.0.0, so the plugins must not
-  # ask for a minimum version.
-  hermesPlugins =
-    let
-      obsidianSkills = pkgs.callPackage ../hermes-agent-plugins-obsidian { };
-      officialPlugins = pkgs.callPackage ../hermes-agent-plugins-official { };
-      proofFinder = pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
-    in
-    pkgs.runCommand "hermes-plugins" { } ''
-      mkdir -p $out/model-providers
-      for plugin in advanced-delegation google-meet hermes-mobile-app-connector \
-        hermes-security mcp-serve memory-wiki rea; do
-        cp -r ${officialPlugins}/$plugin $out/$plugin
-      done
-      cp -r ${officialPlugins}/google $out/model-providers/google
-      cp -r ${obsidianSkills}/plugins/obsidian $out/obsidian
-      cp -r ${proofFinder} $out/proof-finder
-      chmod -R u+w $out
+  # What Hermes only reads from its plugins folder: plugins without Python code,
+  # and the dashboard pages of the Python ones.
+  hermesPluginFiles = pkgs.runCommand "hermes-plugin-files" { } ''
+    mkdir $out
+    cp -r ${officialPlugins.src}/rea $out/rea
+    cp -r ${pkgs.callPackage ../hermes-agent-plugins-obsidian { }}/plugins/obsidian $out/obsidian
 
-      find $out -name plugin.yaml -exec sed -i -E '/^ *"?requires_hermes"?:/d' {} +
-      substituteInPlace $out/google-meet/pyproject.toml \
-        --replace-fail 'playwright==' 'playwright>='
-    '';
+    link_dashboard() {
+      mkdir $out/$1
+      ln -s $2/dashboard $out/$1/dashboard
+      test -f $out/$1/dashboard/manifest.json
+    }
+    official=${officialPlugins}/${package.python.sitePackages}/hermes_agent_plugins_official
+    link_dashboard advanced-delegation $official/advanced_delegation
+    link_dashboard hermes-mobile-app-connector $official/hermes_mobile_app_connector
+    link_dashboard hermes-security $official/hermes_security
+    link_dashboard memory-wiki $official/memory_wiki
+    link_dashboard proof-finder ${proofFinder}/${package.python.sitePackages}/hermes_agent_plugins_proof_finder
+  '';
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
+  officialPlugins = package.python.pkgs.callPackage ../hermes-agent-plugins-official {
+    playwright = hermesPlaywright;
+  };
+  proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
   python = pkgs.python3.withPackages (ps: [
     ps.mpmath
     ps.numpy
