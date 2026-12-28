@@ -2,8 +2,8 @@
   home-manager.users.meika = {
     imports = [
       ../../../modules/home/base.nix
+      ../../../modules/home/graphical.nix
       ../../../modules/home/ghostty.nix
-      ../../../modules/home/hyprland.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/workstation.nix
     ];
@@ -12,9 +12,7 @@
   users.users.meika = {
     extraGroups = [
       "audio"
-      "i2c"
       "video"
-      "ydotool"
     ];
     home = "/home/meika";
     initialHashedPassword = "$y$j9T$3nIVNUGT/i3/bS3kiaDC7.$KgHv3Ld.O989KuqPTkJlSHq4Uq47eLVES6mL2Vlo324";

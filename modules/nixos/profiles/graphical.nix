@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 let
+  duxCatppuccin = pkgs.callPackage ../../../pkgs/dux-shell-catppuccin {
+    inherit (config.catppuccin) accent;
+    inherit (config.catppuccin.sources) palette;
+  };
   tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
     until ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
       sleep 1
@@ -12,6 +16,22 @@ in
     ./machine.nix
     ./workstation.nix
   ];
+
+  boot = {
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+    ];
+    plymouth.enable = true;
+  };
+
+  catppuccin = {
+    accent = "red";
+    autoEnable = true;
+    enable = true;
+    flavor = "latte";
+  };
 
   environment = {
     # Host polkit policy for Bitwarden's "Unlock with system authentication".
@@ -46,14 +66,14 @@ in
         ];
         wayland = [
           xhost # lets gparted's root-launch wrapper grant root the Xwayland display
+          xwayland-satellite # bridge x11 apps
         ];
       in
       [
         bitwarden-desktop # password manager
-        brightnessctl # backlight/brightness keys
+        brightnessctl # backlight/brightness keys under Niri
         ddcutil # DDC/CI external monitor brightness/control
         element-desktop # Matrix client
-        fuzzel # fallback launcher when the shell is down
         gparted-full # disk partition GUI (full FS tool set: resize/move any fs)
         nautilus # file manager GUI
         pavucontrol # audio mixer GUI (volume keys only step, no panel)
@@ -63,11 +83,12 @@ in
       ++ wayland;
   };
 
+  fonts.packages = [ pkgs.fira-code ];
+
   hardware = {
     # WiFi / Bluetooth firmware for the laptop radios.
     bluetooth.enable = true;
     enableRedistributableFirmware = true;
-    i2c.enable = true;
 
     # Steam Input / Steam Controller udev rules (Valve's 60-steam-input.rules +
     # 60-steam-vr.rules) so gamepads grant the seated user uaccess without root.
@@ -75,6 +96,8 @@ in
   };
 
   programs = {
+    dux-shell.enable = true;
+
     # GameMode: daemon that applies on-demand optimizations while a game holds
     # a request (CPU governor -> performance, process renice). Trigger per-game
     # with the `gamemoderun` wrapper in the launch options (e.g. `gamemoderun %command%`).
@@ -112,17 +135,7 @@ in
       enableSSHSupport = true;
     };
 
-    hyprland.enable = true;
-
-    noctalia-greeter = {
-      enable = true;
-      # Colemak at the login screen: XKB "us" layout + "colemak" variant,
-      # written to greeter.toml's [keyboard] section (greeter-scoped, not system-wide).
-      settings.keyboard = {
-        layout = "us";
-        variant = "colemak";
-      };
-    };
+    niri.enable = true;
 
     # OBS Studio — video recording and live streaming with recommended plugins
     # and virtual camera support (for Zoom/Teams). Hardware-accelerated on NVIDIA.
@@ -162,35 +175,48 @@ in
       protontricks.enable = true;
       remotePlay.openFirewall = true;
     };
-
-    ydotool.enable = true;
-  };
-
-  qt = {
-    enable = true;
-    platformTheme = "kde";
   };
 
   security = {
-    pam.services = {
-      greetd.enableGnomeKeyring = true;
-      hyprlock = { };
-      quickshell.fprintAuth = false;
-    };
+    pam.services.dankshell.fprintAuth = false;
     polkit.enable = true;
   };
 
-  # greetd daemon. `default_session.user` defaults to "greeter" (auto-created by the module).
-  # The Noctalia Greeter module sets default_session.command to its session binary.
   services = {
     # Comin declarative remote deployment — enables the systemd user service
     # that applies NixOS configurations from a remote builder.
     comin.desktop.enable = true;
 
     # GNOME desktop session — selectable at the greetd greeter
-    # as an alternative to Hyprland. The .desktop file lands in
-    # wayland-sessions and noctalia-greeter picks it up.
+    # as an alternative to Niri. The .desktop file lands in
+    # wayland-sessions and the greeter picks it up.
     desktopManager.gnome.enable = true;
+
+    displayManager.dux-greeter = {
+      compositor = {
+        customConfig = ''
+          hotkey-overlay {
+              skip-at-startup
+          }
+
+          input {
+              keyboard {
+                  xkb {
+                      layout "us"
+                      variant "colemak"
+                  }
+              }
+          }
+        '';
+        name = "niri";
+      };
+      configFiles = [
+        "${duxCatppuccin}/session.json"
+        "${duxCatppuccin}/settings.json"
+      ];
+      enable = true;
+      logs.save = true;
+    };
 
     # Flatpak sandboxing for graphical hosts. The module asserts xdg.portal.enable,
     # so the portal must be on or the build fails.
@@ -202,7 +228,7 @@ in
     fprintd.enable = true;
 
     # Secret Service daemon so Thunderbird's login manager stores credentials
-    # encrypted (Hyprland ships no keyring).
+    # encrypted (Niri ships no keyring today).
     gnome = {
       gnome-keyring.enable = true;
       gnome-online-accounts.enable = true;
@@ -210,14 +236,19 @@ in
       sushi.enable = true;
     };
 
-    greetd.enable = true;
-
     # GVfs: trash, removable-media mount, and network shares for nautilus.
     gvfs.enable = true;
 
+    # Let niri own the lid-close action (lock-and-suspend) instead of logind's
+    # default suspend, which would race with niri's switch-events rule.
+    logind.settings.Login = {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchDocked = "ignore";
+    };
+
     pcscd.enable = true;
 
-    # XWayland for the rare X11 app under Hyprland. Keep xserver on for the XWayland socket.
+    # XWayland for the rare X11 app under Niri. Keep xserver on for the XWayland socket.
     # videoDrivers = [ "nvidia" ] is supplied by nixos-hardware's common-gpu-nvidia.
     xserver.enable = true;
   };
@@ -240,6 +271,8 @@ in
     wantedBy = [ "multi-user.target" ];
     wants = [ "tailscaled.service" ];
   };
+
+  systemd.user.services.dms.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
 
   xdg.portal.enable = true;
 }

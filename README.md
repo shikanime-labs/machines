@@ -142,15 +142,15 @@ Repository automation for render/build workflows.
 
 ### Theming
 
-The desktop is Hyprland with the Quickshell shell from
-[dots-hyprland](https://github.com/end-4/dots-hyprland), packaged in
-`pkgs/dots-hyprland` and enabled in `modules/home/hyprland.nix`. It carries the
-bar, launcher, notifications, sidebars, wallpaper picker and session lock, and
-derives the colours of the whole desktop from the wallpaper. Press `Super+/` for
-the list of keybinds. Monitors saved from `nwg-displays` and shell settings stay
-in the home directory, outside Nix.
-The Noctalia greeter stays as a transitional login screen, configured in
-`modules/nixos/profiles/graphical.nix`.
+The desktop is niri with Dux Shell, which draws the bar, launcher,
+notifications, quick settings and session lock. The login screen is Dux Greeter
+with the same theme. Everything follows Catppuccin, through its Nix modules and
+`pkgs/dux-shell-catppuccin`.
+
+`catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
+and its wallpaper: `green` for Mobius, `peach` for Holo and `red` for Kurumi.
+To use your own picture, run `dms ipc call wallpaper set <file>`; it is kept
+across restarts and rebuilds.
 
 ### Bitwarden biometric unlock
 

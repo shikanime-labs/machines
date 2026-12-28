@@ -17,6 +17,7 @@ let
   mkBaseModules =
     system:
     [
+      inputs.catppuccin.nixosModules.default
       inputs.sops-nix.nixosModules.default
       inputs.home-manager.nixosModules.default
       inputs.colemak.nixosModules.default
@@ -36,10 +37,7 @@ let
   ];
   mkAiModules =
     system:
-    [
-      inputs.noctalia-greeter.nixosModules.default
-      { home-manager.sharedModules = [ inputs.identities.homeModules.default ]; }
-    ]
+    [ { home-manager.sharedModules = [ inputs.identities.homeModules.default ]; } ]
     ++ hermesAgentModules
     ++ (mkCuaDriverModules system);
   mkBeelinkClusterModules =
