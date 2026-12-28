@@ -6,6 +6,7 @@
     ./server.nix
     ./wifi.nix
     ../users/builder.nix
+    ../users/commander.nix
   ];
   networking = {
     # Ingress filtering on the cluster bridge.
