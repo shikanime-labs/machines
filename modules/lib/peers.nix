@@ -58,6 +58,54 @@ rec {
         peer: lib.nameValuePair peer.hostName { url = "https://${peer.hostName}.taila659a.ts.net:8642"; }
       ) targets
     );
+  mkHermesEnv = { owner, templates }: [
+    (mkSopsEnvPath {
+      inherit owner templates;
+      name = "hermes-agent-inference";
+    })
+  ];
+  mkHermesEnvTemplates =
+    { owner, placeholder }:
+    mkSopsEnvTemplates {
+      inherit owner;
+      contents.hermes-agent-inference = ''
+        INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
+      '';
+    };
+  mkHermesGatewayEnv =
+    { owner, templates }:
+    map (name: mkSopsEnvPath { inherit name owner templates; }) [
+      "hermes-agent"
+      "hermes-agent-a2a"
+      "hermes-agent-desktop"
+      "hermes-agent-github"
+      "hermes-agent-peer"
+    ];
+  mkHermesGatewayEnvTemplates =
+    {
+      hostName,
+      hosts,
+      owner,
+      placeholder,
+    }:
+    mkSopsA2aTemplates {
+      inherit hostName owner placeholder;
+      a2aTargets = a2aTargets { inherit hostName hosts; };
+      hubTrust = hubTrust { inherit hostName hosts; };
+      otherPeers = otherPeers { inherit hostName hosts; };
+    }
+    // mkHermesEnvTemplates { inherit owner placeholder; }
+    // mkSopsEnvTemplates {
+      inherit owner;
+      contents = {
+        hermes-agent-desktop = ''
+          HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
+        '';
+        hermes-agent-github = ''
+          GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
+        '';
+      };
+    };
   mkSopsA2aApiKeyName = peer: "hermes-agent-api-server-key-${peer}";
   mkSopsA2aSecrets =
     {
@@ -157,28 +205,6 @@ rec {
           "hermes-agent-github-token"
         ]
     );
-  mkSopsGatewayTemplates =
-    { owner, placeholder }:
-    mkSopsInferenceTemplates { inherit owner placeholder; }
-    // mkSopsEnvTemplates {
-      inherit owner;
-      contents = {
-        hermes-agent-desktop = ''
-          HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
-        '';
-        hermes-agent-github = ''
-          GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
-        '';
-      };
-    };
-  mkSopsInferenceTemplates =
-    { owner, placeholder }:
-    mkSopsEnvTemplates {
-      inherit owner;
-      contents.hermes-agent-inference = ''
-        INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
-      '';
-    };
   otherPeers = { hostName, hosts, ... }: withoutSelf hostName hosts;
   withoutSelf = hostName: builtins.filter (peer: !isSelf hostName peer);
 }

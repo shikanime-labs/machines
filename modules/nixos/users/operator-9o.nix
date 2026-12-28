@@ -107,28 +107,12 @@ in
       restartUnits = [ "home-manager-operator\\x2d9o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
-    templates =
-      peers.mkSopsA2aTemplates {
-        inherit (config.networking) hostName;
-        inherit (config.sops) placeholder;
-        a2aTargets = peers.a2aTargets {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        hubTrust = peers.hubTrust {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        otherPeers = peers.otherPeers {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        owner = "operator-9o";
-      }
-      // peers.mkSopsGatewayTemplates {
-        inherit (config.sops) placeholder;
-        owner = "operator-9o";
-      };
+    templates = peers.mkHermesGatewayEnvTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      inherit (fleet) hosts;
+      owner = "operator-9o";
+    };
   };
   users.users.operator-9o = {
     extraGroups = [

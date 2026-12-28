@@ -50,13 +50,10 @@ in
         }
       );
     };
-    environmentFiles = [
-      (peers.mkSopsEnvPath {
-        inherit (osConfig.sops) templates;
-        name = "hermes-agent-inference";
-        owner = config.home.username;
-      })
-    ];
+    environmentFiles = peers.mkHermesEnv {
+      inherit (osConfig.sops) templates;
+      owner = config.home.username;
+    };
     extraDependencyGroups = [
       "anthropic"
       "computer-use"

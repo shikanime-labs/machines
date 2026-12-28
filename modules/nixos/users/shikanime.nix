@@ -93,7 +93,7 @@ in
         sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
       };
     };
-    templates = peers.mkSopsInferenceTemplates {
+    templates = peers.mkHermesEnvTemplates {
       inherit (config.sops) placeholder;
       owner = "shikanime";
     };

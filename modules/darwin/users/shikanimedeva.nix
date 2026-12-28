@@ -225,28 +225,12 @@ in
       sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
-    templates =
-      peers.mkSopsA2aTemplates {
-        inherit (config.networking) hostName;
-        inherit (config.sops) placeholder;
-        a2aTargets = peers.a2aTargets {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        hubTrust = peers.hubTrust {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        otherPeers = peers.otherPeers {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        owner = "shikanimedeva";
-      }
-      // peers.mkSopsGatewayTemplates {
-        inherit (config.sops) placeholder;
-        owner = "shikanimedeva";
-      };
+    templates = peers.mkHermesGatewayEnvTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      inherit (fleet) hosts;
+      owner = "shikanimedeva";
+    };
   };
   users.users.shikanimedeva = {
     home = "/Users/shikanimedeva";
