@@ -13,7 +13,11 @@
   ];
   catppuccin = {
     accent = osConfig.catppuccin.accent;
+    bat.enable = false;
+    btop.enable = false;
     cursors.enable = true;
+    delta.enable = false;
+    nushell.enable = false;
   };
   gtk = {
     enable = true;
@@ -28,6 +32,11 @@
     enable = true;
     gtk.enable = true;
     size = 24;
+  };
+  programs = {
+    bat.config.theme = "ansi";
+    btop.settings.color_theme = "TTY";
+    delta.options.syntax-theme = "ansi";
   };
   qt = {
     enable = true;
