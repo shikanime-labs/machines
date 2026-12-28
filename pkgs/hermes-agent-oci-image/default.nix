@@ -67,6 +67,7 @@ let
     ];
     extraPythonPackages = [
       honchoAi
+      obsidianPlugin
       officialPlugins
       proofFinder
     ];
@@ -80,10 +81,7 @@ let
               substituteInPlace platforms/discord/adapter.py \
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
 
-              # Hermes reads plugins without Python code, and the dashboard pages
-              # of the Python ones, only from this folder.
-              cp -r ${officialPlugins.src}/rea rea
-              cp -r ${pkgs.callPackage ../hermes-agent-plugins-obsidian { }}/plugins/obsidian obsidian
+              # Hermes reads the dashboard pages of plugins only from this folder.
               link_dashboard() {
                 mkdir $1
                 ln -s $2/dashboard $1/dashboard
@@ -137,6 +135,7 @@ let
   };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
+  obsidianPlugin = package.python.pkgs.callPackage ../hermes-agent-plugins-obsidian { };
   officialPlugins = package.python.pkgs.callPackage ../hermes-agent-plugins-official {
     playwright = hermesPlaywright;
   };

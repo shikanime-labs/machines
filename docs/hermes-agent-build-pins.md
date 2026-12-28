@@ -44,12 +44,12 @@ Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
 plugin that asks for a minimum version. Only the container image carries such
 plugins.
 
-`pkgs/hermes-agent-plugins-official` and
-`pkgs/hermes-agent-plugins-proof-finder` turn them into Python packages for
+The `pkgs/hermes-agent-plugins-*` packages turn them into Python packages for
 `extraPythonPackages`, without the minimum version. Hermes finds them through
-their `hermes_agent.plugins` entry points. It reads dashboard pages, and
-plugins without Python code (`obsidian`, `rea`), only from its plugins folder,
-so the image adds those there.
+their `hermes_agent.plugins` entry points. It reads dashboard pages only from
+its plugins folder, so the image links those there. `rea` registers its MCP
+server through a private Hermes function, because there is no public one. Check
+that it still loads after a Hermes update.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
 container image. An installed copy of one of its plugins replaces the packaged

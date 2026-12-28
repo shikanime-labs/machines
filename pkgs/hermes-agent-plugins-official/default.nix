@@ -17,6 +17,7 @@ let
     "hermes-security"
     "mcp-serve"
     "memory-wiki"
+    "rea"
   ] (name: "hermes_agent_plugins_official.${lib.replaceStrings [ "-" ] [ "_" ] name}");
   pyproject = writers.writeTOML "pyproject.toml" {
     build-system = {
@@ -56,6 +57,7 @@ buildPythonPackage {
     )}
     rm -r hermes_agent_plugins_official/*/tests
     sed -i -E '/^ *"?requires_hermes"?:/d' hermes_agent_plugins_official/*/plugin.yaml
+    cp ${./rea.py} hermes_agent_plugins_official/rea/__init__.py
     cp ${pyproject} pyproject.toml
 
     # Hermes recognizes a packaged model provider by this name in its source.
