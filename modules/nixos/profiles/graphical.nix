@@ -49,28 +49,6 @@ in
       </policyconfig>
     '';
 
-    gnome.excludePackages = with pkgs; [
-      decibels
-      epiphany
-      gnome-calculator
-      gnome-calendar
-      gnome-characters
-      gnome-clocks
-      gnome-connections
-      gnome-contacts
-      gnome-font-viewer
-      gnome-logs
-      gnome-maps
-      gnome-music
-      gnome-text-editor
-      gnome-weather
-      loupe
-      papers
-      showtime
-      simple-scan
-      snapshot
-    ];
-
     sessionVariables.TERMINAL = "ghostty";
 
     # Gaming + laptop utilities the graphical session needs at the system level.
