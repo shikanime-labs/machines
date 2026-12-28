@@ -61,6 +61,18 @@ let
     hermes:x::
   '';
   hermesAgent = package.override {
+    callPackage =
+      path: args:
+      pkgs.callPackage path (
+        args
+        // lib.optionalAttrs (args ? pythonSrc) {
+          pythonSrc = pkgs.applyPatches {
+            name = "hermes-agent-python-source";
+            patches = [ ./webhook-chat-index.patch ];
+            src = args.pythonSrc;
+          };
+        }
+      );
     extraDependencyGroups = [
       "computer-use"
       "piper"

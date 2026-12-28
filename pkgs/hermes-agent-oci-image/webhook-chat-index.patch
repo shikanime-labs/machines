@@ -1,0 +1,14 @@
+diff --git a/persistence/sqlite/_schema_ddl.py b/persistence/sqlite/_schema_ddl.py
+--- a/persistence/sqlite/_schema_ddl.py
++++ b/persistence/sqlite/_schema_ddl.py
+@@ -369,6 +369,10 @@ CREATE INDEX IF NOT EXISTS session_admissions_pending
+ -- The WHERE is built from CRON_PRINCIPAL_ID, the literal the run queries inline, so they cannot drift.
+ CREATE INDEX IF NOT EXISTS idx_session_admissions_cron_request
+     ON session_admissions(principal_id, request_id, target_session_id) WHERE principal_id = '{CRON_PRINCIPAL_ID}';
++CREATE INDEX IF NOT EXISTS idx_session_admissions_webhook_chat
++    ON session_admissions(json_extract(payload_json, '$.native_text_v1.source.chat_id'))
++    WHERE json_extract(payload_json, '$.native_text_v1.source.platform') = 'webhook'
++      AND json_extract(payload_json, '$.native_text_v1.automation') IS NULL;
+ CREATE TABLE IF NOT EXISTS worker_executions (
+     execution_id TEXT PRIMARY KEY,
+     session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE RESTRICT,
