@@ -1,4 +1,7 @@
 name: Release
+concurrency:
+  group: release-${{ github.event.inputs.ref_name || github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 "on":
