@@ -22,7 +22,10 @@
         ip6tables -D FORWARD -i br+ -j ACCEPT 2>/dev/null || true
       '';
     };
-    interfaces.br0.wakeOnLan.enable = true;
+    interfaces.br0 = {
+      tempAddress = "disabled";
+      wakeOnLan.enable = true;
+    };
   };
   services = {
     comin = {
