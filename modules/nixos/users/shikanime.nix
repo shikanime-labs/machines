@@ -52,7 +52,11 @@ in
     };
     services.hermes-agent = {
       environmentFiles = [ osConfig.sops.templates.shikanime-hermes-agent-env.path ];
-      settings.local_runtime.enabled = true;
+      settings = {
+        agent.reasoning_effort = "";
+        local_runtime.enabled = true;
+        model.default = "shikanime/flash-auto";
+      };
     };
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;

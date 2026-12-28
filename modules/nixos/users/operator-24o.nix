@@ -13,12 +13,10 @@ in
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-
     identities = {
       automata.enable = true;
       enable = true;
     };
-
     services.hermes-agent = {
       environmentFiles = [
         osConfig.sops.templates.hermes-agent-env.path
@@ -87,23 +85,19 @@ in
           workspace = "hermes";
         };
       };
-
       settings = peers.mkHermesA2aSettings {
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
           inherit (osConfig.networking) hostName;
         };
-
         otherPeers = peers.otherPeers {
           inherit (fleet) hosts;
           inherit (osConfig.networking) hostName;
         };
       };
     };
-
     sops.age.keyFile = osConfig.sops.secrets.operator-24o-age-key.path;
   };
-
   sops = {
     secrets = {
       operator-24o-age-key = {
@@ -143,7 +137,6 @@ in
         owner = "operator-24o";
       };
   };
-
   users.users.operator-24o = {
     extraGroups = [
       "adm"
