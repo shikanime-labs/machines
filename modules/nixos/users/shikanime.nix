@@ -1,14 +1,20 @@
+{ config, ... }:
+
 {
   home-manager.users.shikanime.imports = [
     ../../../modules/home/base.nix
     ../../../modules/home/helix.nix
     ../../../modules/home/starship.nix
   ];
-
+  sops.secrets.shikanime-hashed-password = {
+    key = "hashed-password";
+    neededForUsers = true;
+    sopsFile = ../../../secrets/cluster.enc.yaml;
+  };
   users.users.shikanime = {
     extraGroups = [ "wheel" ];
+    hashedPasswordFile = config.sops.secrets.shikanime-hashed-password.path;
     home = "/home/shikanime";
-    initialHashedPassword = "$y$j9T$HB1msXB0DEq00J48zRpB20$/3rhVrTzGrv1j/cPvZ0clOM2gEe1TeylUG39wgD0C42";
     isNormalUser = true;
     linger = true;
     openssh.authorizedKeys.keys = [
