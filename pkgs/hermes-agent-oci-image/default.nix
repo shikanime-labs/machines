@@ -123,9 +123,9 @@ let
   # ask for a minimum version.
   hermesPlugins =
     let
-      obsidianSkills = pkgs.callPackage ../obsidian-skills { };
-      officialPlugins = pkgs.callPackage ../hermes-official-plugins { };
-      proofFinder = pkgs.callPackage ../proof-finder { };
+      obsidianSkills = pkgs.callPackage ../hermes-agent-plugins-obsidian { };
+      officialPlugins = pkgs.callPackage ../hermes-agent-plugins-official { };
+      proofFinder = pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
     in
     pkgs.runCommand "hermes-plugins" { } ''
       mkdir -p $out/model-providers

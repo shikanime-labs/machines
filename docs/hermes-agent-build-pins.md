@@ -45,8 +45,9 @@ plugin that asks for a minimum version. Only the container
 image carries such plugins.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. It adds the plugins from `pkgs/hermes-official-plugins`,
-`pkgs/obsidian-skills` and `pkgs/proof-finder`, patched to ask for no minimum
+container image. It adds the plugins from `pkgs/hermes-agent-plugins-official`,
+`pkgs/hermes-agent-plugins-obsidian` and
+`pkgs/hermes-agent-plugins-proof-finder`, patched to ask for no minimum
 version, and what they need to run. An installed copy of one of them replaces
 the patched one, so the pod must not install them. It also points the Discord
 audio adapter at an absolute `libopus` path, because
