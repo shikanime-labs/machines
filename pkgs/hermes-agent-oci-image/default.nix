@@ -61,33 +61,13 @@ let
     hermes:x::
   '';
   hermesAgent = pkgs.callPackage ../hermes-agent {
-    package = package.override (previous: {
+    package = package.override {
       extraDependencyGroups = [
         "computer-use"
         "piper"
       ];
       extraPythonPackages = [ honchoAi ] ++ hermesPlugins;
-      # Hermes reads the dashboard pages of plugins only from its plugins folder,
-      # so link them there.
-      lib = previous.lib // {
-        cleanSourceWith =
-          args:
-          if baseNameOf args.src == "plugins" then
-            pkgs.applyPatches {
-              name = "hermes-agent-plugins";
-              postPatch = ''
-                for plugin in ${toString hermesPlugins}; do
-                  if [ -d $plugin/share/hermes-agent/plugins ]; then
-                    ln -s $plugin/share/hermes-agent/plugins/* .
-                  fi
-                done
-              '';
-              src = previous.lib.cleanSourceWith args;
-            }
-          else
-            previous.lib.cleanSourceWith args;
-      };
-    });
+    };
   };
   hermesLib = package.python.pkgs.callPackage ../../modules/lib/hermes-agent.nix { };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
@@ -211,6 +191,15 @@ pkgs.dockerTools.buildLayeredImage {
     mkdir -p ./tmp ./var/hermes
     chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
+
+    # Hermes reads the dashboard pages of plugins only from its plugins folder.
+    plugins=.$(readlink -f ${hermesAgent}/share/hermes-agent/plugins)
+    mkdir -p $plugins
+    for plugin in ${toString hermesPlugins}; do
+      if [ -d $plugin/share/hermes-agent/plugins ]; then
+        ln -s $plugin/share/hermes-agent/plugins/* $plugins
+      fi
+    done
   '';
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
