@@ -60,21 +60,14 @@ let
     root:x::
     hermes:x::
   '';
-  # Not callPackage: it would replace the override function of the package.
-  patchedPackage = import ../hermes-agent {
-    inherit (pkgs) applyPatches libopus;
-    inherit lib package;
-  };
-  hermesAgent = pkgs.callPackage ../hermes-agent-with-plugins {
-    package = patchedPackage.override {
-      extraDependencyGroups = [
-        "computer-use"
-        "piper"
-      ];
-      extraPythonPackages = [ honchoAi ];
-    };
-    plugins = hermesPlugins;
-  };
+  hermes = pkgs.callPackage ../hermes-agent { inherit package; };
+  hermesAgent = hermes.withPlugins (hermes.hermesAgent.override {
+    extraDependencyGroups = [
+      "computer-use"
+      "piper"
+    ];
+    extraPythonPackages = [ honchoAi ];
+  }) hermesPlugins;
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
   };
@@ -102,10 +95,7 @@ let
   hermesPlugins =
     let
       callPackage = package.python.pkgs.newScope {
-        inherit (package.python.pkgs.callPackage ../../modules/lib/hermes-agent.nix { })
-          mkHermesAgentPlugin
-          mkHermesOfficialPlugin
-          ;
+        inherit (hermes) mkHermesAgentPlugin mkHermesOfficialPlugin;
       };
     in
     [

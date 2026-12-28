@@ -44,24 +44,24 @@ Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
 plugin that asks for a minimum version. Only the container image carries such
 plugins.
 
-Each `pkgs/hermes-agent-plugins-*` package turns one of them into a Python
-package for `extraPythonPackages`, without the minimum version, through
-`mkHermesAgentPlugin` in `modules/lib/hermes-agent.nix`. Hermes finds them
-through their `hermes_agent.plugins` entry points.
-`pkgs/hermes-agent-with-plugins` adds a list of them to a Hermes package. It
-also links their dashboard pages into the plugins folder of Hermes, the only
-place Hermes reads those from. Eight of them use `mkHermesOfficialPlugin`,
-which pins the commit of `hermes-official-plugins` once, in
-`modules/lib/hermes-official-plugins.json`. After changing it, update the
-`version` of each plugin. `rea` registers its MCP server through a private
+`pkgs/hermes-agent/default.nix` holds everything we add to Hermes.
+`hermesAgent` is the upstream package with the Discord audio adapter pointed at
+an absolute `libopus` path, because `ctypes.util.find_library("opus")` resolves
+nothing without `ldconfig`. `mkHermesAgentPlugin` turns a plugin into a Python
+package for `extraPythonPackages`, without the minimum version. Hermes finds it
+through its `hermes_agent.plugins` entry point. `withPlugins` adds a list of
+plugins to a Hermes package. It also links their dashboard pages into the
+plugins folder of Hermes, the only place Hermes reads those from.
+
+The plugins are in `pkgs/hermes-agent-plugins-*`. Eight of them use
+`mkHermesOfficialPlugin`, which pins the commit of `hermes-official-plugins`
+once, in `pkgs/hermes-agent/official-plugins.json`. After changing it, update
+the `version` of each plugin. `rea` registers its MCP server through a private
 Hermes function, because there is no public one. Check that it still loads
 after a Hermes update.
 
-`pkgs/hermes-agent` patches the upstream package. It points the Discord audio
-adapter at an absolute `libopus` path, because
-`ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
-`pkgs/hermes-agent-oci-image/default.nix` adds the plugins to that package for
-the container image. An installed copy of one of those plugins replaces the
+`pkgs/hermes-agent-oci-image/default.nix` puts Hermes and the plugins in the
+container image. An installed copy of one of those plugins replaces the
 packaged one, so the pod must not install them. NixOS hosts use the upstream
 package without the audio fix, so Discord voice playback is off there.
 
