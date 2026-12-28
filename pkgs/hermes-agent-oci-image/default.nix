@@ -114,6 +114,13 @@ let
   hermesPlugins = pkgs.callPackage ../hermes-plugins { };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
+  python = pkgs.python3.withPackages (ps: [
+    ps.mpmath
+    ps.numpy
+    ps.scipy
+    ps.sympy
+    ps.z3-solver
+  ]);
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
@@ -162,13 +169,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.nodejs
     pkgs.openssh
     pkgs.poppler-utils
-    (pkgs.python3.withPackages (ps: [
-      ps.mpmath
-      ps.numpy
-      ps.scipy
-      ps.sympy
-      ps.z3-solver
-    ]))
+    python
     pkgs.ripgrep
     pkgs.tectonic
     pkgs.yarn
