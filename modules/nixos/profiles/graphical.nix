@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
@@ -247,10 +242,6 @@ in
     # videoDrivers = [ "nvidia" ] is supplied by nixos-hardware's common-gpu-nvidia.
     xserver.enable = true;
   };
-
-  systemd.services.greetd.preStart = lib.mkBefore ''
-    rm -f /var/lib/dms-greeter/session.json /var/lib/dms-greeter/settings.json
-  '';
 
   # Expose LM Studio over Tailscale HTTPS (ts.net endpoint on :1234). Runs after
   # tailscaled is up; `serve` persists in tailscaled state after first apply.

@@ -1,8 +1,14 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 with lib;
 
 let
+  inherit (config.home-manager.users.shikanime.sops) templates;
   toDhall = generators.toDhall { };
 in
 {
@@ -63,7 +69,10 @@ in
     xdg.configFile."cachix/cachix.dhall".source =
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
   };
-  services.displayManager.dux-greeter.configHome = "/home/shikanime";
+  services.displayManager.dux-greeter.configFiles = [
+    "${pkgs.writeTextDir "session.json" templates.dms-session.content}/session.json"
+    "${pkgs.writeTextDir "settings.json" templates.dms-settings.content}/settings.json"
+  ];
   sops.secrets = {
     shikanime-age-keys = {
       group = "users";
