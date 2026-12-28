@@ -65,7 +65,6 @@ in
       bitwarden-cli
       curl
       dart
-      defuddle
       gleam
       gh
       gopls
@@ -73,7 +72,6 @@ in
       kubectl
       nixd
       nodejs
-      obsidian-headless
       powershell
       prisma_7
       pyright
@@ -193,7 +191,6 @@ in
       plugins.enabled = [
         "disk-cleanup"
         "honcho"
-        "obsidian"
         "platforms/a2a-platform"
         "security-guidance"
       ];

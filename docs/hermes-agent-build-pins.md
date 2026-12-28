@@ -41,7 +41,8 @@ Hermes's catalog. Each agent installs and updates both with the `sks-curate`
 skill.
 
 Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
-plugin that asks for a minimum version. The hosts do without those plugins.
+plugin that asks for a minimum version. Only the container
+image carries such plugins.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
 container image. It adds the plugins of `pkgs/hermes-plugins`, patched to ask
