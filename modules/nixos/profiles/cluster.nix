@@ -29,11 +29,6 @@ in
     ../users/commander.nix
   ];
 
-  networking.firewall.allowedTCPPorts = [
-    8642
-    9900
-  ];
-
   services = {
     knix = {
       auditPolicy = {

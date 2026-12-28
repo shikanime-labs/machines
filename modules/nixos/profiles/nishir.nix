@@ -12,6 +12,10 @@ let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
 in
 {
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -i br+ -s 192.168.1.28,192.168.1.60,192.168.1.64,192.168.1.79,192.168.1.91,192.168.1.92,192.168.1.93,192.168.1.94 -j nixos-fw-accept
+    ip6tables -A nixos-fw -i br+ -s 2a02:8424:7899:f201:1c2f:1bff:fe69:133,2a02:8424:7899:f201:4043:35ff:fe95:58ed,2a02:8424:7899:f201:602a:e0ff:fe2d:3a5c,2a02:8424:7899:f201:b826:88ff:fe22:8b20,2a02:8424:7899:f201:d401:edff:febb:57bc,2a02:8424:7899:f201:e49a:eff:fea8:2c2e,2a02:8424:7899:f201:f07d:1bff:fedb:5354,2a02:8424:7899:f201:f4a2:28ff:fef1:a1d2 -j nixos-fw-accept
+  '';
   services = {
     knix = {
       addons.flux.instance.extraConfig.instance.sync = {

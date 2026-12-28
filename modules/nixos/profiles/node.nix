@@ -7,11 +7,10 @@
     ../users/builder.nix
   ];
   networking = {
-    # Ingress filtering on the cluster bridge.
     firewall = {
       extraCommands = ''
-        iptables -I INPUT -i br+ -j ACCEPT
-        ip6tables -I INPUT -i br+ -j ACCEPT
+        iptables -A nixos-fw -i br+ -s 10.244.0.0/16 -j nixos-fw-accept
+        ip6tables -A nixos-fw -i br+ -s fd00::/56 -j nixos-fw-accept
         iptables -I FORWARD -i br+ -j ACCEPT
         ip6tables -I FORWARD -i br+ -j ACCEPT
       '';
