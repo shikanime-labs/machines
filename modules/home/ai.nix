@@ -50,7 +50,7 @@ in
       );
     };
     environmentFiles = [
-      osConfig.sops.templates."hermes-agent-inference-env-${config.home.username}".path
+      osConfig.sops.templates."hermes-agent-inference-${config.home.username}-env".path
     ];
     extraDependencyGroups = [
       "anthropic"

@@ -183,7 +183,7 @@ rec {
     };
 
   mkSopsInferenceTemplates = { owner, placeholder }: {
-    "hermes-agent-inference-env-${owner}" = {
+    "hermes-agent-inference-${owner}-env" = {
       inherit owner;
       content = ''
         INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
