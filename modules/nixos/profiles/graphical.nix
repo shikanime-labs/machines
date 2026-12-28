@@ -14,10 +14,8 @@ in
   ];
 
   environment = {
-    # Niri's built-in default spawns `${env TERMINAL alacritty}` on Super+Enter.
-    # Point it at Ghostty (provided by the home config) without a full config.kdl.
     # Host polkit policy for Bitwarden's "Unlock with system authentication".
-    # Required so the in-session polkit agent (Noctalia) can surface the
+    # Required so the in-session polkit agent can surface the
     # fingerprint/password gate for the native Bitwarden app.
     # No XML prolog: Nix indented strings keep the leading indent, and a
     # polkit/libxml2 declaration must sit at byte 0 or the policy is dropped.
@@ -48,16 +46,14 @@ in
         ];
         wayland = [
           xhost # lets gparted's root-launch wrapper grant root the Xwayland display
-          xwayland-satellite # bridge x11 apps
         ];
       in
       [
         bitwarden-desktop # password manager
-        brightnessctl # backlight/brightness keys under Niri
+        brightnessctl # backlight/brightness keys
         ddcutil # DDC/CI external monitor brightness/control
         element-desktop # Matrix client
-        fuzzel # secondary fallback launcher; Niri's default config binds Super+D
-        hyprpolkitagent # polkit auth agent for the graphical session
+        fuzzel # fallback launcher when the shell is down
         gparted-full # disk partition GUI (full FS tool set: resize/move any fs)
         nautilus # file manager GUI
         pavucontrol # audio mixer GUI (volume keys only step, no panel)
@@ -71,6 +67,7 @@ in
     # WiFi / Bluetooth firmware for the laptop radios.
     bluetooth.enable = true;
     enableRedistributableFirmware = true;
+    i2c.enable = true;
 
     # Steam Input / Steam Controller udev rules (Valve's 60-steam-input.rules +
     # 60-steam-vr.rules) so gamepads grant the seated user uaccess without root.
@@ -115,13 +112,7 @@ in
       enableSSHSupport = true;
     };
 
-    # Niri compositor (ships wayland-sessions/niri.desktop; the greeter lists it).
-    niri.enable = true;
-
-    # Noctalia shell removed: vicinae (launcher), waybar (bar), mako
-    # (notifications), hyprlock/hypridle (lock/idle), hyprpolkitagent (polkit)
-    # replace it, wired in the home config. Greeter stays as a transitional
-    # island until the swap proves out.
+    hyprland.enable = true;
 
     noctalia-greeter = {
       enable = true;
@@ -171,12 +162,23 @@ in
       protontricks.enable = true;
       remotePlay.openFirewall = true;
     };
+
+    ydotool.enable = true;
   };
 
-  # polkit authority daemon: required for the privilege prompts that
-  # pkexec/gparted raise. The in-session agent is hyprpolkitagent (home
-  # config, graphical-session target), so no external polkit-gnome agent.
-  security.polkit.enable = true;
+  qt = {
+    enable = true;
+    platformTheme = "kde";
+  };
+
+  security = {
+    pam.services = {
+      greetd.enableGnomeKeyring = true;
+      hyprlock = { };
+      quickshell.fprintAuth = false;
+    };
+    polkit.enable = true;
+  };
 
   # greetd daemon. `default_session.user` defaults to "greeter" (auto-created by the module).
   # The Noctalia Greeter module sets default_session.command to its session binary.
@@ -186,7 +188,7 @@ in
     comin.desktop.enable = true;
 
     # GNOME desktop session — selectable at the greetd greeter
-    # as an alternative to Niri. The .desktop file lands in
+    # as an alternative to Hyprland. The .desktop file lands in
     # wayland-sessions and noctalia-greeter picks it up.
     desktopManager.gnome.enable = true;
 
@@ -195,12 +197,12 @@ in
     flatpak.enable = true;
 
     # Fingerprint reader stack. Wires pam_fprintd into the auth path so the
-    # polkit agent (Noctalia) can surface a fingerprint gate for Bitwarden's
+    # polkit agent can surface a fingerprint gate for Bitwarden's
     # "Unlock with system authentication". Enroll with `fprintd-enroll` as the user.
     fprintd.enable = true;
 
     # Secret Service daemon so Thunderbird's login manager stores credentials
-    # encrypted (Niri ships no keyring today).
+    # encrypted (Hyprland ships no keyring).
     gnome = {
       gnome-keyring.enable = true;
       gnome-online-accounts.enable = true;
@@ -213,16 +215,9 @@ in
     # GVfs: trash, removable-media mount, and network shares for nautilus.
     gvfs.enable = true;
 
-    # Let niri own the lid-close action (lock-and-suspend) instead of logind's
-    # default suspend, which would race with niri's switch-events rule.
-    logind.settings.Login = {
-      HandleLidSwitch = "ignore";
-      HandleLidSwitchDocked = "ignore";
-    };
-
     pcscd.enable = true;
 
-    # XWayland for the rare X11 app under Niri. Keep xserver on for the XWayland socket.
+    # XWayland for the rare X11 app under Hyprland. Keep xserver on for the XWayland socket.
     # videoDrivers = [ "nvidia" ] is supplied by nixos-hardware's common-gpu-nvidia.
     xserver.enable = true;
   };

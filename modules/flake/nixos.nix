@@ -37,7 +37,6 @@ let
   mkAiModules =
     system:
     [
-      inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
       { home-manager.sharedModules = [ inputs.identities.homeModules.default ]; }
     ]
@@ -89,7 +88,6 @@ let
         home-manager.sharedModules = [
           inputs.devlib.homeModules.default
           inputs.identities.homeModules.default
-          inputs.noctalia.homeModules.default
         ];
       }
     ];

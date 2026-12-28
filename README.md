@@ -142,9 +142,13 @@ Repository automation for render/build workflows.
 
 ### Theming
 
-The graphical stack replaced the Noctalia shell: vicinae carries the launcher,
-waybar the bar, mako the notifications, and hyprlock with hypridle the session
-lock, all themed through the catppuccin module in `modules/home/graphical.nix`.
+The desktop is Hyprland with the Quickshell shell from
+[dots-hyprland](https://github.com/end-4/dots-hyprland), packaged in
+`pkgs/dots-hyprland` and enabled in `modules/home/hyprland.nix`. It carries the
+bar, launcher, notifications, sidebars, wallpaper picker and session lock, and
+derives the colours of the whole desktop from the wallpaper. Press `Super+/` for
+the list of keybinds. Monitors saved from `nwg-displays` and shell settings stay
+in the home directory, outside Nix.
 The Noctalia greeter stays as a transitional login screen, configured in
 `modules/nixos/profiles/graphical.nix`.
 

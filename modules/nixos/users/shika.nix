@@ -12,9 +12,8 @@ in
       ../../../modules/home/cloud.nix
       ../../../modules/home/fontconfig.nix
       ../../../modules/home/ghostty.nix
-      ../../../modules/home/graphical.nix
       ../../../modules/home/helix.nix
-      ../../../modules/home/niri.nix
+      ../../../modules/home/hyprland.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/vcs.nix
       ../../../modules/home/workstation.nix
@@ -83,9 +82,11 @@ in
   users.users.shika = {
     extraGroups = [
       "audio"
+      "i2c"
       "plugdev"
       "video"
       "wheel"
+      "ydotool"
     ];
     home = "/home/shika";
     initialHashedPassword = "$y$j9T$3nIVNUGT/i3/bS3kiaDC7.$KgHv3Ld.O989KuqPTkJlSHq4Uq47eLVES6mL2Vlo324";
