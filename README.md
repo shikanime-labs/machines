@@ -149,8 +149,12 @@ with the same theme. Everything follows Catppuccin, through its Nix modules and
 
 `catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
 and its wallpaper: `red` for Kurumi and `green` for Mobius.
-To use your own picture, run `dms ipc call wallpaper set <file>`; it is kept
-across restarts and rebuilds.
+To use your own picture, run `dms ipc call wallpaper set <file>`.
+
+The bar and other settings start from `modules/home/dux-shell.nix` and can then
+be changed in the shell's settings window. Rebuilds keep those changes. To start
+again from the repository's settings, delete `~/.config/dms/settings.json` and
+log in again.
 
 ### Bitwarden biometric unlock
 
