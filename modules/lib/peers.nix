@@ -164,27 +164,32 @@ rec {
         ]
     );
 
-  mkSopsGatewayTemplates = { owner, placeholder }: {
-    hermes-agent-desktop-token-env = {
-      inherit owner;
-      content = ''
-        HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
-      '';
+  mkSopsGatewayTemplates =
+    { owner, placeholder }:
+    mkSopsInferenceTemplates { inherit owner placeholder; }
+    // {
+      hermes-agent-desktop-token-env = {
+        inherit owner;
+        content = ''
+          HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
+        '';
+      };
+      hermes-agent-providers-env = {
+        inherit owner;
+        content = ''
+          GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
+        '';
+      };
     };
-    hermes-agent-inference-env = {
+
+  mkSopsInferenceTemplates = { owner, placeholder }: {
+    "hermes-agent-inference-env-${owner}" = {
       inherit owner;
       content = ''
         INFERENCE_API_KEY=${placeholder."hermes-agent-inference-api-key"}
       '';
     };
-    hermes-agent-providers-env = {
-      inherit owner;
-      content = ''
-        GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
-      '';
-    };
   };
-
   otherPeers = { hostName, hosts, ... }: withoutSelf hostName hosts;
   withoutSelf = hostName: builtins.filter (peer: !isSelf hostName peer);
 }

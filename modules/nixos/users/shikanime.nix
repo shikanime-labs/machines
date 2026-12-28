@@ -8,6 +8,7 @@
 with lib;
 
 let
+  peers = pkgs.callPackage ../../lib/peers.nix { };
   toDhall = generators.toDhall { };
 in
 {
@@ -77,7 +78,10 @@ in
   ];
   sops = {
     secrets = {
-      hermes-agent-inference-api-key.restartUnits = [ "home-manager-shikanime.service" ];
+      hermes-agent-inference-api-key = {
+        restartUnits = [ "home-manager-shikanime.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
+      };
       shikanime-age-keys = {
         group = "users";
         mode = "0400";
@@ -89,17 +93,15 @@ in
         sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
       };
     };
-    templates.hermes-agent-inference-env = {
-      group = "hermes-agent";
-      mode = "0440";
+    templates = peers.mkSopsInferenceTemplates {
+      inherit (config.sops) placeholder;
+      owner = "shikanime";
     };
   };
-  users.groups.hermes-agent = { };
   users.users.shikanime = {
     extraGroups = [
       "audio"
       "gamemode"
-      "hermes-agent"
       "plugdev"
       "video"
       "wheel"
