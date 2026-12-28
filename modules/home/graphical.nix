@@ -6,19 +6,6 @@
   ...
 }:
 
-let
-  flatpakOverrides = pkgs.writeText "flatpak-overrides" (
-    lib.generators.toINI { } {
-      Context.filesystems = lib.concatStringsSep ";" [
-        "/nix/store:ro"
-        "xdg-config/gtk-3.0:ro"
-        "xdg-config/gtk-4.0:ro"
-      ];
-    }
-  );
-  group = osConfig.users.users.${username}.group;
-  username = config.home.username;
-in
 {
   imports = [
     ./dux-shell.nix
@@ -47,8 +34,16 @@ in
     platformTheme.name = "kvantum";
     style.name = "kvantum";
   };
-  systemd.user.tmpfiles.rules = [
-    "C ${config.xdg.dataHome}/flatpak/overrides/global 0644 ${username} ${group} - ${flatpakOverrides}"
-  ];
+  sops.templates.flatpak-overrides = {
+    content = lib.generators.toINI { } {
+      Context.filesystems = lib.concatStringsSep ";" [
+        "/nix/store:ro"
+        "xdg-config/gtk-3.0:ro"
+        "xdg-config/gtk-4.0:ro"
+      ];
+    };
+    mode = "0600";
+    path = "${config.xdg.dataHome}/flatpak/overrides/global";
+  };
   xdg.configFile."obs-studio/themes".source = config.catppuccin.sources.obs;
 }
