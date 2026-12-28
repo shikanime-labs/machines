@@ -1,15 +1,33 @@
-{ config, osConfig, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
+let
+  peers = pkgs.callPackage ../lib/peers.nix { };
+in
 {
   imports = [ ./ai.nix ];
   services.hermes-agent = {
-    environmentFiles = [
-      osConfig.sops.templates."hermes-agent-${config.home.username}-env".path
-      osConfig.sops.templates."hermes-agent-peer-${config.home.username}-env".path
-      osConfig.sops.templates."hermes-agent-a2a-${config.home.username}-env".path
-      osConfig.sops.templates."hermes-agent-github-${config.home.username}-env".path
-      osConfig.sops.templates."hermes-agent-desktop-${config.home.username}-env".path
-    ];
+    environmentFiles =
+      map
+        (
+          name:
+          peers.mkSopsEnvPath {
+            inherit name;
+            inherit (osConfig.sops) templates;
+            owner = config.home.username;
+          }
+        )
+        [
+          "hermes-agent"
+          "hermes-agent-a2a"
+          "hermes-agent-desktop"
+          "hermes-agent-github"
+          "hermes-agent-peer"
+        ];
     gateway.enable = true;
   };
 }
