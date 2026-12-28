@@ -79,7 +79,22 @@ let
             postPatch = ''
               substituteInPlace platforms/discord/adapter.py \
                 --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
-              cp -r ${hermesPluginFiles}/. .
+
+              # Hermes reads plugins without Python code, and the dashboard pages
+              # of the Python ones, only from this folder.
+              cp -r ${officialPlugins.src}/rea rea
+              cp -r ${pkgs.callPackage ../hermes-agent-plugins-obsidian { }}/plugins/obsidian obsidian
+              link_dashboard() {
+                mkdir $1
+                ln -s $2/dashboard $1/dashboard
+                test -f $1/dashboard/manifest.json
+              }
+              official=${officialPlugins}/${package.python.sitePackages}/hermes_agent_plugins_official
+              link_dashboard advanced-delegation $official/advanced_delegation
+              link_dashboard hermes-mobile-app-connector $official/hermes_mobile_app_connector
+              link_dashboard hermes-security $official/hermes_security
+              link_dashboard memory-wiki $official/memory_wiki
+              link_dashboard proof-finder ${proofFinder}/${package.python.sitePackages}/hermes_agent_plugins_proof_finder
             '';
             src = lib.cleanSourceWith args;
           }
@@ -120,25 +135,6 @@ let
       pythonImportsCheck = [ ];
     };
   };
-  # What Hermes only reads from its plugins folder: plugins without Python code,
-  # and the dashboard pages of the Python ones.
-  hermesPluginFiles = pkgs.runCommand "hermes-plugin-files" { } ''
-    mkdir $out
-    cp -r ${officialPlugins.src}/rea $out/rea
-    cp -r ${pkgs.callPackage ../hermes-agent-plugins-obsidian { }}/plugins/obsidian $out/obsidian
-
-    link_dashboard() {
-      mkdir $out/$1
-      ln -s $2/dashboard $out/$1/dashboard
-      test -f $out/$1/dashboard/manifest.json
-    }
-    official=${officialPlugins}/${package.python.sitePackages}/hermes_agent_plugins_official
-    link_dashboard advanced-delegation $official/advanced_delegation
-    link_dashboard hermes-mobile-app-connector $official/hermes_mobile_app_connector
-    link_dashboard hermes-security $official/hermes_security
-    link_dashboard memory-wiki $official/memory_wiki
-    link_dashboard proof-finder ${proofFinder}/${package.python.sitePackages}/hermes_agent_plugins_proof_finder
-  '';
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
   officialPlugins = package.python.pkgs.callPackage ../hermes-agent-plugins-official {
