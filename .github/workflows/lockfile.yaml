@@ -1,0 +1,43 @@
+name: Lockfile
+concurrency:
+  group: lockfile-${{ github.head_ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+"on":
+  pull_request:
+    branches:
+      - main
+    paths:
+      - pnpm-lock.yaml
+jobs:
+  format:
+    name: Format
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'renovate[bot]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          ref: ${{ github.head_ref }}
+      - id: format
+        run: |
+          nix fmt --accept-flake-config --no-pure-eval -- pnpm-lock.yaml
+          git diff --quiet -- pnpm-lock.yaml || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - id: createGithubAppToken
+        if: ${{ steps.format.outputs.changed == 'true' }}
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+        with:
+          client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
+          permission-contents: write
+          private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
+      - if: ${{ steps.format.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ steps.createGithubAppToken.outputs.token }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "Format pnpm-lock.yaml" -- pnpm-lock.yaml
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$HEAD_REF"

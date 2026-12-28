@@ -1,8 +1,20 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:best-practices", "security:openssf-scorecard"],
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ],
   "nix": { "enabled": true },
   "packageRules": [
+    {
+      "groupName": "alchemy-effect",
+      "matchPackageNames": [
+        "@alchemy.run/**",
+        "@effect/**",
+        "alchemy",
+        "effect"
+      ]
+    },
     {
       "allowedVersions": "!/^3ba6c9dff63e38084324306f23fd27513381f1be$/",
       "matchDepNames": ["cua"]
