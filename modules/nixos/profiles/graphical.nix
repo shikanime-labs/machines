@@ -19,7 +19,10 @@ in
       "quiet"
       "udev.log_level=3"
     ];
-    plymouth.enable = true;
+    plymouth = {
+      enable = true;
+      logo = ../../../wallpapers/shikanime-logo.png;
+    };
   };
 
   catppuccin = {
