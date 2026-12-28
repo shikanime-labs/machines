@@ -26,6 +26,7 @@ in
       ../../../modules/home/workstation.nix
       ../../../modules/home/zed-editor.nix
     ];
+    home.packages = [ pkgs.obsidian ];
     home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
     identities = {
       automata = {

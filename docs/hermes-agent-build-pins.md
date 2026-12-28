@@ -34,10 +34,23 @@ ignored revs and delete the ignore entries.
 
 ## Fleet profiles and plugins
 
-Hosts use the upstream package. Nix adds only the `honcho-ai` SDK
-(`extraPythonPackages`), which the honcho plugin needs, and lists the enabled
-plugins. The profiles and the plugins live in `shikanime-labs/skills`. Each
-agent installs and updates them with the `sks-selfupdate` skill.
+Hosts use the upstream package with its version set from upstream's
+`pyproject.toml` (`modules/flake/packages.nix`). Upstream's flake leaves it at
+`0.0.0`, and Hermes then refuses every plugin that asks for a minimum version.
+
+Nix lists the enabled plugins and adds what they need to run, because a plugin
+cannot install Python packages into a Nix build:
+
+- `extraPythonPackages`: `honcho-ai` for honcho, `playwright` for google-meet.
+  google-meet pins an exact `playwright` version. When nixpkgs moves past it,
+  the plugin's install names the version it wants.
+- `extraPackages`: `elan`, `bubblewrap`, `tectonic`, `poppler-utils` and a
+  Python with the math packages for proof-finder; `nodejs` for rea; `defuddle`
+  and `obsidian-headless` for obsidian.
+
+The plugins come from Hermes's catalog and the profiles from
+`shikanime-labs/skills`. Each agent installs and updates both with the
+`sks-curate` skill.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
 container image. It also points the Discord audio adapter at an absolute

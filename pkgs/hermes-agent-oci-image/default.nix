@@ -65,7 +65,10 @@ let
       "computer-use"
       "piper"
     ];
-    extraPythonPackages = [ honchoAi ];
+    extraPythonPackages = [
+      honchoAi
+      hermesPlaywright
+    ];
     lib = lib // {
       cleanSourceWith =
         args:
@@ -106,6 +109,7 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
+  hermesPlaywright = package.python.pkgs.callPackage ../hermes-playwright { };
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
 in
@@ -134,9 +138,12 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.bash
     pkgs.bitwarden-cli
     pkgs.brave
+    pkgs.bubblewrap
     pkgs.coreutils
     pkgs.curl
+    pkgs.defuddle
     pkgs.diffutils
+    pkgs.elan
     pkgs.ffmpeg-headless
     pkgs.findutils
     pkgs.gawk
@@ -152,8 +159,16 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.kubectl
     pkgs.nodejs
     pkgs.openssh
-    pkgs.python3
+    pkgs.poppler-utils
+    (pkgs.python3.withPackages (ps: [
+      ps.mpmath
+      ps.numpy
+      ps.scipy
+      ps.sympy
+      ps.z3-solver
+    ]))
     pkgs.ripgrep
+    pkgs.tectonic
     pkgs.yarn
     pkgs.busybox
     bravePolicies
