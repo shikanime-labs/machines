@@ -74,9 +74,7 @@ in
       zls
     ];
     extraPythonPackages = [ honchoAi ];
-    gateway.enable = true;
     settings = {
-      agent.reasoning_effort = "max";
       bot_desktop.auto_start = true;
       curator = {
         consolidate = true;

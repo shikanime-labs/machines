@@ -13,12 +13,10 @@ in
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-
     identities = {
       automata.enable = true;
       enable = true;
     };
-
     services.hermes-agent = {
       environmentFiles = [
         osConfig.sops.templates.hermes-agent-env.path
@@ -27,7 +25,7 @@ in
         osConfig.sops.templates.hermes-agent-providers-env.path
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
-
+      gateway.enable = true;
       hermesHomeFiles."SOUL.md" = ''
         # Operator 23O
 
@@ -87,23 +85,19 @@ in
           workspace = "hermes";
         };
       };
-
       settings = peers.mkHermesA2aSettings {
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
           inherit (osConfig.networking) hostName;
         };
-
         otherPeers = peers.otherPeers {
           inherit (fleet) hosts;
           inherit (osConfig.networking) hostName;
         };
       };
     };
-
     sops.age.keyFile = osConfig.sops.secrets.operator-23o-age-key.path;
   };
-
   sops = {
     secrets = {
       operator-23o-age-key = {
@@ -143,7 +137,6 @@ in
         owner = "operator-23o";
       };
   };
-
   users.users.operator-23o = {
     extraGroups = [
       "adm"

@@ -13,6 +13,7 @@ in
 {
   home-manager.users.shikanime = { config, osConfig, ... }: {
     imports = [
+      ../../../modules/home/ai.nix
       ../../../modules/home/base.nix
       ../../../modules/home/cloud.nix
       ../../../modules/home/fontconfig.nix
@@ -45,10 +46,15 @@ in
       shikanime.enable = true;
     };
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
-    programs = {
-      hermes-agent = {
-        desktop.enable = true;
-        enable = true;
+    programs.hermes-agent = {
+      desktop.enable = true;
+      enable = true;
+    };
+    services.hermes-agent = {
+      environmentFiles = [ osConfig.sops.templates.shikanime-hermes-agent-env.path ];
+      settings = {
+        local_runtime.enabled = true;
+        model.default = "shikanime/flash-auto";
       };
     };
     sops = {
@@ -72,16 +78,28 @@ in
     "${pkgs.writeTextDir "session.json" config.home-manager.users.shikanime.sops.templates.dms-session.content}/session.json"
     "${pkgs.writeTextDir "settings.json" config.home-manager.users.shikanime.sops.templates.dms-settings.content}/settings.json"
   ];
-  sops.secrets = {
-    shikanime-age-keys = {
-      group = "users";
-      mode = "0400";
-      owner = "shikanime";
+  sops = {
+    secrets = {
+      hermes-agent-inference-api-key = {
+        restartUnits = [ "home-manager-shikanime.service" ];
+        sopsFile = ../../../secrets/machine.enc.yaml;
+      };
+      shikanime-age-keys = {
+        group = "users";
+        mode = "0400";
+        owner = "shikanime";
+      };
+      shikanime-hashed-password = {
+        key = "hashed-password";
+        neededForUsers = true;
+        sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
+      };
     };
-    shikanime-hashed-password = {
-      key = "hashed-password";
-      neededForUsers = true;
-      sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
+    templates.shikanime-hermes-agent-env = {
+      content = ''
+        INFERENCE_API_KEY=${config.sops.placeholder.hermes-agent-inference-api-key}
+      '';
+      owner = "shikanime";
     };
   };
   users.users.shikanime = {

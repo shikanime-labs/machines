@@ -27,14 +27,11 @@ in
       ../../home/workstation.nix
       ../../home/zed-editor.nix
     ];
-
     home = {
       file."cachix/cachix.dhall".source =
         config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
-
       sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
     };
-
     identities = {
       automata = {
         enable = true;
@@ -43,10 +40,8 @@ in
           "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
-
       enable = true;
       glab.enable = true;
-
       gouv = {
         enable = true;
         git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
@@ -54,12 +49,9 @@ in
           "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
         ];
       };
-
       shikanime.enable = true;
     };
-
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
-
     programs = {
       docker-cli = {
         contexts.rancher-desktop = {
@@ -76,14 +68,12 @@ in
           currentContext = "rancher-desktop";
         };
       };
-
       hermes-agent = {
         desktop.enable = true;
         enable = true;
       };
       zsh.enable = true;
     };
-
     services.hermes-agent = {
       environmentFiles = [
         osConfig.sops.templates.hermes-agent-env.path
@@ -92,7 +82,7 @@ in
         osConfig.sops.templates.hermes-agent-providers-env.path
         osConfig.sops.templates.hermes-agent-desktop-token-env.path
       ];
-
+      gateway.enable = true;
       hermesHomeFiles."SOUL.md" = ''
         # Operator 21O
 
@@ -193,14 +183,12 @@ in
 
         ${hermes.orchestrationSoul}
       '';
-
       settings =
         peers.mkHermesA2aSettings {
           a2aTargets = peers.a2aTargets {
             inherit (fleet) hosts;
             inherit (osConfig.networking) hostName;
           };
-
           otherPeers = peers.otherPeers {
             inherit (fleet) hosts;
             inherit (osConfig.networking) hostName;
@@ -213,7 +201,6 @@ in
           };
         };
     };
-
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
@@ -233,7 +220,6 @@ in
       };
     };
   };
-
   sops = {
     secrets = {
       shikanime-age-keys = {
@@ -270,7 +256,6 @@ in
         owner = "shikanimedeva";
       };
   };
-
   users.users.shikanimedeva = {
     home = "/Users/shikanimedeva";
     name = "shikanimedeva";
