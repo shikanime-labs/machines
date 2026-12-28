@@ -45,10 +45,10 @@ plugin that asks for a minimum version. Only the container
 image carries such plugins.
 
 `pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. It adds the plugins of `pkgs/hermes-plugins`, patched to ask
-for no minimum version, and what they need to run. An installed copy of one of
-them replaces the patched one, so the pod must not install them. It also points
-the Discord audio adapter at an absolute `libopus` path, because
+container image. It adds the plugins pinned in `plugins.json` next to it,
+patched to ask for no minimum version, and what they need to run. An installed
+copy of one of them replaces the patched one, so the pod must not install them.
+It also points the Discord audio adapter at an absolute `libopus` path, because
 `ctypes.util.find_library("opus")` resolves nothing without `ldconfig`. NixOS
 hosts don't carry that fix, so Discord voice playback is off there.
 
