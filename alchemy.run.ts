@@ -11,32 +11,10 @@ import * as Layer from "effect/Layer";
 const owner = "shikanime-labs";
 
 const apps = {
-  githubActions: 15368,
   operator: 1095999,
 };
 
-const roles = {
-  admin: 5,
-};
-
 const repositories: Record<string, Partial<GitHub.RulesetProps>> = {
-  algorithm: {
-    bypassActors: [{ actorId: roles.admin, actorType: "RepositoryRole" }],
-    conditions: { include: ["refs/heads/main"] },
-    pullRequest: {
-      allowedMergeMethods: ["squash", "rebase"],
-      dismissStaleReviewsOnPush: true,
-      requireCodeOwnerReview: true,
-      requireExtraApprovalForUnattributedChanges: true,
-      requireLastPushApproval: true,
-      requiredApprovingReviewCount: 1,
-      requiredReviewThreadResolution: true,
-    },
-    requiredStatusChecks: {
-      checks: [{ context: "check", integrationId: apps.githubActions }],
-      strictRequiredStatusChecksPolicy: true,
-    },
-  },
   manifests: {
     conditions: { include: ["~DEFAULT_BRANCH"] },
     mergeQueue: {
@@ -116,7 +94,7 @@ export default Alchemy.Stack(
       yield* GitHub.Ruleset(`${repository}-main`, {
         conditions: { include: ["refs/heads/main"] },
         name: "Main branch protections",
-        nonFastForward: repository === "manifests",
+        nonFastForward: true,
         owner,
         repository,
         requiredLinearHistory: true,
