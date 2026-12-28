@@ -128,7 +128,6 @@ let
         inputs.nixos-hardware.nixosModules.common-pc-ssd
         inputs.nixos-hardware.nixosModules.common-gpu-nvidia
         inputs.knix.nixosModules.default
-        inputs.nix-flatpak.nixosModules.nix-flatpak
       ]
       ++ (mkWorkstationsModules system);
       pkgs = import inputs.nixpkgs {

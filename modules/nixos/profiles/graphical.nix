@@ -228,38 +228,7 @@ in
       logs.save = true;
     };
 
-    flatpak = {
-      enable = true;
-      overrides.settings.global.Context.filesystems = [
-        "/nix/store:ro"
-        "xdg-config/gtk-3.0:ro"
-        "xdg-config/gtk-4.0:ro"
-      ];
-      packages = [
-        "im.riot.Riot"
-        "org.gnome.Calculator"
-        "org.gnome.Calendar"
-        "org.gnome.Characters"
-        "org.gnome.Connections"
-        "org.gnome.Contacts"
-        "org.gnome.Decibels"
-        "org.gnome.Epiphany"
-        "org.gnome.Logs"
-        "org.gnome.Loupe"
-        "org.gnome.Maps"
-        "org.gnome.Music"
-        "org.gnome.Papers"
-        "org.gnome.Showtime"
-        "org.gnome.SimpleScan"
-        "org.gnome.Snapshot"
-        "org.gnome.TextEditor"
-        "org.gnome.Weather"
-        "org.gnome.clocks"
-        "org.gnome.font-viewer"
-        "org.pulseaudio.pavucontrol"
-      ];
-      update.auto.enable = true;
-    };
+    flatpak.enable = true;
 
     # Fingerprint reader stack. Wires pam_fprintd into the auth path so the
     # polkit agent can surface a fingerprint gate for Bitwarden's
