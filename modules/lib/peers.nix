@@ -173,7 +173,7 @@ rec {
           HERMES_DASHBOARD_SESSION_TOKEN=${placeholder."hermes-agent-desktop-token"}
         '';
       };
-      "hermes-agent-providers-${owner}-env" = {
+      "hermes-agent-github-${owner}-env" = {
         inherit owner;
         content = ''
           GITHUB_TOKEN=${placeholder."hermes-agent-github-token"}
