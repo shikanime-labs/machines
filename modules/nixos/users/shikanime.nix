@@ -8,7 +8,6 @@
 with lib;
 
 let
-  inherit (config.home-manager.users.shikanime.sops) templates;
   toDhall = generators.toDhall { };
 in
 {
@@ -70,8 +69,8 @@ in
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
   };
   services.displayManager.dux-greeter.configFiles = [
-    "${pkgs.writeTextDir "session.json" templates.dms-session.content}/session.json"
-    "${pkgs.writeTextDir "settings.json" templates.dms-settings.content}/settings.json"
+    "${pkgs.writeTextDir "session.json" config.home-manager.users.shikanime.sops.templates.dms-session.content}/session.json"
+    "${pkgs.writeTextDir "settings.json" config.home-manager.users.shikanime.sops.templates.dms-settings.content}/settings.json"
   ];
   sops.secrets = {
     shikanime-age-keys = {
