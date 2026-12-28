@@ -3,7 +3,7 @@
 { inputs, ... }:
 
 let
-  mkCatppuccinModules = _: [
+  catppuccinModules = [
     {
       home-manager.sharedModules = [
         inputs.catppuccin.homeModules.default
@@ -33,7 +33,7 @@ let
       inputs.home-manager.darwinModules.default
     ]
     ++ baseHomeModules
-    ++ (mkCatppuccinModules system)
+    ++ catppuccinModules
     ++ (mkCominModules system);
 in
 {

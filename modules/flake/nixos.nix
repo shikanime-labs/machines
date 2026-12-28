@@ -9,7 +9,7 @@ let
       ];
     }
   ];
-  mkCatppuccinModules = _: [
+  catppuccinModules = [
     inputs.catppuccin.nixosModules.default
     {
       catppuccin.sources.palette = inputs.catppuccin-palette.outPath;
@@ -31,7 +31,7 @@ let
       inputs.colemak.nixosModules.default
     ]
     ++ baseHomeModules
-    ++ (mkCatppuccinModules system)
+    ++ catppuccinModules
     ++ (mkCominModules system);
   clusterModules = [
     inputs.disko.nixosModules.default
