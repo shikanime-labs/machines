@@ -14,27 +14,32 @@ const apps = {
   operator: 1095999,
 };
 
-const repositories: Record<string, Partial<GitHub.RulesetProps>> = {
-  manifests: {
-    conditions: { include: ["~DEFAULT_BRANCH"] },
-    mergeQueue: {
-      checkResponseTimeoutMinutes: 60,
-      groupingStrategy: "ALLGREEN",
-      maxEntriesToBuild: 5,
-      maxEntriesToMerge: 5,
-      mergeMethod: "SQUASH",
-      minEntriesToMerge: 1,
-      minEntriesToMergeWaitMinutes: 5,
-    },
-    pullRequest: {
-      allowedMergeMethods: ["merge", "squash", "rebase"],
-      requireExtraApprovalForUnattributedChanges: true,
-    },
-    requiredStatusChecks: {
-      checks: [{ context: "Validate" }, { context: "Integration" }],
-    },
-  },
+const roles = {
+  maintain: 2,
 };
+
+const nixChecks = [
+  "nix / Checks (x86_64-linux, ubuntu-latest)",
+  "nix / Checks (aarch64-linux, ubuntu-24.04-arm)",
+];
+
+const repositories: Record<
+  string,
+  { checks: string[]; checkResponseTimeoutMinutes?: number }
+> = {
+  devlib: { checks: nixChecks },
+  dotfiles: { checks: nixChecks },
+  identities: { checks: nixChecks },
+  knix: { checks: nixChecks },
+  machines: {
+    checks: [...nixChecks, "Integration"],
+    checkResponseTimeoutMinutes: 360,
+  },
+  manifests: { checks: ["Validate", "Integration"] },
+  skills: { checks: [...nixChecks, "Integration"] },
+};
+
+const operatorRepositories = ["manifests"];
 
 const members = {
   "roles/editor": ["group:shikanime-studio-cloud@googlegroups.com"],
@@ -83,11 +88,43 @@ export default Alchemy.Stack(
       OPERATOR_PRIVATE_KEY: yield* Config.Redacted("OPERATOR_PRIVATE_KEY"),
     };
 
-    for (const [repository, landing] of Object.entries(repositories)) {
+    const bypassActors: GitHub.RulesetProps["bypassActors"] = [
+      { actorId: roles.maintain, actorType: "RepositoryRole" },
+    ];
+
+    for (const [
+      repository,
+      { checks, checkResponseTimeoutMinutes = 60 },
+    ] of Object.entries(repositories)) {
+      yield* GitHub.Ruleset(`${repository}-gates`, {
+        bypassActors,
+        conditions: { include: ["~DEFAULT_BRANCH"] },
+        mergeQueue: {
+          checkResponseTimeoutMinutes,
+          groupingStrategy: "ALLGREEN",
+          maxEntriesToBuild: 5,
+          maxEntriesToMerge: 5,
+          mergeMethod: "SQUASH",
+          minEntriesToMerge: 1,
+          minEntriesToMergeWaitMinutes: 5,
+        },
+        name: "Auto-merge gates",
+        owner,
+        repository,
+        requiredStatusChecks: {
+          checks: checks.map((context) => ({ context })),
+        },
+      });
+
       yield* GitHub.Ruleset(`${repository}-landing`, {
-        ...landing,
+        bypassActors,
+        conditions: { include: ["refs/heads/main"] },
         name: "Landing protections",
         owner,
+        pullRequest: {
+          allowedMergeMethods: ["squash"],
+          requireExtraApprovalForUnattributedChanges: true,
+        },
         repository,
       });
 
@@ -100,7 +137,9 @@ export default Alchemy.Stack(
         requiredLinearHistory: true,
         requiredSignatures: true,
       });
+    }
 
+    for (const repository of operatorRepositories) {
       for (const [name, value] of Object.entries(secrets)) {
         yield* GitHub.Secret(`${repository}-${name}`, {
           name,
