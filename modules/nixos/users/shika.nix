@@ -73,6 +73,8 @@ in
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
   };
 
+  services.displayManager.dux-greeter.configHome = "/home/shika";
+
   sops.secrets.shikanime-age-keys = {
     group = "users";
     mode = "0400";

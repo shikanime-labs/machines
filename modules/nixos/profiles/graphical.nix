@@ -1,10 +1,6 @@
 { config, pkgs, ... }:
 
 let
-  duxCatppuccin = pkgs.callPackage ../../../pkgs/dux-shell-catppuccin {
-    inherit (config.catppuccin) accent;
-    inherit (config.catppuccin.sources) palette;
-  };
   tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
     until ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
       sleep 1
@@ -82,8 +78,6 @@ in
       ++ screenshot
       ++ wayland;
   };
-
-  fonts.packages = [ pkgs.fira-code ];
 
   hardware = {
     # WiFi / Bluetooth firmware for the laptop radios.
@@ -210,10 +204,6 @@ in
         '';
         name = "niri";
       };
-      configFiles = [
-        "${duxCatppuccin}/session.json"
-        "${duxCatppuccin}/settings.json"
-      ];
       enable = true;
       logs.save = true;
     };

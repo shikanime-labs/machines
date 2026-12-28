@@ -145,7 +145,7 @@ Repository automation for render/build workflows.
 The desktop is niri with Dux Shell, which draws the bar, launcher,
 notifications, quick settings and session lock. The login screen is Dux Greeter
 with the same theme. Everything follows Catppuccin, through its Nix modules and
-`pkgs/dux-shell-catppuccin`.
+`modules/home/dux-shell.nix`.
 
 `catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
 and its wallpaper: `red` for Kurumi and `green` for Mobius.

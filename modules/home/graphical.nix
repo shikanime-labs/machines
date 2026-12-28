@@ -1,19 +1,10 @@
-{
-  config,
-  lib,
-  osConfig,
-  pkgs,
-  ...
-}:
+{ osConfig, pkgs, ... }:
 
-let
-  duxCatppuccin = pkgs.callPackage ../../pkgs/dux-shell-catppuccin {
-    inherit (config.catppuccin) accent;
-    inherit (config.catppuccin.sources) palette;
-  };
-in
 {
-  imports = [ ./niri.nix ];
+  imports = [
+    ./dux-shell.nix
+    ./niri.nix
+  ];
   catppuccin = {
     accent = osConfig.catppuccin.accent;
     cursors.enable = true;
@@ -36,10 +27,5 @@ in
     enable = true;
     platformTheme.name = "kvantum";
     style.name = "kvantum";
-  };
-  systemd.user.tmpfiles.rules = [ "C %S/dms/session.json 0600 - - - ${duxCatppuccin}/session.json" ];
-  xdg.configFile = {
-    "dms/.changelog-${lib.versions.majorMinor osConfig.programs.dux-shell.package.version}".text = "";
-    "dms/settings.json".source = "${duxCatppuccin}/settings.json";
   };
 }

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
   <defs>
-    <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="2380" cy="1080" r="1500"><stop offset="0" stop-color="@accent@" stop-opacity="0.17"/><stop offset="1" stop-color="@accent@" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="2380" cy="1080" r="1500"><stop offset="0" stop-color="#d20f39" stop-opacity="0.17"/><stop offset="1" stop-color="#d20f39" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="3840" height="2160" fill="@base@"/>
+  <rect width="3840" height="2160" fill="#eff1f5"/>
   <rect width="3840" height="2160" fill="url(#g)"/>
-  <g fill="none" stroke="@accent@">
+  <g fill="none" stroke="#d20f39">
     <circle cx="2380" cy="1080" r="1180" stroke-width="2" stroke-opacity="0.25"/>
     <circle cx="2380" cy="1080" r="900" stroke-width="5" stroke-opacity="0.9"/>
     <circle cx="2380" cy="1080" r="872" stroke-width="1.5" stroke-opacity="0.6"/>
@@ -21,7 +21,7 @@
     <circle cx="1200" cy="1210" r="520" stroke-width="1.4" stroke-opacity="0.22"/>
     <circle cx="1200" cy="1210" r="760" stroke-width="1.4" stroke-opacity="0.12"/>
   </g>
-  <g fill="none" stroke="@text@" stroke-opacity=".82">
+  <g fill="none" stroke="#4c4f69" stroke-opacity=".82">
     <g transform="rotate(0 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-51,-50L-5,50M18,-50V50M46,-50V50"/><path stroke-width="2.500" d="M-5,-50L-51,50M-57,-50H57M-57,50H57"/></g>
     <g transform="rotate(30 2380 1080) translate(2380 328)"><path stroke-width="9" d="M0,-50V50"/><path stroke-width="2.500" d="M-11,-50H11M-11,50H11"/></g>
     <g transform="rotate(60 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-14,-50V50M14,-50V50"/><path stroke-width="2.500" d="M-25,-50H25M-25,50H25"/></g>
@@ -35,10 +35,10 @@
     <g transform="rotate(300 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-23,-50L23,50"/><path stroke-width="2.500" d="M23,-50L-23,50M-29,-50H29M-29,50H29"/></g>
     <g transform="rotate(330 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-37,-50L9,50M32,-50V50"/><path stroke-width="2.500" d="M9,-50L-37,50M-43,-50H43M-43,50H43"/></g>
   </g>
-  <g fill="@accent@">
+  <g fill="#d20f39">
     <path transform="rotate(-52 2380 1080)" d="M2380,610L2400,798L2384,845L2385,1230H2375L2376,845L2360,798Z"/>
     <path transform="rotate(22 2380 1080)" d="M2380,280L2396,600L2384,680L2385,1230H2375L2376,680L2364,600Z"/>
     <circle cx="2380" cy="1080" r="20"/>
   </g>
-  <circle cx="2380" cy="1080" r="8" fill="@yellow@"/>
+  <circle cx="2380" cy="1080" r="8" fill="#df8e1d"/>
 </svg>
