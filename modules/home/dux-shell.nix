@@ -128,8 +128,8 @@ in
       };
     };
     dataFile = {
-      "wallpapers/dark.svg".source = ./wallpapers + "/${config.catppuccin.accent}-dark.svg";
-      "wallpapers/light.svg".source = ./wallpapers + "/${config.catppuccin.accent}-light.svg";
+      "wallpapers/dark.svg".source = ../../wallpapers + "/${config.catppuccin.accent}-dark.svg";
+      "wallpapers/light.svg".source = ../../wallpapers + "/${config.catppuccin.accent}-light.svg";
     };
   };
 }

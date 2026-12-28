@@ -134,7 +134,11 @@ Encrypted secrets managed by `sops-nix`.
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 
-### `skaffold.yaml`
+#### `wallpapers/`
+
+Desktop wallpapers, one light and one dark SVG per Catppuccin accent.
+
+## `skaffold.yaml`
 
 Repository automation for render/build workflows.
 
@@ -148,7 +152,7 @@ with the same theme. Everything follows Catppuccin, through its Nix modules and
 `modules/home/dux-shell.nix`.
 
 `catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
-and its wallpaper: `red` for Kurumi and `green` for Mobius.
+and its wallpaper from `wallpapers/`: `red` for Kurumi and `green` for Mobius.
 To use your own picture, run `dms ipc call wallpaper set <file>`.
 
 The bar and other settings start from `modules/home/dux-shell.nix` and can then
