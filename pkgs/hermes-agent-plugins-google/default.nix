@@ -7,7 +7,7 @@
 let
   version = lib.importJSON ./version.json;
 in
-callPackage ../build-hermes-agent-plugin { } {
+callPackage ../../modules/lib/build-hermes-agent-plugin.nix { } {
   inherit (version) version;
   # Hermes recognizes a packaged model provider by this name in its source.
   postPatch = ''

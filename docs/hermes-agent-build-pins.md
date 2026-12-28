@@ -46,7 +46,7 @@ plugins.
 
 Each `pkgs/hermes-agent-plugins-*` package turns one of them into a Python
 package for `extraPythonPackages`, without the minimum version, through
-`pkgs/build-hermes-agent-plugin`. Hermes finds them through their
+`modules/lib/build-hermes-agent-plugin.nix`. Hermes finds them through their
 `hermes_agent.plugins` entry points. `pkgs/hermes-agent-with-plugins` adds a
 list of them to a Hermes package. It also links their dashboard pages into the
 plugins folder of Hermes, the only place Hermes reads those from. Eight
