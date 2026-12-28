@@ -148,7 +148,7 @@ with the same theme. Everything follows Catppuccin, through its Nix modules and
 `pkgs/dux-shell-catppuccin`.
 
 `catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
-and its wallpaper: `green` for Mobius, `peach` for Holo and `red` for Kurumi.
+and its wallpaper: `red` for Kurumi and `green` for Mobius.
 To use your own picture, run `dms ipc call wallpaper set <file>`; it is kept
 across restarts and rebuilds.
 

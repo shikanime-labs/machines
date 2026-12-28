@@ -111,7 +111,6 @@ let
   wallpaper =
     {
       green = "mobius";
-      peach = "holo";
       red = "kurumi";
     }
     .${accent};
@@ -130,7 +129,7 @@ runCommand "dux-shell-catppuccin"
     jq --arg accent ${accent} --from-file ${theme} ${palette}/palette.json > $out/theme.json
     export flavor
     for flavor in frappe latte; do
-      for character in holo:peach kurumi:red mobius:green; do
+      for character in kurumi:red mobius:green; do
         jq --raw-output --arg accent ''${character#*:} \
           '.[$ENV.flavor].colors | (to_entries[] | "s/@\(.key)@/\(.value.hex)/g"), "s/@accent@/\(.[$accent].hex)/g"' \
           ${palette}/palette.json > colors.sed
