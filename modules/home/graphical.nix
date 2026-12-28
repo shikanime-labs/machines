@@ -1,4 +1,9 @@
-{ osConfig, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -28,4 +33,5 @@
     platformTheme.name = "kvantum";
     style.name = "kvantum";
   };
+  xdg.configFile."obs-studio/themes".source = config.catppuccin.sources.obs;
 }
