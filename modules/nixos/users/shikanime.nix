@@ -8,6 +8,7 @@
 with lib;
 
 let
+  peers = pkgs.callPackage ../../lib/peers.nix { };
   toDhall = generators.toDhall { };
 in
 {
@@ -50,12 +51,9 @@ in
       desktop.enable = true;
       enable = true;
     };
-    services.hermes-agent = {
-      environmentFiles = [ osConfig.sops.templates.shikanime-hermes-agent-env.path ];
-      settings = {
-        local_runtime.enabled = true;
-        model.default = "shikanime/flash-auto";
-      };
+    services.hermes-agent.settings = {
+      local_runtime.enabled = true;
+      model.default = "shikanime/flash-auto";
     };
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
@@ -95,10 +93,8 @@ in
         sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
       };
     };
-    templates.shikanime-hermes-agent-env = {
-      content = ''
-        INFERENCE_API_KEY=${config.sops.placeholder.hermes-agent-inference-api-key}
-      '';
+    templates = peers.mkHermesEnvTemplates {
+      inherit (config.sops) placeholder;
       owner = "shikanime";
     };
   };

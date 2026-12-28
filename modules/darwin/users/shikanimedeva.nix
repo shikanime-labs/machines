@@ -16,10 +16,10 @@ in
 {
   home-manager.users.shikanimedeva = { config, osConfig, ... }: {
     imports = [
-      ../../home/ai.nix
       ../../home/base.nix
       ../../home/cloud.nix
       ../../home/fontconfig.nix
+      ../../home/gateway.nix
       ../../home/ghostty.nix
       ../../home/helix.nix
       ../../home/starship.nix
@@ -75,14 +75,6 @@ in
       zsh.enable = true;
     };
     services.hermes-agent = {
-      environmentFiles = [
-        osConfig.sops.templates.hermes-agent-env.path
-        osConfig.sops.templates.hermes-agent-peer-keys-env.path
-        osConfig.sops.templates.hermes-agent-a2a-env.path
-        osConfig.sops.templates.hermes-agent-providers-env.path
-        osConfig.sops.templates.hermes-agent-desktop-token-env.path
-      ];
-      gateway.enable = true;
       hermesHomeFiles."SOUL.md" = ''
         # Operator 21O
 
@@ -233,28 +225,12 @@ in
       sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
-    templates =
-      peers.mkSopsA2aTemplates {
-        inherit (config.networking) hostName;
-        inherit (config.sops) placeholder;
-        a2aTargets = peers.a2aTargets {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        hubTrust = peers.hubTrust {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        otherPeers = peers.otherPeers {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        owner = "shikanimedeva";
-      }
-      // peers.mkSopsGatewayTemplates {
-        inherit (config.sops) placeholder;
-        owner = "shikanimedeva";
-      };
+    templates = peers.mkHermesGatewayEnvTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      inherit (fleet) hosts;
+      owner = "shikanimedeva";
+    };
   };
   users.users.shikanimedeva = {
     home = "/Users/shikanimedeva";

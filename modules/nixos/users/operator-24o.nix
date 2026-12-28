@@ -8,8 +8,8 @@ in
 {
   home-manager.users.operator-24o = { osConfig, ... }: {
     imports = [
-      ../../home/ai.nix
       ../../home/base.nix
+      ../../home/gateway.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
@@ -18,14 +18,6 @@ in
       enable = true;
     };
     services.hermes-agent = {
-      environmentFiles = [
-        osConfig.sops.templates.hermes-agent-env.path
-        osConfig.sops.templates.hermes-agent-peer-keys-env.path
-        osConfig.sops.templates.hermes-agent-a2a-env.path
-        osConfig.sops.templates.hermes-agent-providers-env.path
-        osConfig.sops.templates.hermes-agent-desktop-token-env.path
-      ];
-      gateway.enable = true;
       hermesHomeFiles."SOUL.md" = ''
         # Operator 24O
 
@@ -114,28 +106,12 @@ in
       restartUnits = [ "home-manager-operator\\x2d24o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
-    templates =
-      peers.mkSopsA2aTemplates {
-        inherit (config.networking) hostName;
-        inherit (config.sops) placeholder;
-        a2aTargets = peers.a2aTargets {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        hubTrust = peers.hubTrust {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        otherPeers = peers.otherPeers {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        owner = "operator-24o";
-      }
-      // peers.mkSopsGatewayTemplates {
-        inherit (config.sops) placeholder;
-        owner = "operator-24o";
-      };
+    templates = peers.mkHermesGatewayEnvTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      inherit (fleet) hosts;
+      owner = "operator-24o";
+    };
   };
   users.users.operator-24o = {
     extraGroups = [

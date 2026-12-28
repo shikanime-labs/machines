@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  osConfig,
   pkgs,
   ...
 }:
@@ -10,6 +11,7 @@ with lib;
 let
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
+  peers = pkgs.callPackage ../lib/peers.nix { };
 in
 {
   home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
@@ -47,6 +49,10 @@ in
           ];
         }
       );
+    };
+    environmentFiles = peers.mkHermesEnv {
+      inherit (osConfig.sops) templates;
+      owner = config.home.username;
     };
     extraDependencyGroups = [
       "anthropic"
