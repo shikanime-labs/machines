@@ -1,7 +1,7 @@
 { config, ... }:
 
 {
-  imports = [ ./cluster.nix ];
+  imports = [ ./node.nix ];
 
   services.knix = {
     role = "agent";
