@@ -9,7 +9,7 @@
   sops.secrets.shikanime-hashed-password = {
     key = "hashed-password";
     neededForUsers = true;
-    sopsFile = ../../../secrets/cluster.enc.yaml;
+    sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
   };
   users.users.shikanime = {
     extraGroups = [ "wheel" ];
