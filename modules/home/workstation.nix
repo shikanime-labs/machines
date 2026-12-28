@@ -90,7 +90,7 @@ in
         "minish.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "nalsha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "nemishi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shika";
+        "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shikanime";
         "sashina.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
         "thinkcentre-m710t.tailfb4bb2.ts.net" = mkSshWorkstationHost "william-phetsinorath";
         "tulvash.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
