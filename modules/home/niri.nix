@@ -218,6 +218,9 @@
                 options "grp:rwin_toggle,grp_led:scroll"
             }
         }
+        mouse {
+            accel-speed -0.5
+        }
     }
   '';
 }
