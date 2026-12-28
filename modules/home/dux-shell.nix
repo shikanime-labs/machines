@@ -7,6 +7,7 @@
 }:
 
 let
+  group = osConfig.users.users.${username}.group;
   mkTheme =
     flavor:
     let
@@ -111,11 +112,12 @@ let
       radiusMode = "fixed";
     }
   );
+  username = config.home.username;
 in
 {
   systemd.user.tmpfiles.rules = [
-    "C ${config.xdg.configHome}/dms/settings.json 0600 - - - ${settings}"
-    "C %S/dms/session.json 0600 - - - ${session}"
+    "C ${config.xdg.configHome}/dms/settings.json 0600 ${username} ${group} - ${settings}"
+    "C %S/dms/session.json 0600 ${username} ${group} - ${session}"
   ];
   xdg = {
     configFile = {
