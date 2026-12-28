@@ -101,10 +101,11 @@ let
   };
   hermesPlugins =
     let
-      buildHermesOfficialPlugin = callPackage ../../modules/lib/build-hermes-official-plugin.nix { };
-      buildHermesAgentPlugin = callPackage ../../modules/lib/build-hermes-agent-plugin.nix { };
       callPackage = package.python.pkgs.newScope {
-        inherit buildHermesOfficialPlugin buildHermesAgentPlugin;
+        inherit (package.python.pkgs.callPackage ../../modules/lib/hermes-agent.nix { })
+          buildHermesAgentPlugin
+          buildHermesOfficialPlugin
+          ;
       };
     in
     [
