@@ -7,6 +7,11 @@
       url = "github:catppuccin/nix";
     };
 
+    catppuccin-palette = {
+      flake = false;
+      url = "github:catppuccin/palette";
+    };
+
     colemak = {
       inputs = {
         devenv.follows = "devenv";

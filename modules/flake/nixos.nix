@@ -7,6 +7,7 @@ let
         inputs.catppuccin.homeModules.default
         inputs.colemak.homeModules.default
         inputs.sops-nix.homeModules.default
+        { catppuccin.sources.palette = inputs.catppuccin-palette.outPath; }
       ];
     }
   ];
@@ -21,6 +22,7 @@ let
       inputs.sops-nix.nixosModules.default
       inputs.home-manager.nixosModules.default
       inputs.colemak.nixosModules.default
+      { catppuccin.sources.palette = inputs.catppuccin-palette.outPath; }
     ]
     ++ baseHomeModules
     ++ (mkCominModules system);
