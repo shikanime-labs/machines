@@ -8,6 +8,16 @@
         open-floating true
     }
 
+    // Open Jellyfin, video players and games in fullscreen.
+    window-rule {
+        match app-id=r#"^org\.jellyfin\.JellyfinDesktop$"#
+        match app-id=r#"^mpv$"#
+        match app-id=r#"^gamescope$"#
+        match app-id=r#"^steam_app_"#
+        match app-id=r#"^steam$"# title="^Steam Big Picture Mode$"
+        open-fullscreen true
+    }
+
     // Rounded corners for all windows.
     window-rule {
         geometry-corner-radius 0
