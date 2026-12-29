@@ -57,11 +57,11 @@ its MCP server through a private Hermes function, because there is no public
 one. Check that it still loads after a Hermes update.
 
 `pkgs/hermes-agent-oci-image/default.nix` puts Hermes and the plugins in the
-container image. Its `fakeRootCommands` also link their dashboard pages into
-the plugins folder of Hermes, the only place Hermes reads those from. An
-installed copy of one of those plugins replaces the packaged one, so the pod
-must not install them. NixOS hosts use the upstream package without the audio
-fix, so Discord voice playback is off there.
+container image. It also links their dashboard folders into the plugins folder
+of Hermes, the only place Hermes reads those from, by overriding the Hermes
+package. An installed copy of one of those plugins replaces the packaged one,
+so the pod must not install them. NixOS hosts use the upstream package without
+the audio fix, so Discord voice playback is off there.
 
 ## cua-driver zstd input
 
