@@ -48,15 +48,13 @@ plugins.
 audio adapter at an absolute `libopus` path, because
 `ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
 
-`modules/lib/hermes.nix` has `buildHermesAgentPlugin`, which turns a plugin
-into a Python package for `extraPythonPackages`, without the minimum version.
-Hermes finds it through its `hermes_agent.plugins` entry point.
-
-The plugins are in `pkgs/hermes-agent-plugins-*`. Each one pins its source in
-its `version.json`. Eight of them pin the same `hermes-official-plugins`
-commit: update them together. `rea` registers its MCP server through a private
-Hermes function, because there is no public one. Check that it still loads
-after a Hermes update.
+Each `pkgs/hermes-agent-plugins-*` package turns one plugin into a Python
+package for `extraPythonPackages`, without the minimum version. Hermes finds it
+through its `hermes_agent.plugins` entry point. The packages share no code on
+purpose. Each one pins its source in its `version.json`. Eight of them pin the
+same `hermes-official-plugins` commit: update them together. `rea` registers
+its MCP server through a private Hermes function, because there is no public
+one. Check that it still loads after a Hermes update.
 
 `pkgs/hermes-agent-oci-image/default.nix` puts Hermes and the plugins in the
 container image. Its `fakeRootCommands` also link their dashboard pages into
