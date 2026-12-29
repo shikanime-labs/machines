@@ -2,10 +2,18 @@
   fetchFromGitHub,
   lib,
   python,
+  python3,
   writers,
 }:
 
 let
+  mathPython = python3.withPackages (ps: [
+    ps.mpmath
+    ps.numpy
+    ps.scipy
+    ps.sympy
+    ps.z3-solver
+  ]);
   pyproject = writers.writeTOML "pyproject.toml" {
     build-system = {
       build-backend = "setuptools.build_meta";
@@ -40,6 +48,10 @@ python.pkgs.buildPythonPackage {
   postPatch = ''
     rm -rf tests
     sed -i '/requires_hermes/d' plugin.yaml
+    substituteInPlace lean_project.py --replace-fail 'python3 - ' '${mathPython}/bin/python3 - '
+    substituteInPlace runner.py \
+      --replace-fail '$(command -v python3 || command -v python)' '${mathPython}/bin/python3' \
+      --replace-fail 'python3 - ' '${mathPython}/bin/python3 - '
     mkdir hermes_agent_plugins_proof_finder
     find . -mindepth 1 -maxdepth 1 ! -name hermes_agent_plugins_proof_finder -exec mv -t hermes_agent_plugins_proof_finder {} +
     cp ${pyproject} pyproject.toml

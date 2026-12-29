@@ -30,14 +30,7 @@ let
   proofFinder =
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-proof-finder
-      { };
-  python = pkgs.python3.withPackages (ps: [
-    ps.mpmath
-    ps.numpy
-    ps.scipy
-    ps.sympy
-    ps.z3-solver
-  ]);
+      { inherit (pkgs) python3; };
   rea =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-rea
       { };
@@ -113,7 +106,6 @@ in
         powershell
         prisma_7
         pyright
-        (hiPrio python)
         shellcheck
         tectonic
         yarn
