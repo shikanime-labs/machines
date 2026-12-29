@@ -121,7 +121,6 @@ let
       googleMeet = package.python.pkgs.callPackage ../hermes-agent-plugins-google-meet { };
       honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
       mcpServe = package.python.pkgs.callPackage ../hermes-agent-plugins-mcp-serve { };
-      memoryWiki = package.python.pkgs.callPackage ../hermes-agent-plugins-memory-wiki { };
       mobileAppConnector =
         package.python.pkgs.callPackage ../hermes-agent-plugins-mobile-app-connector
           { };
@@ -136,7 +135,6 @@ let
       google
       googleMeet
       mcpServe
-      memoryWiki
       mobileAppConnector
       obsidian
       proofFinder

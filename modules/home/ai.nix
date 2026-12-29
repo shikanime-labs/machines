@@ -18,10 +18,6 @@ let
       { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
-  memoryWiki =
-    config.services.hermes-agent.package.python.pkgs.callPackage
-      ../../pkgs/hermes-agent-plugins-memory-wiki
-      { };
   obsidian =
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-obsidian
@@ -116,7 +112,6 @@ in
       advancedDelegation
       google
       honchoAi
-      memoryWiki
       obsidian
       proofFinder
       rea
@@ -236,7 +231,6 @@ in
         "google"
         "hermes-security"
         "honcho"
-        "memory-wiki"
         "obsidian"
         "platforms/a2a-platform"
         "proof-finder"
