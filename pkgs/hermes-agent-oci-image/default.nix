@@ -93,19 +93,39 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
-  plugins = [
-    (package.python.pkgs.callPackage ../honcho-ai { })
-    (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-google { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-google-meet { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-hermes-security { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-mcp-serve { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-memory-wiki { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-obsidian { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-proof-finder { inherit (package) python; })
-    (pkgs.callPackage ../hermes-agent-plugins-rea { inherit (package) python; })
-  ];
+  plugins =
+    let
+      advancedDelegation = pkgs.callPackage ../hermes-agent-plugins-advanced-delegation {
+        inherit (package) python;
+      };
+      google = pkgs.callPackage ../hermes-agent-plugins-google { inherit (package) python; };
+      googleMeet = pkgs.callPackage ../hermes-agent-plugins-google-meet { inherit (package) python; };
+      hermesMobileAppConnector = pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector {
+        inherit (package) python;
+      };
+      hermesSecurity = pkgs.callPackage ../hermes-agent-plugins-hermes-security {
+        inherit (package) python;
+      };
+      honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+      mcpServe = pkgs.callPackage ../hermes-agent-plugins-mcp-serve { inherit (package) python; };
+      memoryWiki = pkgs.callPackage ../hermes-agent-plugins-memory-wiki { inherit (package) python; };
+      obsidian = pkgs.callPackage ../hermes-agent-plugins-obsidian { inherit (package) python; };
+      proofFinder = pkgs.callPackage ../hermes-agent-plugins-proof-finder { inherit (package) python; };
+      rea = pkgs.callPackage ../hermes-agent-plugins-rea { inherit (package) python; };
+    in
+    [
+      honchoAi
+      advancedDelegation
+      google
+      googleMeet
+      hermesMobileAppConnector
+      hermesSecurity
+      mcpServe
+      memoryWiki
+      obsidian
+      proofFinder
+      rea
+    ];
   json = pkgs.formats.json { };
   python = pkgs.python3.withPackages (ps: [
     ps.mpmath
