@@ -60,6 +60,7 @@ in
       ];
       local_runtime.enabled = true;
       model.default = "shikanime/flash-auto";
+      terminal.cwd = config.home.homeDirectory;
     };
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;

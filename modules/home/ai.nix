@@ -152,6 +152,7 @@ in
         auto_promote_children = false;
         orchestrator_profile = "orchestrator";
       };
+      local_runtime.enabled = true;
       lsp.servers.powershell.command = [
         "${pkgs.powershell-editor-services}/lib/powershell-editor-services"
       ];
@@ -262,6 +263,7 @@ in
         enabled = false;
         send = false;
       };
+      terminal.cwd = config.home.homeDirectory;
       tts.provider = "piper";
       vault.key_storage = "file";
       webapp.enabled = true;
