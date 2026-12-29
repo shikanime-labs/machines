@@ -113,7 +113,7 @@ in
         powershell
         prisma_7
         pyright
-        python
+        (hiPrio python)
         shellcheck
         tectonic
         yarn
