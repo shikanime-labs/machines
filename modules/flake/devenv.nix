@@ -53,6 +53,7 @@
               nixtar = [ "age16tla3k0j70er5q526nrt6kqzzw7ds62dazlsknjxuhp7q4yq3ydqhxv8gy" ];
               fushi = [ "age1fm9p4r5mug9rwk9puz7enpqap5xcrqeku6wp7atsajher559hads5wg03y" ];
               ishtar = [ "age1m2z62rwhkldycej2ljggv9zfgp79xzzhdvkv7z8ajfhkrepxyvxsr3pgea" ];
+              kaltashar = [ "age139fcg32lmhxupnz5wjex44jur7v7wzf9rttp2grnjmxhukck5dmqsd9zj5" ];
               manash = [ "age1f4yuh4j3gqafjduusfpxz3na9xtwth9s6gznq043mfex0zglp5jqkkdm64" ];
               minish = [ "age1a4y27yc3tarlju7vg0lugnvs933wmk4hnw0udrn4499mts04qd0qvu7c3u" ];
               nalsha = [ "age1evzl6xw2n96l2xyy7jed3zlv6d4jpmytp47rpp39pjju08tep4mqqa2au5" ];
@@ -68,7 +69,7 @@
               nishir = ashira ++ manash ++ nalsha ++ sashina ++ kushira ++ krensha ++ kirvesh ++ tulvash;
               kishar = fushi ++ minish ++ nemishi;
               nishirServers = ashira ++ manash ++ nalsha;
-              workstations = ishtar ++ nixtar ++ telsha;
+              workstations = kaltashar ++ ishtar ++ nixtar ++ telsha;
               identities =
                 config.devenv.shells.default.identities.nixtar.ageKeys
                 ++ config.devenv.shells.default.identities.telsha.ageKeys;
