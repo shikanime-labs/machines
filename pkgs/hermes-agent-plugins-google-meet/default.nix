@@ -2,13 +2,13 @@
   fetchFromGitHub,
   lib,
   mkHermesAgentPlugin,
-  python,
+  python3,
 }:
 
 let
   # Hermes ships typing-extensions and refuses to build with a second copy.
-  playwright = python.pkgs.playwright.override {
-    pyee = python.pkgs.pyee.overridePythonAttrs {
+  playwright = python3.pkgs.playwright.override {
+    pyee = python3.pkgs.pyee.overridePythonAttrs {
       doCheck = false;
       dontCheckRuntimeDeps = true;
       propagatedBuildInputs = [ ];

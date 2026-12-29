@@ -1,6 +1,71 @@
-_:
+{
+  lib,
+  python3,
+  writers,
+}:
 
 {
+  # Turn a Hermes plugin folder into a Python package that Hermes finds through
+  # its entry point.
+  mkHermesAgentPlugin =
+    {
+      name,
+      pname,
+      postPatch ? "",
+      version,
+      ...
+    }@args:
+
+    let
+      module = lib.replaceStrings [ "-" ] [ "_" ] pname;
+      pyproject = writers.writeTOML "pyproject.toml" {
+        build-system = {
+          build-backend = "setuptools.build_meta";
+          requires = [ "setuptools" ];
+        };
+        project = {
+          inherit version;
+          description = "Hermes Agent plugin ${name}";
+          entry-points."hermes_agent.plugins".${name} = module;
+          name = pname;
+        };
+        tool.setuptools = {
+          package-data."*" = [ "**/*" ];
+          packages = [ module ];
+        };
+      };
+    in
+    python3.pkgs.buildPythonPackage (
+      removeAttrs args [ "name" ]
+      // {
+        build-system = [ python3.pkgs.setuptools ];
+
+        # Hermes reads dashboard pages only from its plugins folder, so lay them out
+        # the same way.
+        postInstall = ''
+          if [ -d $out/${python3.sitePackages}/${module}/dashboard ]; then
+            mkdir -p $out/share/hermes-agent/plugins/${name}
+            ln -s $out/${python3.sitePackages}/${module}/dashboard \
+              $out/share/hermes-agent/plugins/${name}/dashboard
+          fi
+        '';
+
+        # Hermes checks the minimum version only for plugins installed as folders.
+        # Remove it anyway, so the plugin loads either way.
+        postPatch = postPatch + ''
+          rm -rf tests
+          if [ -e plugin.yaml ]; then
+            sed -i -E '/^ *"?requires_hermes"?:/d' plugin.yaml
+          fi
+          mkdir ${module}
+          find . -mindepth 1 -maxdepth 1 ! -name ${module} -exec mv -t ${module} {} +
+          cp ${pyproject} pyproject.toml
+        '';
+
+        pyproject = true;
+      }
+    );
+
   orchestrationSoul = ''
     ## ORCHESTRATION
 
