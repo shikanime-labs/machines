@@ -95,23 +95,21 @@ let
   };
   plugins =
     let
-      advancedDelegation = pkgs.callPackage ../hermes-agent-plugins-advanced-delegation {
-        inherit (package) python;
-      };
-      google = pkgs.callPackage ../hermes-agent-plugins-google { inherit (package) python; };
-      googleMeet = pkgs.callPackage ../hermes-agent-plugins-google-meet { inherit (package) python; };
-      hermesMobileAppConnector = pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector {
-        inherit (package) python;
-      };
-      hermesSecurity = pkgs.callPackage ../hermes-agent-plugins-hermes-security {
-        inherit (package) python;
-      };
+      advancedDelegation =
+        package.python.pkgs.callPackage ../hermes-agent-plugins-advanced-delegation
+          { };
+      google = package.python.pkgs.callPackage ../hermes-agent-plugins-google { };
+      googleMeet = package.python.pkgs.callPackage ../hermes-agent-plugins-google-meet { };
+      hermesMobileAppConnector =
+        package.python.pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector
+          { };
+      hermesSecurity = package.python.pkgs.callPackage ../hermes-agent-plugins-hermes-security { };
       honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
-      mcpServe = pkgs.callPackage ../hermes-agent-plugins-mcp-serve { inherit (package) python; };
-      memoryWiki = pkgs.callPackage ../hermes-agent-plugins-memory-wiki { inherit (package) python; };
-      obsidian = pkgs.callPackage ../hermes-agent-plugins-obsidian { inherit (package) python; };
-      proofFinder = pkgs.callPackage ../hermes-agent-plugins-proof-finder { inherit (package) python; };
-      rea = pkgs.callPackage ../hermes-agent-plugins-rea { inherit (package) python; };
+      mcpServe = package.python.pkgs.callPackage ../hermes-agent-plugins-mcp-serve { };
+      memoryWiki = package.python.pkgs.callPackage ../hermes-agent-plugins-memory-wiki { };
+      obsidian = package.python.pkgs.callPackage ../hermes-agent-plugins-obsidian { };
+      proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
+      rea = package.python.pkgs.callPackage ../hermes-agent-plugins-rea { };
     in
     [
       honchoAi
