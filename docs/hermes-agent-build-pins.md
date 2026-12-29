@@ -36,14 +36,32 @@ ignored revs and delete the ignore entries.
 
 Hosts use the upstream package. Nix adds only the `honcho-ai` SDK
 (`extraPythonPackages`), which the honcho plugin needs, and lists the enabled
-plugins. The profiles and the plugins live in `shikanime-labs/skills`. Each
-agent installs and updates them with the `sks-selfupdate` skill.
+plugins. The profiles live in `shikanime-labs/skills` and the plugins in
+Hermes's catalog. Each agent installs and updates both with the `sks-curate`
+skill.
 
-`pkgs/hermes-agent-oci-image/default.nix` overrides the package for the
-container image. It also points the Discord audio adapter at an absolute
-`libopus` path, because `ctypes.util.find_library("opus")` resolves nothing
-without `ldconfig`. NixOS hosts don't carry that fix, so Discord voice
-playback is off there.
+Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
+plugin that asks for a minimum version. Only the container image carries such
+plugins.
+
+`pkgs/hermes-agent` is the upstream package with one fix. It points the Discord
+audio adapter at an absolute `libopus` path, because
+`ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
+
+Each `pkgs/hermes-agent-plugins-*` package turns one plugin into a Python
+package for `extraPythonPackages`, without the minimum version. Hermes finds it
+through its `hermes_agent.plugins` entry point. The packages share no code on
+purpose. Each one pins its source in its `version.json`. Eight of them pin the
+same `hermes-official-plugins` commit: update them together. `rea` registers
+its MCP server through a private Hermes function, because there is no public
+one. Check that it still loads after a Hermes update.
+
+`pkgs/hermes-agent-oci-image/default.nix` puts Hermes and the plugins in the
+container image. It also links their dashboard folders into the plugins folder
+of Hermes, the only place Hermes reads those from, by overriding the Hermes
+package. An installed copy of one of those plugins replaces the packaged one,
+so the pod must not install them. NixOS hosts use the upstream package without
+the audio fix, so Discord voice playback is off there.
 
 ## cua-driver zstd input
 

@@ -60,27 +60,33 @@ let
     root:x::
     hermes:x::
   '';
-  hermesAgent = package.override {
-    extraDependencyGroups = [
-      "computer-use"
-      "piper"
-    ];
-    extraPythonPackages = [ honchoAi ];
-    lib = lib // {
-      cleanSourceWith =
-        args:
-        if baseNameOf args.src == "plugins" then
-          pkgs.applyPatches {
-            name = "hermes-agent-plugins";
-            postPatch = ''
-              substituteInPlace platforms/discord/adapter.py \
-                --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
-            '';
-            src = lib.cleanSourceWith args;
-          }
-        else
-          lib.cleanSourceWith args;
-    };
+  hermesAgent = pkgs.callPackage ../hermes-agent {
+    package = package.override (previous: {
+      extraDependencyGroups = [
+        "computer-use"
+        "piper"
+      ];
+      extraPythonPackages = plugins;
+      # Hermes reads the dashboard folders of plugins only from its plugins folder.
+      lib = previous.lib // {
+        cleanSourceWith =
+          args:
+          if baseNameOf args.src == "plugins" then
+            pkgs.applyPatches {
+              name = "hermes-agent-plugins";
+              postPatch = ''
+                for plugin in ${toString plugins}; do
+                  if [ -d $plugin/share/hermes-agent/plugins ]; then
+                    ln -s $plugin/share/hermes-agent/plugins/* .
+                  fi
+                done
+              '';
+              src = previous.lib.cleanSourceWith args;
+            }
+          else
+            previous.lib.cleanSourceWith args;
+      };
+    });
   };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
@@ -106,8 +112,45 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
-  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+  plugins =
+    let
+      advancedDelegation =
+        package.python.pkgs.callPackage ../hermes-agent-plugins-advanced-delegation
+          { };
+      google = package.python.pkgs.callPackage ../hermes-agent-plugins-google { };
+      googleMeet = package.python.pkgs.callPackage ../hermes-agent-plugins-google-meet { };
+      hermesMobileAppConnector =
+        package.python.pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector
+          { };
+      hermesSecurity = package.python.pkgs.callPackage ../hermes-agent-plugins-hermes-security { };
+      honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+      mcpServe = package.python.pkgs.callPackage ../hermes-agent-plugins-mcp-serve { };
+      memoryWiki = package.python.pkgs.callPackage ../hermes-agent-plugins-memory-wiki { };
+      obsidian = package.python.pkgs.callPackage ../hermes-agent-plugins-obsidian { };
+      proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
+      rea = package.python.pkgs.callPackage ../hermes-agent-plugins-rea { };
+    in
+    [
+      honchoAi
+      advancedDelegation
+      google
+      googleMeet
+      hermesMobileAppConnector
+      hermesSecurity
+      mcpServe
+      memoryWiki
+      obsidian
+      proofFinder
+      rea
+    ];
   json = pkgs.formats.json { };
+  python = pkgs.python3.withPackages (ps: [
+    ps.mpmath
+    ps.numpy
+    ps.scipy
+    ps.sympy
+    ps.z3-solver
+  ]);
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
@@ -134,9 +177,12 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.bash
     pkgs.bitwarden-cli
     pkgs.brave
+    pkgs.bubblewrap
     pkgs.coreutils
     pkgs.curl
+    pkgs.defuddle
     pkgs.diffutils
+    pkgs.elan
     pkgs.ffmpeg-headless
     pkgs.findutils
     pkgs.gawk
@@ -152,8 +198,10 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.kubectl
     pkgs.nodejs
     pkgs.openssh
-    pkgs.python3
+    pkgs.poppler-utils
+    python
     pkgs.ripgrep
+    pkgs.tectonic
     pkgs.yarn
     pkgs.busybox
     bravePolicies
