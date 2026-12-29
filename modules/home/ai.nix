@@ -13,9 +13,31 @@ let
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-advanced-delegation
       { };
+  google =
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-google
+      { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
+  memoryWiki =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-memory-wiki
+      { };
+  obsidian =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-obsidian
+      { };
   peers = pkgs.callPackage ../lib/peers.nix { };
+  proofFinder =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-proof-finder
+      { };
+  python = pkgs.python3.withPackages (ps: [
+    ps.mpmath
+    ps.numpy
+    ps.scipy
+    ps.sympy
+    ps.z3-solver
+  ]);
   rea =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-rea
       { };
@@ -71,28 +93,40 @@ in
       "piper"
       "voice"
     ];
-    extraPackages = with pkgs; [
-      agent-browser
-      bitwarden-cli
-      curl
-      dart
-      gleam
-      gh
-      gopls
-      intelephense
-      kubectl
-      nixd
-      nodejs
-      powershell
-      prisma_7
-      pyright
-      shellcheck
-      yarn
-      zls
-    ];
+    extraPackages =
+      with pkgs;
+      [
+        agent-browser
+        bitwarden-cli
+        curl
+        dart
+        defuddle
+        elan
+        gleam
+        gh
+        gopls
+        intelephense
+        kubectl
+        nixd
+        nodejs
+        poppler-utils
+        powershell
+        prisma_7
+        pyright
+        python
+        shellcheck
+        tectonic
+        yarn
+        zls
+      ]
+      ++ optionals stdenv.hostPlatform.isLinux [ bubblewrap ];
     extraPythonPackages = [
       advancedDelegation
+      google
       honchoAi
+      memoryWiki
+      obsidian
+      proofFinder
       rea
       security
     ];
@@ -203,9 +237,13 @@ in
       plugins.enabled = [
         "advanced-delegation"
         "disk-cleanup"
+        "google"
         "hermes-security"
         "honcho"
+        "memory-wiki"
+        "obsidian"
         "platforms/a2a-platform"
+        "proof-finder"
         "rea"
         "security-guidance"
       ];
