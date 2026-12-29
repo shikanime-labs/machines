@@ -13,6 +13,10 @@ let
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-advanced-delegation
       { };
+  claudeSubscription =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-claude-subscription
+    { };
   google =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-google
       { };
@@ -110,6 +114,7 @@ in
       ++ optionals stdenv.hostPlatform.isLinux [ bubblewrap ];
     extraPythonPackages = [
       advancedDelegation
+      claudeSubscription
       google
       honchoAi
       obsidian
@@ -227,6 +232,7 @@ in
       platforms.a2a.enabled = true;
       plugins.enabled = [
         "advanced-delegation"
+        "claude-subscription-directsdk-experimental"
         "disk-cleanup"
         "google"
         "hermes-security"

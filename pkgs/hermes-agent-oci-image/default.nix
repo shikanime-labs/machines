@@ -117,6 +117,9 @@ let
       advancedDelegation =
         package.python.pkgs.callPackage ../hermes-agent-plugins-advanced-delegation
           { };
+      claudeSubscription =
+        package.python.pkgs.callPackage ../hermes-agent-plugins-claude-subscription
+          { };
       google = package.python.pkgs.callPackage ../hermes-agent-plugins-google { };
       googleMeet = package.python.pkgs.callPackage ../hermes-agent-plugins-google-meet { };
       honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
@@ -132,6 +135,7 @@ let
     [
       honchoAi
       advancedDelegation
+      claudeSubscription
       google
       googleMeet
       mcpServe
@@ -176,6 +180,8 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.bitwarden-cli
     pkgs.brave
     pkgs.bubblewrap
+    pkgs.claude-code
+    pkgs.codex
     pkgs.coreutils
     pkgs.curl
     pkgs.defuddle
