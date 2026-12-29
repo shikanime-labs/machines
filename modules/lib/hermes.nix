@@ -1,14 +1,11 @@
-{
-  lib,
-  python3,
-  writers,
-}:
+{ python3, writers }:
 
 {
   # Turn a Hermes plugin folder into a Python package that Hermes finds through
   # its entry point.
   mkHermesAgentPlugin =
     {
+      module,
       name,
       pname,
       postPatch ? "",
@@ -17,7 +14,6 @@
     }@args:
 
     let
-      module = lib.replaceStrings [ "-" ] [ "_" ] pname;
       pyproject = writers.writeTOML "pyproject.toml" {
         build-system = {
           build-backend = "setuptools.build_meta";
@@ -36,7 +32,10 @@
       };
     in
     python3.pkgs.buildPythonPackage (
-      removeAttrs args [ "name" ]
+      removeAttrs args [
+        "module"
+        "name"
+      ]
       // {
         build-system = [ python3.pkgs.setuptools ];
 

@@ -11,6 +11,7 @@ let
 in
 hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
+  module = "hermes_agent_plugins_memory_wiki";
   name = "memory-wiki";
   pname = "hermes-agent-plugins-memory-wiki";
   sourceRoot = "source/memory-wiki";

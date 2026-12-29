@@ -15,6 +15,7 @@ hermesLib.mkHermesAgentPlugin {
   postPatch = ''
     cp ${./register.py} __init__.py
   '';
+  module = "hermes_agent_plugins_rea";
   name = "rea";
   pname = "hermes-agent-plugins-rea";
   sourceRoot = "source/rea";

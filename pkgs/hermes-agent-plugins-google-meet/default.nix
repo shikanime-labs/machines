@@ -21,6 +21,7 @@ in
 hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
   dependencies = [ playwright ];
+  module = "hermes_agent_plugins_google_meet";
   name = "google-meet";
   pname = "hermes-agent-plugins-google-meet";
   sourceRoot = "source/google-meet";

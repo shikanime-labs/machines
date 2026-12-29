@@ -17,6 +17,7 @@ hermesLib.mkHermesAgentPlugin {
       --replace-fail 'from providers import register_provider' \
         'from providers import ProviderProfile, register_provider'
   '';
+  module = "hermes_agent_plugins_google";
   name = "google";
   pname = "hermes-agent-plugins-google";
   sourceRoot = "source/google";

@@ -15,6 +15,7 @@ hermesLib.mkHermesAgentPlugin {
   postPatch = ''
     cp ${./register.py} __init__.py
   '';
+  module = "hermes_agent_plugins_obsidian";
   name = "obsidian";
   pname = "hermes-agent-plugins-obsidian";
   sourceRoot = "source/plugins/obsidian";

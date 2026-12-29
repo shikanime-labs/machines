@@ -11,6 +11,7 @@ let
 in
 hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
+  module = "hermes_agent_plugins_advanced_delegation";
   name = "advanced-delegation";
   pname = "hermes-agent-plugins-advanced-delegation";
   sourceRoot = "source/advanced-delegation";

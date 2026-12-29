@@ -11,6 +11,7 @@ let
 in
 hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
+  module = "hermes_agent_plugins_hermes_security";
   name = "hermes-security";
   pname = "hermes-agent-plugins-hermes-security";
   sourceRoot = "source/hermes-security";

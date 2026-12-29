@@ -11,6 +11,7 @@ let
 in
 hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
+  module = "hermes_agent_plugins_proof_finder";
   name = "proof-finder";
   pname = "hermes-agent-plugins-proof-finder";
   src = fetchFromGitHub version;

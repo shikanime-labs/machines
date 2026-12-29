@@ -11,6 +11,7 @@ let
 in
 hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
+  module = "hermes_agent_plugins_mcp_serve";
   name = "mcp-serve";
   pname = "hermes-agent-plugins-mcp-serve";
   sourceRoot = "source/mcp-serve";
