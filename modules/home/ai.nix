@@ -138,10 +138,6 @@ in
       };
       fallback_providers = [
         {
-          model = "shikanime/flash-auto";
-          provider = "shikanime";
-        }
-        {
           model = "shikanime/free-auto";
           provider = "shikanime";
         }
@@ -209,7 +205,7 @@ in
       };
       model = {
         base_url = "https://inference.i.shikanime.studio/v1";
-        default = "shikanime/pro-auto";
+        default = "shikanime/flash-auto";
         provider = "custom:shikanime";
       };
       platform_toolsets = {
