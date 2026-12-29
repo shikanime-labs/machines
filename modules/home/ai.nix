@@ -146,6 +146,10 @@ in
           model = "shikanime/flash-auto";
           provider = "shikanime";
         }
+        {
+          model = "shikanime/free-auto";
+          provider = "shikanime";
+        }
       ];
       kanban.orchestrator_profile = "orchestrator";
       lsp.servers.powershell.command = [
