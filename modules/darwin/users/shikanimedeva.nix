@@ -16,7 +16,6 @@ in
 {
   home-manager.users.shikanimedeva = { config, osConfig, ... }: {
     imports = [
-      ../../home/ai-workstation.nix
       ../../home/base.nix
       ../../home/cloud.nix
       ../../home/fontconfig.nix

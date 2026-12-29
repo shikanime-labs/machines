@@ -8,7 +8,6 @@ in
 {
   home-manager.users.operator-13o = { osConfig, ... }: {
     imports = [
-      ../../home/ai-workstation.nix
       ../../home/base.nix
       ../../home/gateway.nix
       ../../home/vcs.nix
