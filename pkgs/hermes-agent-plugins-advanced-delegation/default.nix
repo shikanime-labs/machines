@@ -1,13 +1,15 @@
 {
+  callPackage,
   fetchFromGitHub,
   lib,
-  mkHermesAgentPlugin,
+  python3,
 }:
 
 let
+  hermesLib = callPackage ../../modules/lib/hermes.nix { inherit python3; };
   version = lib.importJSON ./version.json;
 in
-mkHermesAgentPlugin {
+hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
   name = "advanced-delegation";
   pname = "hermes-agent-plugins-advanced-delegation";

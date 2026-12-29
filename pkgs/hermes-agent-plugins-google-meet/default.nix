@@ -1,11 +1,12 @@
 {
+  callPackage,
   fetchFromGitHub,
   lib,
-  mkHermesAgentPlugin,
   python3,
 }:
 
 let
+  hermesLib = callPackage ../../modules/lib/hermes.nix { inherit python3; };
   # Hermes ships typing-extensions and refuses to build with a second copy.
   playwright = python3.pkgs.playwright.override {
     pyee = python3.pkgs.pyee.overridePythonAttrs {
@@ -17,7 +18,7 @@ let
   };
   version = lib.importJSON ./version.json;
 in
-mkHermesAgentPlugin {
+hermesLib.mkHermesAgentPlugin {
   inherit (version) version;
   dependencies = [ playwright ];
   name = "google-meet";

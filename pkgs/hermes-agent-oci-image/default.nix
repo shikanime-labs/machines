@@ -69,7 +69,6 @@ let
       extraPythonPackages = [ honchoAi ] ++ hermesPlugins;
     };
   };
-  hermesLib = pkgs.callPackage ../../modules/lib/hermes.nix { python3 = package.python; };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
   };
@@ -95,25 +94,16 @@ let
     "run/opengl-driver" = pkgs.mesa;
   };
   hermesPlugins = [
-    (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation {
-      inherit (hermesLib) mkHermesAgentPlugin;
-    })
-    (pkgs.callPackage ../hermes-agent-plugins-google { inherit (hermesLib) mkHermesAgentPlugin; })
-    (pkgs.callPackage ../hermes-agent-plugins-google-meet {
-      inherit (hermesLib) mkHermesAgentPlugin;
-      python3 = package.python;
-    })
-    (pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector {
-      inherit (hermesLib) mkHermesAgentPlugin;
-    })
-    (pkgs.callPackage ../hermes-agent-plugins-hermes-security {
-      inherit (hermesLib) mkHermesAgentPlugin;
-    })
-    (pkgs.callPackage ../hermes-agent-plugins-mcp-serve { inherit (hermesLib) mkHermesAgentPlugin; })
-    (pkgs.callPackage ../hermes-agent-plugins-memory-wiki { inherit (hermesLib) mkHermesAgentPlugin; })
-    (pkgs.callPackage ../hermes-agent-plugins-obsidian { inherit (hermesLib) mkHermesAgentPlugin; })
-    (pkgs.callPackage ../hermes-agent-plugins-proof-finder { inherit (hermesLib) mkHermesAgentPlugin; })
-    (pkgs.callPackage ../hermes-agent-plugins-rea { inherit (hermesLib) mkHermesAgentPlugin; })
+    (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-google { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-google-meet { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-hermes-security { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-mcp-serve { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-memory-wiki { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-obsidian { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-proof-finder { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-rea { python3 = package.python; })
   ];
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
