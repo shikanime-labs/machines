@@ -18,6 +18,10 @@ let
       { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
+  mobileAppConnector =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-mobile-app-connector
+      { };
   obsidian =
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-obsidian
@@ -112,6 +116,7 @@ in
       advancedDelegation
       google
       honchoAi
+      mobileAppConnector
       obsidian
       proofFinder
       rea
@@ -229,6 +234,7 @@ in
         "advanced-delegation"
         "disk-cleanup"
         "google"
+        "hermes-mobile-app-connector"
         "hermes-security"
         "honcho"
         "obsidian"
