@@ -36,14 +36,14 @@ ignored revs and delete the ignore entries.
 
 Hosts use the upstream package. `modules/home/ai.nix` lists the enabled plugins
 and adds Python packages with `extraPythonPackages`: the `honcho-ai` SDK, which
-the honcho plugin needs, and seven plugins. It also installs the programs that
+the honcho plugin needs, and six plugins. It also installs the programs that
 `obsidian` and `proof-finder` run. The profiles live in `shikanime-labs/skills`
 and the other plugins in Hermes's catalog. Each agent installs and updates both
 with the `sks-curate` skill.
 
 Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
-plugin that asks for a minimum version. Nix packages the ones we use: ten in
-the container image and seven of them on the hosts.
+plugin that asks for a minimum version. Nix packages the ones we use: nine in
+the container image and six of them on the hosts.
 
 `pkgs/hermes-agent` is the upstream package with one fix. It points the Discord
 audio adapter at an absolute `libopus` path, because
@@ -52,7 +52,7 @@ audio adapter at an absolute `libopus` path, because
 Each `pkgs/hermes-agent-plugins-*` package turns one plugin into a Python
 package for `extraPythonPackages`, without the minimum version. Hermes finds it
 through its `hermes_agent.plugins` entry point. The packages share no code on
-purpose. Each one pins its source in its `version.json`. Eight of them pin the
+purpose. Each one pins its source in its `version.json`. Seven of them pin the
 same `hermes-official-plugins` commit: update them together. `rea` registers
 its MCP server through a private Hermes function, because there is no public
 one. Check that it still loads after a Hermes update.
