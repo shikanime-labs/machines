@@ -54,7 +54,7 @@ in
     services.hermes-agent.settings = {
       fallback_providers = [
         {
-          model = "shikanime/pro-auto";
+          model = "shikanime/free-auto";
           provider = "shikanime";
         }
       ];
