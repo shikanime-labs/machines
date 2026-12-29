@@ -117,10 +117,6 @@ in
       };
       fallback_providers = [
         {
-          model = "z-ai/glm-flash-latest";
-          provider = "shikanime";
-        }
-        {
           model = "shikanime/flash-auto";
           provider = "shikanime";
         }
@@ -135,7 +131,7 @@ in
         presets = {
           broad = {
             aggregator = {
-              model = "z-ai/glm-latest";
+              model = "shikanime/pro-auto";
               provider = "shikanime";
             };
             enabled = true;
@@ -160,7 +156,7 @@ in
           };
           default = {
             aggregator = {
-              model = "z-ai/glm-latest";
+              model = "shikanime/pro-auto";
               provider = "shikanime";
             };
             enabled = true;
@@ -188,7 +184,7 @@ in
       };
       model = {
         base_url = "https://inference.i.shikanime.studio/v1";
-        default = "z-ai/glm-latest";
+        default = "shikanime/pro-auto";
         provider = "custom:shikanime";
       };
       platform_toolsets = {
