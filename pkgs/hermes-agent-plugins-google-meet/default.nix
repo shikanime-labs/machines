@@ -1,14 +1,14 @@
 {
   fetchFromGitHub,
   lib,
-  python3,
+  python,
   writers,
 }:
 
 let
   # Hermes ships typing-extensions and refuses to build with a second copy.
-  playwright = python3.pkgs.playwright.override {
-    pyee = python3.pkgs.pyee.overridePythonAttrs {
+  playwright = python.pkgs.playwright.override {
+    pyee = python.pkgs.pyee.overridePythonAttrs {
       doCheck = false;
       dontCheckRuntimeDeps = true;
       propagatedBuildInputs = [ ];
@@ -33,9 +33,9 @@ let
   };
   version = lib.importJSON ./version.json;
 in
-python3.pkgs.buildPythonPackage {
+python.pkgs.buildPythonPackage {
   inherit (version) version;
-  build-system = [ python3.pkgs.setuptools ];
+  build-system = [ python.pkgs.setuptools ];
   dependencies = [ playwright ];
   pname = "hermes-agent-plugins-google-meet";
   # Hermes checks the minimum version of plugins installed as folders. Remove it,

@@ -94,16 +94,16 @@ let
     "run/opengl-driver" = pkgs.mesa;
   };
   plugins = [
-    (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-google { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-google-meet { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-hermes-security { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-mcp-serve { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-memory-wiki { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-obsidian { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-proof-finder { python3 = package.python; })
-    (pkgs.callPackage ../hermes-agent-plugins-rea { python3 = package.python; })
+    (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-google { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-google-meet { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-hermes-security { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-mcp-serve { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-memory-wiki { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-obsidian { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-proof-finder { inherit (package) python; })
+    (pkgs.callPackage ../hermes-agent-plugins-rea { inherit (package) python; })
   ];
   honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };

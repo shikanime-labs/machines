@@ -1,7 +1,7 @@
 {
   fetchFromGitHub,
   lib,
-  python3,
+  python,
   writers,
 }:
 
@@ -25,15 +25,15 @@ let
   };
   version = lib.importJSON ./version.json;
 in
-python3.pkgs.buildPythonPackage {
+python.pkgs.buildPythonPackage {
   inherit (version) version;
-  build-system = [ python3.pkgs.setuptools ];
+  build-system = [ python.pkgs.setuptools ];
   pname = "hermes-agent-plugins-hermes-mobile-app-connector";
   # Hermes reads the dashboard folder only from its plugins folder, so lay it out
   # the same way.
   postInstall = ''
     mkdir -p $out/share/hermes-agent/plugins/hermes-mobile-app-connector
-    ln -s $out/${python3.sitePackages}/hermes_agent_plugins_hermes_mobile_app_connector/dashboard \
+    ln -s $out/${python.sitePackages}/hermes_agent_plugins_hermes_mobile_app_connector/dashboard \
       $out/share/hermes-agent/plugins/hermes-mobile-app-connector/dashboard
   '';
   # Hermes imports every packaged plugin while it looks for model providers. That

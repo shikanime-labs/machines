@@ -1,7 +1,7 @@
 {
   fetchFromGitHub,
   lib,
-  python3,
+  python,
   writers,
 }:
 
@@ -24,9 +24,9 @@ let
   };
   version = lib.importJSON ./version.json;
 in
-python3.pkgs.buildPythonPackage {
+python.pkgs.buildPythonPackage {
   inherit (version) version;
-  build-system = [ python3.pkgs.setuptools ];
+  build-system = [ python.pkgs.setuptools ];
   pname = "hermes-agent-plugins-mcp-serve";
   # Hermes checks the minimum version of plugins installed as folders. Remove it,
   # so the plugin loads either way.
