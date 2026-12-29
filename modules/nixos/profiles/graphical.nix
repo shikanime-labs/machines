@@ -79,6 +79,7 @@ in
         brightnessctl # backlight/brightness keys under Niri
         ddcutil # DDC/CI external monitor brightness/control
         gparted-full # disk partition GUI (full FS tool set: resize/move any fs)
+        mission-center # system monitor GUI (CPU/GPU/disk/network/processes)
         nautilus # file manager GUI
         playerctl # media-key control for MPRIS players
       ]
