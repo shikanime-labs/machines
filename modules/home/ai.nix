@@ -16,7 +16,7 @@ let
   claudeSubscription =
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-claude-subscription
-    { };
+      { };
   google =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-google
       { };
