@@ -66,7 +66,7 @@ let
         "computer-use"
         "piper"
       ];
-      extraPythonPackages = [ honchoAi ] ++ hermesPlugins;
+      extraPythonPackages = [ honchoAi ] ++ plugins;
     };
   };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
@@ -93,7 +93,7 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
-  hermesPlugins = [
+  plugins = [
     (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation { python3 = package.python; })
     (pkgs.callPackage ../hermes-agent-plugins-google { python3 = package.python; })
     (pkgs.callPackage ../hermes-agent-plugins-google-meet { python3 = package.python; })
@@ -186,11 +186,11 @@ pkgs.dockerTools.buildLayeredImage {
     chown 65532:65532 ./var/hermes
 
     # Hermes reads the dashboard pages of plugins only from its plugins folder.
-    plugins=.$(readlink -f ${hermesAgent}/share/hermes-agent/plugins)
-    mkdir -p $plugins
-    for plugin in ${toString hermesPlugins}; do
+    pluginsDir=.$(readlink -f ${hermesAgent}/share/hermes-agent/plugins)
+    mkdir -p $pluginsDir
+    for plugin in ${toString plugins}; do
       if [ -d $plugin/share/hermes-agent/plugins ]; then
-        ln -s $plugin/share/hermes-agent/plugins/* $plugins
+        ln -s $plugin/share/hermes-agent/plugins/* $pluginsDir
       fi
     done
   '';
