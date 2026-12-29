@@ -52,6 +52,12 @@ in
       enable = true;
     };
     services.hermes-agent.settings = {
+      fallback_providers = [
+        {
+          model = "shikanime/pro-auto";
+          provider = "shikanime";
+        }
+      ];
       local_runtime.enabled = true;
       model.default = "shikanime/flash-auto";
     };
