@@ -34,15 +34,15 @@ ignored revs and delete the ignore entries.
 
 ## Fleet profiles and plugins
 
-Hosts use the upstream package. Nix adds only the `honcho-ai` SDK
-(`extraPythonPackages`), which the honcho plugin needs, and lists the enabled
-plugins. The profiles live in `shikanime-labs/skills` and the plugins in
-Hermes's catalog. Each agent installs and updates both with the `sks-curate`
-skill.
+Hosts use the upstream package. `modules/home/ai.nix` adds the `honcho-ai` SDK,
+which the honcho plugin needs, and the `advanced-delegation` plugin
+(`extraPythonPackages`), and lists the enabled plugins. The profiles live in
+`shikanime-labs/skills` and the other plugins in Hermes's catalog. Each agent
+installs and updates both with the `sks-curate` skill.
 
 Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
-plugin that asks for a minimum version. Only the container image carries such
-plugins.
+plugin that asks for a minimum version. Nix packages the ones we use: ten in
+the container image, and only `advanced-delegation` on the hosts.
 
 `pkgs/hermes-agent` is the upstream package with one fix. It points the Discord
 audio adapter at an absolute `libopus` path, because

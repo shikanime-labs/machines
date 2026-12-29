@@ -119,29 +119,29 @@ let
           { };
       google = package.python.pkgs.callPackage ../hermes-agent-plugins-google { };
       googleMeet = package.python.pkgs.callPackage ../hermes-agent-plugins-google-meet { };
-      hermesMobileAppConnector =
-        package.python.pkgs.callPackage ../hermes-agent-plugins-hermes-mobile-app-connector
-          { };
-      hermesSecurity = package.python.pkgs.callPackage ../hermes-agent-plugins-hermes-security { };
       honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
       mcpServe = package.python.pkgs.callPackage ../hermes-agent-plugins-mcp-serve { };
       memoryWiki = package.python.pkgs.callPackage ../hermes-agent-plugins-memory-wiki { };
+      mobileAppConnector =
+        package.python.pkgs.callPackage ../hermes-agent-plugins-mobile-app-connector
+          { };
       obsidian = package.python.pkgs.callPackage ../hermes-agent-plugins-obsidian { };
       proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
       rea = package.python.pkgs.callPackage ../hermes-agent-plugins-rea { };
+      security = package.python.pkgs.callPackage ../hermes-agent-plugins-security { };
     in
     [
       honchoAi
       advancedDelegation
       google
       googleMeet
-      hermesMobileAppConnector
-      hermesSecurity
       mcpServe
       memoryWiki
+      mobileAppConnector
       obsidian
       proofFinder
       rea
+      security
     ];
   json = pkgs.formats.json { };
   python = pkgs.python3.withPackages (ps: [

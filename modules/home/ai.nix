@@ -9,6 +9,10 @@
 with lib;
 
 let
+  advancedDelegation =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-advanced-delegation
+      { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
   peers = pkgs.callPackage ../lib/peers.nix { };
@@ -79,7 +83,10 @@ in
       yarn
       zls
     ];
-    extraPythonPackages = [ honchoAi ];
+    extraPythonPackages = [
+      advancedDelegation
+      honchoAi
+    ];
     settings = {
       bot_desktop.auto_start = true;
       curator = {
@@ -189,6 +196,7 @@ in
       };
       platforms.a2a.enabled = true;
       plugins.enabled = [
+        "advanced-delegation"
         "disk-cleanup"
         "honcho"
         "platforms/a2a-platform"
