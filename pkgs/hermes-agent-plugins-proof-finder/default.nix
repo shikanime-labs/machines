@@ -2,12 +2,11 @@
   fetchFromGitHub,
   lib,
   python,
-  python3,
   writers,
 }:
 
 let
-  mathPython = python3.withPackages (ps: [
+  mathPython = python.withPackages (ps: [
     ps.mpmath
     ps.numpy
     ps.scipy

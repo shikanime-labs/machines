@@ -126,9 +126,7 @@ let
         package.python.pkgs.callPackage ../hermes-agent-plugins-mobile-app-connector
           { };
       obsidian = package.python.pkgs.callPackage ../hermes-agent-plugins-obsidian { };
-      proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder {
-        inherit (pkgs) python3;
-      };
+      proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugins-proof-finder { };
       rea = package.python.pkgs.callPackage ../hermes-agent-plugins-rea { };
       security = package.python.pkgs.callPackage ../hermes-agent-plugins-security { };
     in
@@ -146,7 +144,7 @@ let
       security
     ];
   json = pkgs.formats.json { };
-  python = pkgs.python3.withPackages (ps: [
+  python = package.python.withPackages (ps: [
     ps.mpmath
     ps.numpy
     ps.scipy

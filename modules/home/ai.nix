@@ -30,7 +30,7 @@ let
   proofFinder =
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-proof-finder
-      { inherit (pkgs) python3; };
+      { };
   rea =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-rea
       { };
