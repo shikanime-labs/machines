@@ -3,7 +3,7 @@
 {
   # Turn a Hermes plugin folder into a Python package that Hermes finds through
   # its entry point.
-  mkHermesAgentPlugin =
+  buildHermesAgentPlugin =
     {
       module,
       name,

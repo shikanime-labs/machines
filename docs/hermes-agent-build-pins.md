@@ -48,9 +48,9 @@ plugins.
 audio adapter at an absolute `libopus` path, because
 `ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
 
-`modules/lib/hermes.nix` has `mkHermesAgentPlugin`, which turns a plugin into a
-Python package for `extraPythonPackages`, without the minimum version. Hermes
-finds it through its `hermes_agent.plugins` entry point.
+`modules/lib/hermes.nix` has `buildHermesAgentPlugin`, which turns a plugin
+into a Python package for `extraPythonPackages`, without the minimum version.
+Hermes finds it through its `hermes_agent.plugins` entry point.
 
 The plugins are in `pkgs/hermes-agent-plugins-*`. Each one pins its source in
 its `version.json`. Eight of them pin the same `hermes-official-plugins`

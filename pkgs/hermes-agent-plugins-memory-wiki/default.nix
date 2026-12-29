@@ -9,7 +9,7 @@ let
   hermesLib = callPackage ../../modules/lib/hermes.nix { inherit python3; };
   version = lib.importJSON ./version.json;
 in
-hermesLib.mkHermesAgentPlugin {
+hermesLib.buildHermesAgentPlugin {
   inherit (version) version;
   module = "hermes_agent_plugins_memory_wiki";
   name = "memory-wiki";

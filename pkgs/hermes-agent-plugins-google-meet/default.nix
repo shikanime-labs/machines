@@ -18,7 +18,7 @@ let
   };
   version = lib.importJSON ./version.json;
 in
-hermesLib.mkHermesAgentPlugin {
+hermesLib.buildHermesAgentPlugin {
   inherit (version) version;
   dependencies = [ playwright ];
   module = "hermes_agent_plugins_google_meet";

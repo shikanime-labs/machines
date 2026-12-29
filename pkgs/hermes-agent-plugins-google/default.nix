@@ -9,7 +9,7 @@ let
   hermesLib = callPackage ../../modules/lib/hermes.nix { inherit python3; };
   version = lib.importJSON ./version.json;
 in
-hermesLib.mkHermesAgentPlugin {
+hermesLib.buildHermesAgentPlugin {
   inherit (version) version;
   # Hermes recognizes a packaged model provider by this name in its source.
   postPatch = ''
