@@ -9,9 +9,20 @@
 with lib;
 
 let
+  advancedDelegation =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-advanced-delegation
+      { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
   peers = pkgs.callPackage ../lib/peers.nix { };
+  rea =
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-rea
+      { };
+  security =
+    config.services.hermes-agent.package.python.pkgs.callPackage
+      ../../pkgs/hermes-agent-plugins-security
+      { };
 in
 {
   home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
@@ -79,7 +90,12 @@ in
       yarn
       zls
     ];
-    extraPythonPackages = [ honchoAi ];
+    extraPythonPackages = [
+      advancedDelegation
+      honchoAi
+      rea
+      security
+    ];
     settings = {
       bot_desktop.auto_start = true;
       curator = {
@@ -189,9 +205,12 @@ in
       };
       platforms.a2a.enabled = true;
       plugins.enabled = [
+        "advanced-delegation"
         "disk-cleanup"
+        "hermes-security"
         "honcho"
         "platforms/a2a-platform"
+        "rea"
         "security-guidance"
       ];
       privacy.redact_pii = true;
