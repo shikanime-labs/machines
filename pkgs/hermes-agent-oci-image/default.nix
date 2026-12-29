@@ -144,7 +144,7 @@ let
       security
     ];
   json = pkgs.formats.json { };
-  python = pkgs.python3.withPackages (ps: [
+  python = package.python.withPackages (ps: [
     ps.mpmath
     ps.numpy
     ps.scipy
