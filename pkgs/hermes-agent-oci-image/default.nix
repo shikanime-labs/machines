@@ -66,7 +66,7 @@ let
         "computer-use"
         "piper"
       ];
-      extraPythonPackages = [ honchoAi ] ++ plugins;
+      extraPythonPackages = plugins;
     };
   };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
@@ -94,6 +94,7 @@ let
     "run/opengl-driver" = pkgs.mesa;
   };
   plugins = [
+    (package.python.pkgs.callPackage ../honcho-ai { })
     (pkgs.callPackage ../hermes-agent-plugins-advanced-delegation { inherit (package) python; })
     (pkgs.callPackage ../hermes-agent-plugins-google { inherit (package) python; })
     (pkgs.callPackage ../hermes-agent-plugins-google-meet { inherit (package) python; })
@@ -105,7 +106,6 @@ let
     (pkgs.callPackage ../hermes-agent-plugins-proof-finder { inherit (package) python; })
     (pkgs.callPackage ../hermes-agent-plugins-rea { inherit (package) python; })
   ];
-  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
   json = pkgs.formats.json { };
   python = pkgs.python3.withPackages (ps: [
     ps.mpmath
