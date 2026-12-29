@@ -101,6 +101,7 @@ Shared module layers.
 - `modules/darwin/users/` contains the `shikanimedeva.nix` user module
 - `modules/home/` contains shared Home Manager modules
   — `modules/home/ai.nix` carries the hermes-agent service config,
+  `modules/home/ai-workstation.nix` its extra workstation plugins,
   `modules/home/graphical.nix` the Wayland session stack, alongside shell,
   editor, font, VCS, and workstation settings
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv

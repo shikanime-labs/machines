@@ -13,6 +13,9 @@ let
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugins-advanced-delegation
       { };
+  google =
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-google
+      { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
   peers = pkgs.callPackage ../lib/peers.nix { };
@@ -92,6 +95,7 @@ in
     ];
     extraPythonPackages = [
       advancedDelegation
+      google
       honchoAi
       rea
       security
@@ -207,6 +211,7 @@ in
       plugins.enabled = [
         "advanced-delegation"
         "disk-cleanup"
+        "google"
         "hermes-security"
         "honcho"
         "platforms/a2a-platform"

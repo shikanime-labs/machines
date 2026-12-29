@@ -14,7 +14,7 @@ in
 {
   home-manager.users.shikanime = { config, osConfig, ... }: {
     imports = [
-      ../../../modules/home/ai.nix
+      ../../../modules/home/ai-workstation.nix
       ../../../modules/home/base.nix
       ../../../modules/home/cloud.nix
       ../../../modules/home/fontconfig.nix

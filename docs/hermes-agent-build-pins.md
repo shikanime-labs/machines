@@ -36,14 +36,17 @@ ignored revs and delete the ignore entries.
 
 Hosts use the upstream package. `modules/home/ai.nix` lists the enabled plugins
 and adds Python packages with `extraPythonPackages`: the `honcho-ai` SDK, which
-the honcho plugin needs, and the `advanced-delegation`, `hermes-security` and
-`rea` plugins. The profiles live in `shikanime-labs/skills` and the other
-plugins in Hermes's catalog. Each agent installs and updates both with the
-`sks-curate` skill.
+the honcho plugin needs, and the `advanced-delegation`, `google`,
+`hermes-security` and `rea` plugins. `modules/home/ai-workstation.nix` adds
+`memory-wiki`, `obsidian` and `proof-finder` with the programs they run, for
+the agents of `nixtar` and `telsha`. Its plugin list replaces the one in
+`ai.nix`, so change a shared plugin in both. The profiles live in
+`shikanime-labs/skills` and the other plugins in Hermes's catalog. Each agent
+installs and updates both with the `sks-curate` skill.
 
 Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
 plugin that asks for a minimum version. Nix packages the ones we use: ten in
-the container image, and those three on the hosts.
+the container image, four on every host and three more on the workstations.
 
 `pkgs/hermes-agent` is the upstream package with one fix. It points the Discord
 audio adapter at an absolute `libopus` path, because
