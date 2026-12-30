@@ -218,6 +218,13 @@ nix build .#packages.aarch64-darwin.telsha
 nix build .#packages.x86_64-linux.hermes-agent-oci-image
 ```
 
+The SD card images of `fushi`, `minish` and `nemishi` are built on demand, on an
+`aarch64-linux` machine:
+
+```sh
+nix build .#nixosConfigurations.fushi.config.system.build.sdImage
+```
+
 ### Switch A NixOS Host
 
 ```sh
