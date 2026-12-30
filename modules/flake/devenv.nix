@@ -150,7 +150,7 @@
               path_regex = "secrets/identities/(gouv|shikanime).enc.yaml";
             }
             {
-              age = identities ++ operatorUsers ++ shikanimeUser;
+              age = identities ++ operatorUsers;
               path_regex = "secrets/identities/automata.enc.yaml";
             }
             {

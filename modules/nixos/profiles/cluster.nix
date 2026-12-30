@@ -3,12 +3,6 @@
 with lib;
 
 let
-  tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
-    until ${getExe pkgs.tailscale} status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
-      sleep 1
-    done
-  '';
-
   tailscale-serve-sync = pkgs.writeShellScript "tailscale-serve-sync" ''
     set -euo pipefail
     port=$1
@@ -118,7 +112,7 @@ in
       description = "Expose Hermes A2A agent via Tailscale serve";
       serviceConfig = {
         ExecStart = "${tailscale-serve-sync} 9900";
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = "+${getExe pkgs.tailscale} wait";
         Restart = "on-failure";
         RestartSec = "5s";
       };
@@ -133,7 +127,7 @@ in
       description = "Expose Hermes api_server via Tailscale serve";
       serviceConfig = {
         ExecStart = "${tailscale-serve-sync} 8642";
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = "+${getExe pkgs.tailscale} wait";
         Restart = "on-failure";
         RestartSec = "5s";
       };
