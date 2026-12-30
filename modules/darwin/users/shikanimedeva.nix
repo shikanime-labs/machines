@@ -10,6 +10,7 @@ with lib;
 let
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
   hermes = pkgs.callPackage ../../lib/hermes.nix { };
+  identities = pkgs.callPackage ../../lib/identities.nix { };
   peers = pkgs.callPackage ../../lib/peers.nix { };
   toDhall = generators.toDhall { };
 in
@@ -29,12 +30,8 @@ in
       ../../home/workstation.nix
       ../../home/zed-editor.nix
     ];
-    home = {
-      file."cachix/cachix.dhall".source =
-        config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
-      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
-    };
-    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
+    home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
+    nix.extraOptions = "!include ${osConfig.sops.templates.nix-user-config.path}";
     programs = {
       docker-cli = {
         contexts.rancher-desktop = {
@@ -175,39 +172,52 @@ in
           };
         };
     };
-    sops = {
-      age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
-      defaultSopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
-      defaultSopsFormat = "yaml";
-      secrets = {
-        cachix-token = { };
-        nix-github-token = { };
-      };
-      templates = {
-        cachix-config.content = toDhall {
-          authToken = config.sops.placeholder.cachix-token;
-          hostname = "https://cachix.org";
-        };
-        nix-user-config.content = ''
-          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
-        '';
-      };
-    };
+    xdg.configFile."cachix/cachix.dhall".source =
+      config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.cachix-config.path;
   };
   sops = {
     secrets = {
-      shikanime-age-keys = {
-        group = "staff";
-        mode = "0400";
+      cachix-token = {
         owner = "shikanimedeva";
+        sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
+      };
+      nix-github-token = {
+        owner = "shikanimedeva";
+        sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       };
     }
+    // identities.mkGouvSecrets { owner = "shikanimedeva"; }
+    // identities.mkShikanimeSecrets { owner = "shikanimedeva"; }
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/shared/machine.enc.yaml; };
-    templates = peers.mkHermesGatewayEnvTemplates {
+    templates = {
+      cachix-config = {
+        content = toDhall {
+          authToken = config.sops.placeholder.cachix-token;
+          hostname = "https://cachix.org";
+        };
+        owner = "shikanimedeva";
+      };
+      nix-user-config = {
+        content = ''
+          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
+        '';
+        owner = "shikanimedeva";
+      };
+    }
+    // identities.mkGouvTemplates {
+      inherit (config.sops) placeholder secrets;
+      homeDirectory = config.users.users.shikanimedeva.home;
+      owner = "shikanimedeva";
+    }
+    // identities.mkShikanimeTemplates {
+      inherit (config.sops) placeholder secrets;
+      owner = "shikanimedeva";
+    }
+    // peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;
       inherit (config.sops) placeholder;
       inherit (fleet) hosts;

@@ -19,12 +19,12 @@
       }
     ];
   };
-  services.knix = {
-    labels = {
-      "beta.kubernetes.io/instance-type" = "minisforum-um880-plus";
-      "node.kubernetes.io/instance-type" = "minisforum-um880-plus";
-    };
+  services.rke2 = {
     nodeIP = "192.168.1.94,2a02:8424:7899:f201:4043:35ff:fe95:58ed";
+    nodeLabel = [
+      "beta.kubernetes.io/instance-type=minisforum-um880-plus"
+      "node.kubernetes.io/instance-type=minisforum-um880-plus"
+    ];
     serverAddr = "https://192.168.1.28:9345";
   };
   sops = {

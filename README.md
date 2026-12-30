@@ -71,13 +71,18 @@ Shared module layers.
     screen recording
   - `minimal.nix` - minimal Home Manager defaults
   - `follower.nix` - RKE2 server that joins the leader
-  - `leader.nix` - settings of every RKE2 server
+  - `leader.nix` - RKE2 servers of nishir and kishar: Canal and Flux secrets
   - `agent.nix` - RKE2 agent that joins the leader
   - `distributed.nix` - remote build machines and distributed build settings
-  - `cluster.nix` - what every cluster shares, nixtar included: RKE2 settings,
+  - `cluster.nix` - what every cluster shares, nixtar included: RKE2, Longhorn,
     monitoring and the Hermes endpoints on Tailscale
-  - `node.nix` - what every server node adds: comin auto-deploy, bridge
-    firewalling, wifi and remote builds
+  - `rke2.nix` - RKE2 and its kernel settings on every cluster node
+  - `control-plane.nix` - what every RKE2 server adds, nixtar included: flags,
+    audit policy, Multus, metrics and the Flux charts
+  - `longhorn.nix` - what Longhorn needs on the host
+  - `network.nix` - the LAN bridge of the server nodes: firewall and IPv6
+  - `node.nix` - what every server node adds: comin auto-deploy,
+    wifi and remote builds
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
@@ -105,7 +110,8 @@ Shared module layers.
   - `identities/` - Git, Jujutsu and glab personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
-    `packages.nix` the package outputs, and `devenv.nix` the dev shell
+    `packages.nix` the package outputs and the virtual machine tests, and
+    `devenv.nix` the dev shell
 
 ### `docs/`
 
@@ -117,6 +123,13 @@ repository wiki mirrors these pages.
 
 Package derivations for the `packages` flake outputs, including the
 hermes-agent build and the OCI images.
+
+### `tests/`
+
+Virtual machine tests of the cluster profiles: the firewall, a two-node cluster
+and the host programs of Longhorn. They are the packages `cluster-test`,
+`firewall-test` and `longhorn-test`, on x86_64 Linux only. They need KVM, and the
+merge queue runs them.
 
 ### `alchemy.run.ts`
 
@@ -282,4 +295,3 @@ configuration repos:
 
 - `shikanime-labs/colemak`
 - `shikanime-labs/manifests`
-- `shikanime-labs/knix`

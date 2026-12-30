@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+_:
 
 {
   # RKE2 kubelet reserves scaled to this hardware class; without them
@@ -66,33 +66,10 @@
   };
   services = {
     fstrim.enable = true;
-    knix.extraConfig.kubelet-arg = [
-      "kube-reserved=cpu=250m,memory=1536Mi"
-      "system-reserved=cpu=250m,memory=1Gi"
-      "eviction-hard=memory.available<500Mi"
+    rke2.extraFlags = [
+      "--kubelet-arg=kube-reserved=cpu=250m,memory=1536Mi"
+      "--kubelet-arg=system-reserved=cpu=250m,memory=1Gi"
+      "--kubelet-arg=eviction-hard=memory.available<500Mi"
     ];
-  };
-  # NIC performance tuning: hardware offloads + RPS for both Intel i226-V ports.
-  systemd.services.network-nic-performance = {
-    after = [ "network-online.target" ];
-    description = "Enable NIC hardware offloads and RPS";
-    script = ''
-      for iface in enp1s0 enp2s0; do
-        ip link show "$iface" >/dev/null 2>&1 || continue
-        ${pkgs.ethtool}/bin/ethtool -K "$iface" rx-udp-gro-forwarding on rx-gro-list off
-        ${pkgs.ethtool}/bin/ethtool -K "$iface" tso on gso on sg on tx on rx on 2>/dev/null || true
-        for rxq in /sys/class/net/"$iface"/queues/rx-*; do
-          echo f > "$rxq"/rps_cpus 2>/dev/null || true
-        done
-      done
-    '';
-    serviceConfig = {
-      RemainAfterExit = true;
-      Restart = "on-failure";
-      RestartSec = "5s";
-      Type = "oneshot";
-    };
-    wantedBy = [ "multi-user.target" ];
-    wants = [ "network-online.target" ];
   };
 }

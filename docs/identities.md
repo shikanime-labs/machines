@@ -27,13 +27,36 @@ GLAB_CONFIG_DIR=~/.config/glab-cli/shikanime glab mr list
 
 The templates they share are functions in `modules/lib/identities.nix`.
 
+`automata.nix` declares its own secrets. `gouv.nix` and `shikanime.nix` only
+link to files that the system decrypts, so the user's system module declares
+them, with the account that owns them:
+
+```nix
+sops = {
+  secrets =
+    identities.mkGouvSecrets { owner = "<user>"; }
+    // identities.mkShikanimeSecrets { owner = "<user>"; };
+  templates =
+    identities.mkGouvTemplates {
+      inherit (config.sops) placeholder secrets;
+      homeDirectory = config.users.users.<user>.home;
+      owner = "<user>";
+    }
+    // identities.mkShikanimeTemplates {
+      inherit (config.sops) placeholder secrets;
+      owner = "<user>";
+    };
+};
+```
+
 ## Secrets
 
 The encrypted values live in `secrets/identities/<name>.enc.yaml`.
 
-Each file needs its own creation rule in `modules/flake/devenv.nix`. When a
-user that loads an identity gets a new age key, add its public key to that
-rule, then run:
+Each file needs its own creation rule in `modules/flake/devenv.nix`. The
+readers of `gouv` and `shikanime` are the hosts that load them, and those of
+`automata` are the operators' own keys. When a host or an operator starts to
+load an identity, add its public key to that rule, then run:
 
 ```bash
 sops updatekeys secrets/identities/<name>.enc.yaml

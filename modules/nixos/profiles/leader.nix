@@ -4,11 +4,30 @@ let
   json = pkgs.formats.json { };
 in
 {
-  imports = [ ./node.nix ];
+  imports = [
+    ./control-plane.nix
+    ./node.nix
+  ];
   services = {
-    knix = {
-      addons.flux.operator.extraConfig.web.configSecretName = "flux-operator-web";
-      role = "server";
+    rke2 = {
+      autoDeployCharts.flux-operator.values.web.configSecretName = "flux-operator-web";
+      manifests.rke2-canal-config.content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-canal";
+          namespace = "kube-system";
+        };
+        spec.valuesContent = builtins.toJSON {
+          flannel = {
+            backend = "host-gw";
+            resources.requests = {
+              cpu = "100m";
+              memory = "64Mi";
+            };
+          };
+        };
+      };
     };
     tailscale.serve.enable = true;
   };

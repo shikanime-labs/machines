@@ -33,10 +33,7 @@ let
     ++ baseHomeModules
     ++ catppuccinModules
     ++ (mkCominModules system);
-  clusterModules = [
-    inputs.disko.nixosModules.default
-    inputs.knix.nixosModules.default
-  ];
+  clusterModules = [ inputs.disko.nixosModules.default ];
   mkCuaDriverModules = system: [
     inputs.cua.nixosModules.cua-driver
     { services.cua-driver.package = inputs.cua.packages.${system}.default; }
@@ -116,7 +113,6 @@ let
         inputs.nixos-hardware.nixosModules.common-cpu-intel
         inputs.nixos-hardware.nixosModules.common-pc-ssd
         inputs.nixos-hardware.nixosModules.common-gpu-nvidia
-        inputs.knix.nixosModules.default
       ]
       ++ (mkWorkstationsModules system);
       pkgs = import inputs.nixpkgs {

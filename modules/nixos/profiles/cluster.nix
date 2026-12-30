@@ -3,12 +3,6 @@
 with lib;
 
 let
-  tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
-    until ${getExe pkgs.tailscale} status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
-      sleep 1
-    done
-  '';
-
   tailscale-serve-sync = pkgs.writeShellScript "tailscale-serve-sync" ''
     set -euo pipefail
     port=$1
@@ -24,91 +18,21 @@ let
 in
 {
   imports = [
+    ./longhorn.nix
     ./machine.nix
     ./monitoring.nix
+    ./rke2.nix
     ../users/commander.nix
   ];
-  networking.firewall.allowedTCPPorts = [
-    8642
-    9900
-  ];
-  services.knix = {
-    auditPolicy = {
-      apiVersion = "audit.k8s.io/v1";
-      kind = "Policy";
-      rules = [
-        {
-          level = "Metadata";
-          resources = [
-            {
-              group = "";
-              resources = [
-                "secrets"
-                "serviceaccounts/token"
-              ];
-            }
-            {
-              group = "rbac.authorization.k8s.io";
-              resources = [
-                "clusterroles"
-                "clusterrolebindings"
-                "roles"
-                "rolebindings"
-              ];
-            }
-          ];
-        }
-        {
-          level = "Metadata";
-          verbs = [
-            "create"
-            "update"
-            "patch"
-            "delete"
-            "deletecollection"
-          ];
-        }
-        {
-          level = "None";
-          verbs = [
-            "get"
-            "list"
-            "watch"
-          ];
-        }
-        { level = "None"; }
-      ];
-    };
-    canal.extraConfig.flannel.resources.requests = {
-      cpu = "100m";
-      memory = "64Mi";
-    };
-    enable = true;
-    manifests.rke2-snapshot-controller-config.content = {
-      apiVersion = "helm.cattle.io/v1";
-      kind = "HelmChartConfig";
-      metadata = {
-        name = "rke2-snapshot-controller";
-        namespace = "kube-system";
-      };
-      spec.valuesContent = builtins.toJSON {
-        controller.resources.requests = {
-          cpu = "10m";
-          memory = "64Mi";
-        };
-      };
-    };
-    multus.extraConfig = {
-      pod.resources = {
-        enabled = true;
-        multus.requests = {
-          cpu = "50m";
-          memory = "16Mi";
-        };
-      };
-      rke2-whereabouts.priorityClassName = "system-node-critical";
-    };
-  };
+  networking.firewall.allowedTCPPorts =
+    let
+      hermesA2aPort = 9900;
+      hermesApiPort = 8642;
+    in
+    [
+      hermesApiPort
+      hermesA2aPort
+    ];
   systemd.services = {
     tailscale-serve-a2a = {
       after = [
@@ -118,7 +42,7 @@ in
       description = "Expose Hermes A2A agent via Tailscale serve";
       serviceConfig = {
         ExecStart = "${tailscale-serve-sync} 9900";
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = "+${getExe pkgs.tailscale} wait";
         Restart = "on-failure";
         RestartSec = "5s";
       };
@@ -133,7 +57,7 @@ in
       description = "Expose Hermes api_server via Tailscale serve";
       serviceConfig = {
         ExecStart = "${tailscale-serve-sync} 8642";
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = "+${getExe pkgs.tailscale} wait";
         Restart = "on-failure";
         RestartSec = "5s";
       };

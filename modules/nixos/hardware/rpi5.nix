@@ -15,9 +15,9 @@
     enable = true;
     uboot.enable = true;
   };
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=100m,memory=768Mi"
-    "system-reserved=cpu=100m,memory=128Mi"
-    "eviction-hard=memory.available<300Mi"
+  services.rke2.extraFlags = [
+    "--kubelet-arg=kube-reserved=cpu=100m,memory=768Mi"
+    "--kubelet-arg=system-reserved=cpu=100m,memory=128Mi"
+    "--kubelet-arg=eviction-hard=memory.available<300Mi"
   ];
 }

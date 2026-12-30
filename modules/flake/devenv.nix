@@ -146,11 +146,11 @@
               path_regex = "secrets/hosts/tulvash.enc.yaml";
             }
             {
-              age = identities ++ shikanimeUser;
+              age = identities ++ nixtar ++ shikanimeUser ++ telsha;
               path_regex = "secrets/identities/(gouv|shikanime).enc.yaml";
             }
             {
-              age = identities ++ operatorUsers ++ shikanimeUser;
+              age = identities ++ operatorUsers;
               path_regex = "secrets/identities/automata.enc.yaml";
             }
             {
@@ -170,7 +170,7 @@
               path_regex = "secrets/users/meika/login.enc.yaml";
             }
             {
-              age = identities ++ shikanimeUser;
+              age = identities ++ shikanimeUser ++ telsha;
               path_regex = "secrets/users/shikanime/home.enc.yaml";
             }
             {
