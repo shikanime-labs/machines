@@ -1,5 +1,5 @@
 ---
-name: machine-secrets
+name: secrets-authoring
 description: Use when adding, reading, renaming or re-keying a sops secret of a host, cluster or user here, or when a unit fails because a secret is missing.
 version: 0.1.0
 author: Automata
@@ -9,8 +9,8 @@ metadata:
   hermes:
     tags: [sops, sops-nix, age, secrets, machines]
     related_skills:
-      - machine-change
-      - nix-module-authoring
+      - machines-change
+      - module-authoring
 ---
 
 # Secrets of the Machines

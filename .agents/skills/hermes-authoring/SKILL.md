@@ -1,5 +1,5 @@
 ---
-name: hermes-settings
+name: hermes-authoring
 description: Use when changing Hermes on the machines - models, plugins, profiles, environment, gateway - or when a removed setting is still active on a host.
 version: 0.1.0
 author: Automata
@@ -9,9 +9,9 @@ metadata:
   hermes:
     tags: [hermes, home-manager, agents, plugins, machines]
     related_skills:
-      - nix-module-authoring
+      - module-authoring
       - fleet-rollout
-      - machine-secrets
+      - secrets-authoring
 ---
 
 # Hermes on the Machines
@@ -41,7 +41,7 @@ with a stated reason.
 1. Check that Hermes does not already offer it.
 2. Package it in `pkgs/hermes-agent-plugin-<name>`. Its Python libraries go in
    its own package, not in the shared list.
-3. Enable it in `ai.nix`, and add its keys per `machine-secrets`.
+3. Enable it in `ai.nix`, and add its keys per `secrets-authoring`.
 4. Evaluate every host. `docs/hermes-agent-build-pins.md` explains which inputs
    are pinned and why. Do not raise a pin that it lists.
 

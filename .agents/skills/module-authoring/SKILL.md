@@ -1,5 +1,5 @@
 ---
-name: nix-module-authoring
+name: module-authoring
 description: Use when writing or editing Nix here - a module, profile, host, user, package or flake helper - or when adding a new machine.
 version: 0.1.0
 author: Automata
@@ -9,8 +9,8 @@ metadata:
   hermes:
     tags: [nix, nixos, home-manager, modules, machines]
     related_skills:
-      - machine-change
-      - machine-secrets
+      - machines-change
+      - secrets-authoring
 ---
 
 # Nix Modules in This Repo
@@ -65,7 +65,8 @@ node.
 - A script with real logic is Rust, inline, with
   `pkgs.writers.writeRustBin "<name>" { } ''...''`. In that text, write `'''`
   for two quotes and `''${` for `${`. A one-line wrapper stays shell.
-- No comments. The reason goes in the commit message.
+- Add no comments, and leave the ones that are there. The reason goes in the
+  commit message.
 
 ## Libraries and flake helpers
 
@@ -98,12 +99,20 @@ Do these in one PR, except the secrets, which need the machine's key first:
 3. `modules/lib/fleet.nix`: name, role, type and SSH host public key. Build
    machines, known SSH hosts and agent peers all come from there.
 4. `modules/flake/devenv.nix`: its age key, and the rules of the files it
-   reads. See `machine-secrets`.
+   reads. See `secrets-authoring`.
 5. For a cluster node: every list of node addresses. Find them with
    `grep -rn "<address of a sibling node>" modules`.
 
 Get the host key from the machine itself or from the maintainer, never from a
 first SSH connection.
+
+## Pitfalls
+
+- **The same option in two modules fails** unless it is a list or a set. Move
+  it to the more shared file. For one that `knix` sets, change `knix`.
+- **Desktops are the hosts that import `graphical.nix`.** Labels in `fleet.nix`
+  install nothing.
+- **A program for Linux only can't go in a file that the Mac imports.**
 
 ## Verification
 

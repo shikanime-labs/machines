@@ -1,5 +1,5 @@
 ---
-name: machine-change
+name: machines-change
 description: Use when starting any change in this repo, before editing. Gives the steps, the checks, what to ask first, and which skill to load.
 version: 0.1.0
 author: Automata
@@ -9,10 +9,10 @@ metadata:
   hermes:
     tags: [nixos, nix-darwin, workflow, safety, machines]
     related_skills:
-      - nix-module-authoring
-      - machine-secrets
+      - module-authoring
+      - secrets-authoring
       - fleet-rollout
-      - hermes-settings
+      - hermes-authoring
 ---
 
 # Change This Repo Safely
@@ -21,18 +21,18 @@ A merge to `main` reaches the cluster nodes by itself: comin on each node pulls
 it, builds it and switches to it. There is no other approval step. Follow the
 steps in order. Stop where a step says stop.
 
-## 1. Load the skill for the job
+## 1. Find the skill or the file
 
 | The task | Load |
 | --- | --- |
-| Write or edit any `.nix` file, a host or a user | `nix-module-authoring` |
-| Add, change or share a secret | `machine-secrets` |
+| Write or edit any `.nix` file, a host or a user | `module-authoring` |
+| Add, change or share a secret | `secrets-authoring` |
 | Deploy, watch, pause or undo a deployment | `fleet-rollout` |
-| Change Hermes, its plugins, models or profiles | `hermes-settings` |
+| Change Hermes, its plugins, models or profiles | `hermes-authoring` |
 | Kubernetes on the nodes, as an option | the `knix` repository |
 | An app that runs in the cluster | the `manifests` repository |
 
-## 2. Find where the setting belongs
+## 2. Look before editing
 
 ```bash
 git fetch origin && git checkout -b <branch> origin/main
@@ -68,7 +68,7 @@ nix eval --raw --accept-flake-config --no-pure-eval \
   evaluate `.#darwinConfigurations.telsha.system.drvPath` yourself, and say in
   the PR that it was not built.
 
-## 5. Say what restarts
+## 5. Say what it affects
 
 Write in the PR which services restart and on which hosts. A change to RKE2,
 the kernel, the network or Tailscale can cut a node off. Those go to one node
@@ -91,6 +91,17 @@ Do not do any of these without a clear yes from the maintainer in this task:
 After the merge, check the hosts per `fleet-rollout`. Report what you checked
 and what you could not. Then write down what you learned: a rule for this
 repository goes into the matching skill here.
+
+## Pitfalls
+
+- **An input can set the same option.** `knix` sets kernel, firewall and RKE2
+  options, and Nix then says "defined multiple times". Do not use `mkForce`.
+  Change the value in `knix`, then raise the input here. When it must differ
+  for one cluster only, ask: `knix` needs an option for it.
+- **Host files don't list everything.** Find which hosts a profile reaches with
+  `grep -rln "<profile>.nix" modules`.
+- **A local check is not a deployment.** Never write that something is live
+  before you read it on the host.
 
 ## Verification
 

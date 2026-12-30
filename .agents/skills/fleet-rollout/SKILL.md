@@ -9,8 +9,8 @@ metadata:
   hermes:
     tags: [comin, nixos, rollout, rke2, machines]
     related_skills:
-      - machine-change
-      - machine-secrets
+      - machines-change
+      - secrets-authoring
 ---
 
 # Roll Out to the Machines
@@ -48,8 +48,10 @@ Merge, then check two different hosts. Done.
 
 ## A change that must go node by node
 
-Use this for RKE2, the kernel, the network, storage, or a unit that restarts
-`rke2-server`. Ask first. Name the nodes and what stops on each.
+Use this for RKE2, a new kernel, the network, storage, or a unit that restarts
+`rke2-server`. A plain kernel setting (`sysctl`) applies live and is safe
+everywhere, unless it concerns the network. Ask first. Name the nodes and what
+stops on each.
 
 1. Before the merge, run `comin suspend` on every node.
 

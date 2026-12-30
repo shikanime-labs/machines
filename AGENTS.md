@@ -8,13 +8,18 @@ full directory layout.
 
 ## Skills
 
-How to do the work in this repository is in `.agents/skills/`. Claude Code finds
-the same files through the `.claude/skills` link. Load `machine-change` first.
+Procedures live in `.agents/skills/<name>/SKILL.md`. Before any change, read
+`.agents/skills/machines-change/SKILL.md`. It says which other skill to read, what
+to check, and what to ask first. Open the files yourself when your tool does
+not list them.
+
+The last word of a name says what the skill is for: `change` is the start of
+every change, `authoring` writes or edits something, `migration` moves it,
+`rollout` delivers it, and `recovery` repairs it.
 
 Workflows that are the same in every repository, such as commits, pull requests
-and reviews, are in `shikanime-labs/skills`. When you learn something that the
-next person or agent needs here, add it to the matching skill in the same pull
-request.
+and reviews, live in `shikanime-labs/skills`. A lesson about this repository
+goes into the matching skill here, in the same pull request.
 
 ## Stack
 
