@@ -30,11 +30,7 @@ in
       ../../home/workstation.nix
       ../../home/zed-editor.nix
     ];
-    home = {
-      file."cachix/cachix.dhall".source =
-        config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.cachix-config.path;
-      sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
-    };
+    home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
     nix.extraOptions = "!include ${osConfig.sops.templates.nix-user-config.path}";
     programs = {
       docker-cli = {
@@ -176,6 +172,8 @@ in
           };
         };
     };
+    xdg.configFile."cachix/cachix.dhall".source =
+      config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.cachix-config.path;
   };
   sops = {
     secrets = {
