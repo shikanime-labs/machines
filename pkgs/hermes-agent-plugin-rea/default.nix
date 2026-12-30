@@ -1,6 +1,7 @@
 {
   fetchFromGitHub,
   lib,
+  nodejs,
   python,
   writers,
 }:
@@ -32,6 +33,8 @@ python.pkgs.buildPythonPackage {
   postPatch = ''
     cp ${./register.py} __init__.py
     rm -rf tests
+    # For a plain npx, Hermes downloads its own Node, which can't run in our image.
+    substituteInPlace mcp.json --replace-fail '"npx"' '"${lib.getExe' nodejs "npx"}"'
     mkdir hermes_agent_plugins_rea
     find . -mindepth 1 -maxdepth 1 ! -name hermes_agent_plugins_rea -exec mv -t hermes_agent_plugins_rea {} +
     cp ${pyproject} pyproject.toml
