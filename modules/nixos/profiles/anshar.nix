@@ -2,12 +2,14 @@
 
 let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
+  wireguardIPv6Port = 51821;
+  wireguardPort = 51820;
 in
 {
   boot.kernelModules = [ "wireguard" ];
   networking.firewall.allowedUDPPorts = [
-    51820
-    51821
+    wireguardPort
+    wireguardIPv6Port
   ];
   services = {
     rke2 = {

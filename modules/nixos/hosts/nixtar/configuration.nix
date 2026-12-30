@@ -1,3 +1,12 @@
+let
+  canalHealthPort = 9099;
+  etcdClientPort = 2379;
+  etcdMetricsPort = 2381;
+  etcdPeerPort = 2380;
+  kubeApiserverPort = 6443;
+  kubeletPort = 10250;
+  rke2SupervisorPort = 9345;
+in
 {
   imports = [
     ../../../../modules/nixos/profiles/cluster.nix
@@ -42,13 +51,13 @@
         }
       ];
       allowedTCPPorts = [
-        2379
-        2380
-        2381
-        6443
-        9099
-        9345
-        10250
+        etcdClientPort
+        etcdPeerPort
+        etcdMetricsPort
+        kubeApiserverPort
+        canalHealthPort
+        rke2SupervisorPort
+        kubeletPort
       ];
     };
     hostName = "nixtar";
