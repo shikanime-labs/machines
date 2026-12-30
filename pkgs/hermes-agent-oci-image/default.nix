@@ -1,8 +1,8 @@
 {
-  pkgs,
-  lib,
   cuaDriver,
+  lib,
   package,
+  pkgs,
   ...
 }:
 
@@ -17,8 +17,8 @@ let
     };
   };
   desktop = pkgs.buildEnv {
-    name = "hermes-agent-desktop";
     extraPrefix = "/usr";
+    name = "hermes-agent-desktop";
     paths = [
       pkgs.adwaita-icon-theme
       pkgs.dbus
@@ -185,9 +185,7 @@ pkgs.dockerTools.buildLayeredImage {
       "HERMES_CUA_DRIVER_CMD=${lib.getExe' cuaDriver "cua-driver"}"
       "HERMES_HOME=/var/hermes"
     ];
-    ExposedPorts = {
-      "8644/tcp" = { };
-    };
+    ExposedPorts."8644/tcp" = { };
     User = "65532:65532";
   };
   contents = [

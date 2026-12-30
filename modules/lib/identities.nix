@@ -10,28 +10,38 @@ in
 {
   mkGitConfigTemplate =
     {
-      name,
       email,
-      username,
+      name,
       signingKey,
+      username,
     }:
     {
       file = gitIni.generate "${username}-gitconfig" {
+        commit.gpgsign = true;
+        gpg.format = "ssh";
         user = {
           inherit email name;
           signingkey = signingKey;
         };
-        commit.gpgsign = true;
-        gpg.format = "ssh";
       };
     };
+  mkGlabConfigTemplate = { hosts, username }: {
+    file = yaml.generate "${username}-glabrc" {
+      git_protocol = "https";
+      hosts = mapAttrs (host: token: {
+        inherit token;
+        api_host = host;
+        api_protocol = "https";
+      }) hosts;
+    };
+  };
   mkJujutsuConfigTemplate =
     {
-      name,
       email,
+      extraConfig ? { },
+      name,
       signingKey,
       username,
-      extraConfig ? { },
     }:
     {
       file = toml.generate "${username}-jujutsu-config" (
@@ -48,14 +58,4 @@ in
         } extraConfig
       );
     };
-  mkGlabConfigTemplate = { username, hosts }: {
-    file = yaml.generate "${username}-glabrc" {
-      git_protocol = "https";
-      hosts = mapAttrs (host: token: {
-        api_host = host;
-        api_protocol = "https";
-        inherit token;
-      }) hosts;
-    };
-  };
 }

@@ -4,15 +4,12 @@
   # RKE2 kubelet reserves scaled to this hardware class; without them
   # allocatable equals physical RAM and a large pod can OOM system daemons.
   imports = [ ./rpi.nix ];
-
   boot = {
     # Disable UAS for external USB drives - use more stable usb-storage
     # Blacklist UAS kernel module to prevent crashes on VL805
     blacklistedKernelModules = [ "uas" ];
   };
-
   hardware.raspberry-pi."4".fkms-3d.enable = true;
-
   nixpkgs.overlays = [
     # Envoy's tcmalloc assumes 48-bit VA and aborts at startup on RPi4 nodes
     # (manifests PR #2015, follow-up to #1951): the RPi vendor kernel is built
@@ -42,7 +39,6 @@
         );
     })
   ];
-
   services.knix.extraConfig.kubelet-arg = [
     "kube-reserved=cpu=50m,memory=768Mi"
     "system-reserved=cpu=50m,memory=128Mi"

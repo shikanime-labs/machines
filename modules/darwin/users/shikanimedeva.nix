@@ -38,11 +38,9 @@ in
     programs = {
       docker-cli = {
         contexts.rancher-desktop = {
-          Endpoints = {
-            docker = {
-              Host = "unix://${config.home.homeDirectory}/.rd/docker.sock";
-              SkipTLSVerify = false;
-            };
+          Endpoints.docker = {
+            Host = "unix://${config.home.homeDirectory}/.rd/docker.sock";
+            SkipTLSVerify = false;
           };
           Metadata.Description = "Rancher Desktop moby context";
         };

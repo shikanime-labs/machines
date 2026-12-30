@@ -243,20 +243,18 @@ let
     };
 in
 {
-  flake = {
-    nixosConfigurations = {
-      ashira = mkAshiraNixosConfiguration "x86_64-linux";
-      fushi = mkFushiNixosConfiguration "aarch64-linux";
-      kirvesh = mkKirveshNixosConfiguration "x86_64-linux";
-      krensha = mkKrenshaNixosConfiguration "x86_64-linux";
-      kushira = mkKushiraNixosConfiguration "x86_64-linux";
-      manash = mkManashNixosConfiguration "x86_64-linux";
-      minish = mkMinishNixosConfiguration "aarch64-linux";
-      nalsha = mkNalshaNixosConfiguration "x86_64-linux";
-      nemishi = mkNemishiNixosConfiguration "aarch64-linux";
-      nixtar = mkNixtarNixosConfiguration "x86_64-linux";
-      sashina = mkSashinaNixosConfiguration "x86_64-linux";
-      tulvash = mkTulvashNixosConfiguration "x86_64-linux";
-    };
+  flake.nixosConfigurations = {
+    ashira = mkAshiraNixosConfiguration "x86_64-linux";
+    fushi = mkFushiNixosConfiguration "aarch64-linux";
+    kirvesh = mkKirveshNixosConfiguration "x86_64-linux";
+    krensha = mkKrenshaNixosConfiguration "x86_64-linux";
+    kushira = mkKushiraNixosConfiguration "x86_64-linux";
+    manash = mkManashNixosConfiguration "x86_64-linux";
+    minish = mkMinishNixosConfiguration "aarch64-linux";
+    nalsha = mkNalshaNixosConfiguration "x86_64-linux";
+    nemishi = mkNemishiNixosConfiguration "aarch64-linux";
+    nixtar = mkNixtarNixosConfiguration "x86_64-linux";
+    sashina = mkSashinaNixosConfiguration "x86_64-linux";
+    tulvash = mkTulvashNixosConfiguration "x86_64-linux";
   };
 }

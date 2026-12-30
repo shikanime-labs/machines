@@ -2,12 +2,9 @@
 
 {
   imports = [ ./gh.nix ];
-
   home.packages = [ pkgs.git-credential-manager ];
-
   programs = {
     delta.enable = true;
-
     git = {
       enable = true;
       ignores = [
@@ -20,7 +17,6 @@
         credential.helper = "manager";
       };
     };
-
     jujutsu = {
       enable = true;
       settings = {

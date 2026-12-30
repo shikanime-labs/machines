@@ -10,15 +10,12 @@ in
       inherit (config.networking) hostName;
       inherit (fleet) hosts;
     };
-
     distributedBuilds = true;
-
     linux-builder = {
       enable = false;
       ephemeral = true;
       systems = [ "aarch64-linux" ];
     };
-
     settings.builders-use-substitutes = true;
   };
 }

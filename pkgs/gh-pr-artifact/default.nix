@@ -5,16 +5,7 @@
 }:
 
 buildGo127Module (finalAttrs: {
-  pname = "gh-pr-artifact";
-  version = "0.5.1";
   __structuredAttrs = true;
-  src = fetchFromGitHub {
-    owner = "github";
-    repo = "gh-pr-artifact";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-dhGbMOHe7HMd13Tw+r9sNnRVd/uQ0Awl8AHurOLXfho=";
-  };
-  vendorHash = "sha256-LBa/sMpbPbgMGct6BkKrjWm6QEHM/9PDikChx+ZNSKs=";
   ldflags = [
     "-s"
     "-X=main.version=${finalAttrs.version}"
@@ -25,4 +16,13 @@ buildGo127Module (finalAttrs: {
     license = lib.licenses.mit;
     mainProgram = "gh-pr-artifact";
   };
+  pname = "gh-pr-artifact";
+  src = fetchFromGitHub {
+    hash = "sha256-dhGbMOHe7HMd13Tw+r9sNnRVd/uQ0Awl8AHurOLXfho=";
+    owner = "github";
+    repo = "gh-pr-artifact";
+    tag = "v${finalAttrs.version}";
+  };
+  vendorHash = "sha256-LBa/sMpbPbgMGct6BkKrjWm6QEHM/9PDikChx+ZNSKs=";
+  version = "0.5.1";
 })

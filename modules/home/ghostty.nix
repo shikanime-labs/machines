@@ -17,8 +17,6 @@ with lib;
     };
     systemd.enable = pkgs.stdenv.hostPlatform.isLinux;
   };
-
-  xdg.configFile."ghostty/themes/catppuccin-frappe" = {
-    source = "${config.catppuccin.sources.ghostty}/catppuccin-frappe.conf";
-  };
+  xdg.configFile."ghostty/themes/catppuccin-frappe".source =
+    "${config.catppuccin.sources.ghostty}/catppuccin-frappe.conf";
 }

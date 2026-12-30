@@ -29,8 +29,8 @@ rec {
   isWorkstation = peer: peer.role == "workstation";
   mkHermesA2aAgent =
     {
-      hostName,
       capabilities,
+      hostName,
       url ? "https://${hostName}.taila659a.ts.net:9900",
       ...
     }:
@@ -45,7 +45,7 @@ rec {
     targets:
     builtins.listToAttrs (map (peer: lib.nameValuePair peer.hostName (mkHermesA2aAgent peer)) targets);
   mkHermesA2aPeerToken =
-    { placeholder, peer, ... }: "${peer.hostName}:${placeholder.${mkSopsA2aTokenName peer.hostName}}";
+    { peer, placeholder, ... }: "${peer.hostName}:${placeholder.${mkSopsA2aTokenName peer.hostName}}";
   mkHermesA2aSettings = { a2aTargets, otherPeers, ... }: {
     a2a_agents = mkHermesA2aAgents a2aTargets;
     bot_peers = mkHermesBotPeers otherPeers;
@@ -109,9 +109,9 @@ rec {
   mkSopsA2aApiKeyName = peer: "hermes-agent-api-server-key-${peer}";
   mkSopsA2aSecrets =
     {
+      hosts,
       restartUnits ? [ ],
       sopsFile,
-      hosts,
       ...
     }:
     let
@@ -129,11 +129,11 @@ rec {
     );
   mkSopsA2aTemplates =
     {
-      hostName,
-      owner,
-      otherPeers,
       a2aTargets,
+      hostName,
       hubTrust,
+      otherPeers,
+      owner,
       placeholder,
       ...
     }:
@@ -141,7 +141,7 @@ rec {
       mkHermesA2aPeerTokens =
         peers:
         lib.concatStringsSep "," (
-          map (peer: mkHermesA2aPeerToken { inherit placeholder peer; }) (lib.unique peers)
+          map (peer: mkHermesA2aPeerToken { inherit peer placeholder; }) (lib.unique peers)
         );
       mkHermesA2aTrustedPeers = peers: lib.concatStringsSep "," (map (p: p.hostName) (lib.unique peers));
       mkHermesPeerKeyEnvs =

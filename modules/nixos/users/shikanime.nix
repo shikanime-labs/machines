@@ -49,15 +49,19 @@ in
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
       defaultSopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       defaultSopsFormat = "yaml";
-      secrets.cachix-token = { };
-      secrets.nix-github-token = { };
-      templates.cachix-config.content = toDhall {
-        authToken = config.sops.placeholder.cachix-token;
-        hostname = "https://cachix.org";
+      secrets = {
+        cachix-token = { };
+        nix-github-token = { };
       };
-      templates.nix-user-config.content = ''
-        extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
-      '';
+      templates = {
+        cachix-config.content = toDhall {
+          authToken = config.sops.placeholder.cachix-token;
+          hostname = "https://cachix.org";
+        };
+        nix-user-config.content = ''
+          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
+        '';
+      };
     };
     xdg.configFile."cachix/cachix.dhall".source =
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;

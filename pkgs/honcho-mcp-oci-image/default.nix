@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   version = "3.10.0";
@@ -19,17 +19,26 @@ let
     honcho-mcp:x::
   '';
   honcho-mcp = pkgs.buildNpmPackage {
-    pname = "honcho-mcp";
     inherit version;
-
-    src = pkgs.fetchFromGitHub {
-      owner = "plastic-labs";
-      repo = "honcho";
-      tag = "v${version}";
-      hash = "sha256-quG9Ee0BZRzlvWGOrnCOzqiShYLftgAbGEbs49Fx1SQ=";
+    doInstallCheck = true;
+    dontNpmBuild = true;
+    meta = {
+      description = "Honcho Model Context Protocol server (Streamable HTTP)";
+      homepage = "https://github.com/plastic-labs/honcho/tree/v${version}/mcp";
+      license = lib.licenses.agpl3Only;
+      platforms = pkgs.bun.meta.platforms;
     };
-    sourceRoot = "source/mcp";
-
+    nativeBuildInputs = [ pkgs.bun ];
+    npmDepsHash = "sha256-ZCQruTg8yTVg00oDenz0PYBMw26XIxqH9xpiUAxipyU=";
+    npmFlags = [
+      "--no-audit"
+      "--no-fund"
+    ];
+    pname = "honcho-mcp";
+    postInstallCheck = ''
+      cd "$out/lib/node_modules/honcho-mcp"
+      bun -e 'await import("./src/server.ts")'
+    '';
     # Upstream ships only `bun.lock` and refuses npm in `preinstall`. The two
     # npm files next to this one carry the same pinned versions, without
     # `preinstall`. Dependabot needs both files to read the directory.
@@ -37,32 +46,16 @@ let
       cp ${./package.json} package.json
       cp ${./package-lock.json} package-lock.json
     '';
-
-    npmDepsHash = "sha256-ZCQruTg8yTVg00oDenz0PYBMw26XIxqH9xpiUAxipyU=";
-    npmFlags = [
-      "--no-audit"
-      "--no-fund"
-    ];
-    dontNpmBuild = true;
-    nativeBuildInputs = [ pkgs.bun ];
-    doInstallCheck = true;
-    postInstallCheck = ''
-      cd "$out/lib/node_modules/honcho-mcp"
-      bun -e 'await import("./src/server.ts")'
-    '';
-
-    meta = {
-      description = "Honcho Model Context Protocol server (Streamable HTTP)";
-      homepage = "https://github.com/plastic-labs/honcho/tree/v${version}/mcp";
-      license = lib.licenses.agpl3Only;
-      platforms = pkgs.bun.meta.platforms;
+    sourceRoot = "source/mcp";
+    src = pkgs.fetchFromGitHub {
+      hash = "sha256-quG9Ee0BZRzlvWGOrnCOzqiShYLftgAbGEbs49Fx1SQ=";
+      owner = "plastic-labs";
+      repo = "honcho";
+      tag = "v${version}";
     };
   };
 in
 pkgs.dockerTools.buildLayeredImage {
-  name = "honcho-mcp";
-  tag = "latest";
-
   config = {
     Cmd = [
       "bun"
@@ -72,9 +65,7 @@ pkgs.dockerTools.buildLayeredImage {
       "HOST=0.0.0.0"
       "PORT=3000"
     ];
-    ExposedPorts = {
-      "3000/tcp" = { };
-    };
+    ExposedPorts."3000/tcp" = { };
     User = "65532:65532";
     WorkingDir = "${honcho-mcp}/lib/node_modules/honcho-mcp";
   };
@@ -97,4 +88,6 @@ pkgs.dockerTools.buildLayeredImage {
       "aarch64-linux"
     ];
   };
+  name = "honcho-mcp";
+  tag = "latest";
 }

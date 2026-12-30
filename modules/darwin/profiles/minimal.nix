@@ -5,25 +5,21 @@
     useGlobalPkgs = true;
     useUserPackages = true;
   };
-
   nix = {
     gc = {
       automatic = true;
       interval = [ { Weekday = 7; } ];
       options = "--delete-older-than 30d";
     };
-
     optimise = {
       automatic = true;
       interval = [ { Weekday = 7; } ];
     };
-
     settings = {
       download-buffer-size = 524288000;
       trusted-users = [ "@admin" ];
     };
   };
-
   # This value determines the Darwin release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken It‘s perfectly fine and recommended to leave
