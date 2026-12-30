@@ -1,5 +1,9 @@
 { pkgs, ... }:
 
+let
+  builders = pkgs.callPackage ../../lib/builders.nix { };
+  fleet = pkgs.callPackage ../../lib/fleet.nix { };
+in
 {
   imports = [ ./base.nix ];
   environment.variables.CUA_DRIVER_RS_TELEMETRY_ENABLED = "0";
@@ -26,6 +30,13 @@
         pkgs.stdenv.cc.cc.lib
         pkgs.zlib
       ];
+    };
+    ssh = {
+      extraConfig = ''
+        Host *
+          StrictHostKeyChecking yes
+      '';
+      knownHosts = builders.mkSshKnownHosts { inherit (fleet) hosts services; };
     };
   };
   services = {

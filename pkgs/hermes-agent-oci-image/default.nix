@@ -7,6 +7,8 @@
 }:
 
 let
+  builders = pkgs.callPackage ../../modules/lib/builders.nix { };
+  fleet = pkgs.callPackage ../../modules/lib/fleet.nix { };
   bravePolicies = pkgs.linkFarm "brave-policies" {
     "etc/brave/policies/managed/telemetry.json" = json.generate "brave-telemetry.json" {
       BraveP3AEnabled = false;
@@ -144,6 +146,24 @@ let
       security
     ];
   json = pkgs.formats.json { };
+  sshConf = pkgs.linkFarm "hermes-agent-ssh-conf" {
+    "etc/ssh/ssh_config" = pkgs.writeText "ssh_config" ''
+      Host *
+        StrictHostKeyChecking yes
+    '';
+    "etc/ssh/ssh_known_hosts" = pkgs.writeText "ssh_known_hosts" (
+      lib.concatLines (
+        lib.mapAttrsToList (
+          name:
+          {
+            extraHostNames ? [ ],
+            publicKey,
+          }:
+          "${lib.concatStringsSep "," ([ name ] ++ extraHostNames)} ${publicKey}"
+        ) (builders.mkSshKnownHosts { inherit (fleet) hosts services; })
+      )
+    );
+  };
   python = package.python.withPackages (ps: [
     ps.mpmath
     ps.numpy
@@ -199,6 +219,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.jq
     pkgs.kubectl
     pkgs.nodejs
+    sshConf
     pkgs.openssh
     pkgs.poppler-utils
     python
