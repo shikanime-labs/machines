@@ -37,6 +37,10 @@ in
     services.hermes-agent.settings = {
       fallback_providers = [
         {
+          model = "shikanime/mesh-auto";
+          provider = "shikanime";
+        }
+        {
           model = "shikanime/free-auto";
           provider = "shikanime";
         }

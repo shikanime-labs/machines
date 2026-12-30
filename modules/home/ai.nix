@@ -156,6 +156,10 @@ in
       };
       fallback_providers = [
         {
+          model = "shikanime/mesh-auto";
+          provider = "shikanime";
+        }
+        {
           model = "shikanime/free-auto";
           provider = "shikanime";
         }
