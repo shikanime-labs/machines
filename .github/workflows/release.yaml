@@ -23,7 +23,27 @@ permissions:
         description: Tag or branch to release
         required: true
 jobs:
+  merge-queue:
+    name: Merge Queue
+    runs-on: ubuntu-slim
+    permissions:
+      checks: read
+    outputs:
+      built: ${{ steps.integration.outputs.built }}
+    steps:
+      - id: integration
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          built="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Integration" \
+            --jq 'any(.check_runs[]; .app.slug == "github-actions" and .conclusion == "success")')"
+          echo "built=$built" >> "$GITHUB_OUTPUT"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   nix:
+    if: ${{ needs['merge-queue'].outputs.built != 'true' }}
+    needs:
+      - merge-queue
     permissions:
       contents: read
       packages: write
@@ -62,7 +82,9 @@ jobs:
           ref: ${{ github.ref_name || github.event.inputs.ref_name }}
           repo: ${{ github.repository }}
   skaffold:
+    if: ${{ needs['merge-queue'].outputs.built != 'true' }}
     needs:
+      - merge-queue
       - nix
     permissions:
       contents: read
