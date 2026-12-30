@@ -12,12 +12,48 @@ let
 in
 {
   services = {
-    knix.addons.flux.instance.extraConfig.instance.sync = {
-      interval = "1m";
-      kind = "GitRepository";
-      path = "clusters/kishar/overlays/tailnet";
-      ref = "refs/heads/main";
-      url = "https://github.com/shikanime-labs/manifests.git";
+    rke2 = mkIf (config.services.rke2.role == "server") {
+      autoDeployCharts.flux.values.instance = {
+        cluster.networkPolicy = true;
+        distribution = {
+          registry = "ghcr.io/fluxcd";
+          version = "2.8.8";
+        };
+        kustomize.patches = [
+          {
+            patch = builtins.toJSON [
+              {
+                op = "add";
+                path = "/spec/decryption";
+                value = {
+                  provider = "sops";
+                  secretRef.name = "sops-age";
+                };
+              }
+            ];
+            target.kind = "Kustomization";
+          }
+        ];
+        sync = {
+          interval = "1m";
+          kind = "GitRepository";
+          path = "clusters/kishar/overlays/tailnet";
+          ref = "refs/heads/main";
+          url = "https://github.com/shikanime-labs/manifests.git";
+        };
+      };
+      manifests.rke2-coredns-config.content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-coredns";
+          namespace = "kube-system";
+        };
+        spec.valuesContent = builtins.toJSON {
+          nodelocal.enabled = true;
+          prometheus.service.enabled = true;
+        };
+      };
     };
     tailscale.serve.services.kishar = {
       advertised = true;
@@ -39,10 +75,10 @@ in
       ];
   };
   sops.secrets = {
-    flux-age-key = mkIf (config.services.knix.role == "server") {
+    flux-age-key = mkIf (config.services.rke2.role == "server") {
       sopsFile = ../../../secrets/clusters/kishar/server.enc.yaml;
     };
-    flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+    flux-operator-web-client-secret = mkIf (config.services.rke2.role == "server") {
       sopsFile = ../../../secrets/clusters/kishar/server.enc.yaml;
     };
     rke2-token.sopsFile = ../../../secrets/clusters/kishar/node.enc.yaml;

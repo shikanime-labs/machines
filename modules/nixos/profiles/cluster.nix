@@ -24,92 +24,16 @@ let
 in
 {
   imports = [
+    ./longhorn.nix
     ./machine.nix
     ./monitoring.nix
-    ../knix
+    ./rke2.nix
     ../users/commander.nix
   ];
   networking.firewall.allowedTCPPorts = [
     8642
     9900
   ];
-  services.knix = {
-    auditPolicy = {
-      apiVersion = "audit.k8s.io/v1";
-      kind = "Policy";
-      rules = [
-        {
-          level = "Metadata";
-          resources = [
-            {
-              group = "";
-              resources = [
-                "secrets"
-                "serviceaccounts/token"
-              ];
-            }
-            {
-              group = "rbac.authorization.k8s.io";
-              resources = [
-                "clusterroles"
-                "clusterrolebindings"
-                "roles"
-                "rolebindings"
-              ];
-            }
-          ];
-        }
-        {
-          level = "Metadata";
-          verbs = [
-            "create"
-            "update"
-            "patch"
-            "delete"
-            "deletecollection"
-          ];
-        }
-        {
-          level = "None";
-          verbs = [
-            "get"
-            "list"
-            "watch"
-          ];
-        }
-        { level = "None"; }
-      ];
-    };
-    canal.extraConfig.flannel.resources.requests = {
-      cpu = "100m";
-      memory = "64Mi";
-    };
-    enable = true;
-    manifests.rke2-snapshot-controller-config.content = {
-      apiVersion = "helm.cattle.io/v1";
-      kind = "HelmChartConfig";
-      metadata = {
-        name = "rke2-snapshot-controller";
-        namespace = "kube-system";
-      };
-      spec.valuesContent = builtins.toJSON {
-        controller.resources.requests = {
-          cpu = "10m";
-          memory = "64Mi";
-        };
-      };
-    };
-    multus.extraConfig = {
-      pod.resources = {
-        enabled = true;
-        multus.requests = {
-          cpu = "50m";
-          memory = "16Mi";
-        };
-      };
-      rke2-whereabouts.priorityClassName = "system-node-critical";
-    };
-  };
   systemd.services = {
     tailscale-serve-a2a = {
       after = [

@@ -47,26 +47,28 @@ let
     };
   };
   mkNode = ipv6: { config, ... }: {
-    imports = [ ../modules/nixos/knix ];
-    networking.interfaces.eth1.ipv6.addresses = [
-      {
-        address = ipv6;
-        prefixLength = 64;
-      }
+    imports = [
+      ../modules/nixos/profiles/longhorn.nix
+      ../modules/nixos/profiles/rke2.nix
     ];
-    services = {
-      knix = {
-        enable = true;
-        interface = "eth1";
-        nodeIP = "${config.networking.primaryIPAddress},${ipv6}";
-        tokenFile = "${hostPkgs.writeText "token" "test-token"}";
-      };
-      rke2.images = with config.services.rke2.package; [
+    networking = {
+      firewall.trustedInterfaces = [ "eth1" ];
+      interfaces.eth1.ipv6.addresses = [
+        {
+          address = ipv6;
+          prefixLength = 64;
+        }
+      ];
+    };
+    services.rke2 = {
+      images = with config.services.rke2.package; [
         image
         images-canal-linux-amd64-tar-zst
         images-core-linux-amd64-tar-zst
         images-multus-linux-amd64-tar-zst
       ];
+      nodeIP = "${config.networking.primaryIPAddress},${ipv6}";
+      tokenFile = "${hostPkgs.writeText "token" "test-token"}";
     };
     virtualisation = {
       cores = 2;
@@ -80,14 +82,17 @@ in
   nodes = {
     agent = { nodes, ... }: {
       imports = [ (mkNode "fd42::1") ];
-      services.knix = {
+      services.rke2 = {
         role = "agent";
         serverAddr = "https://${nodes.server.networking.primaryIPAddress}:9345";
       };
       virtualisation.memorySize = 3072;
     };
     server = { pkgs, ... }: {
-      imports = [ (mkNode "fd42::2") ];
+      imports = [
+        (mkNode "fd42::2")
+        ../modules/nixos/profiles/control-plane.nix
+      ];
       environment = {
         sessionVariables.KUBECONFIG = "/etc/rancher/rke2/rke2.yaml";
         systemPackages = with pkgs; [
@@ -95,13 +100,19 @@ in
           xfsprogs
         ];
       };
-      services.knix = {
-        auditPolicy = {
-          apiVersion = "audit.k8s.io/v1";
-          kind = "Policy";
-          rules = [ { level = "Metadata"; } ];
+      services.rke2.manifests.rke2-canal-config.content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-canal";
+          namespace = "kube-system";
         };
-        canal.extraConfig.flannel.iface = "eth1";
+        spec.valuesContent = builtins.toJSON {
+          flannel = {
+            backend = "host-gw";
+            iface = "eth1";
+          };
+        };
       };
       virtualisation = {
         emptyDiskImages = [
@@ -176,7 +187,7 @@ in
             chart = get(f"-n kube-system helmchart {name}")["spec"]
             assert chart["targetNamespace"] == "flux-system", chart
             assert chart["failurePolicy"] == "abort", chart
-        for name in ["rke2-canal", "rke2-coredns", "rke2-multus"]:
+        for name in ["rke2-canal", "rke2-multus", "rke2-snapshot-controller"]:
             get(f"-n kube-system helmchartconfig {name}")
         server.succeed("kubectl -n kube-system rollout status --timeout=300s daemonset/rke2-canal")
         server.succeed("kubectl -n kube-system rollout status --timeout=300s daemonset/rke2-multus")

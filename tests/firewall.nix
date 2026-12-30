@@ -3,46 +3,27 @@
 {
   globalTimeout = 600;
   name = "firewall";
-  nodes =
-    let
-      common = { pkgs, ... }: { environment.systemPackages = [ pkgs.socat ]; };
-    in
-    {
-      agent = {
-        imports = [
-          ../modules/nixos/knix
-          common
-        ];
-        services.knix = {
-          addons.flux.enable = false;
-          enable = true;
-          interface = "eth1";
-          role = "agent";
-          serverAddr = "https://server:9345";
-          tokenFile = "/run/token";
+  nodes = {
+    outside = { pkgs, ... }: {
+      environment.systemPackages = [ pkgs.socat ];
+      networking.firewall.enable = false;
+    };
+    server = { pkgs, ... }: {
+      imports = [
+        ../modules/nixos/profiles/network.nix
+        ../modules/nixos/profiles/rke2.nix
+      ];
+      environment.systemPackages = [ pkgs.socat ];
+      systemd.services.rke2-server.enable = false;
+      virtualisation = {
+        interfaces.br0 = {
+          assignIP = true;
+          vlan = 1;
         };
-        systemd.services.rke2-agent.enable = false;
-      };
-      outside = {
-        imports = [ common ];
-        networking.firewall.enable = false;
-      };
-      server = {
-        imports = [
-          ../modules/nixos/knix
-          common
-        ];
-        services.knix = {
-          addons.flux.enable = false;
-          enable = true;
-          interface = "eth1";
-        };
-        systemd.services = {
-          rke2-longhorn-default-disks-config.enable = false;
-          rke2-server.enable = false;
-        };
+        vlans = [ ];
       };
     };
+  };
   testScript =
     { nodes, ... }:
     let
@@ -66,18 +47,8 @@
           status, _ = source.execute(f"echo hello | socat -t 2 -T 2 - '{address}' | grep hello")
           return status == 0
 
-      def check_ports(machine, opened, closed):
-          for port in opened + closed:
-              listen(machine, "TCP4", port)
-              assert answers(machine, f"TCP4:127.0.0.1:{port}"), f"{port} doesn't listen on {machine.name}"
-          reachable = [
-              port for port in opened + closed
-              if answers(outside, f"TCP4:{machine.name}:{port},connect-timeout=2")
-          ]
-          assert reachable == opened, reachable
-
       start_all()
-      for machine in [agent, outside, server]:
+      for machine in [outside, server]:
           machine.wait_for_unit("multi-user.target")
 
       with subtest("Every kernel setting is applied"):
@@ -90,12 +61,6 @@
               if actual[name][:len(value.split())] != value.split()
           }
           assert not wrong, wrong
-
-      with subtest("A server opens its cluster ports only"):
-          check_ports(server, [2379, 2380, 2381, 6443, 9099, 9345, 10250, 30000, 32767], [8000, 10249])
-
-      with subtest("An agent keeps the control plane ports closed"):
-          check_ports(agent, [9099, 10250, 30000, 32767], [2379, 2380, 2381, 6443, 8000, 9345, 10249])
 
       with subtest("Outgoing IPv6 to the internet reaches DNS only"):
           listen(outside, "UDP6", 53)

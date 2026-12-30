@@ -1,19 +1,16 @@
 {
   name = "longhorn";
   nodes.machine = { pkgs, ... }: {
-    imports = [ ../modules/nixos/knix ];
+    imports = [ ../modules/nixos/profiles/longhorn.nix ];
     environment.systemPackages = with pkgs; [
       e2fsprogs
       tgt
     ];
     networking.hosts."127.0.0.1" = [ "nfs" ];
     security.sudo.wheelNeedsPassword = false;
-    services = {
-      knix.role = "agent";
-      nfs.server = {
-        enable = true;
-        exports = "/export *(rw,fsid=0,insecure,no_root_squash,no_subtree_check)";
-      };
+    services.nfs.server = {
+      enable = true;
+      exports = "/export *(rw,fsid=0,insecure,no_root_squash,no_subtree_check)";
     };
     systemd = {
       services.tgtd = {

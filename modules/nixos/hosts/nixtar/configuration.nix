@@ -1,6 +1,7 @@
 {
   imports = [
     ../../../../modules/nixos/profiles/cluster.nix
+    ../../../../modules/nixos/profiles/control-plane.nix
     ../../../../modules/nixos/profiles/anshar.nix
     ../../../../modules/nixos/profiles/graphical.nix
     ../../../../modules/nixos/profiles/inference.nix
@@ -32,18 +33,36 @@
     # shared hardware module.
     openrazer.users = [ "shikanime" ];
   };
-  networking.hostName = "nixtar";
+  networking = {
+    firewall.interfaces.tailscale0 = {
+      allowedTCPPortRanges = [
+        {
+          from = 30000;
+          to = 32767;
+        }
+      ];
+      allowedTCPPorts = [
+        2379
+        2380
+        2381
+        6443
+        9099
+        9345
+        10250
+      ];
+    };
+    hostName = "nixtar";
+  };
   # Re-enable the setuid pkexec wrapper so GUI tools that escalate via
   # pkexec (gparted, etc.) can gain root from a non-root desktop session.
   security.polkit.enablePkexecWrapper = true;
   services = {
-    knix = {
-      interface = "tailscale0";
-      labels = {
-        "beta.kubernetes.io/instance-type" = "razer-blade-17";
-        "node.kubernetes.io/instance-type" = "razer-blade-17";
-      };
+    rke2 = {
       nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
+      nodeLabel = [
+        "beta.kubernetes.io/instance-type=razer-blade-17"
+        "node.kubernetes.io/instance-type=razer-blade-17"
+      ];
     };
     tzupdate.enable = true;
   };

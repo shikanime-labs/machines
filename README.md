@@ -71,13 +71,20 @@ Shared module layers.
     screen recording
   - `minimal.nix` - minimal Home Manager defaults
   - `follower.nix` - RKE2 server that joins the leader
-  - `leader.nix` - settings of every RKE2 server
+  - `leader.nix` - RKE2 servers of nishir and kishar: Canal and Flux secrets
   - `agent.nix` - RKE2 agent that joins the leader
   - `distributed.nix` - remote build machines and distributed build settings
-  - `cluster.nix` - what every cluster shares, nixtar included: RKE2 settings,
+  - `cluster.nix` - what every cluster shares, nixtar included: RKE2, Longhorn,
     monitoring and the Hermes endpoints on Tailscale
-  - `node.nix` - what every server node adds: comin auto-deploy, bridge
-    firewalling, wifi and remote builds
+  - `rke2.nix` - RKE2 and its kernel settings on every cluster node
+  - `control-plane.nix` - what every RKE2 server adds, nixtar included: flags,
+    audit policy, Multus and metrics
+  - `flux.nix` - the Flux operator and instance charts
+  - `longhorn.nix` - what Longhorn needs on the host
+  - `longhorn-disks.nix` - tells Longhorn which disks a server has
+  - `network.nix` - the LAN bridge of the server nodes: firewall and IPv6
+  - `node.nix` - what every server node adds: comin auto-deploy,
+    wifi and remote builds
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
@@ -86,8 +93,6 @@ Shared module layers.
     metrics label
   - `monitoring.nix` - metrics and log upload of cluster nodes and workstations
 - `modules/nixos/hardware/` contains per-machine hardware modules
-- `modules/nixos/knix/` is Knix, the RKE2 module behind `services.knix`: one file
-  per concern, imported by `cluster.nix`
 - `modules/nixos/users/` contains shared user modules — the `operator-*` agent
   users and the human users — imported by host definitions
 - `modules/lib/` contains shared Nix libraries
@@ -123,7 +128,7 @@ hermes-agent build and the OCI images.
 
 ### `tests/`
 
-Virtual machine tests of `modules/nixos/knix/`: the firewall, a two-node cluster
+Virtual machine tests of the cluster profiles: the firewall, a two-node cluster
 and the host programs of Longhorn. `nix flake check` runs them on x86_64 Linux,
 and they need KVM.
 

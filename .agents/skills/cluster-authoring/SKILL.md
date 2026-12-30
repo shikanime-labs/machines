@@ -1,46 +1,42 @@
 ---
-name: knix-authoring
-description: Use when changing modules/nixos/knix, the RKE2 module behind services.knix - an option, an RKE2 setting, the firewall, kernel settings, or the Flux, Longhorn, Multus and CoreDNS addons.
+name: cluster-authoring
+description: Use when changing RKE2 on the cluster nodes - a flag, the audit policy, the cluster firewall, kernel settings, or the Flux, Longhorn, Canal, Multus and CoreDNS setup.
 version: 0.1.0
 author: Automata
 license: Apache-2.0
 platforms: [linux, macos]
 metadata:
   hermes:
-    tags: [nixos, rke2, kubernetes, longhorn, knix]
+    tags: [nixos, rke2, kubernetes, longhorn, flux]
     related_skills:
       - machines-change
+      - module-authoring
       - fleet-rollout
 ---
 
-# Change Knix Safely
+# Change RKE2 on the Nodes Safely
 
-Knix is a NixOS module that runs RKE2. It configures the control plane and the
-network of real clusters, so a mistake here can cut off every node. A merge
-reaches every node that follows `main` by itself. Read `machines-change` first,
-then follow the steps in order.
+These profiles run RKE2 with the NixOS options `services.rke2`. They configure
+the control plane and the network of real clusters, so a mistake can cut off
+every node. A merge reaches every node that follows `main` by itself. Read
+`machines-change` first, then follow the steps in order.
 
 ## 1. Find the file
 
+All in `modules/nixos/profiles/`.
+
 | Concern | File |
 | --- | --- |
-| General options under `services.knix` | `modules/nixos/knix/knix.nix` |
-| RKE2 flags, kernel settings, firewall | `modules/nixos/knix/rke2.nix` |
-| Pod network | `modules/nixos/knix/canal.nix`, `modules/nixos/knix/multus.nix` |
-| Cluster DNS | `modules/nixos/knix/coredns.nix` |
-| Flux operator and instance | `modules/nixos/knix/flux.nix` |
-| Longhorn and what it needs on the host | `modules/nixos/knix/longhorn.nix` |
-| Prometheus resource definitions | `modules/nixos/knix/prometheus.nix` |
+| RKE2 and kernel settings on every node | `rke2.nix` |
+| The LAN bridge `br0`: firewall, IPv6 | `network.nix` |
+| RKE2 servers: flags, audit policy, Multus, metrics | `control-plane.nix` |
+| Flux operator and instance charts | `flux.nix` |
+| What Longhorn needs on the host | `longhorn.nix` |
+| The disks a server offers to Longhorn | `longhorn-disks.nix` |
+| Pod network (Canal) | `leader.nix`, and `anshar.nix` for `nixtar` |
+| Cluster DNS, Flux values and sync | `nishir.nix`, `kishar.nix`, `anshar.nix` |
 
-One concern per file. A new one gets its own file, plus a line in
-`modules/nixos/knix/default.nix`.
-
-Does the change belong here?
-
-- True for any RKE2 cluster: in `modules/nixos/knix`.
-- True for one cluster or machine: in its profile or host file, through an
-  option.
-- An app or anything that Flux can apply: in `manifests`.
+An app or anything that Flux can apply goes in the `manifests` repository.
 
 ## 2. Look before editing
 
@@ -50,11 +46,11 @@ Read the module, and search who sets the option:
 grep -rn "<option>" modules
 ```
 
-Before you add an option, check that `extraConfig` can't already do it.
+Use an option of `services.rke2` when there is one, and `extraFlags` for the
+rest. Do not add options of our own.
 
 ## 3. Edit
 
-- When an option name has to change, change its users in the same PR.
 - Scripts with real logic are Rust, inline, with `pkgs.writers.writeRustBin`
   and its defaults.
 - Never lower a NixOS default, such as `vm.max_map_count`. Compare first.
@@ -98,9 +94,15 @@ A change that must go node by node needs its plan before the merge: see
 
 ## Pitfalls
 
-- **A list replaces the default list.** `extraConfig` values are merged over
-  the defaults, but lists are not joined. Repeat the entries you want to keep.
+- **Chart values and manifests do not merge.** Two files that set
+  `values.instance` or `content` for the same name lose one of the two, without
+  an error. Write each of them whole, in one file.
+- **The order of flags matters to systemd.** A new order restarts RKE2, even
+  when the flags are the same.
 - **Agents get no static manifests, charts or audit policy.** Only servers do.
+  `nishir.nix` reaches agents too, so it checks the role first.
+- **Everything that enters through `br0` is accepted**, so a port list for `br0`
+  does nothing.
 - **Outgoing IPv6 to global addresses is rejected** on the cluster interface,
   except for DNS and neighbour discovery. A new exception goes before the
   reject rule. Programs that try IPv6 first look slow because of this rule.

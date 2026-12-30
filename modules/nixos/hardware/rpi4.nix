@@ -39,10 +39,10 @@
         );
     })
   ];
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=50m,memory=768Mi"
-    "system-reserved=cpu=50m,memory=128Mi"
-    "eviction-hard=memory.available<300Mi"
-    "eviction-minimum-reclaim=memory.available=100Mi"
+  services.rke2.extraFlags = [
+    "--kubelet-arg=kube-reserved=cpu=50m,memory=768Mi"
+    "--kubelet-arg=system-reserved=cpu=50m,memory=128Mi"
+    "--kubelet-arg=eviction-hard=memory.available<300Mi"
+    "--kubelet-arg=eviction-minimum-reclaim=memory.available=100Mi"
   ];
 }

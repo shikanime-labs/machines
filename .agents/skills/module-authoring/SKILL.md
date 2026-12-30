@@ -9,7 +9,7 @@ metadata:
   hermes:
     tags: [nix, nixos, home-manager, modules, machines]
     related_skills:
-      - knix-authoring
+      - cluster-authoring
       - machines-change
       - secrets-authoring
 ---
@@ -22,9 +22,10 @@ metadata:
 | --- | --- |
 | Every machine | `modules/nixos/profiles/base.nix` or `machine.nix` |
 | Every cluster, `nixtar`'s included | `modules/nixos/profiles/cluster.nix` |
-| Kubernetes on the nodes, for any RKE2 cluster | `modules/nixos/knix/`, see `knix-authoring` |
+| RKE2 on any cluster | see `cluster-authoring` |
 | Every server node, so not `nixtar` | `modules/nixos/profiles/node.nix` |
-| Servers only (control plane) | `modules/nixos/profiles/leader.nix` |
+| Every RKE2 server, `nixtar` included | `modules/nixos/profiles/control-plane.nix` |
+| RKE2 servers of nishir and kishar | `modules/nixos/profiles/leader.nix` |
 | Agents only | `modules/nixos/profiles/agent.nix` |
 | One cluster | `modules/nixos/profiles/{nishir,kishar,anshar}.nix` |
 | Every laptop or desktop | `modules/nixos/profiles/workstation.nix`, `graphical.nix` |
@@ -116,7 +117,7 @@ first SSH connection. Every machine refuses a server whose key is not in
 ## Pitfalls
 
 - **The same option in two modules fails** unless it is a list or a set. Move
-  it to the more shared file. For one that Knix sets, change `modules/nixos/knix`.
+  it to the more shared file.
 - **Desktops are the hosts that import `graphical.nix`.** Labels in `fleet.nix`
   install nothing.
 - **A program for Linux only can't go in a file that the Mac imports.**

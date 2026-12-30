@@ -59,12 +59,12 @@
   };
   services = {
     fstrim.enable = true;
-    knix.extraConfig.kubelet-arg = [
-      "kube-reserved=cpu=500m,memory=2Gi"
-      "system-reserved=cpu=250m,memory=1Gi"
-      "eviction-hard=memory.available<2Gi"
+    rke2.extraFlags = [
+      "--kubelet-arg=kube-reserved=cpu=500m,memory=2Gi"
+      "--kubelet-arg=system-reserved=cpu=250m,memory=1Gi"
+      "--kubelet-arg=eviction-hard=memory.available<2Gi"
       # The AMD GPU driver cannot report device health; the kubelet retries every 5 s.
-      "feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
+      "--kubelet-arg=feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
     ];
   };
   systemd.network.links."10-um880-plus-lan" = {

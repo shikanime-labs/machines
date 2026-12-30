@@ -66,10 +66,10 @@
   };
   services = {
     fstrim.enable = true;
-    knix.extraConfig.kubelet-arg = [
-      "kube-reserved=cpu=250m,memory=1536Mi"
-      "system-reserved=cpu=250m,memory=1Gi"
-      "eviction-hard=memory.available<500Mi"
+    rke2.extraFlags = [
+      "--kubelet-arg=kube-reserved=cpu=250m,memory=1536Mi"
+      "--kubelet-arg=system-reserved=cpu=250m,memory=1Gi"
+      "--kubelet-arg=eviction-hard=memory.available<500Mi"
     ];
   };
   # NIC performance tuning: hardware offloads + RPS for both Intel i226-V ports.
