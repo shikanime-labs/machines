@@ -3,12 +3,12 @@
     ../../../../modules/nixos/profiles/cluster.nix
     ../../../../modules/nixos/profiles/anshar.nix
     ../../../../modules/nixos/profiles/graphical.nix
+    ../../../../modules/nixos/profiles/inference.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
     ../../../../modules/nixos/users/meika.nix
     ../../../../modules/nixos/users/shikanime.nix
     ../../../../modules/nixos/users/operator-13o.nix
   ];
-
   # Windows dual-boot: mount Windows partition read-only
   fileSystems = {
     "/" = {
@@ -20,13 +20,11 @@
       fsType = "vfat";
     };
   };
-
   hardware = {
     nvidia.prime = {
       intelBusId = "PCI:0:2:0";
       nvidiaBusId = "PCI:1:0:0";
     };
-
     # The openrazer module creates an `openrazer` group whose members come ONLY
     # from hardware.openrazer.users. Without shikanime listed, openrazer-daemon.service
     # exits 1 ("User is not a member of the openrazer group") and the user service
@@ -34,13 +32,10 @@
     # shared hardware module.
     openrazer.users = [ "shikanime" ];
   };
-
   networking.hostName = "nixtar";
-
   # Re-enable the setuid pkexec wrapper so GUI tools that escalate via
   # pkexec (gparted, etc.) can gain root from a non-root desktop session.
   security.polkit.enablePkexecWrapper = true;
-
   services = {
     knix = {
       interface = "tailscale0";
@@ -52,11 +47,9 @@
     };
     tzupdate.enable = true;
   };
-
   sops = {
-    defaultSopsFile = ../../../../secrets/nixtar.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/nixtar.enc.yaml;
     defaultSopsFormat = "yaml";
   };
-
   system.stateVersion = "26.05";
 }

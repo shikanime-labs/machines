@@ -5,7 +5,6 @@
     ../../../../modules/nixos/hardware/beelink-eq.nix
     ../../../../modules/nixos/users/operator-12o.nix
   ];
-
   disko.devices.disk.remilia = {
     content = {
       format = "xfs";
@@ -21,9 +20,7 @@
     device = "/dev/disk/by-label/remilia";
     type = "disk";
   };
-
   hardware.facter.reportPath = ./facter.json;
-
   networking = {
     defaultGateway = {
       address = "192.168.1.1";
@@ -37,20 +34,16 @@
       }
     ];
   };
-
-  services = {
-    knix = {
-      labels = {
-        "beta.kubernetes.io/instance-type" = "beelink-eq14";
-        "node.kubernetes.io/instance-type" = "beelink-eq14";
-      };
-      nodeIP = "192.168.1.64,2a02:8424:7899:f201:d401:edff:febb:57bc";
-      serverAddr = "https://192.168.1.28:9345";
+  services.knix = {
+    labels = {
+      "beta.kubernetes.io/instance-type" = "beelink-eq14";
+      "node.kubernetes.io/instance-type" = "beelink-eq14";
     };
+    nodeIP = "192.168.1.64,2a02:8424:7899:f201:d401:edff:febb:57bc";
+    serverAddr = "https://192.168.1.28:9345";
   };
-
   sops = {
-    defaultSopsFile = ../../../../secrets/nalsha.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/nalsha.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }

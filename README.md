@@ -102,6 +102,7 @@ Shared module layers.
   — `modules/home/ai.nix` carries the hermes-agent service config,
   `modules/home/graphical.nix` the Wayland session stack, alongside shell,
   editor, font, VCS, and workstation settings
+  - `identities/` - Git, Jujutsu and glab personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
     `packages.nix` the package outputs, and `devenv.nix` the dev shell
@@ -109,8 +110,8 @@ Shared module layers.
 ### `docs/`
 
 Canonical in-repo documentation: `a2a-mesh.md`, `automata-vault.md`,
-`hermes-agent-build-pins.md`, and `nix-build-dirs.md`. The repository wiki
-mirrors these pages.
+`hermes-agent-build-pins.md`, `identities.md`, and `nix-build-dirs.md`. The
+repository wiki mirrors these pages.
 
 ### `pkgs/`
 
@@ -135,6 +136,14 @@ The stack reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`, `GPG_PRIVATE_KEY` and
 Encrypted secrets managed by `sops-nix`.
 
 - files use the `*.enc.yaml` naming convention
+- `clusters/<cluster>/` - `node.enc.yaml` for every node of the cluster,
+  `server.enc.yaml` for its servers only
+- `hosts/<host>.enc.yaml` - one machine
+- `identities/<name>.enc.yaml` - the personas in `docs/identities.md`
+- `shared/` - `machine.enc.yaml` for every machine, `wifi.enc.yaml` for the
+  cluster nodes
+- `users/<user>/` - `login.enc.yaml` for the password hash, `home.enc.yaml` for
+  the secrets of the Home Manager configuration
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 
@@ -236,10 +245,10 @@ for build and workflow tasks.
 
 ## Secret Handling
 
-Most hosts consume encrypted data from `secrets/<host>.enc.yaml`.
-Every node of a cluster can decrypt `secrets/<cluster>.enc.yaml`. Only its
-servers can decrypt `secrets/<cluster>/server.enc.yaml`. The identity keys can
-decrypt both.
+Most hosts consume encrypted data from `secrets/hosts/<host>.enc.yaml`.
+Every node of a cluster can decrypt `secrets/clusters/<cluster>/node.enc.yaml`.
+Only its servers can decrypt `secrets/clusters/<cluster>/server.enc.yaml`. The
+identity keys can decrypt both.
 
 - host configs point `sops.defaultSopsFile` at their matching secret file
 - secrets are restarted through systemd unit hooks where required
@@ -260,6 +269,11 @@ The Linux nodes run three RKE2 clusters over Tailscale:
 workstation profile. Several hosts share remote build configuration through
 `modules/nixos/profiles/distributed.nix`, which lets local builds offload work
 to the other machines.
+
+Every machine and the Hermes image refuse SSH servers they don't know. Host keys
+are in `modules/lib/fleet.nix`: add a new machine's or service's key there, and
+replace it when its host key changes. For a server outside the fleet, check its
+fingerprint once and connect with `ssh -o StrictHostKeyChecking=ask <host>`.
 
 ## Related Repos
 

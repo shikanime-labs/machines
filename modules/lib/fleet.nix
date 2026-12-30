@@ -29,6 +29,7 @@ _: {
       ];
       hostName = "fushi";
       machineType = "rpi-4";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILrDoPfjV+jRuGXdsc+TlgaL/+eO9pPqav6SG+tl1nPC";
       role = "worker";
     }
     {
@@ -89,6 +90,7 @@ _: {
       ];
       hostName = "minish";
       machineType = "rpi-4";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFWXSOEAx3pEzeoaqKV4gCCEVK3do+f2oJWlL++lGA/N";
       role = "worker";
     }
     {
@@ -122,6 +124,7 @@ _: {
       ];
       hostName = "nixtar";
       machineType = "razer-blade-17";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICcKKPtgEbbRsCsnDME9fmIeJqSxdu2ZmhEb0mXEt1eD";
       role = "workstation";
     }
     {
@@ -152,7 +155,22 @@ _: {
       ];
       hostName = "telsha";
       machineType = "apple-m4-mac-mini";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILmwLQTOTFjUWdmuvCvWP4/gULGZRNvBQEytBpSj79ig";
       role = "workstation";
+    }
+  ];
+  services = [
+    {
+      hostName = "copyparty.i.shikanime.studio";
+      publicKey = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBP0d2WVQk5GJZv8IojLWaIdsreRl8sxZR140jAXd7yNrJM5GSJQhxk4Ro85tnXDSYTzddS3CuQv8RWoJJy3A0ZhOu2IN/6XGTEofdN4bzIw0dTZ8GogOXAy54x554go5hQ==";
+    }
+    {
+      hostName = "forgejo.i.shikanime.studio";
+      publicKey = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDV2H0fsRkSObaGCWEobbfBxhNEMHXRzPhv0D/dv8UmrjkvNaLp75XcmKf/ue4qtIo8rirMeisU0NH076fi9j94EaZlSB9FKhtvYHBnkO+yySdu0YdeKpS7qEM8j0Pkd7Momv4fDJwPDwwu4LN5ukj8rEqZtKF2VET8C3JyPbarECKy+2XSu02qIbZB18B9JzFBpfGmOjjXPvhpjYSjPVMReWC3n3d39ZdbVhP4rzDDquvIyii0bkHBd1anY/JimlRGxaUypDlG/tizAtIxyqWQBXRCHNOVHi4roAgsH+ehKyMLfL9kOlroUOkkg404cLICXqsLIqk2bFAY29E6Ww2tO++EFdO8pdXwU9krfpPGXpFMxpQtIqR0Y6E34v52g91S2WJyL58FSU/CXiUaznq1AInG3BCkbM/Di3beEg7zFTngK56CaHftxApj2Td/pMueH6GXe/flinCsHOa11PRr/a+WQvFh6oIVj7E82ylTMA/He3ZO/s9cOdwJEIttpafxcbUVtU5Mc/ch8nJWcJqRJNKKsYIYcQ2mOTln5DF/jYsavJwOTX2j6cYnhEiipW67orFLCZxPYtAJJ3yrCgJCi7l6jeXjR4cLz8rc0sf/hbJEXY+MTWsYNdzG06Pi1y9OwGpg/TtEmWfaUouEUVqC3dvv+Sq4oTuqGGIQlihIQQ==";
+    }
+    {
+      hostName = "github.com";
+      publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
     }
   ];
 }

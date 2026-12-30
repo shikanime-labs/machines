@@ -18,7 +18,6 @@ in
     ./machine.nix
     ./workstation.nix
   ];
-
   boot = {
     consoleLogLevel = 3;
     kernelParams = [
@@ -30,14 +29,12 @@ in
       logo = ../../../wallpapers/shikanime-logo.png;
     };
   };
-
   catppuccin = {
     accent = "red";
     autoEnable = true;
     enable = true;
     flavor = "latte";
   };
-
   environment = {
     # Host polkit policy for Bitwarden's "Unlock with system authentication".
     # Required so the in-session polkit agent can surface the
@@ -57,9 +54,7 @@ in
           </action>
       </policyconfig>
     '';
-
     sessionVariables.TERMINAL = "ghostty";
-
     # Gaming + laptop utilities the graphical session needs at the system level.
     systemPackages =
       with pkgs;
@@ -86,34 +81,27 @@ in
       ++ screenshot
       ++ wayland;
   };
-
   hardware = {
     # WiFi / Bluetooth firmware for the laptop radios.
     bluetooth.enable = true;
     enableRedistributableFirmware = true;
-
     # Steam Input / Steam Controller udev rules (Valve's 60-steam-input.rules +
     # 60-steam-vr.rules) so gamepads grant the seated user uaccess without root.
     steam-hardware.enable = true;
   };
-
+  networking.networkmanager.enable = true;
   programs = {
     dux-shell.enable = true;
-
     gamemode = {
       enable = true;
       settings.general.renice = 10;
     };
-
     gamescope.enable = true;
-
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
     };
-
     niri.enable = true;
-
     # OBS Studio — video recording and live streaming with recommended plugins
     # and virtual camera support (for Zoom/Teams). Hardware-accelerated on NVIDIA.
     obs-studio = {
@@ -128,7 +116,6 @@ in
         obs-gstreamer # GStreamer source/encoder/filter
       ];
     };
-
     steam = {
       enable = true;
       gamescopeSession = {
@@ -141,20 +128,15 @@ in
       remotePlay.openFirewall = true;
     };
   };
-
-  networking.networkmanager.enable = true;
-
   security = {
     pam.services.dankshell.fprintAuth = false;
     polkit.enable = true;
     rtkit.enable = true;
   };
-
   services = {
     # Comin declarative remote deployment — enables the systemd user service
     # that applies NixOS configurations from a remote builder.
     comin.desktop.enable = true;
-
     displayManager.dux-greeter = {
       compositor = {
         customConfig = ''
@@ -176,14 +158,11 @@ in
       enable = true;
       logs.save = true;
     };
-
     flatpak.enable = true;
-
     # Fingerprint reader stack. Wires pam_fprintd into the auth path so the
     # polkit agent can surface a fingerprint gate for Bitwarden's
     # "Unlock with system authentication". Enroll with `fprintd-enroll` as the user.
     fprintd.enable = true;
-
     # Secret Service daemon so Thunderbird's login manager stores credentials
     # encrypted (Niri ships no keyring today).
     gnome = {
@@ -192,50 +171,45 @@ in
       gnome-software.enable = true;
       sushi.enable = true;
     };
-
     # GVfs: trash, removable-media mount, and network shares for nautilus.
     gvfs.enable = true;
-
     hardware.bolt.enable = true;
-
     # Let niri own the lid-close action (lock-and-suspend) instead of logind's
     # default suspend, which would race with niri's switch-events rule.
     logind.settings.Login = {
       HandleLidSwitch = "ignore";
       HandleLidSwitchDocked = "ignore";
     };
-
     pcscd.enable = true;
-
     power-profiles-daemon.enable = true;
-
     upower.enable = true;
-
     # XWayland for the rare X11 app under Niri. Keep xserver on for the XWayland socket.
     # videoDrivers = [ "nvidia" ] is supplied by nixos-hardware's common-gpu-nvidia.
     xserver.enable = true;
   };
-
-  # Expose LM Studio over Tailscale HTTPS (ts.net endpoint on :1234). Runs after
-  # tailscaled is up; `serve` persists in tailscaled state after first apply.
-  systemd.services.tailscale-serve-lmstudio = {
-    after = [ "tailscaled.service" ];
-    description = "Expose LM Studio over Tailscale serve";
-    script = ''
-      ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234
-    '';
-    serviceConfig = {
-      ExecStartPre = "+${tailscale-serve-wait}";
-      RemainAfterExit = true;
-      Restart = "on-failure";
-      RestartSec = "5s";
-      Type = "oneshot";
+  systemd = {
+    # Expose LM Studio over Tailscale HTTPS (ts.net endpoint on :1234). Runs after
+    # tailscaled is up; `serve` persists in tailscaled state after first apply.
+    services.tailscale-serve-lmstudio = {
+      after = [
+        "tailscaled.service"
+        "tailscale-serve.service"
+      ];
+      description = "Expose LM Studio over Tailscale serve";
+      script = ''
+        ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234
+      '';
+      serviceConfig = {
+        ExecStartPre = "+${tailscale-serve-wait}";
+        RemainAfterExit = true;
+        Restart = "on-failure";
+        RestartSec = "5s";
+        Type = "oneshot";
+      };
+      wantedBy = [ "multi-user.target" ];
+      wants = [ "tailscaled.service" ];
     };
-    wantedBy = [ "multi-user.target" ];
-    wants = [ "tailscaled.service" ];
+    user.services.dms.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
   };
-
-  systemd.user.services.dms.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
-
   xdg.portal.enable = true;
 }

@@ -31,7 +31,6 @@ rec {
           system = "x86_64-linux";
         }
     );
-
   mkBuildMachines =
     { hostName, hosts, ... }:
     builtins.filter (machine: mkHostname hostName != machine.hostName) (
@@ -46,18 +45,17 @@ rec {
         ) hosts
       )
     );
-
   mkHostname = hostName: "${hostName}.taila659a.ts.net";
-
   mkSshKnownHosts =
-    { hostName, hosts, ... }:
-    lib.mapAttrs' (name: publicKey: lib.nameValuePair (mkHostname name) publicKey) (
-      lib.filterAttrs (peer: _publicKey: peer != hostName) (
-        builtins.listToAttrs (
-          map (host: lib.nameValuePair host.hostName host.publicKey) (
-            builtins.filter (host: host ? publicKey) hosts
-          )
-        )
-      )
+    { hosts, services, ... }:
+    builtins.listToAttrs (
+      map (
+        { hostName, publicKey, ... }:
+        lib.nameValuePair hostName {
+          inherit publicKey;
+          extraHostNames = [ (mkHostname hostName) ];
+        }
+      ) (builtins.filter (host: host ? publicKey) hosts)
+      ++ map ({ hostName, publicKey }: lib.nameValuePair hostName { inherit publicKey; }) services
     );
 }

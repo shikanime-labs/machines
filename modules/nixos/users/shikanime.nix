@@ -21,31 +21,14 @@ in
       ../../../modules/home/ghostty.nix
       ../../../modules/home/graphical.nix
       ../../../modules/home/helix.nix
+      ../../../modules/home/identities/gouv.nix
+      ../../../modules/home/identities/shikanime.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/vcs.nix
       ../../../modules/home/workstation.nix
       ../../../modules/home/zed-editor.nix
     ];
     home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
-    identities = {
-      automata = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
-        ];
-      };
-      enable = true;
-      glab.enable = true;
-      gouv = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
-        ];
-      };
-      shikanime.enable = true;
-    };
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
     programs.hermes-agent = {
       desktop.enable = true;
@@ -64,17 +47,21 @@ in
     };
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
-      defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
+      defaultSopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       defaultSopsFormat = "yaml";
-      secrets.cachix-token = { };
-      secrets.nix-github-token = { };
-      templates.cachix-config.content = toDhall {
-        authToken = config.sops.placeholder.cachix-token;
-        hostname = "https://cachix.org";
+      secrets = {
+        cachix-token = { };
+        nix-github-token = { };
       };
-      templates.nix-user-config.content = ''
-        extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
-      '';
+      templates = {
+        cachix-config.content = toDhall {
+          authToken = config.sops.placeholder.cachix-token;
+          hostname = "https://cachix.org";
+        };
+        nix-user-config.content = ''
+          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
+        '';
+      };
     };
     xdg.configFile."cachix/cachix.dhall".source =
       config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
@@ -87,7 +74,7 @@ in
     secrets = {
       hermes-agent-inference-api-key = {
         restartUnits = [ "home-manager-shikanime.service" ];
-        sopsFile = ../../../secrets/machine.enc.yaml;
+        sopsFile = ../../../secrets/shared/machine.enc.yaml;
       };
       shikanime-age-keys = {
         group = "users";
@@ -97,7 +84,7 @@ in
       shikanime-hashed-password = {
         key = "hashed-password";
         neededForUsers = true;
-        sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
+        sopsFile = ../../../secrets/users/shikanime/login.enc.yaml;
       };
     };
     templates = peers.mkHermesEnvTemplates {

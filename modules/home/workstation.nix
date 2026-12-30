@@ -8,12 +8,7 @@
 with lib;
 
 let
-  mkSshHeadlessHost = user: {
-    SetEnv.TERM = "xterm-256color";
-    User = user;
-  };
-  mkSshWorkstationHost = user: {
-    ForwardX11 = true;
+  mkSshHost = user: {
     SetEnv.TERM = "xterm-256color";
     User = user;
   };
@@ -81,19 +76,19 @@ in
       enable = true;
       enableDefaultConfig = false;
       settings = {
-        "ashira.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "fushi.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "krensha.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "kushira.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "manash.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "minish.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "nalsha.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "nemishi.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shikanime";
-        "sashina.taila659a.ts.net" = mkSshHeadlessHost "commander";
-        "thinkcentre-m710t.tailfb4bb2.ts.net" = mkSshWorkstationHost "william-phetsinorath";
-        "tulvash.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "ashira.taila659a.ts.net" = mkSshHost "commander";
+        "fushi.taila659a.ts.net" = mkSshHost "commander";
+        "kirvesh.taila659a.ts.net" = mkSshHost "commander";
+        "krensha.taila659a.ts.net" = mkSshHost "commander";
+        "kushira.taila659a.ts.net" = mkSshHost "commander";
+        "manash.taila659a.ts.net" = mkSshHost "commander";
+        "minish.taila659a.ts.net" = mkSshHost "commander";
+        "nalsha.taila659a.ts.net" = mkSshHost "commander";
+        "nemishi.taila659a.ts.net" = mkSshHost "commander";
+        "nixtar.taila659a.ts.net" = mkSshHost "shikanime";
+        "sashina.taila659a.ts.net" = mkSshHost "commander";
+        "thinkcentre-m710t.tailfb4bb2.ts.net" = mkSshHost "william-phetsinorath";
+        "tulvash.taila659a.ts.net" = mkSshHost "commander";
       };
     };
     zoxide.enable = true;

@@ -44,11 +44,7 @@ let
   hermesAgentModules = [
     { home-manager.sharedModules = [ inputs.hermes-agent.homeManagerModules.default ]; }
   ];
-  mkAiModules =
-    system:
-    [ { home-manager.sharedModules = [ inputs.identities.homeModules.default ]; } ]
-    ++ hermesAgentModules
-    ++ (mkCuaDriverModules system);
+  mkAiModules = system: hermesAgentModules ++ (mkCuaDriverModules system);
   mkBeelinkClusterModules =
     system:
     [
@@ -90,14 +86,7 @@ let
     system:
     (mkAiModules system)
     ++ (mkBaseModules system)
-    ++ [
-      {
-        home-manager.sharedModules = [
-          inputs.devlib.homeModules.default
-          inputs.identities.homeModules.default
-        ];
-      }
-    ];
+    ++ [ { home-manager.sharedModules = [ inputs.devlib.homeModules.default ]; } ];
   mkAshiraNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {
@@ -254,20 +243,18 @@ let
     };
 in
 {
-  flake = {
-    nixosConfigurations = {
-      ashira = mkAshiraNixosConfiguration "x86_64-linux";
-      fushi = mkFushiNixosConfiguration "aarch64-linux";
-      kirvesh = mkKirveshNixosConfiguration "x86_64-linux";
-      krensha = mkKrenshaNixosConfiguration "x86_64-linux";
-      kushira = mkKushiraNixosConfiguration "x86_64-linux";
-      manash = mkManashNixosConfiguration "x86_64-linux";
-      minish = mkMinishNixosConfiguration "aarch64-linux";
-      nalsha = mkNalshaNixosConfiguration "x86_64-linux";
-      nemishi = mkNemishiNixosConfiguration "aarch64-linux";
-      nixtar = mkNixtarNixosConfiguration "x86_64-linux";
-      sashina = mkSashinaNixosConfiguration "x86_64-linux";
-      tulvash = mkTulvashNixosConfiguration "x86_64-linux";
-    };
+  flake.nixosConfigurations = {
+    ashira = mkAshiraNixosConfiguration "x86_64-linux";
+    fushi = mkFushiNixosConfiguration "aarch64-linux";
+    kirvesh = mkKirveshNixosConfiguration "x86_64-linux";
+    krensha = mkKrenshaNixosConfiguration "x86_64-linux";
+    kushira = mkKushiraNixosConfiguration "x86_64-linux";
+    manash = mkManashNixosConfiguration "x86_64-linux";
+    minish = mkMinishNixosConfiguration "aarch64-linux";
+    nalsha = mkNalshaNixosConfiguration "x86_64-linux";
+    nemishi = mkNemishiNixosConfiguration "aarch64-linux";
+    nixtar = mkNixtarNixosConfiguration "x86_64-linux";
+    sashina = mkSashinaNixosConfiguration "x86_64-linux";
+    tulvash = mkTulvashNixosConfiguration "x86_64-linux";
   };
 }

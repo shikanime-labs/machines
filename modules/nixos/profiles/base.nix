@@ -2,18 +2,14 @@
 
 {
   imports = [ ./minimal.nix ];
-
   # Colemak at the OS level (TTY + localed -> niri reads it).
   colemak.enable = true;
-
   # Unicode console font so the bare TTY can actually draw those glyphs
   # (Cyrillic, box-drawing, etc.) instead of tofu blocks.
   console.font = "Lat2-Terminus16";
-
   # UTF-8 locale so the TTY (and everything else) emits/renders multibyte
   # and special characters instead of falling back to the C locale.
   i18n.defaultLocale = "en_US.UTF-8";
-
   nix = {
     extraOptions = ''
       !include ${config.sops.templates.nix-config.path}
@@ -40,17 +36,15 @@
       ];
     };
   };
-
   sops = {
     secrets.nix-github-access-token = {
       reloadUnits = [ "nix-daemon.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates.nix-config.content = ''
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
     '';
   };
-
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken It's perfectly fine and recommended to leave

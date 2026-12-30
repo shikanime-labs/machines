@@ -1,6 +1,10 @@
+<?xml version="1.0"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
   <defs>
-    <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="1920" cy="1080" r="1500"><stop offset="0" stop-color="#a6d189" stop-opacity="0.16"/><stop offset="1" stop-color="#a6d189" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="1920" cy="1080" r="1500">
+      <stop offset="0" stop-color="#a6d189" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#a6d189" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="3840" height="2160" fill="#303446"/>
   <rect width="3840" height="2160" fill="url(#g)"/>
