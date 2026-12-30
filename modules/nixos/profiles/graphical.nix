@@ -7,11 +7,6 @@ let
     __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
     __VK_LAYER_NV_optimus = "NVIDIA_only";
   };
-  tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
-    until ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
-      sleep 1
-    done
-  '';
 in
 {
   imports = [
@@ -200,7 +195,7 @@ in
         ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234
       '';
       serviceConfig = {
-        ExecStartPre = "+${tailscale-serve-wait}";
+        ExecStartPre = "+${pkgs.tailscale}/bin/tailscale wait";
         RemainAfterExit = true;
         Restart = "on-failure";
         RestartSec = "5s";

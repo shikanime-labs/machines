@@ -97,34 +97,9 @@
       "feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
     ];
   };
-  systemd = {
-    network.networks."40-br1" = {
-      linkConfig.RequiredForOnline = "no";
-      matchConfig.Name = "br1";
-      networkConfig.ConfigureWithoutCarrier = "yes";
-    };
-    # NIC performance tuning: hardware offloads + RPS for both RTL8127 ports.
-    services.network-nic-performance = {
-      after = [ "network-online.target" ];
-      description = "Enable NIC hardware offloads and RPS";
-      script = ''
-        for iface in enp97s0 enp98s0; do
-          ip link show "$iface" >/dev/null 2>&1 || continue
-          ${pkgs.ethtool}/bin/ethtool -K "$iface" rx-udp-gro-forwarding on rx-gro-list off
-          ${pkgs.ethtool}/bin/ethtool -K "$iface" tso on gso on sg on tx on rx on 2>/dev/null || true
-          for rxq in /sys/class/net/"$iface"/queues/rx-*; do
-            echo ffff > "$rxq"/rps_cpus 2>/dev/null || true
-          done
-        done
-      '';
-      serviceConfig = {
-        RemainAfterExit = true;
-        Restart = "on-failure";
-        RestartSec = "5s";
-        Type = "oneshot";
-      };
-      wantedBy = [ "multi-user.target" ];
-      wants = [ "network-online.target" ];
-    };
+  systemd.network.networks."40-br1" = {
+    linkConfig.RequiredForOnline = "no";
+    matchConfig.Name = "br1";
+    networkConfig.ConfigureWithoutCarrier = "yes";
   };
 }
