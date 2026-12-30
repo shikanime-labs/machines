@@ -78,10 +78,8 @@ Shared module layers.
     monitoring and the Hermes endpoints on Tailscale
   - `rke2.nix` - RKE2 and its kernel settings on every cluster node
   - `control-plane.nix` - what every RKE2 server adds, nixtar included: flags,
-    audit policy, Multus and metrics
-  - `flux.nix` - the Flux operator and instance charts
+    audit policy, Multus, metrics and the Flux charts
   - `longhorn.nix` - what Longhorn needs on the host
-  - `longhorn-disks.nix` - tells Longhorn which disks a server has
   - `network.nix` - the LAN bridge of the server nodes: firewall and IPv6
   - `node.nix` - what every server node adds: comin auto-deploy,
     wifi and remote builds

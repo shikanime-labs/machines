@@ -29,10 +29,8 @@ All in `modules/nixos/profiles/`.
 | --- | --- |
 | RKE2 and kernel settings on every node | `rke2.nix` |
 | The LAN bridge `br0`: firewall, IPv6 | `network.nix` |
-| RKE2 servers: flags, audit policy, Multus, metrics | `control-plane.nix` |
-| Flux operator and instance charts | `flux.nix` |
+| RKE2 servers: flags, audit policy, Multus, metrics, Flux charts | `control-plane.nix` |
 | What Longhorn needs on the host | `longhorn.nix` |
-| The disks a server offers to Longhorn | `longhorn-disks.nix` |
 | Pod network (Canal) | `leader.nix`, and `anshar.nix` for `nixtar` |
 | Cluster DNS, Flux values and sync | `nishir.nix`, `kishar.nix`, `anshar.nix` |
 

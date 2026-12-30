@@ -114,30 +114,11 @@ in
           };
         };
       };
-      virtualisation = {
-        emptyDiskImages = [
-          1024
-          2048
-        ];
-        fileSystems = {
-          "/mnt/data" = {
-            autoFormat = true;
-            device = "/dev/vdb";
-            fsType = "ext4";
-          };
-          "/var/lib/longhorn" = {
-            autoFormat = true;
-            device = "/dev/vdc";
-            fsType = "ext4";
-          };
-        };
-        memorySize = 6144;
-      };
+      virtualisation.memorySize = 6144;
     };
   };
   testScript = ''
     import json
-    import os
 
     def get(resource):
         return json.loads(server.succeed(f"kubectl get -o json {resource}"))
@@ -149,17 +130,6 @@ in
     with subtest("Both nodes become ready"):
         server.wait_until_succeeds("kubectl get node agent server", timeout=300)
         server.succeed("kubectl wait --for=condition=Ready --timeout=300s node/agent node/server")
-
-    with subtest("Longhorn knows the server's disks"):
-        server.wait_until_succeeds("kubectl get node server -o yaml | grep default-disks-config", timeout=120)
-        metadata = get("node server")["metadata"]
-        assert metadata["labels"]["node.longhorn.io/create-default-disk"] == "config", metadata
-        size = int(server.succeed("findmnt -nbo SIZE /var/lib/longhorn"))
-        disks = json.loads(metadata["annotations"]["node.longhorn.io/default-disks-config"])
-        paths = [os.path.normpath(disk["path"]) for disk in disks]
-        assert paths == ["/var/lib/longhorn/longhorn", "/mnt/data/longhorn"], disks
-        assert disks[0]["storageReserved"] == size * 30 // 100, disks
-        assert disks[1]["tags"] in (["nearline"], ["standard"]), disks
 
     with subtest("Pods reach each other across the nodes"):
         server.succeed("kubectl apply -f ${hello}")

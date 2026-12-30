@@ -31,12 +31,9 @@ in
     nfs-utils
     openiscsi
   ];
-  services = {
-    openiscsi = {
-      enable = true;
-      name = "iqn.2026-06.io.shikanime:${config.networking.hostName}";
-    };
-    rke2.nodeLabel = mkAfter [ "node.longhorn.io/create-default-disk=config" ];
+  services.openiscsi = {
+    enable = true;
+    name = "iqn.2026-06.io.shikanime:${config.networking.hostName}";
   };
   systemd.tmpfiles.rules = [ "L+ /usr/local/bin - - - - ${hostPrograms}" ];
 }
