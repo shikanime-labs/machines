@@ -2,15 +2,18 @@
 
 let
   monitoring = pkgs.callPackage ../../lib/monitoring.nix { };
-  wireguardIPv6Port = 51821;
-  wireguardPort = 51820;
 in
 {
   boot.kernelModules = [ "wireguard" ];
-  networking.firewall.allowedUDPPorts = [
-    wireguardPort
-    wireguardIPv6Port
-  ];
+  networking.firewall.allowedUDPPorts =
+    let
+      wireguardIPv6Port = 51821;
+      wireguardPort = 51820;
+    in
+    [
+      wireguardPort
+      wireguardIPv6Port
+    ];
   services = {
     rke2 = {
       autoDeployCharts.flux.values.instance = {

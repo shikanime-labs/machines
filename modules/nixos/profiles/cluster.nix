@@ -24,10 +24,15 @@ in
     ./rke2.nix
     ../users/commander.nix
   ];
-  networking.firewall.allowedTCPPorts = [
-    8642
-    9900
-  ];
+  networking.firewall.allowedTCPPorts =
+    let
+      hermesA2aPort = 9900;
+      hermesApiPort = 8642;
+    in
+    [
+      hermesApiPort
+      hermesA2aPort
+    ];
   systemd.services = {
     tailscale-serve-a2a = {
       after = [
