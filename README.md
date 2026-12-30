@@ -270,6 +270,11 @@ workstation profile. Several hosts share remote build configuration through
 `modules/nixos/profiles/distributed.nix`, which lets local builds offload work
 to the other machines.
 
+Every machine and the Hermes image refuse SSH servers they don't know. Host keys
+are in `modules/lib/fleet.nix`: add a new machine's or service's key there, and
+replace it when its host key changes. For a server outside the fleet, check its
+fingerprint once and connect with `ssh -o StrictHostKeyChecking=ask <host>`.
+
 ## Related Repos
 
 This repository follows the same general shape as the other Shikanime
