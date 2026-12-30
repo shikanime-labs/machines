@@ -6,6 +6,21 @@ full directory layout.
 
 **Language:** Nix **License:** Apache-2.0
 
+## Skills
+
+Procedures live in `.agents/skills/<name>/SKILL.md`. Before any change, read
+`.agents/skills/machines-change/SKILL.md`. It says which other skill to read, what
+to check, and what to ask first. Open the files yourself when your tool does
+not list them.
+
+The last word of a name says what the skill is for: `change` is the start of
+every change, `authoring` writes or edits something, `migration` moves it,
+`rollout` delivers it, and `recovery` repairs it.
+
+Workflows that are the same in every repository, such as commits, pull requests
+and reviews, live in `shikanime-labs/skills`. A lesson about this repository
+goes into the matching skill here, in the same pull request.
+
 ## Stack
 
 - Nix flakes (`nixos-unstable`) — system configuration
@@ -37,10 +52,8 @@ full directory layout.
 
 ## VCS & Commit Style
 
-- Primary VCS is Jujutsu (`.jj`). The working copy is the commit: stamp it with
-  `jj describe -m "<msg>"` and review with `jj diff --git`.
-- Commits are DCO-signed and GPG-signed; add a `Reviewed-by:` trailer when
-  pushing via git.
+- Git, with one branch and one pull request per change. `main` takes signed
+  commits through the merge queue.
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
   review comments, so apply the verdict at review time (approve and arm clean PRs,
   fix or close broken ones) instead of commenting and waiting.
@@ -57,7 +70,7 @@ full directory layout.
   `instance` to `config.networking.hostName` (plus a `cluster` label):
   `127.0.0.1` targets otherwise merge every host into one series and per-host
   rates are garbage. The node-exporter and comin jobs are the pattern.
-- Host rosters are fleet-driven since #2081: `modules/nixos/lib/fleet.nix`
+- Host rosters are fleet-driven since #2081: `modules/lib/fleet.nix`
   feeds build machines, SSH known hosts and the A2A peer set; the literal
   lists under `modules/*/profiles/distributed.nix` and
   `modules/home/workstation.nix` are gone, so greping those files for a
