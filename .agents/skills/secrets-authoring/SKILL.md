@@ -23,14 +23,28 @@ handling: the catalog skill `sks-edit`, `references/sops-secrets.md`.
 
 - Least privilege: a host, role or user can read only what it needs. Split a
   file by reader instead of adding a reader to a shared one.
-- Server secrets of a cluster are in their own file, which agents can't read.
 - Never print a decrypted file, not even a part of it.
 - Never weaken a rule to make an error go away.
 
+## Which file
+
+| The secret belongs to | File in `secrets/` |
+| --- | --- |
+| One machine | `hosts/<host>.enc.yaml` |
+| Every node of a cluster | `clusters/<cluster>/node.enc.yaml` |
+| The servers of a cluster only | `clusters/<cluster>/server.enc.yaml` |
+| Every machine, or many of them | `shared/<topic>.enc.yaml` |
+| An account's password | `users/<user>/login.enc.yaml` |
+| A user's own programs | `users/<user>/home.enc.yaml` |
+| A Git and GitHub persona | `identities/<name>.enc.yaml` |
+
+Each path has its own rule. A new file needs a new rule first, and moving a
+file means moving its rule in the same commit.
+
 ## Add a secret
 
-1. Find the file whose readers are exactly the ones that need it. Read the
-   rules in `modules/flake/devenv.nix`.
+1. Pick the file in the table, then check in `modules/flake/devenv.nix` that
+   its readers are exactly the ones that need the secret.
 
 2. Set the value inside the dev shell, without showing it:
 
@@ -49,9 +63,12 @@ handling: the catalog skill `sks-edit`, `references/sops-secrets.md`.
    ```nix
    sops.secrets.<name> = {
      restartUnits = [ "<unit>.service" ];
-     sopsFile = ../../../secrets/<file>.enc.yaml;
+     sopsFile = ../../../secrets/<path>.enc.yaml;
    };
    ```
+
+   A host already has its own file as `sops.defaultSopsFile`, so leave
+   `sopsFile` out there.
 
 5. Pass the path, `config.sops.secrets.<name>.path`, never the value. To put a
    secret inside a larger file, use `sops.templates` and

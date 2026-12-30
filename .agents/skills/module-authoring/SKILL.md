@@ -20,7 +20,8 @@ metadata:
 | It concerns | File |
 | --- | --- |
 | Every machine | `modules/nixos/profiles/base.nix` or `machine.nix` |
-| Every cluster node | `modules/nixos/profiles/cluster.nix` |
+| Every cluster, `nixtar`'s included | `modules/nixos/profiles/cluster.nix` |
+| Every server node, so not `nixtar` | `modules/nixos/profiles/node.nix` |
 | Servers only (control plane) | `modules/nixos/profiles/leader.nix` |
 | Agents only | `modules/nixos/profiles/agent.nix` |
 | One cluster | `modules/nixos/profiles/{nishir,kishar,anshar}.nix` |
@@ -29,6 +30,7 @@ metadata:
 | One machine only | `modules/nixos/hosts/<host>/configuration.nix` |
 | A user's programs | `modules/home/<topic>.nix` |
 | One account | `modules/nixos/users/<user>.nix` |
+| A Git, Jujutsu or glab persona | `modules/home/identities/<name>.nix` |
 | The Mac | `modules/darwin/...`, the same layout |
 | A function used by several modules | `modules/lib/<topic>.nix` |
 | A package | `pkgs/<name>/default.nix` |
@@ -86,6 +88,8 @@ node.
   accounts run agents and are not administrators.
 - Turn vendor telemetry off for each tool with that tool's own setting. Do not
   set the general `DO_NOT_TRACK`: it breaks some tools.
+- Importing a persona turns it on; it has no `enable` option. Read
+  `docs/identities.md` before you edit one.
 
 ## Add a machine
 
@@ -104,7 +108,8 @@ Do these in one PR, except the secrets, which need the machine's key first:
    `grep -rn "<address of a sibling node>" modules`.
 
 Get the host key from the machine itself or from the maintainer, never from a
-first SSH connection.
+first SSH connection. Every machine refuses a server whose key is not in
+`fleet.nix`, so replace the key there when a machine is reinstalled.
 
 ## Pitfalls
 
