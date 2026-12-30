@@ -16,7 +16,7 @@ let
       description = "Hermes Agent plugin advanced-delegation";
       entry-points."hermes_agent.plugins".advanced-delegation =
         "hermes_agent_plugins_advanced_delegation";
-      name = "hermes-agent-plugins-advanced-delegation";
+      name = "hermes-agent-plugin-advanced-delegation";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -28,7 +28,7 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-advanced-delegation";
+  pname = "hermes-agent-plugin-advanced-delegation";
   # Hermes reads the dashboard folder only from its plugins folder, so lay it out
   # the same way.
   postInstall = ''

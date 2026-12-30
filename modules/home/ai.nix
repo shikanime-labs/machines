@@ -11,32 +11,30 @@ with lib;
 let
   advancedDelegation =
     config.services.hermes-agent.package.python.pkgs.callPackage
-      ../../pkgs/hermes-agent-plugins-advanced-delegation
+      ../../pkgs/hermes-agent-plugin-advanced-delegation
       { };
   claudeSubscription =
     config.services.hermes-agent.package.python.pkgs.callPackage
-      ../../pkgs/hermes-agent-plugins-claude-subscription
+      ../../pkgs/hermes-agent-plugin-claude-subscription
       { };
   google =
-    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-google
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugin-google
       { };
   honchoAi = config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/honcho-ai { };
   json = pkgs.formats.json { };
   obsidian =
-    config.services.hermes-agent.package.python.pkgs.callPackage
-      ../../pkgs/hermes-agent-plugins-obsidian
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugin-obsidian
       { };
   peers = pkgs.callPackage ../lib/peers.nix { };
   proofFinder =
     config.services.hermes-agent.package.python.pkgs.callPackage
-      ../../pkgs/hermes-agent-plugins-proof-finder
+      ../../pkgs/hermes-agent-plugin-proof-finder
       { };
   rea =
-    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugins-rea
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugin-rea
       { };
   security =
-    config.services.hermes-agent.package.python.pkgs.callPackage
-      ../../pkgs/hermes-agent-plugins-security
+    config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugin-security
       { };
 in
 {

@@ -16,7 +16,7 @@ let
       description = "Hermes Agent plugin hermes-mobile-app-connector";
       entry-points."hermes_agent.plugins".hermes-mobile-app-connector =
         "hermes_agent_plugins_mobile_app_connector";
-      name = "hermes-agent-plugins-mobile-app-connector";
+      name = "hermes-agent-plugin-mobile-app-connector";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -28,7 +28,7 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-mobile-app-connector";
+  pname = "hermes-agent-plugin-mobile-app-connector";
   # Hermes reads the dashboard folder only from its plugins folder, so lay it out
   # the same way.
   postInstall = ''
