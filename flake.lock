@@ -303,11 +303,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798398244,
-        "narHash": "sha256-86/EG2mSQdongFcOEjEuzzuvIw0UNHVwL6nhD5TXykw=",
+        "lastModified": 1798635197,
+        "narHash": "sha256-3tDgF34T4mZf1NAv2uorPROEU/CNKbBiR7YDD/IFSC4=",
         "owner": "shikanime-labs",
         "repo": "devlib",
-        "rev": "8b5222b276f31e04c1cf7ae3b628e83399571ddc",
+        "rev": "abb848b48b7bb4da021eb4e04adb868eb5c3c55b",
         "type": "github"
       },
       "original": {
@@ -760,11 +760,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798483913,
-        "narHash": "sha256-8PQSgA4haoAL8FbUM8Odk8y4As6kn9N+tqX0aQIq1Bg=",
+        "lastModified": 1798633785,
+        "narHash": "sha256-0wV0jC2JZdKziLulCU7gLTyu22KJJSmPG/I5+gKPoig=",
         "owner": "shikanime-labs",
         "repo": "knix",
-        "rev": "daf3df822e1c0e2f6737ced0e2f45abc4774e29e",
+        "rev": "3b9fdde8f43afd5f500b3e5fbdb387aff655a16a",
         "type": "github"
       },
       "original": {
@@ -1027,11 +1027,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
         "type": "github"
       },
       "original": {

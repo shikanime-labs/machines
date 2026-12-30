@@ -72,6 +72,8 @@
       "kube-reserved=cpu=500m,memory=2Gi"
       "system-reserved=cpu=250m,memory=1Gi"
       "eviction-hard=memory.available<2Gi"
+      # The AMD GPU driver cannot report device health; the kubelet retries every 5 s.
+      "feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
     ];
   };
 
