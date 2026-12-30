@@ -48,16 +48,6 @@ in
         } extraConfig
       );
     };
-  mkGhConfigTemplate = { token, username }: {
-    file = yaml.generate "${username}-gh-config" {
-      "github.com" = {
-        git_protocol = "https";
-        oauth_token = token;
-        user = username;
-        users.${username}.oauth_token = token;
-      };
-    };
-  };
   mkGlabConfigTemplate = { username, hosts }: {
     file = yaml.generate "${username}-glabrc" {
       git_protocol = "https";

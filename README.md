@@ -102,7 +102,7 @@ Shared module layers.
   — `modules/home/ai.nix` carries the hermes-agent service config,
   `modules/home/graphical.nix` the Wayland session stack, alongside shell,
   editor, font, VCS, and workstation settings
-  - `identities/` - Git, Jujutsu, gh and glab personas, see `docs/identities.md`
+  - `identities/` - Git, Jujutsu and glab personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
     `packages.nix` the package outputs, and `devenv.nix` the dev shell

@@ -21,7 +21,6 @@ in
       ../../../modules/home/ghostty.nix
       ../../../modules/home/graphical.nix
       ../../../modules/home/helix.nix
-      ../../../modules/home/identities/automata-repos.nix
       ../../../modules/home/identities/gouv.nix
       ../../../modules/home/identities/shikanime.nix
       ../../../modules/home/starship.nix

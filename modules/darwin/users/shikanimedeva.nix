@@ -22,7 +22,6 @@ in
       ../../home/gateway.nix
       ../../home/ghostty.nix
       ../../home/helix.nix
-      ../../home/identities/automata-repos.nix
       ../../home/identities/gouv.nix
       ../../home/identities/shikanime.nix
       ../../home/starship.nix
