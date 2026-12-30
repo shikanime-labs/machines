@@ -15,7 +15,7 @@ let
       inherit (version) version;
       description = "Hermes Agent plugin hermes-security";
       entry-points."hermes_agent.plugins".hermes-security = "hermes_agent_plugins_security";
-      name = "hermes-agent-plugins-security";
+      name = "hermes-agent-plugin-security";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -27,7 +27,7 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-security";
+  pname = "hermes-agent-plugin-security";
   # Hermes reads the dashboard folder only from its plugins folder, so lay it out
   # the same way.
   postInstall = ''

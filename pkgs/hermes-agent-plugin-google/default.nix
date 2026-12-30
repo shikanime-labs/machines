@@ -15,7 +15,7 @@ let
       inherit (version) version;
       description = "Hermes Agent plugin google";
       entry-points."hermes_agent.plugins".google = "hermes_agent_plugins_google";
-      name = "hermes-agent-plugins-google";
+      name = "hermes-agent-plugin-google";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -27,7 +27,7 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-google";
+  pname = "hermes-agent-plugin-google";
   # Hermes recognizes a packaged model provider by this name in its source.
   #
   # Hermes checks the minimum version of plugins installed as folders. Remove it,

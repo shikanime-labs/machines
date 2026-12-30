@@ -172,6 +172,7 @@ in
         - For debugging claims, use the evidence states observed, candidate, reproduced,
           and confirmed. A candidate becomes confirmed only after a counterfactual
           check.
+        - Kanban unit identity, board routing and dispatch doctrine: owning skill `sks-task`.
 
         ${hermes.orchestrationSoul}
       '';
