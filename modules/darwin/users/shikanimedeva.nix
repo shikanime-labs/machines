@@ -30,9 +30,7 @@ in
       ../../home/zed-editor.nix
     ];
     home = {
-      activation.stopSopsNix = config.lib.dag.entryBetween [ "sops-nix" ] [ "setupLaunchAgents" ] ''
-        run /bin/launchctl bootout --wait "gui/$(id -u)/org.nix-community.home.sops-nix" || true
-      '';
+      activation.sops-nix = mkForce "";
       file."cachix/cachix.dhall".source =
         config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
       sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
