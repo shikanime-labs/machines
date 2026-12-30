@@ -6,7 +6,7 @@ in
 {
   programs.git.includes = [
     {
-      condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
+      condition = "gitdir:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata/";
       path = config.lib.file.mkOutOfStoreSymlink config.sops.templates.automata-git-config.path;
     }
   ];
