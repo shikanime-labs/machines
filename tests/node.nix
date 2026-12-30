@@ -47,7 +47,6 @@ let
         };
         systemd.services = {
           rke2-agent.enable = false;
-          rke2-longhorn-default-disks-config.enable = false;
           rke2-server.enable = false;
         };
         users = {
@@ -76,7 +75,7 @@ in
   nodes = {
     agent = {
       imports = [ (mkNode ../modules/nixos/profiles/agent.nix) ];
-      services.knix.serverAddr = "https://192.168.1.1:9345";
+      services.rke2.serverAddr = "https://192.168.1.1:9345";
     };
     server.imports = [ (mkNode ../modules/nixos/profiles/leader.nix) ];
   };

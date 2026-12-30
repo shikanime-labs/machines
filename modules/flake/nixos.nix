@@ -254,8 +254,8 @@ in
     tulvash = mkTulvashNixosConfiguration "x86_64-linux";
   };
   perSystem = { lib, system, ... }: {
-    checks = lib.optionalAttrs (system == "x86_64-linux") {
-      node =
+    packages = lib.optionalAttrs (system == "x86_64-linux") {
+      node-test =
         (import inputs.nixpkgs {
           inherit system;
           config.allowUnfree = true;
