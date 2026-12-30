@@ -12,6 +12,7 @@ metadata:
       - module-authoring
       - secrets-authoring
       - fleet-rollout
+      - node-recovery
       - hermes-authoring
 ---
 
@@ -28,6 +29,7 @@ steps in order. Stop where a step says stop.
 | Write or edit any `.nix` file, a host or a user | `module-authoring` |
 | Add, change or share a secret | `secrets-authoring` |
 | Deploy, watch, pause or undo a deployment | `fleet-rollout` |
+| A node is lost or replaced, or the control plane is down | `node-recovery` |
 | Change Hermes, its plugins, models or profiles | `hermes-authoring` |
 | Kubernetes on the nodes, as an option | the `knix` repository |
 | An app that runs in the cluster | the `manifests` repository |
