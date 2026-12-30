@@ -30,14 +30,12 @@ let
     };
     sourceRoot = "source/mcp";
 
-    # Upstream ships only `bun.lock`; the npm lock vendored next to this file
-    # carries the same pinned versions and integrity hashes, so the dependency
-    # set stays deterministic under npm. Upstream's `preinstall` refuses every
-    # npm invocation, which the npm-driven fetch and install here cannot
-    # accept: the dependencies are fetched by npm and the server runs on bun.
+    # Upstream ships only `bun.lock` and refuses npm in `preinstall`. The two
+    # npm files next to this one carry the same pinned versions, without
+    # `preinstall`. Dependabot needs both files to read the directory.
     postPatch = ''
+      cp ${./package.json} package.json
       cp ${./package-lock.json} package-lock.json
-      sed -i '/"preinstall":/d' package.json
     '';
 
     npmDepsHash = "sha256-ZCQruTg8yTVg00oDenz0PYBMw26XIxqH9xpiUAxipyU=";
