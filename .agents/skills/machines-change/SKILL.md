@@ -9,6 +9,7 @@ metadata:
   hermes:
     tags: [nixos, nix-darwin, workflow, safety, machines]
     related_skills:
+      - knix-authoring
       - module-authoring
       - secrets-authoring
       - fleet-rollout
@@ -29,7 +30,7 @@ steps in order. Stop where a step says stop.
 | Add, change or share a secret | `secrets-authoring` |
 | Deploy, watch, pause or undo a deployment | `fleet-rollout` |
 | Change Hermes, its plugins, models or profiles | `hermes-authoring` |
-| Kubernetes on the nodes, as an option | the `knix` repository |
+| RKE2, its firewall or addons, under `services.knix` | `knix-authoring` |
 | An app that runs in the cluster | the `manifests` repository |
 
 ## 2. Look before editing
@@ -97,10 +98,10 @@ repository goes into the matching skill here.
 
 ## Pitfalls
 
-- **An input can set the same option.** `knix` sets kernel, firewall and RKE2
-  options, and Nix then says "defined multiple times". Do not use `mkForce`.
-  Change the value in `knix`, then raise the input here. When it must differ
-  for one cluster only, ask: `knix` needs an option for it.
+- **Two modules can set the same option.** `modules/nixos/knix` sets kernel,
+  firewall and RKE2 options, and Nix then says "defined multiple times". Do not
+  use `mkForce`. Change the value in `modules/nixos/knix`. When it must differ
+  for one cluster only, ask: Knix needs an option for it.
 - **Memory reservations have three owners.** One Kubernetes control plane part,
   such as the API server, is RKE2's `control-plane-resource-requests` in
   `services.knix.extraConfig`. `kube-reserved` is for the kubelet and the

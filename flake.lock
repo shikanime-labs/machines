@@ -703,41 +703,6 @@
         "type": "github"
       }
     },
-    "knix": {
-      "inputs": {
-        "devenv": [
-          "devenv"
-        ],
-        "devlib": [
-          "devlib"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "git-hooks": [
-          "git-hooks"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798651429,
-        "narHash": "sha256-Mu0zSCn2/WAgLcf/ZSchagqt51OqzpUUxlKD7Ey0u7s=",
-        "owner": "shikanime-labs",
-        "repo": "knix",
-        "rev": "d8d5783f71611b25db4bdbd1072ad68754ed61dc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "shikanime-labs",
-        "repo": "knix",
-        "type": "github"
-      }
-    },
     "nix": {
       "inputs": {
         "flake-compat": [
@@ -1071,7 +1036,6 @@
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
         "impermanence": "impermanence",
-        "knix": "knix",
         "nix-darwin": "nix-darwin",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",

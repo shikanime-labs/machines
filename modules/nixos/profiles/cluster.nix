@@ -26,6 +26,7 @@ in
   imports = [
     ./machine.nix
     ./monitoring.nix
+    ../knix
     ../users/commander.nix
   ];
   networking.firewall.allowedTCPPorts = [

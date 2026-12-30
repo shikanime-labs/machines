@@ -73,17 +73,6 @@
       };
       url = "github:nix-community/impermanence";
     };
-    knix = {
-      inputs = {
-        devenv.follows = "devenv";
-        devlib.follows = "devlib";
-        flake-parts.follows = "flake-parts";
-        git-hooks.follows = "git-hooks";
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
-      url = "github:shikanime-labs/knix";
-    };
     nix-darwin = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-darwin/nix-darwin";
@@ -146,6 +135,7 @@
       in
       {
         imports = [
+          ./modules/flake/checks.nix
           ./modules/flake/devenv.nix
           ./modules/flake/packages.nix
           devenv.flakeModule

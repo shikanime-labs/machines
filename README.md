@@ -86,6 +86,8 @@ Shared module layers.
     metrics label
   - `monitoring.nix` - metrics and log upload of cluster nodes and workstations
 - `modules/nixos/hardware/` contains per-machine hardware modules
+- `modules/nixos/knix/` is Knix, the RKE2 module behind `services.knix`: one file
+  per concern, imported by `cluster.nix`
 - `modules/nixos/users/` contains shared user modules — the `operator-*` agent
   users and the human users — imported by host definitions
 - `modules/lib/` contains shared Nix libraries
@@ -105,7 +107,8 @@ Shared module layers.
   - `identities/` - Git, Jujutsu and glab personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
-    `packages.nix` the package outputs, and `devenv.nix` the dev shell
+    `packages.nix` the package outputs, `checks.nix` the virtual machine tests,
+    and `devenv.nix` the dev shell
 
 ### `docs/`
 
@@ -117,6 +120,12 @@ repository wiki mirrors these pages.
 
 Package derivations for the `packages` flake outputs, including the
 hermes-agent build and the OCI images.
+
+### `tests/`
+
+Virtual machine tests of `modules/nixos/knix/`: the firewall, a two-node cluster
+and the host programs of Longhorn. `nix flake check` runs them on x86_64 Linux,
+and they need KVM.
 
 ### `alchemy.run.ts`
 
@@ -282,4 +291,3 @@ configuration repos:
 
 - `shikanime-labs/colemak`
 - `shikanime-labs/manifests`
-- `shikanime-labs/knix`
