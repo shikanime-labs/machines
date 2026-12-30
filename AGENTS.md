@@ -6,6 +6,16 @@ full directory layout.
 
 **Language:** Nix **License:** Apache-2.0
 
+## Skills
+
+How to do the work in this repository is in `.agents/skills/`. Claude Code finds
+the same files through the `.claude/skills` link. Load `machine-change` first.
+
+Workflows that are the same in every repository, such as commits, pull requests
+and reviews, are in `shikanime-labs/skills`. When you learn something that the
+next person or agent needs here, add it to the matching skill in the same pull
+request.
+
 ## Stack
 
 - Nix flakes (`nixos-unstable`) — system configuration
@@ -37,10 +47,8 @@ full directory layout.
 
 ## VCS & Commit Style
 
-- Primary VCS is Jujutsu (`.jj`). The working copy is the commit: stamp it with
-  `jj describe -m "<msg>"` and review with `jj diff --git`.
-- Commits are DCO-signed and GPG-signed; add a `Reviewed-by:` trailer when
-  pushing via git.
+- Git, with one branch and one pull request per change. `main` takes signed
+  commits through the merge queue.
 - Bot PRs: the reviewer takes the lead — the bot author never acts on
   review comments, so apply the verdict at review time (approve and arm clean PRs,
   fix or close broken ones) instead of commenting and waiting.
@@ -57,7 +65,7 @@ full directory layout.
   `instance` to `config.networking.hostName` (plus a `cluster` label):
   `127.0.0.1` targets otherwise merge every host into one series and per-host
   rates are garbage. The node-exporter and comin jobs are the pattern.
-- Host rosters are fleet-driven since #2081: `modules/nixos/lib/fleet.nix`
+- Host rosters are fleet-driven since #2081: `modules/lib/fleet.nix`
   feeds build machines, SSH known hosts and the A2A peer set; the literal
   lists under `modules/*/profiles/distributed.nix` and
   `modules/home/workstation.nix` are gone, so greping those files for a
