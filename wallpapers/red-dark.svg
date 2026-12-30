@@ -1,6 +1,10 @@
+<?xml version="1.0"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
   <defs>
-    <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="2380" cy="1080" r="1500"><stop offset="0" stop-color="#e78284" stop-opacity="0.17"/><stop offset="1" stop-color="#e78284" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g" gradientUnits="userSpaceOnUse" cx="2380" cy="1080" r="1500">
+      <stop offset="0" stop-color="#e78284" stop-opacity="0.17"/>
+      <stop offset="1" stop-color="#e78284" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="3840" height="2160" fill="#303446"/>
   <rect width="3840" height="2160" fill="url(#g)"/>
@@ -22,18 +26,54 @@
     <circle cx="1200" cy="1210" r="760" stroke-width="1.4" stroke-opacity="0.12"/>
   </g>
   <g fill="none" stroke="#c6d0f5" stroke-opacity=".82">
-    <g transform="rotate(0 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-51,-50L-5,50M18,-50V50M46,-50V50"/><path stroke-width="2.500" d="M-5,-50L-51,50M-57,-50H57M-57,50H57"/></g>
-    <g transform="rotate(30 2380 1080) translate(2380 328)"><path stroke-width="9" d="M0,-50V50"/><path stroke-width="2.500" d="M-11,-50H11M-11,50H11"/></g>
-    <g transform="rotate(60 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-14,-50V50M14,-50V50"/><path stroke-width="2.500" d="M-25,-50H25M-25,50H25"/></g>
-    <g transform="rotate(90 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-28,-50V50M0,-50V50M28,-50V50"/><path stroke-width="2.500" d="M-39,-50H39M-39,50H39"/></g>
-    <g transform="rotate(120 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-42,-50V50M-14,-50V50M14,-50V50M42,-50V50"/><path stroke-width="2.500" d="M-53,-50H53M-53,50H53"/></g>
-    <g transform="rotate(150 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-25,-50L0,50"/><path stroke-width="2.500" d="M25,-50L0,50M-29,-50H29M-29,50H29"/></g>
-    <g transform="rotate(180 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-39,-50L-14,50M32,-50V50"/><path stroke-width="2.500" d="M11,-50L-14,50M-43,-50H43M-43,50H43"/></g>
-    <g transform="rotate(210 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-53,-50L-28,50M18,-50V50M46,-50V50"/><path stroke-width="2.500" d="M-3,-50L-28,50M-57,-50H57M-57,50H57"/></g>
-    <g transform="rotate(240 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-67,-50L-42,50M4,-50V50M32,-50V50M60,-50V50"/><path stroke-width="2.500" d="M-17,-50L-42,50M-71,-50H71M-71,50H71"/></g>
-    <g transform="rotate(270 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-32,-50V50M-9,-50L37,50"/><path stroke-width="2.500" d="M37,-50L-9,50M-43,-50H43M-43,50H43"/></g>
-    <g transform="rotate(300 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-23,-50L23,50"/><path stroke-width="2.500" d="M23,-50L-23,50M-29,-50H29M-29,50H29"/></g>
-    <g transform="rotate(330 2380 1080) translate(2380 328)"><path stroke-width="9" d="M-37,-50L9,50M32,-50V50"/><path stroke-width="2.500" d="M9,-50L-37,50M-43,-50H43M-43,50H43"/></g>
+    <g transform="rotate(0 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-51,-50L-5,50M18,-50V50M46,-50V50"/>
+      <path stroke-width="2.500" d="M-5,-50L-51,50M-57,-50H57M-57,50H57"/>
+    </g>
+    <g transform="rotate(30 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M0,-50V50"/>
+      <path stroke-width="2.500" d="M-11,-50H11M-11,50H11"/>
+    </g>
+    <g transform="rotate(60 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-14,-50V50M14,-50V50"/>
+      <path stroke-width="2.500" d="M-25,-50H25M-25,50H25"/>
+    </g>
+    <g transform="rotate(90 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-28,-50V50M0,-50V50M28,-50V50"/>
+      <path stroke-width="2.500" d="M-39,-50H39M-39,50H39"/>
+    </g>
+    <g transform="rotate(120 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-42,-50V50M-14,-50V50M14,-50V50M42,-50V50"/>
+      <path stroke-width="2.500" d="M-53,-50H53M-53,50H53"/>
+    </g>
+    <g transform="rotate(150 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-25,-50L0,50"/>
+      <path stroke-width="2.500" d="M25,-50L0,50M-29,-50H29M-29,50H29"/>
+    </g>
+    <g transform="rotate(180 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-39,-50L-14,50M32,-50V50"/>
+      <path stroke-width="2.500" d="M11,-50L-14,50M-43,-50H43M-43,50H43"/>
+    </g>
+    <g transform="rotate(210 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-53,-50L-28,50M18,-50V50M46,-50V50"/>
+      <path stroke-width="2.500" d="M-3,-50L-28,50M-57,-50H57M-57,50H57"/>
+    </g>
+    <g transform="rotate(240 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-67,-50L-42,50M4,-50V50M32,-50V50M60,-50V50"/>
+      <path stroke-width="2.500" d="M-17,-50L-42,50M-71,-50H71M-71,50H71"/>
+    </g>
+    <g transform="rotate(270 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-32,-50V50M-9,-50L37,50"/>
+      <path stroke-width="2.500" d="M37,-50L-9,50M-43,-50H43M-43,50H43"/>
+    </g>
+    <g transform="rotate(300 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-23,-50L23,50"/>
+      <path stroke-width="2.500" d="M23,-50L-23,50M-29,-50H29M-29,50H29"/>
+    </g>
+    <g transform="rotate(330 2380 1080) translate(2380 328)">
+      <path stroke-width="9" d="M-37,-50L9,50M32,-50V50"/>
+      <path stroke-width="2.500" d="M9,-50L-37,50M-43,-50H43M-43,50H43"/>
+    </g>
   </g>
   <g fill="#e78284">
     <path transform="rotate(-52 2380 1080)" d="M2380,610L2400,798L2384,845L2385,1230H2375L2376,845L2360,798Z"/>

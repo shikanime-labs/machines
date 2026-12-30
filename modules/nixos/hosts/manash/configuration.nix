@@ -5,7 +5,6 @@
     ../../../../modules/nixos/hardware/beelink-eq.nix
     ../../../../modules/nixos/users/operator-8o.nix
   ];
-
   disko.devices.disk.flandre = {
     content = {
       format = "xfs";
@@ -21,9 +20,7 @@
     device = "/dev/disk/by-label/flandre";
     type = "disk";
   };
-
   hardware.facter.reportPath = ./facter.json;
-
   networking = {
     defaultGateway = {
       address = "192.168.1.1";
@@ -37,17 +34,13 @@
       }
     ];
   };
-
-  services = {
-    knix = {
-      labels = {
-        "beta.kubernetes.io/instance-type" = "beelink-eq14";
-        "node.kubernetes.io/instance-type" = "beelink-eq14";
-      };
-      nodeIP = "192.168.1.28,2a02:8424:7899:f201:b826:88ff:fe22:8b20";
+  services.knix = {
+    labels = {
+      "beta.kubernetes.io/instance-type" = "beelink-eq14";
+      "node.kubernetes.io/instance-type" = "beelink-eq14";
     };
+    nodeIP = "192.168.1.28,2a02:8424:7899:f201:b826:88ff:fe22:8b20";
   };
-
   sops = {
     defaultSopsFile = ../../../../secrets/hosts/manash.enc.yaml;
     defaultSopsFormat = "yaml";

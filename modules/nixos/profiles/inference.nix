@@ -5,7 +5,6 @@
     end = "${pkgs.systemd}/bin/systemctl --no-ask-password start llama-cpp.service";
     start = "${pkgs.systemd}/bin/systemctl --no-ask-password stop llama-cpp.service";
   };
-
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
       if (
@@ -17,7 +16,6 @@
       }
     });
   '';
-
   services = {
     llama-cpp = {
       enable = true;
@@ -29,14 +27,12 @@
         ubatch-size = 2048;
       };
     };
-
     tailscale.serve = {
       enable = true;
       services.nishir-mesh.endpoints."tcp:80" =
         "http://127.0.0.1:${toString config.services.llama-cpp.settings.port}";
     };
   };
-
   systemd.services.tailscale-serve.serviceConfig = {
     Restart = "on-failure";
     RestartSec = "5s";

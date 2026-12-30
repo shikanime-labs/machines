@@ -1,7 +1,7 @@
 _:
 
 {
-  mkCominScrapeConfig = { hostName, cluster }: {
+  mkCominScrapeConfig = { cluster, hostName }: {
     job_name = "comin";
     relabel_configs = [
       {
@@ -15,8 +15,7 @@ _:
     ];
     static_configs = [ { targets = [ "127.0.0.1:4243" ]; } ];
   };
-
-  mkNodeScrapeConfig = { hostName, cluster }: {
+  mkNodeScrapeConfig = { cluster, hostName }: {
     job_name = "node";
     relabel_configs = [
       {

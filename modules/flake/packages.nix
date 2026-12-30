@@ -1,9 +1,9 @@
-{ self, inputs, ... }: {
+{ inputs, self, ... }: {
   perSystem =
     {
       inputs',
-      pkgs,
       lib,
+      pkgs,
       system,
       ...
     }:
@@ -18,8 +18,8 @@
             config.allowUnfree = true;
           };
         };
-        huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };
         honcho-mcp-oci-image = pkgs.callPackage ../../pkgs/honcho-mcp-oci-image/default.nix { };
+        huggingface-oci-image = pkgs.callPackage ../../pkgs/huggingface-oci-image/default.nix { };
       }
       // lib.optionalAttrs (system == "aarch64-linux") (
         let

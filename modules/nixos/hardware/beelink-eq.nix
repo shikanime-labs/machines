@@ -11,7 +11,6 @@
       systemd-boot.enable = true;
     };
   };
-
   disko.devices.disk.main = {
     content = {
       partitions = {
@@ -39,16 +38,15 @@
     device = "/dev/nvme0n1";
     type = "disk";
   };
-
-  # Intel N150 needs firmware plus userspace graphics/QSV libraries so the
-  # Jellyfin pod can use VAAPI/QSV via /dev/dri/renderD128.
-  hardware.enableRedistributableFirmware = true;
-
-  hardware.graphics = {
-    enable = true;
-    enable32Bit = true;
+  hardware = {
+    # Intel N150 needs firmware plus userspace graphics/QSV libraries so the
+    # Jellyfin pod can use VAAPI/QSV via /dev/dri/renderD128.
+    enableRedistributableFirmware = true;
+    graphics = {
+      enable = true;
+      enable32Bit = true;
+    };
   };
-
   networking = {
     # balance-alb (mode 6): aggregates both 2.5G NICs without switch-side LACP.
     # The NETGEAR MS308 is unmanaged — balance-alb handles load balancing
@@ -63,19 +61,17 @@
         "enp2s0"
       ];
     };
-
     bridges.br0.interfaces = [ "bond0" ];
     useNetworkd = true;
   };
-
-  services.fstrim.enable = true;
-
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=250m,memory=1536Mi"
-    "system-reserved=cpu=250m,memory=1Gi"
-    "eviction-hard=memory.available<500Mi"
-  ];
-
+  services = {
+    fstrim.enable = true;
+    knix.extraConfig.kubelet-arg = [
+      "kube-reserved=cpu=250m,memory=1536Mi"
+      "system-reserved=cpu=250m,memory=1Gi"
+      "eviction-hard=memory.available<500Mi"
+    ];
+  };
   # NIC performance tuning: hardware offloads + RPS for both Intel i226-V ports.
   systemd.services.network-nic-performance = {
     after = [ "network-online.target" ];

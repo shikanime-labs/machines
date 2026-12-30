@@ -8,9 +8,7 @@
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
     ../../../../modules/nixos/users/operator-18o.nix
   ];
-
   boot.zfs.forceImportRoot = false;
-
   disko.devices.disk.data = {
     content = {
       format = "xfs";
@@ -25,7 +23,6 @@
     device = "/dev/nvme0n1";
     type = "disk";
   };
-
   environment.persistence."/mnt/data" = {
     directories = [
       "/etc/cni/net.d"
@@ -54,10 +51,8 @@
     ];
     files = [ "/etc/machine-id" ];
   };
-
   fileSystems."/mnt/data".neededForBoot = true;
   hardware.facter.reportPath = ./facter.json;
-
   networking = {
     defaultGateway = {
       address = "192.168.1.1";
@@ -71,19 +66,14 @@
       }
     ];
   };
-
   nix.settings.build-dir = "/mnt/data/nix/builds";
-
-  services = {
-    knix = {
-      labels = {
-        "beta.kubernetes.io/instance-type" = "rpi5";
-        "node.kubernetes.io/instance-type" = "rpi5";
-      };
-      nodeIP = "192.168.1.27,fd7a:115c:a1e0::b22b:8042";
+  services.knix = {
+    labels = {
+      "beta.kubernetes.io/instance-type" = "rpi5";
+      "node.kubernetes.io/instance-type" = "rpi5";
     };
+    nodeIP = "192.168.1.27,fd7a:115c:a1e0::b22b:8042";
   };
-
   sops = {
     defaultSopsFile = ../../../../secrets/hosts/nemishi.enc.yaml;
     defaultSopsFormat = "yaml";

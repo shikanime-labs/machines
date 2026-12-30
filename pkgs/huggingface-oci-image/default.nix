@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ lib, pkgs, ... }:
 
 let
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''

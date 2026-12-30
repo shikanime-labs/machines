@@ -52,7 +52,6 @@ let
 in
 {
   imports = [ ./minimal.nix ];
-
   launchd.daemons = {
     node-exporter = {
       command = "${pkgs.prometheus-node-exporter}/bin/node_exporter --web.listen-address=127.0.0.1:9100";
@@ -80,14 +79,12 @@ in
       };
     };
   };
-
   nix = {
     extraOptions = ''
       !include ${config.sops.templates.nix-config.path}
     '';
     settings.experimental-features = "flakes nix-command";
   };
-
   services.comin = {
     enable = true;
     # Node exporter listens on localhost only — vmagent scrapes from 127.0.0.1.
@@ -107,14 +104,12 @@ in
       }
     ];
   };
-
   sops = {
     secrets.nix-github-access-token.sopsFile = ../../../secrets/shared/machine.enc.yaml;
     templates.nix-config.content = ''
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
     '';
   };
-
   # home-manager activates before sops-nix installs the secrets, and Hermes
   # copies the rendered templates during that activation. Install them first.
   system.activationScripts.postActivation.text = mkBefore config.launchd.daemons.sops-install-secrets.command;

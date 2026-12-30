@@ -1,15 +1,13 @@
 { config, ... }:
 
 {
-  home-manager.users.meika = {
-    imports = [
-      ../../../modules/home/base.nix
-      ../../../modules/home/graphical.nix
-      ../../../modules/home/ghostty.nix
-      ../../../modules/home/starship.nix
-      ../../../modules/home/workstation.nix
-    ];
-  };
+  home-manager.users.meika.imports = [
+    ../../../modules/home/base.nix
+    ../../../modules/home/graphical.nix
+    ../../../modules/home/ghostty.nix
+    ../../../modules/home/starship.nix
+    ../../../modules/home/workstation.nix
+  ];
   sops.secrets.meika-hashed-password = {
     key = "hashed-password";
     neededForUsers = true;

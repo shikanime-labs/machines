@@ -8,9 +8,7 @@
     "${modulesPath}/installer/sd-card/sd-image-aarch64.nix"
     ../../../../modules/nixos/users/operator-16o.nix
   ];
-
   boot.zfs.forceImportRoot = false;
-
   disko.devices.disk.reimu = {
     content = {
       format = "xfs";
@@ -25,7 +23,6 @@
     device = "/dev/disk/by-label/reimu";
     type = "disk";
   };
-
   environment.persistence."/mnt/reimu" = {
     directories = [
       "/etc/cni/net.d"
@@ -54,10 +51,8 @@
     ];
     files = [ "/etc/machine-id" ];
   };
-
   fileSystems."/mnt/reimu".neededForBoot = true;
   hardware.facter.reportPath = ./facter.json;
-
   networking = {
     defaultGateway = {
       address = "192.168.1.1";
@@ -71,20 +66,15 @@
       }
     ];
   };
-
   nix.settings.build-dir = "/mnt/reimu/nix/builds";
-
-  services = {
-    knix = {
-      labels = {
-        "beta.kubernetes.io/instance-type" = "rpi4-model-b";
-        "node.kubernetes.io/instance-type" = "rpi4-model-b";
-      };
-      nodeIP = "192.168.1.77,fd7a:115c:a1e0::962b:ed55";
-      serverAddr = "https://192.168.1.27:9345";
+  services.knix = {
+    labels = {
+      "beta.kubernetes.io/instance-type" = "rpi4-model-b";
+      "node.kubernetes.io/instance-type" = "rpi4-model-b";
     };
+    nodeIP = "192.168.1.77,fd7a:115c:a1e0::962b:ed55";
+    serverAddr = "https://192.168.1.27:9345";
   };
-
   sops = {
     defaultSopsFile = ../../../../secrets/hosts/minish.enc.yaml;
     defaultSopsFormat = "yaml";

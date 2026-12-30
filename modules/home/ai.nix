@@ -39,6 +39,14 @@ let
 in
 {
   home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
+  programs = {
+    claude-code.enable = true;
+    codex = {
+      enable = true;
+      mutableSettings = true;
+      settings.analytics.enabled = false;
+    };
+  };
   services.hermes-agent = {
     enable = true;
     environment = {
@@ -252,14 +260,12 @@ in
         "security-guidance"
       ];
       privacy.redact_pii = true;
-      providers = {
-        shikanime = {
-          api = "https://inference.i.shikanime.studio/v1";
-          default_model = "shikanime/flash-auto";
-          key_env = "INFERENCE_API_KEY";
-          session_affinity_header = "x-session-id";
-          transport = "chat_completions";
-        };
+      providers.shikanime = {
+        api = "https://inference.i.shikanime.studio/v1";
+        default_model = "shikanime/flash-auto";
+        key_env = "INFERENCE_API_KEY";
+        session_affinity_header = "x-session-id";
+        transport = "chat_completions";
       };
       sessions = {
         auto_archive = true;
@@ -274,14 +280,6 @@ in
       tts.provider = "piper";
       vault.key_storage = "file";
       webapp.enabled = true;
-    };
-  };
-  programs = {
-    claude-code.enable = true;
-    codex = {
-      enable = true;
-      mutableSettings = true;
-      settings.analytics.enabled = false;
     };
   };
 }

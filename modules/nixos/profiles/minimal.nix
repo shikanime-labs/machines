@@ -5,27 +5,23 @@
     useGlobalPkgs = true;
     useUserPackages = true;
   };
-
   nix = {
     gc = {
       automatic = true;
       dates = "daily";
       options = "--delete-older-than 30d";
     };
-
     # Optimize nix store weekly
     optimise = {
       automatic = true;
       dates = [ "weekly" ];
     };
-
     # Allow wheel users to interact with the daemon
     settings = {
       download-buffer-size = 524288000;
       trusted-users = [ "@wheel" ];
     };
   };
-
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken It‘s perfectly fine and recommended to leave

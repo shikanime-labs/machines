@@ -5,15 +5,12 @@
   # allocatable equals physical RAM and a large pod can OOM system daemons.
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ];
-
     kernel.sysctl = {
       "net.core.busy_poll" = 50;
       "net.core.busy_read" = 50;
       "vm.compact_unevictable_allowed" = 0;
     };
-
     kernelModules = [ "thunderbolt-net" ];
-
     # Strix Halo has no dedicated VRAM: the iGPU carves its working set out of
     # the 128GB unified LPDDR5X via GTT. The defaults cap GTT at roughly half
     # of RAM, which is not enough to keep a large model resident. Give the
@@ -25,13 +22,11 @@
       "ttm.pages_limit=33554432"
       "iommu=pt"
     ];
-
     loader = {
       efi.canTouchEfiVariables = true;
       systemd-boot.enable = true;
     };
   };
-
   disko.devices.disk.main = {
     content = {
       partitions = {
@@ -59,13 +54,11 @@
     device = "/dev/nvme0n1";
     type = "disk";
   };
-
   # GPU observability and compute-verification tooling.
   environment.systemPackages = with pkgs; [
     rocmPackages.rocminfo
     rocmPackages.rocm-smi
   ];
-
   # OpenCL via the ROCm runtime ICD; firmware so compute reaches
   # /dev/dri/renderD128 (Mesa GL/Vulkan userspace comes from nixos-hardware's
   # common-gpu-amd).
@@ -73,7 +66,6 @@
     amdgpu.opencl.enable = true;
     enableRedistributableFirmware = true;
   };
-
   networking = {
     bonds.bond0 = {
       # Realtek RTL8127. Names assumed to match the Beelink enumeration —
@@ -87,34 +79,30 @@
         "enp98s0"
       ];
     };
-
     bridges = {
       br0.interfaces = [ "bond0" ];
       br1.interfaces = [ "thunderbolt0" ];
     };
-
     # balance-alb (mode 6): aggregates both 10G NICs without switch-side LACP,
     # same reason as the Beelinks — the NETGEAR MS308 is unmanaged.
     useNetworkd = true;
   };
-
-  services.fstrim.enable = true;
-
-  services.knix.extraConfig.kubelet-arg = [
-    "kube-reserved=cpu=1000m,memory=2Gi"
-    "system-reserved=cpu=500m,memory=1536Mi"
-    "eviction-hard=memory.available<3Gi"
-    # The AMD GPU driver cannot report device health; the kubelet retries every 5 s.
-    "feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
-  ];
-
+  services = {
+    fstrim.enable = true;
+    knix.extraConfig.kubelet-arg = [
+      "kube-reserved=cpu=1000m,memory=2Gi"
+      "system-reserved=cpu=500m,memory=1536Mi"
+      "eviction-hard=memory.available<3Gi"
+      # The AMD GPU driver cannot report device health; the kubelet retries every 5 s.
+      "feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
+    ];
+  };
   systemd = {
     network.networks."40-br1" = {
       linkConfig.RequiredForOnline = "no";
       matchConfig.Name = "br1";
       networkConfig.ConfigureWithoutCarrier = "yes";
     };
-
     # NIC performance tuning: hardware offloads + RPS for both RTL8127 ports.
     services.network-nic-performance = {
       after = [ "network-online.target" ];

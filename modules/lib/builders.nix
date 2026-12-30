@@ -31,7 +31,6 @@ rec {
           system = "x86_64-linux";
         }
     );
-
   mkBuildMachines =
     { hostName, hosts, ... }:
     builtins.filter (machine: mkHostname hostName != machine.hostName) (
@@ -46,9 +45,7 @@ rec {
         ) hosts
       )
     );
-
   mkHostname = hostName: "${hostName}.taila659a.ts.net";
-
   mkSshKnownHosts =
     { hosts, services, ... }:
     builtins.listToAttrs (

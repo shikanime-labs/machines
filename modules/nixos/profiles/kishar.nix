@@ -19,7 +19,6 @@ in
       ref = "refs/heads/main";
       url = "https://github.com/shikanime-labs/manifests.git";
     };
-
     tailscale.serve.services.kishar = {
       advertised = true;
       endpoints = {
@@ -27,7 +26,6 @@ in
         "tcp:9345" = "tcp://127.0.0.1:9345";
       };
     };
-
     vmagent.prometheusConfig.scrape_configs =
       let
         labels = {
@@ -40,19 +38,15 @@ in
         (monitoring.mkNodeScrapeConfig labels)
       ];
   };
-
   sops.secrets = {
     flux-age-key = mkIf (config.services.knix.role == "server") {
       sopsFile = ../../../secrets/clusters/kishar/server.enc.yaml;
     };
-
     flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
       sopsFile = ../../../secrets/clusters/kishar/server.enc.yaml;
     };
-
     rke2-token.sopsFile = ../../../secrets/clusters/kishar/node.enc.yaml;
   };
-
   systemd.services.rke2-server.unitConfig.RequiresMountsFor = [
     "/var/lib/kubelet"
     "/var/lib/rancher"

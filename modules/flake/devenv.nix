@@ -13,14 +13,14 @@
       overlays = [
         (final: prev: {
           prek = prev.prek.overrideAttrs (_old: {
-            version = "0.5.11";
+            cargoHash = "sha256-qpZQ9aSB2WB6XyHw/57w4BYKNwZ8l2InLyw6bwji3YI=";
             src = final.fetchFromGitHub {
+              hash = "sha256-Y26lBMUNaBKRdjHjfuYDBkVSRA5N/cCmIbCJKdynp0E=";
               owner = "j178";
               repo = "prek";
               tag = "v0.5.11";
-              hash = "sha256-Y26lBMUNaBKRdjHjfuYDBkVSRA5N/cCmIbCJKdynp0E=";
             };
-            cargoHash = "sha256-qpZQ9aSB2WB6XyHw/57w4BYKNwZ8l2InLyw6bwji3YI=";
+            version = "0.5.11";
           });
         })
       ];
@@ -179,7 +179,6 @@
             }
           ];
       };
-
       treefmt.config.settings.formatter.oxfmt.options = [ "--no-error-on-unmatched-pattern" ];
     };
   };
