@@ -82,7 +82,7 @@ export default Alchemy.Stack(
   "machines",
   {
     providers: Layer.merge(GCP.providers(), GitHub.providers()),
-    state: Cloudflare.state(),
+    state: Cloudflare.state({ workerName: "alchemy-state-store-machines" }),
   },
   Effect.gen(function* () {
     const secrets = {
