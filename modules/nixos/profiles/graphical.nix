@@ -219,7 +219,10 @@ in
   # Expose LM Studio over Tailscale HTTPS (ts.net endpoint on :1234). Runs after
   # tailscaled is up; `serve` persists in tailscaled state after first apply.
   systemd.services.tailscale-serve-lmstudio = {
-    after = [ "tailscaled.service" ];
+    after = [
+      "tailscaled.service"
+      "tailscale-serve.service"
+    ];
     description = "Expose LM Studio over Tailscale serve";
     script = ''
       ${pkgs.tailscale}/bin/tailscale serve --yes --bg --https=1234 http://127.0.0.1:1234
