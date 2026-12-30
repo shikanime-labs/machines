@@ -42,6 +42,8 @@ nix eval --raw --accept-flake-config --no-pure-eval \
   .#nixosConfigurations.<host>.config.system.build.toplevel
 ```
 
+For `telsha`, evaluate `.#darwinConfigurations.telsha.system` instead.
+
 ## A change that is safe everywhere
 
 Merge, then check two different hosts. Done.

@@ -49,7 +49,7 @@ file means moving its rule in the same commit.
 2. Set the value inside the dev shell, without showing it:
 
    ```bash
-   sops set <file> '["<key>"]' "$(jq -Rs . < /path/to/value)"
+   jq -Rs . < /path/to/value | sops set --value-stdin <file> '["<key>"]'
    ```
 
    Remove the last newline of the value first if the program does not expect

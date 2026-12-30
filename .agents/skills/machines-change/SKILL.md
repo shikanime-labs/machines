@@ -40,9 +40,10 @@ grep -rn "<option or name>" modules pkgs
 ```
 
 Read the file, the files it imports, and the same setting on the other hosts.
-Find which hosts a profile reaches with
-`grep -rln "profiles/<profile>.nix" modules`: that is also how a cluster lists
-its nodes (`nishir.nix`, `kishar.nix`).
+Find which hosts a file reaches with `grep -rln "/<file>.nix" modules`. When
+the result is another profile, search for that one too, until only hosts are
+left. The hosts that import `nishir.nix` or `kishar.nix` are that cluster's
+nodes.
 
 ## 3. Edit
 
