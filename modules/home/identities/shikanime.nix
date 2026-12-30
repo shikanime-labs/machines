@@ -31,7 +31,7 @@ in
         username = config.sops.placeholder.shikanime-username;
       };
       shikanime-glab-config = identities.mkGlabConfigTemplate {
-        hosts.gitlab.com = config.sops.placeholder.shikanime-gitlab-token;
+        hosts."gitlab.com" = config.sops.placeholder.shikanime-gitlab-token;
         username = config.sops.placeholder.shikanime-username;
       };
       shikanime-jj-config = identities.mkJujutsuConfigTemplate {

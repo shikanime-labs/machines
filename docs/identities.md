@@ -19,8 +19,16 @@ Importing a module turns it on. There are no options. The modules are in
 - `automata-gh.nix`: signs `gh` in as automata, which replaces the user's own
   login. It needs `automata.nix`. No user imports it yet.
 - `gouv.nix`: commits as gouv only in checkouts under
-  `~/Source/Repos/github.com/cloud-pi-native`, and signs glab in.
-- `shikanime.nix`: commits as shikanime everywhere else, and signs glab in.
+  `~/Source/Repos/github.com/cloud-pi-native`, and writes a glab login.
+- `shikanime.nix`: commits as shikanime everywhere else, and writes a glab login.
+
+glab reads only one config folder and doesn't pick these logins up by itself.
+Choose one per command or shell:
+
+```sh
+GLAB_CONFIG_DIR=~/.config/glab-cli/gouv glab mr list
+GLAB_CONFIG_DIR=~/.config/glab-cli/shikanime glab mr list
+```
 
 The templates they share are functions in `modules/lib/identities.nix`.
 

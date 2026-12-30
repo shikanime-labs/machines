@@ -6,7 +6,7 @@ in
 {
   programs.git.includes = [
     {
-      condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
+      condition = "gitdir:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native/";
       path = config.lib.file.mkOutOfStoreSymlink config.sops.templates.gouv-git-config.path;
     }
   ];
