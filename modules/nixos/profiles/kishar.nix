@@ -43,14 +43,14 @@ in
 
   sops.secrets = {
     flux-age-key = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/kishar/server.enc.yaml;
+      sopsFile = ../../../secrets/clusters/kishar/server.enc.yaml;
     };
 
     flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
-      sopsFile = ../../../secrets/kishar/server.enc.yaml;
+      sopsFile = ../../../secrets/clusters/kishar/server.enc.yaml;
     };
 
-    rke2-token.sopsFile = ../../../secrets/kishar.enc.yaml;
+    rke2-token.sopsFile = ../../../secrets/clusters/kishar/node.enc.yaml;
   };
 
   systemd.services.rke2-server.unitConfig.RequiresMountsFor = [

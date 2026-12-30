@@ -86,7 +86,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/fushi.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/fushi.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }

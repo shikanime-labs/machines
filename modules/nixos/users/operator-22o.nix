@@ -29,8 +29,8 @@ in
         `minisforum-ms-s1.nix`). Static IP `192.168.1.79/24` on `br0`. Imports:
         `ai.nix`, `agent.nix`, `builder.nix`, `distributed.nix`, `nishir.nix`,
         `server.nix`, `minisforum-ms-s1.nix`. Shared tokens from
-        `nishir.enc.yaml` / `machine.enc.yaml`; host-specific
-        `secrets/sashina.enc.yaml` is provisioned on node bring-up.
+        `secrets/clusters/nishir/node.enc.yaml` / `secrets/shared/machine.enc.yaml`; host-specific
+        `secrets/hosts/sashina.enc.yaml` is provisioned on node bring-up.
 
         ## STYLE
         - Pacing: 1-2 concise sentences per line. Split thoughts into 2-3 precise blocks.
@@ -98,11 +98,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d22o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d22o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

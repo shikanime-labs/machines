@@ -54,7 +54,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/nixtar.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/nixtar.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

@@ -28,7 +28,8 @@ in
         Static IP `192.168.1.80/24` on `br0`; also `fd7a:115c:a1e0::272b:571d`.
         Imports: `follower.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
         Advertises Tailscale routes `10.244.4.0/24,fd00::4:0/112`. Secrets from
-        `../../secrets/fushi.enc.yaml`; shared tokens from `kishar.enc.yaml`. Boot
+        `../../secrets/hosts/fushi.enc.yaml`; shared tokens from
+        `secrets/clusters/kishar/node.enc.yaml`. Boot
         partition is SD-card territory; wireless SSIDs present in secrets
         (`sfr-e368`, `vintage-korean`), but Ethernet + Tailscale are primary
         paths. `rpi4-model-b` firmware baseline.
@@ -99,11 +100,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d14o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d14o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

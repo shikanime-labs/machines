@@ -196,31 +196,31 @@ in
     secrets = {
       etcd-s3-access-key = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       etcd-s3-bucket = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       etcd-s3-endpoint = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       etcd-s3-region = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       etcd-s3-secret-key = mkIf (config.services.knix.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       flux-age-key = mkIf (config.services.knix.role == "server") {
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
-        sopsFile = ../../../secrets/nishir/server.enc.yaml;
+        sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      rke2-token.sopsFile = ../../../secrets/nishir.enc.yaml;
+      rke2-token.sopsFile = ../../../secrets/clusters/nishir/node.enc.yaml;
     };
     templates."rke2-etcd-snapshot-s3-config.json" = mkIf (config.services.knix.role == "server") {
       file = json.generate "rke2-etcd-snapshot-s3-config.json" {

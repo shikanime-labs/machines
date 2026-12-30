@@ -28,7 +28,8 @@ in
         Static IP `192.168.1.77/24` on `br0`; also `fd7a:115c:a1e0::962b:ed55`.
         Imports: `follower.nix`, `builder.nix`, `distributed.nix`, `rpi4.nix`.
         Advertises Tailscale routes `10.244.3.0/24,fd00::3:0/112`. Secrets from
-        `../../secrets/minish.enc.yaml`; shared tokens from `kishar.enc.yaml`.
+        `../../secrets/hosts/minish.enc.yaml`; shared tokens from
+        `secrets/clusters/kishar/node.enc.yaml`.
         Watchdog territory: SD-card wear patterns are the most informative failure
         signals on this host.
 
@@ -99,11 +100,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d16o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d16o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

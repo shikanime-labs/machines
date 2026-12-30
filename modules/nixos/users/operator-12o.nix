@@ -28,7 +28,8 @@ in
         `2a02:8424:7899:f201:d401:edff:febb:57bc`. Imports: `beelink-eq.nix`,
         `builder.nix`, `distributed.nix`, `follower.nix`. Advertises Tailscale
         routes `10.244.1.0/24,fd00::1:0/112`. Secrets from
-        `../../secrets/nalsha.enc.yaml`; shared tokens from `nishir.enc.yaml`.
+        `../../secrets/hosts/nalsha.enc.yaml`; shared tokens from
+        `secrets/clusters/nishir/node.enc.yaml`.
         Role: follower, general workload, storage-intensive.
 
         ## STYLE
@@ -97,11 +98,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d12o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d12o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;
