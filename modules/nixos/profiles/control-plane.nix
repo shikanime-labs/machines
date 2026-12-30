@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 
 let
-  auditPolicy = (pkgs.formats.json { }).generate "audit-policy" {
+  json = pkgs.formats.json { };
+  auditPolicy = json.generate "audit-policy" {
     apiVersion = "audit.k8s.io/v1";
     kind = "Policy";
     rules = [
