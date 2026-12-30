@@ -9,6 +9,7 @@
     }:
     lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
       packages = {
+        gh-pr-artifact = pkgs.callPackage ../../pkgs/gh-pr-artifact/default.nix { };
         hermes-agent-oci-image = pkgs.callPackage ../../pkgs/hermes-agent-oci-image/default.nix {
           cuaDriver = inputs'.cua.packages.default;
           package = inputs'.hermes-agent.packages.default;
