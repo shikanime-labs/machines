@@ -102,6 +102,7 @@ Shared module layers.
   — `modules/home/ai.nix` carries the hermes-agent service config,
   `modules/home/graphical.nix` the Wayland session stack, alongside shell,
   editor, font, VCS, and workstation settings
+  - `identities/` - Git, Jujutsu and glab personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
     `packages.nix` the package outputs, and `devenv.nix` the dev shell
@@ -109,8 +110,8 @@ Shared module layers.
 ### `docs/`
 
 Canonical in-repo documentation: `a2a-mesh.md`, `automata-vault.md`,
-`hermes-agent-build-pins.md`, and `nix-build-dirs.md`. The repository wiki
-mirrors these pages.
+`hermes-agent-build-pins.md`, `identities.md`, and `nix-build-dirs.md`. The
+repository wiki mirrors these pages.
 
 ### `pkgs/`
 

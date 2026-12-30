@@ -22,6 +22,8 @@ in
       ../../home/gateway.nix
       ../../home/ghostty.nix
       ../../home/helix.nix
+      ../../home/identities/gouv.nix
+      ../../home/identities/shikanime.nix
       ../../home/starship.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
@@ -31,25 +33,6 @@ in
       file."cachix/cachix.dhall".source =
         config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
       sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
-    };
-    identities = {
-      automata = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
-        ];
-      };
-      enable = true;
-      glab.enable = true;
-      gouv = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
-        ];
-      };
-      shikanime.enable = true;
     };
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
     programs = {
