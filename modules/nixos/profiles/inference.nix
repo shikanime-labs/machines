@@ -24,8 +24,12 @@
       package = pkgs.llama-cpp-vulkan;
       settings = {
         alias = "qwen/qwen4-35b-a3b";
+        cache-type-k = "q8_0";
+        cache-type-v = "q8_0";
+        cpu-moe = true;
         ctx-size = 131072;
         hf-repo = "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS";
+        no-mmproj-offload = true;
         ubatch-size = 2048;
       };
     };
