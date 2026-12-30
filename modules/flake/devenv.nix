@@ -80,10 +80,6 @@
                 path_regex = "secrets/ashira.enc.yaml";
               }
               {
-                age = identities ++ kishar ++ nishir ++ workstations;
-                path_regex = "secrets/builder.enc.yaml";
-              }
-              {
                 age = identities ++ kishar ++ nishir ++ nixtar;
                 path_regex = "secrets/commander.enc.yaml";
               }

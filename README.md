@@ -78,7 +78,6 @@ Shared module layers.
     monitoring and the Hermes endpoints on Tailscale
   - `node.nix` - what every server node adds: comin auto-deploy, bridge
     firewalling, wifi and remote builds
-  - `forgejo.nix` - Forgejo and Codeberg runners, on kirvesh and tulvash
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
