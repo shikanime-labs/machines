@@ -100,8 +100,10 @@ let
     '';
   };
   ghData = pkgs.linkFarm "hermes-agent-gh-data" {
+    "gh/extensions/gh-pr-artifact/gh-pr-artifact" = lib.getExe ghPrArtifact;
     "gh/extensions/gh-stack/gh-stack" = lib.getExe pkgs.gh-stack;
   };
+  ghPrArtifact = pkgs.callPackage ../gh-pr-artifact { };
   gitConfig = pkgs.writeTextDir "etc/gitconfig" (
     lib.generators.toGitINI {
       credential = lib.genAttrs [ "https://gist.github.com" "https://github.com" ] (_: {
