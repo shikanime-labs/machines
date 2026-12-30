@@ -15,7 +15,7 @@ let
       inherit (version) version;
       description = "Hermes Agent plugin mcp-serve";
       entry-points."hermes_agent.plugins".mcp-serve = "hermes_agent_plugins_mcp_serve";
-      name = "hermes-agent-plugins-mcp-serve";
+      name = "hermes-agent-plugin-mcp-serve";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -27,7 +27,7 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-mcp-serve";
+  pname = "hermes-agent-plugin-mcp-serve";
   # Hermes checks the minimum version of plugins installed as folders. Remove it,
   # so the plugin loads either way.
   postPatch = ''

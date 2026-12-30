@@ -24,7 +24,7 @@ let
       inherit (version) version;
       description = "Hermes Agent plugin google-meet";
       entry-points."hermes_agent.plugins".google-meet = "hermes_agent_plugins_google_meet";
-      name = "hermes-agent-plugins-google-meet";
+      name = "hermes-agent-plugin-google-meet";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -37,7 +37,7 @@ python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
   dependencies = [ playwright ];
-  pname = "hermes-agent-plugins-google-meet";
+  pname = "hermes-agent-plugin-google-meet";
   # Hermes checks the minimum version of plugins installed as folders. Remove it,
   # so the plugin loads either way.
   postPatch = ''

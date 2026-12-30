@@ -16,7 +16,7 @@ let
       description = "Hermes Agent plugin claude-subscription-directsdk-experimental";
       entry-points."hermes_agent.plugins".claude-subscription-directsdk-experimental =
         "hermes_agent_plugins_claude_subscription";
-      name = "hermes-agent-plugins-claude-subscription";
+      name = "hermes-agent-plugin-claude-subscription";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
@@ -28,7 +28,7 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-claude-subscription";
+  pname = "hermes-agent-plugin-claude-subscription";
   postPatch = ''
     rm -rf tests
     sed -i '/requires_hermes/d' plugin.yaml

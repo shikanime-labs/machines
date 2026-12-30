@@ -52,7 +52,7 @@ the container image and seven of them on the hosts.
 audio adapter at an absolute `libopus` path, because
 `ctypes.util.find_library("opus")` resolves nothing without `ldconfig`.
 
-Each `pkgs/hermes-agent-plugins-*` package turns one plugin into a Python
+Each `pkgs/hermes-agent-plugin-*` package turns one plugin into a Python
 package for `extraPythonPackages`, without the minimum version. Hermes finds it
 through its `hermes_agent.plugins` entry point. The packages share no code on
 purpose. Each one pins its source in its `version.json`. Eight of them pin the

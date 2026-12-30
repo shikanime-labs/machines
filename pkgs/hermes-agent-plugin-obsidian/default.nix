@@ -13,13 +13,13 @@ let
     };
     project = {
       inherit (version) version;
-      description = "Hermes Agent plugin rea";
-      entry-points."hermes_agent.plugins".rea = "hermes_agent_plugins_rea";
-      name = "hermes-agent-plugins-rea";
+      description = "Hermes Agent plugin obsidian";
+      entry-points."hermes_agent.plugins".obsidian = "hermes_agent_plugins_obsidian";
+      name = "hermes-agent-plugin-obsidian";
     };
     tool.setuptools = {
       package-data."*" = [ "**/*" ];
-      packages = [ "hermes_agent_plugins_rea" ];
+      packages = [ "hermes_agent_plugins_obsidian" ];
     };
   };
   version = lib.importJSON ./version.json;
@@ -27,16 +27,15 @@ in
 python.pkgs.buildPythonPackage {
   inherit (version) version;
   build-system = [ python.pkgs.setuptools ];
-  pname = "hermes-agent-plugins-rea";
+  pname = "hermes-agent-plugin-obsidian";
   # The plugin has no Python code.
   postPatch = ''
     cp ${./register.py} __init__.py
-    rm -rf tests
-    mkdir hermes_agent_plugins_rea
-    find . -mindepth 1 -maxdepth 1 ! -name hermes_agent_plugins_rea -exec mv -t hermes_agent_plugins_rea {} +
+    mkdir hermes_agent_plugins_obsidian
+    find . -mindepth 1 -maxdepth 1 ! -name hermes_agent_plugins_obsidian -exec mv -t hermes_agent_plugins_obsidian {} +
     cp ${pyproject} pyproject.toml
   '';
   pyproject = true;
-  sourceRoot = "source/rea";
+  sourceRoot = "source/plugins/obsidian";
   src = fetchFromGitHub version;
 }
