@@ -2,8 +2,8 @@
 
 Home Manager modules for the personas this fleet commits as. Each one reads
 its name, email and SSH signing key from sops and writes config fragments for
-Git and Jujutsu, and for gh and glab where the persona uses them. They do not
-enable the tools themselves.
+Git and Jujutsu, and for glab where the persona uses it. They do not enable the
+tools themselves.
 
 ## Usage
 
@@ -11,13 +11,8 @@ Importing a module turns it on. There are no options. The modules are in
 `modules/home/identities/`, and a user in `modules/nixos/users/` or
 `modules/darwin/users/` lists the ones it needs in its Home Manager `imports`:
 
-- `automata.nix`: commits as automata everywhere. The `operator-*` users import
-  it.
-- `automata-repos.nix`: commits as automata only in checkouts under
-  `~/Source/Repos/github.com/yorha-automata`. Don't import it with
-  `automata.nix`.
-- `automata-gh.nix`: signs `gh` in as automata, which replaces the user's own
-  login. It needs `automata.nix`. No user imports it yet.
+- `automata.nix`: commits as automata everywhere. Only the `operator-*` users
+  import it.
 - `gouv.nix`: commits as gouv only in checkouts under
   `~/Source/Repos/github.com/cloud-pi-native`, and writes a glab login.
 - `shikanime.nix`: commits as shikanime everywhere else, and writes a glab login.
