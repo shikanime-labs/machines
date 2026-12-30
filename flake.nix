@@ -135,7 +135,6 @@
       in
       {
         imports = [
-          ./modules/flake/checks.nix
           ./modules/flake/devenv.nix
           ./modules/flake/packages.nix
           devenv.flakeModule

@@ -62,9 +62,11 @@ nix fmt
 nix flake check --accept-flake-config --no-pure-eval
 ```
 
-On x86_64 Linux, the check also runs the virtual machine tests in `tests/`:
-`firewall`, `cluster` and `longhorn`. They need KVM. Without it, let GitHub run
-them. Extend them when you add a port, a kernel setting or a service.
+The virtual machine tests in `tests/` are packages, on x86_64 Linux:
+`nix build .#cluster-test`, and the same for `firewall-test` and
+`longhorn-test`. They need KVM. Without it, let the merge queue run them, or
+start the `Nix` workflow on the branch. Extend them when you add a port, a kernel
+setting or a service.
 
 Evaluate at least one server and one agent, as in `machines-change`.
 

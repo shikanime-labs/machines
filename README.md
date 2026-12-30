@@ -110,8 +110,8 @@ Shared module layers.
   - `identities/` - Git, Jujutsu and glab personas, see `docs/identities.md`
 - `modules/flake/` contains flake-parts glue for NixOS, Darwin, and devenv
   - `nixos.nix` and `darwin.nix` wire the host configurations,
-    `packages.nix` the package outputs, `checks.nix` the virtual machine tests,
-    and `devenv.nix` the dev shell
+    `packages.nix` the package outputs and the virtual machine tests, and
+    `devenv.nix` the dev shell
 
 ### `docs/`
 
@@ -127,8 +127,9 @@ hermes-agent build and the OCI images.
 ### `tests/`
 
 Virtual machine tests of the cluster profiles: the firewall, a two-node cluster
-and the host programs of Longhorn. `nix flake check` runs them on x86_64 Linux,
-and they need KVM.
+and the host programs of Longhorn. They are the packages `cluster-test`,
+`firewall-test` and `longhorn-test`, on x86_64 Linux only. They need KVM, and the
+merge queue runs them.
 
 ### `alchemy.run.ts`
 
