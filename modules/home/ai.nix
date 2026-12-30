@@ -33,7 +33,7 @@ let
       { };
   rea =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugin-rea
-      { };
+      { inherit (pkgs) nodejs; };
   security =
     config.services.hermes-agent.package.python.pkgs.callPackage ../../pkgs/hermes-agent-plugin-security
       { };
