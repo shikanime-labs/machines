@@ -36,4 +36,9 @@
         "http://127.0.0.1:${toString config.services.llama-cpp.settings.port}";
     };
   };
+
+  systemd.services.tailscale-serve.serviceConfig = {
+    Restart = "on-failure";
+    RestartSec = "5s";
+  };
 }
