@@ -94,11 +94,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d13o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d13o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

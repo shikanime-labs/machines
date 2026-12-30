@@ -47,7 +47,7 @@ in
     };
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
-      defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
+      defaultSopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets.cachix-token = { };
       secrets.nix-github-token = { };
@@ -70,7 +70,7 @@ in
     secrets = {
       hermes-agent-inference-api-key = {
         restartUnits = [ "home-manager-shikanime.service" ];
-        sopsFile = ../../../secrets/machine.enc.yaml;
+        sopsFile = ../../../secrets/shared/machine.enc.yaml;
       };
       shikanime-age-keys = {
         group = "users";
@@ -80,7 +80,7 @@ in
       shikanime-hashed-password = {
         key = "hashed-password";
         neededForUsers = true;
-        sopsFile = ../../../secrets/nixtar/shikanime.enc.yaml;
+        sopsFile = ../../../secrets/users/shikanime/login.enc.yaml;
       };
     };
     templates = peers.mkHermesEnvTemplates {

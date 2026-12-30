@@ -61,8 +61,8 @@ Two independent layers gate every call:
      `A2A_PEER_TOKENS`; no token is `401`, a name outside
      `A2A_TRUSTED_PEERS` is `403`
 
-Every peer token is a symmetric secret `hermes-agent-a2a-token-<name>`
-in `secrets/machine.enc.yaml`. A new node joins with an entry and a role in
-`fleet.nix`, and with its token and its `hermes-agent-api-server-key-<name>`
-in that file. Every peer declares both, so they must exist before the entry
-is merged.
+Every peer token is a symmetric secret `hermes-agent-a2a-token-<name>` in
+`secrets/shared/machine.enc.yaml`. A new node joins with an entry and a role in
+`fleet.nix`, and with its token and its `hermes-agent-api-server-key-<name>` in
+that file. Every peer declares both, so they must exist before the entry is
+merged.

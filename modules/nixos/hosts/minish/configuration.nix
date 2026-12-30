@@ -86,7 +86,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/minish.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/minish.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }

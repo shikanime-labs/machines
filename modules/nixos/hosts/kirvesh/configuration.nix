@@ -32,7 +32,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/kirvesh.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/kirvesh.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

@@ -32,7 +32,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/krensha.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/krensha.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

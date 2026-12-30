@@ -136,6 +136,14 @@ The stack reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`, `GPG_PRIVATE_KEY` and
 Encrypted secrets managed by `sops-nix`.
 
 - files use the `*.enc.yaml` naming convention
+- `clusters/<cluster>/` - `node.enc.yaml` for every node of the cluster,
+  `server.enc.yaml` for its servers only
+- `hosts/<host>.enc.yaml` - one machine
+- `identities/<name>.enc.yaml` - the personas in `docs/identities.md`
+- `shared/` - `machine.enc.yaml` for every machine, `wifi.enc.yaml` for the
+  cluster nodes
+- `users/<user>/` - `login.enc.yaml` for the password hash, `home.enc.yaml` for
+  the secrets of the Home Manager configuration
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 
@@ -237,10 +245,10 @@ for build and workflow tasks.
 
 ## Secret Handling
 
-Most hosts consume encrypted data from `secrets/<host>.enc.yaml`.
-Every node of a cluster can decrypt `secrets/<cluster>.enc.yaml`. Only its
-servers can decrypt `secrets/<cluster>/server.enc.yaml`. The identity keys can
-decrypt both.
+Most hosts consume encrypted data from `secrets/hosts/<host>.enc.yaml`.
+Every node of a cluster can decrypt `secrets/clusters/<cluster>/node.enc.yaml`.
+Only its servers can decrypt `secrets/clusters/<cluster>/server.enc.yaml`. The
+identity keys can decrypt both.
 
 - host configs point `sops.defaultSopsFile` at their matching secret file
 - secrets are restarted through systemd unit hooks where required

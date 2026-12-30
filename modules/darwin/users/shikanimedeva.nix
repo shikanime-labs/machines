@@ -179,7 +179,7 @@ in
     };
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
-      defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
+      defaultSopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       defaultSopsFormat = "yaml";
       secrets = {
         cachix-token = { };
@@ -206,9 +206,9 @@ in
     }
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
-    // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
+    // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/shared/machine.enc.yaml; };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;
       inherit (config.sops) placeholder;
