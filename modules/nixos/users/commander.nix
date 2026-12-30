@@ -9,7 +9,7 @@
   sops.secrets.commander-hashed-password = {
     key = "hashed-password";
     neededForUsers = true;
-    sopsFile = ../../../secrets/commander.enc.yaml;
+    sopsFile = ../../../secrets/users/commander/login.enc.yaml;
   };
   users.users.commander = {
     extraGroups = [ "wheel" ];

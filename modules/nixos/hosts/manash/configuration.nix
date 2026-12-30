@@ -49,7 +49,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/manash.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/manash.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }

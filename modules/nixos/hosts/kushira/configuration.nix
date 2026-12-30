@@ -32,7 +32,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/kushira.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/kushira.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

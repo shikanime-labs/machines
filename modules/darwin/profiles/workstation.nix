@@ -1,5 +1,9 @@
 { pkgs, ... }:
 
+let
+  builders = pkgs.callPackage ../../lib/builders.nix { };
+  fleet = pkgs.callPackage ../../lib/fleet.nix { };
+in
 {
   imports = [ ./base.nix ];
   environment.variables.HOMEBREW_NO_ANALYTICS = "1";
@@ -71,6 +75,13 @@
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
+    };
+    ssh = {
+      extraConfig = ''
+        Host *
+          StrictHostKeyChecking yes
+      '';
+      knownHosts = builders.mkSshKnownHosts { inherit (fleet) hosts services; };
     };
     zsh.enable = true;
   };

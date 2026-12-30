@@ -32,7 +32,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/tulvash.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/tulvash.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

@@ -10,13 +10,10 @@ in
     imports = [
       ../../home/base.nix
       ../../home/gateway.nix
+      ../../home/identities/automata.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-    identities = {
-      automata.enable = true;
-      enable = true;
-    };
     services.hermes-agent = {
       hermesHomeFiles."SOUL.md" = ''
         # Operator 13O
@@ -97,11 +94,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d13o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d13o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

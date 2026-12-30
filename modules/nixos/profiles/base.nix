@@ -44,7 +44,7 @@
   sops = {
     secrets.nix-github-access-token = {
       reloadUnits = [ "nix-daemon.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates.nix-config.content = ''
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}

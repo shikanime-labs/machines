@@ -10,13 +10,10 @@ in
     imports = [
       ../../home/base.nix
       ../../home/gateway.nix
+      ../../home/identities/automata.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-    identities = {
-      automata.enable = true;
-      enable = true;
-    };
     services.hermes-agent = {
       hermesHomeFiles."SOUL.md" = ''
         # Operator 18O
@@ -32,7 +29,8 @@ in
         `192.168.1.27/24` on `br0`; also `fd00::5:0/112` via Tailscale. Imports:
         `leader.nix`, `builder.nix`, `distributed.nix`, `rpi5.nix`. Advertises
         Tailscale routes `10.244.5.0/24,fd00::5:0/112`. Secrets from
-        `../../secrets/nemishi.enc.yaml`; shared tokens from `kishar.enc.yaml`.
+        `../../secrets/hosts/nemishi.enc.yaml`; shared tokens from
+        `secrets/clusters/kishar/node.enc.yaml`.
         Experimental edge: NVMe storage paired with RPi 5 EEPROM boot behavior.
 
         ## STYLE
@@ -102,11 +100,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d18o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d18o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

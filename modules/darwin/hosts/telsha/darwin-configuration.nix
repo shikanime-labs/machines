@@ -8,7 +8,7 @@
   networking.hostName = "telsha";
 
   sops = {
-    defaultSopsFile = ../../../../secrets/telsha.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/telsha.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

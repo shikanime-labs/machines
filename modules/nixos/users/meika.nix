@@ -13,7 +13,7 @@
   sops.secrets.meika-hashed-password = {
     key = "hashed-password";
     neededForUsers = true;
-    sopsFile = ../../../secrets/meika.enc.yaml;
+    sopsFile = ../../../secrets/users/meika/login.enc.yaml;
   };
   users.users.meika = {
     extraGroups = [

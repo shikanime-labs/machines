@@ -3,6 +3,7 @@
     ../../../../modules/nixos/profiles/cluster.nix
     ../../../../modules/nixos/profiles/anshar.nix
     ../../../../modules/nixos/profiles/graphical.nix
+    ../../../../modules/nixos/profiles/inference.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
     ../../../../modules/nixos/users/meika.nix
     ../../../../modules/nixos/users/shikanime.nix
@@ -54,7 +55,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/nixtar.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/nixtar.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 
