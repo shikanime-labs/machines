@@ -46,7 +46,7 @@ goes into the matching skill here, in the same pull request.
 ## Secrets
 
 - Never commit plaintext. Edit encrypted files with
-  `sops secrets/<host>.enc.yaml`.
+  `sops secrets/hosts/<host>.enc.yaml`.
 - Hosts point `sops.defaultSopsFile` at their own secret file; there is no
   repo-owned secret schema to edit.
 

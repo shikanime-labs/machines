@@ -10,13 +10,10 @@ in
     imports = [
       ../../home/base.nix
       ../../home/gateway.nix
+      ../../home/identities/automata.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-    identities = {
-      automata.enable = true;
-      enable = true;
-    };
     services.hermes-agent = {
       hermesHomeFiles."SOUL.md" = ''
         # Operator 8O
@@ -31,7 +28,8 @@ in
         also `2a02:8424:7899:f201:b826:88ff:fe22:8b20`. Imports: `beelink-eq.nix`,
         `builder.nix`, `distributed.nix`, `leader.nix`. Advertises Tailscale
         routes `10.244.0.0/24,fd00::/112`. Secrets from
-        `../../secrets/manash.enc.yaml`; shared tokens from `nishir.enc.yaml`.
+        `../../secrets/hosts/manash.enc.yaml`; shared tokens from
+        `secrets/clusters/nishir/node.enc.yaml`.
         Role: leader, etcd quorum, containerd version coupling, control-plane
         disruption authorization required.
 
@@ -102,11 +100,11 @@ in
     // peers.mkSopsA2aSecrets {
       inherit (fleet) hosts;
       restartUnits = [ "home-manager-operator\\x2d8o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets {
       restartUnits = [ "home-manager-operator\\x2d8o.service" ];
-      sopsFile = ../../../secrets/machine.enc.yaml;
+      sopsFile = ../../../secrets/shared/machine.enc.yaml;
     };
     templates = peers.mkHermesGatewayEnvTemplates {
       inherit (config.networking) hostName;

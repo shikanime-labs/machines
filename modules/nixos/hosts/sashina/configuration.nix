@@ -32,7 +32,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/sashina.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/sashina.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 

@@ -85,7 +85,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/nemishi.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/nemishi.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }

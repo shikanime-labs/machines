@@ -17,19 +17,19 @@
         group = "wpa_supplicant";
         owner = "wpa_supplicant";
         restartUnits = [ "wpa_supplicant.service" ];
-        sopsFile = ../../../secrets/wifi.enc.yaml;
+        sopsFile = ../../../secrets/shared/wifi.enc.yaml;
       };
       wifi-sfr-e368-5ghz = {
         group = "wpa_supplicant";
         owner = "wpa_supplicant";
         restartUnits = [ "wpa_supplicant.service" ];
-        sopsFile = ../../../secrets/wifi.enc.yaml;
+        sopsFile = ../../../secrets/shared/wifi.enc.yaml;
       };
       wifi-vintage-korean = {
         group = "wpa_supplicant";
         owner = "wpa_supplicant";
         restartUnits = [ "wpa_supplicant.service" ];
-        sopsFile = ../../../secrets/wifi.enc.yaml;
+        sopsFile = ../../../secrets/shared/wifi.enc.yaml;
       };
     };
     templates = {

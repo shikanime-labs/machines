@@ -50,7 +50,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/ashira.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/ashira.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }

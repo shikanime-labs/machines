@@ -28,11 +28,4 @@ in
       ServerAliveCountMax 3
       ConnectTimeout 15
   '';
-
-  programs.ssh.knownHosts = builtins.mapAttrs (_name: publicKey: { inherit publicKey; }) (
-    builders.mkSshKnownHosts {
-      inherit (config.networking) hostName;
-      inherit (fleet) hosts;
-    }
-  );
 }

@@ -50,7 +50,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../../../secrets/nalsha.enc.yaml;
+    defaultSopsFile = ../../../../secrets/hosts/nalsha.enc.yaml;
     defaultSopsFormat = "yaml";
   };
 }
