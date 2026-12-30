@@ -74,6 +74,8 @@ Shared module layers.
   - `leader.nix` - settings of every RKE2 server
   - `agent.nix` - RKE2 agent that joins the leader
   - `distributed.nix` - remote build machines and distributed build settings
+  - `docker.nix` - what a node needs to run Docker in a pod without privileges, on
+    kirvesh and tulvash
   - `cluster.nix` - what every cluster shares, nixtar included: RKE2 settings,
     monitoring and the Hermes endpoints on Tailscale
   - `node.nix` - what every server node adds: comin auto-deploy, bridge
