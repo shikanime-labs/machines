@@ -1,10 +1,11 @@
 {
   imports = [
+    ../../../../modules/nixos/profiles/cluster.nix
+    ../../../../modules/nixos/profiles/anshar.nix
     ../../../../modules/nixos/profiles/graphical.nix
     ../../../../modules/nixos/hardware/razer-blade.nix
     ../../../../modules/nixos/users/meika.nix
     ../../../../modules/nixos/users/shikanime.nix
-    ../../../../modules/nixos/users/shika.nix
     ../../../../modules/nixos/users/operator-13o.nix
   ];
 
@@ -27,20 +28,14 @@
     };
 
     # The openrazer module creates an `openrazer` group whose members come ONLY
-    # from hardware.openrazer.users. Without shika listed, openrazer-daemon.service
+    # from hardware.openrazer.users. Without shikanime listed, openrazer-daemon.service
     # exits 1 ("User is not a member of the openrazer group") and the user service
     # hits start-limit-hit at boot. Host-specific, so set it here rather than the
     # shared hardware module.
-    openrazer.users = [ "shika" ];
+    openrazer.users = [ "shikanime" ];
   };
 
-  networking = {
-    firewall.allowedTCPPorts = [
-      8642
-      9900
-    ];
-    hostName = "nixtar";
-  };
+  networking.hostName = "nixtar";
 
   # Re-enable the setuid pkexec wrapper so GUI tools that escalate via
   # pkexec (gparted, etc.) can gain root from a non-root desktop session.
@@ -48,7 +43,6 @@
 
   services = {
     knix = {
-      enable = true;
       interface = "tailscale0";
       labels = {
         "beta.kubernetes.io/instance-type" = "razer-blade-17";
@@ -56,6 +50,7 @@
       };
       nodeIP = "100.74.187.101,fd7a:115c:a1e0::9c3a:bb66";
     };
+    tzupdate.enable = true;
   };
 
   sops = {

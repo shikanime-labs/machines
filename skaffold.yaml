@@ -8,5 +8,8 @@ build:
         buildCommand: wharf skaffold build --flake .#huggingface-oci-image --option accept-flake-config=true
       image: ghcr.io/shikanime-labs/machines/huggingface
     - custom:
+        buildCommand: wharf skaffold build --flake .#honcho-mcp-oci-image --option accept-flake-config=true
+      image: ghcr.io/shikanime-labs/machines/honcho-mcp
+    - custom:
         buildCommand: wharf skaffold build --flake .#hermes-agent-oci-image --option accept-flake-config=true
       image: ghcr.io/shikanime-labs/machines/hermes-agent

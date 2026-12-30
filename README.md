@@ -74,13 +74,17 @@ Shared module layers.
   - `leader.nix` - settings of every RKE2 server
   - `agent.nix` - RKE2 agent that joins the leader
   - `distributed.nix` - remote build machines and distributed build settings
-  - `cluster.nix` - shared cluster-node substrate: tailscale, wifi, comin
-    auto-deploy, bridge firewalling
-  - `forgejo.nix` - Forgejo runner instances
+  - `cluster.nix` - what every cluster shares, nixtar included: RKE2 settings,
+    monitoring and the Hermes endpoints on Tailscale
+  - `node.nix` - what every server node adds: comin auto-deploy, bridge
+    firewalling, wifi and remote builds
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
     Service and metrics label
+  - `anshar.nix` - what only anshar has: Flux sync, without decryption, and
+    metrics label
+  - `monitoring.nix` - metrics and log upload of cluster nodes and workstations
 - `modules/nixos/hardware/` contains per-machine hardware modules
 - `modules/nixos/users/` contains shared user modules — the `operator-*` agent
   users and the human users — imported by host definitions
@@ -135,6 +139,10 @@ Encrypted secrets managed by `sops-nix`.
 - decrypted values are generated at evaluation or activation time
 - do not commit plaintext secret material
 
+### `wallpapers/`
+
+Desktop wallpapers, one light and one dark SVG per Catppuccin accent.
+
 ### `skaffold.yaml`
 
 Repository automation for render/build workflows.
@@ -143,11 +151,19 @@ Repository automation for render/build workflows.
 
 ### Theming
 
-The graphical stack replaced the Noctalia shell: vicinae carries the launcher,
-waybar the bar, mako the notifications, and hyprlock with hypridle the session
-lock, all themed through the catppuccin module in `modules/home/graphical.nix`.
-The Noctalia greeter stays as a transitional login screen, configured in
-`modules/nixos/profiles/graphical.nix`.
+The desktop is niri with Dux Shell, which draws the bar, launcher,
+notifications, quick settings and session lock. The login screen is Dux Greeter
+with the same theme. Everything follows Catppuccin, through its Nix modules and
+`modules/home/dux-shell.nix`.
+
+`catppuccin.accent` in `modules/nixos/profiles/graphical.nix` picks the accent
+and its wallpaper from `wallpapers/`: `red` for Kurumi and `green` for Mobius.
+To use your own picture, run `dms ipc call wallpaper set <file>`.
+
+The bar and other settings start from `modules/home/dux-shell.nix` and can then
+be changed in the shell's settings window. Rebuilds keep those changes. To start
+again from the repository's settings, delete `~/.config/dms/settings.json` and
+log in again.
 
 ### Bitwarden biometric unlock
 
@@ -232,13 +248,14 @@ decrypt both.
 
 ## Cluster And Build Topology
 
-The Linux nodes run two RKE2 clusters over Tailscale:
+The Linux nodes run three RKE2 clusters over Tailscale:
 
 - nishir is the main cluster: `manash` leads, `ashira` and `nalsha` follow,
   and the inference nodes `kushira`, `sashina`, `krensha`, `kirvesh`, and
   `tulvash` join as agents
 - kishar is the Raspberry Pi cluster: `nemishi` leads, `fushi` and `minish`
   follow
+- anshar is the development cluster: `nixtar` runs it alone, without secrets
 
 `nixtar` is the standalone graphical workstation and `telsha` the Darwin
 workstation profile. Several hosts share remote build configuration through

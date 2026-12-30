@@ -8,26 +8,16 @@ in
 {
   home-manager.users.operator-9o = { osConfig, ... }: {
     imports = [
-      ../../home/ai.nix
       ../../home/base.nix
+      ../../home/gateway.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-
     identities = {
       automata.enable = true;
       enable = true;
     };
-
     services.hermes-agent = {
-      environmentFiles = [
-        osConfig.sops.templates.hermes-agent-env.path
-        osConfig.sops.templates.hermes-agent-peer-keys-env.path
-        osConfig.sops.templates.hermes-agent-a2a-env.path
-        osConfig.sops.templates.hermes-agent-providers-env.path
-        osConfig.sops.templates.hermes-agent-desktop-token-env.path
-      ];
-
       hermesHomeFiles."SOUL.md" = ''
         # Operator 9O
 
@@ -88,23 +78,19 @@ in
           workspace = "hermes";
         };
       };
-
       settings = peers.mkHermesA2aSettings {
         a2aTargets = peers.a2aTargets {
           inherit (fleet) hosts;
           inherit (osConfig.networking) hostName;
         };
-
         otherPeers = peers.otherPeers {
           inherit (fleet) hosts;
           inherit (osConfig.networking) hostName;
         };
       };
     };
-
     sops.age.keyFile = osConfig.sops.secrets.operator-9o-age-key.path;
   };
-
   sops = {
     secrets = {
       operator-9o-age-key = {
@@ -121,30 +107,13 @@ in
       restartUnits = [ "home-manager-operator\\x2d9o.service" ];
       sopsFile = ../../../secrets/machine.enc.yaml;
     };
-    templates =
-      peers.mkSopsA2aTemplates {
-        inherit (config.networking) hostName;
-        inherit (config.sops) placeholder;
-        a2aTargets = peers.a2aTargets {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        hubTrust = peers.hubTrust {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        otherPeers = peers.otherPeers {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        owner = "operator-9o";
-      }
-      // peers.mkSopsGatewayTemplates {
-        inherit (config.sops) placeholder;
-        owner = "operator-9o";
-      };
+    templates = peers.mkHermesGatewayEnvTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      inherit (fleet) hosts;
+      owner = "operator-9o";
+    };
   };
-
   users.users.operator-9o = {
     extraGroups = [
       "adm"

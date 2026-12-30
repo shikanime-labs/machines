@@ -60,27 +60,33 @@ let
     root:x::
     hermes:x::
   '';
-  hermesAgent = package.override {
-    extraDependencyGroups = [
-      "computer-use"
-      "piper"
-    ];
-    extraPythonPackages = [ honchoAi ];
-    lib = lib // {
-      cleanSourceWith =
-        args:
-        if baseNameOf args.src == "plugins" then
-          pkgs.applyPatches {
-            name = "hermes-agent-plugins";
-            postPatch = ''
-              substituteInPlace platforms/discord/adapter.py \
-                --replace-fail 'asyncio.to_thread(load_opus_codec)' 'asyncio.to_thread(discord.opus.load_opus, "${lib.getLib pkgs.libopus}/lib/libopus.so.0")'
-            '';
-            src = lib.cleanSourceWith args;
-          }
-        else
-          lib.cleanSourceWith args;
-    };
+  hermesAgent = pkgs.callPackage ../hermes-agent {
+    package = package.override (previous: {
+      extraDependencyGroups = [
+        "computer-use"
+        "piper"
+      ];
+      extraPythonPackages = plugins;
+      # Hermes reads the dashboard folders of plugins only from its plugins folder.
+      lib = previous.lib // {
+        cleanSourceWith =
+          args:
+          if baseNameOf args.src == "plugins" then
+            pkgs.applyPatches {
+              name = "hermes-agent-plugins";
+              postPatch = ''
+                for plugin in ${toString plugins}; do
+                  if [ -d $plugin/share/hermes-agent/plugins ]; then
+                    ln -s $plugin/share/hermes-agent/plugins/* .
+                  fi
+                done
+              '';
+              src = previous.lib.cleanSourceWith args;
+            }
+          else
+            previous.lib.cleanSourceWith args;
+      };
+    });
   };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
     "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
@@ -94,8 +100,10 @@ let
     '';
   };
   ghData = pkgs.linkFarm "hermes-agent-gh-data" {
+    "gh/extensions/gh-pr-artifact/gh-pr-artifact" = lib.getExe ghPrArtifact;
     "gh/extensions/gh-stack/gh-stack" = lib.getExe pkgs.gh-stack;
   };
+  ghPrArtifact = pkgs.callPackage ../gh-pr-artifact { };
   gitConfig = pkgs.writeTextDir "etc/gitconfig" (
     lib.generators.toGitINI {
       credential = lib.genAttrs [ "https://gist.github.com" "https://github.com" ] (_: {
@@ -106,8 +114,43 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
-  honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+  plugins =
+    let
+      advancedDelegation = package.python.pkgs.callPackage ../hermes-agent-plugin-advanced-delegation { };
+      claudeSubscription = package.python.pkgs.callPackage ../hermes-agent-plugin-claude-subscription { };
+      google = package.python.pkgs.callPackage ../hermes-agent-plugin-google { };
+      googleMeet = package.python.pkgs.callPackage ../hermes-agent-plugin-google-meet { };
+      honchoAi = package.python.pkgs.callPackage ../honcho-ai { };
+      mcpServe = package.python.pkgs.callPackage ../hermes-agent-plugin-mcp-serve { };
+      mobileAppConnector =
+        package.python.pkgs.callPackage ../hermes-agent-plugin-mobile-app-connector
+          { };
+      obsidian = package.python.pkgs.callPackage ../hermes-agent-plugin-obsidian { };
+      proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugin-proof-finder { };
+      rea = package.python.pkgs.callPackage ../hermes-agent-plugin-rea { };
+      security = package.python.pkgs.callPackage ../hermes-agent-plugin-security { };
+    in
+    [
+      honchoAi
+      advancedDelegation
+      claudeSubscription
+      google
+      googleMeet
+      mcpServe
+      mobileAppConnector
+      obsidian
+      proofFinder
+      rea
+      security
+    ];
   json = pkgs.formats.json { };
+  python = package.python.withPackages (ps: [
+    ps.mpmath
+    ps.numpy
+    ps.scipy
+    ps.sympy
+    ps.z3-solver
+  ]);
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
@@ -134,9 +177,14 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.bash
     pkgs.bitwarden-cli
     pkgs.brave
+    pkgs.bubblewrap
+    pkgs.claude-code
+    pkgs.codex
     pkgs.coreutils
     pkgs.curl
+    pkgs.defuddle
     pkgs.diffutils
+    pkgs.elan
     pkgs.ffmpeg-headless
     pkgs.findutils
     pkgs.gawk
@@ -152,8 +200,10 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.kubectl
     pkgs.nodejs
     pkgs.openssh
-    pkgs.python3
+    pkgs.poppler-utils
+    python
     pkgs.ripgrep
+    pkgs.tectonic
     pkgs.yarn
     pkgs.busybox
     bravePolicies

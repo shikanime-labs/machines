@@ -73,6 +73,7 @@ in
 
         source ${pkgs.nu_scripts}/share/nu_scripts/custom-completions/vscode/vscode-completions.nu
       '';
+      loadSessionVariables = true;
     };
     pay-respects.enable = true;
     ripgrep.enable = true;
@@ -80,19 +81,19 @@ in
       enable = true;
       enableDefaultConfig = false;
       settings = {
-        "ashira.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "fushi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "krensha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "kushira.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "manash.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "minish.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "nalsha.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "nemishi.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
-        "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shika";
-        "sashina.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "ashira.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "fushi.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "kirvesh.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "krensha.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "kushira.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "manash.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "minish.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "nalsha.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "nemishi.taila659a.ts.net" = mkSshHeadlessHost "commander";
+        "nixtar.taila659a.ts.net" = mkSshWorkstationHost "shikanime";
+        "sashina.taila659a.ts.net" = mkSshHeadlessHost "commander";
         "thinkcentre-m710t.tailfb4bb2.ts.net" = mkSshWorkstationHost "william-phetsinorath";
-        "tulvash.taila659a.ts.net" = mkSshHeadlessHost "shikanime";
+        "tulvash.taila659a.ts.net" = mkSshHeadlessHost "commander";
       };
     };
     zoxide.enable = true;

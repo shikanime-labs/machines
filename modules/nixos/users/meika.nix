@@ -1,3 +1,5 @@
+{ config, ... }:
+
 {
   home-manager.users.meika = {
     imports = [
@@ -8,14 +10,18 @@
       ../../../modules/home/workstation.nix
     ];
   };
-
+  sops.secrets.meika-hashed-password = {
+    key = "hashed-password";
+    neededForUsers = true;
+    sopsFile = ../../../secrets/meika.enc.yaml;
+  };
   users.users.meika = {
     extraGroups = [
       "audio"
       "video"
     ];
+    hashedPasswordFile = config.sops.secrets.meika-hashed-password.path;
     home = "/home/meika";
-    initialHashedPassword = "$y$j9T$3nIVNUGT/i3/bS3kiaDC7.$KgHv3Ld.O989KuqPTkJlSHq4Uq47eLVES6mL2Vlo324";
     isNormalUser = true;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPasiF/noQ4zAhAwxOpmAJrFIHdhqjHGVp1mCByFOiRg"

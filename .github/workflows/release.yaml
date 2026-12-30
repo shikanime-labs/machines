@@ -1,4 +1,7 @@
 name: Release
+concurrency:
+  group: release-${{ github.event.inputs.ref_name || github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 "on":
@@ -47,13 +50,13 @@ jobs:
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/checkout@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/checkout@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/release@828331746add6a711dcf500185900c0b5547f273 # v10.0.0
+      - uses: shikanime-labs/actions/release@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
           ref: ${{ github.ref_name || github.event.inputs.ref_name }}

@@ -1,6 +1,12 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
+  nvidiaOffload = {
+    __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+    __NV_PRIME_RENDER_OFFLOAD = "1";
+    __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
+    __VK_LAYER_NV_optimus = "NVIDIA_only";
+  };
   tailscale-serve-wait = pkgs.writeShellScript "tailscale-serve-wait" ''
     until ${pkgs.tailscale}/bin/tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; do
       sleep 1
@@ -13,11 +19,28 @@ in
     ./workstation.nix
   ];
 
+  boot = {
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+    ];
+    plymouth = {
+      enable = true;
+      logo = ../../../wallpapers/shikanime-logo.png;
+    };
+  };
+
+  catppuccin = {
+    accent = "red";
+    autoEnable = true;
+    enable = true;
+    flavor = "latte";
+  };
+
   environment = {
-    # Niri's built-in default spawns `${env TERMINAL alacritty}` on Super+Enter.
-    # Point it at Ghostty (provided by the home config) without a full config.kdl.
     # Host polkit policy for Bitwarden's "Unlock with system authentication".
-    # Required so the in-session polkit agent (Noctalia) can surface the
+    # Required so the in-session polkit agent can surface the
     # fingerprint/password gate for the native Bitwarden app.
     # No XML prolog: Nix indented strings keep the leading indent, and a
     # polkit/libxml2 declaration must sit at byte 0 or the policy is dropped.
@@ -55,12 +78,9 @@ in
         bitwarden-desktop # password manager
         brightnessctl # backlight/brightness keys under Niri
         ddcutil # DDC/CI external monitor brightness/control
-        element-desktop # Matrix client
-        fuzzel # secondary fallback launcher; Niri's default config binds Super+D
-        hyprpolkitagent # polkit auth agent for the graphical session
         gparted-full # disk partition GUI (full FS tool set: resize/move any fs)
+        mission-center # system monitor GUI (CPU/GPU/disk/network/processes)
         nautilus # file manager GUI
-        pavucontrol # audio mixer GUI (volume keys only step, no panel)
         playerctl # media-key control for MPRIS players
       ]
       ++ screenshot
@@ -78,60 +98,21 @@ in
   };
 
   programs = {
-    # GameMode: daemon that applies on-demand optimizations while a game holds
-    # a request (CPU governor -> performance, process renice). Trigger per-game
-    # with the `gamemoderun` wrapper in the launch options (e.g. `gamemoderun %command%`).
-    # enableRenice defaults true, giving gamemoded CAP_SYS_NICE so it can renice.
+    dux-shell.enable = true;
+
     gamemode = {
       enable = true;
-      settings = {
-        # Optional NVIDIA side: pin the dGPU to fixed-performance so it doesn't
-        # clock-drop under load (fps for heat). Best-effort under Wayland — the
-        # NV-CONTROL write can no-op if there's no X display; harmless if so.
-        # Drop this `custom` block to keep the adaptive PowerMizer default.
-        custom = {
-          # Resolves to the nvidia-settings store path (the nvidia package exposes
-          # it as `config.hardware.nvidia.package.settings`). Pin the dGPU to
-          # fixed-performance so it doesn't clock-drop under load (fps for heat).
-          # Best-effort under Wayland — the NV-CONTROL write can no-op without an
-          # X display; harmless. Drop this block to keep adaptive PowerMizer.
-          end = "${config.hardware.nvidia.package.settings}/bin/nvidia-settings -a [gpu:0]/GPUPowerMizerMode=0";
-          start = "${config.hardware.nvidia.package.settings}/bin/nvidia-settings -a [gpu:0]/GPUPowerMizerMode=1";
-        };
-        general.renice = 10; # nice the game process while GameMode is active
-      };
+      settings.general.renice = 10;
     };
 
-    # GameScope standalone binary with CAP_SYS_NICE so it can renice / go RT itself.
-    # Your steam `gamescopeSession` already wraps Steam in gamescope; this makes the
-    # bare `gamescope` command also cap_sys_nice-capable. Needs prime-offload (on).
-    gamescope = {
-      capSysNice = true;
-      enable = true;
-    };
+    gamescope.enable = true;
 
     gnupg.agent = {
       enable = true;
       enableSSHSupport = true;
     };
 
-    # Niri compositor (ships wayland-sessions/niri.desktop; the greeter lists it).
     niri.enable = true;
-
-    # Noctalia shell removed: vicinae (launcher), waybar (bar), mako
-    # (notifications), hyprlock/hypridle (lock/idle), hyprpolkitagent (polkit)
-    # replace it, wired in the home config. Greeter stays as a transitional
-    # island until the swap proves out.
-
-    noctalia-greeter = {
-      enable = true;
-      # Colemak at the login screen: XKB "us" layout + "colemak" variant,
-      # written to greeter.toml's [keyboard] section (greeter-scoped, not system-wide).
-      settings.keyboard = {
-        layout = "us";
-        variant = "colemak";
-      };
-    };
 
     # OBS Studio — video recording and live streaming with recommended plugins
     # and virtual camera support (for Zoom/Teams). Hardware-accelerated on NVIDIA.
@@ -150,68 +131,72 @@ in
 
     steam = {
       enable = true;
-      # Make the Steam client itself enumerate the discrete NVIDIA GPU. On
-      # prime-offload this laptop defaults Steam's client to the Intel iGPU (and
-      # occasionally to the open-source NVK Mesa driver), so Steam's hardware
-      # report shows "no NVIDIA card". The gamescope session wrapper below injects
-      # the prime-offload env + NVIDIA-only Vulkan layer (the canonical set from
-      # https://wiki.nixos.org/wiki/Nvidia: __NV_PRIME_RENDER_OFFLOAD=1,
-      # __NV_PRIME_RENDER_OFFLOAD_PROVIDER=NVIDIA-G0, __VK_LAYER_NV_optimus=NVIDIA_only),
-      # which makes the proprietary driver the one Steam enumerates.
       gamescopeSession = {
         enable = true;
-        env = {
-          __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-          __NV_PRIME_RENDER_OFFLOAD = "1";
-          __NV_PRIME_RENDER_OFFLOAD_PROVIDER = "NVIDIA-G0";
-          __VK_LAYER_NV_optimus = "NVIDIA_only";
-        };
+        env = nvidiaOffload;
       };
       localNetworkGameTransfers.openFirewall = true;
+      package = pkgs.steam.override { extraEnv = nvidiaOffload; };
       protontricks.enable = true;
       remotePlay.openFirewall = true;
     };
   };
 
-  # polkit authority daemon: required for the privilege prompts that
-  # pkexec/gparted raise. The in-session agent is hyprpolkitagent (home
-  # config, graphical-session target), so no external polkit-gnome agent.
-  security.polkit.enable = true;
+  networking.networkmanager.enable = true;
 
-  # greetd daemon. `default_session.user` defaults to "greeter" (auto-created by the module).
-  # The Noctalia Greeter module sets default_session.command to its session binary.
+  security = {
+    pam.services.dankshell.fprintAuth = false;
+    polkit.enable = true;
+    rtkit.enable = true;
+  };
+
   services = {
     # Comin declarative remote deployment — enables the systemd user service
     # that applies NixOS configurations from a remote builder.
     comin.desktop.enable = true;
 
-    # GNOME desktop session — selectable at the greetd greeter
-    # as an alternative to Niri. The .desktop file lands in
-    # wayland-sessions and noctalia-greeter picks it up.
-    desktopManager.gnome.enable = true;
+    displayManager.dux-greeter = {
+      compositor = {
+        customConfig = ''
+          hotkey-overlay {
+              skip-at-startup
+          }
 
-    # Flatpak sandboxing for graphical hosts. The module asserts xdg.portal.enable,
-    # so the portal must be on or the build fails.
+          input {
+              keyboard {
+                  xkb {
+                      layout "us"
+                      variant "colemak"
+                  }
+              }
+          }
+        '';
+        name = "niri";
+      };
+      enable = true;
+      logs.save = true;
+    };
+
     flatpak.enable = true;
 
     # Fingerprint reader stack. Wires pam_fprintd into the auth path so the
-    # polkit agent (Noctalia) can surface a fingerprint gate for Bitwarden's
+    # polkit agent can surface a fingerprint gate for Bitwarden's
     # "Unlock with system authentication". Enroll with `fprintd-enroll` as the user.
     fprintd.enable = true;
 
     # Secret Service daemon so Thunderbird's login manager stores credentials
     # encrypted (Niri ships no keyring today).
     gnome = {
+      glib-networking.enable = true;
       gnome-keyring.enable = true;
-      gnome-online-accounts.enable = true;
       gnome-software.enable = true;
       sushi.enable = true;
     };
 
-    greetd.enable = true;
-
     # GVfs: trash, removable-media mount, and network shares for nautilus.
     gvfs.enable = true;
+
+    hardware.bolt.enable = true;
 
     # Let niri own the lid-close action (lock-and-suspend) instead of logind's
     # default suspend, which would race with niri's switch-events rule.
@@ -221,6 +206,10 @@ in
     };
 
     pcscd.enable = true;
+
+    power-profiles-daemon.enable = true;
+
+    upower.enable = true;
 
     # XWayland for the rare X11 app under Niri. Keep xserver on for the XWayland socket.
     # videoDrivers = [ "nvidia" ] is supplied by nixos-hardware's common-gpu-nvidia.
@@ -245,6 +234,8 @@ in
     wantedBy = [ "multi-user.target" ];
     wants = [ "tailscaled.service" ];
   };
+
+  systemd.user.services.dms.unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
 
   xdg.portal.enable = true;
 }

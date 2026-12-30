@@ -3,6 +3,14 @@
 { inputs, ... }:
 
 let
+  catppuccinModules = [
+    {
+      home-manager.sharedModules = [
+        inputs.catppuccin.homeModules.default
+        { catppuccin.sources.palette = inputs.catppuccin-palette.outPath; }
+      ];
+    }
+  ];
   mkCominModules = system: [
     inputs.comin.darwinModules.comin
     { services.comin.package = inputs.comin.packages.${system}.comin; }
@@ -10,7 +18,6 @@ let
   baseHomeModules = [
     {
       home-manager.sharedModules = [
-        inputs.catppuccin.homeModules.default
         inputs.colemak.homeModules.default
         inputs.devlib.homeModules.default
         inputs.hermes-agent.homeManagerModules.default
@@ -26,6 +33,7 @@ let
       inputs.home-manager.darwinModules.default
     ]
     ++ baseHomeModules
+    ++ catppuccinModules
     ++ (mkCominModules system);
 in
 {

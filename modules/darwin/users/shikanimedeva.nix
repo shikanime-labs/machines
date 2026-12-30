@@ -16,10 +16,10 @@ in
 {
   home-manager.users.shikanimedeva = { config, osConfig, ... }: {
     imports = [
-      ../../home/ai.nix
       ../../home/base.nix
       ../../home/cloud.nix
       ../../home/fontconfig.nix
+      ../../home/gateway.nix
       ../../home/ghostty.nix
       ../../home/helix.nix
       ../../home/starship.nix
@@ -27,14 +27,11 @@ in
       ../../home/workstation.nix
       ../../home/zed-editor.nix
     ];
-
     home = {
       file."cachix/cachix.dhall".source =
         config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
-
       sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock";
     };
-
     identities = {
       automata = {
         enable = true;
@@ -43,10 +40,8 @@ in
           "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
         ];
       };
-
       enable = true;
       glab.enable = true;
-
       gouv = {
         enable = true;
         git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
@@ -54,12 +49,9 @@ in
           "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
         ];
       };
-
       shikanime.enable = true;
     };
-
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
-
     programs = {
       docker-cli = {
         contexts.rancher-desktop = {
@@ -76,20 +68,13 @@ in
           currentContext = "rancher-desktop";
         };
       };
-
-      hermes-agent.enable = true;
+      hermes-agent = {
+        desktop.enable = true;
+        enable = true;
+      };
       zsh.enable = true;
     };
-
     services.hermes-agent = {
-      environmentFiles = [
-        osConfig.sops.templates.hermes-agent-env.path
-        osConfig.sops.templates.hermes-agent-peer-keys-env.path
-        osConfig.sops.templates.hermes-agent-a2a-env.path
-        osConfig.sops.templates.hermes-agent-providers-env.path
-        osConfig.sops.templates.hermes-agent-desktop-token-env.path
-      ];
-
       hermesHomeFiles."SOUL.md" = ''
         # Operator 21O
 
@@ -187,17 +172,16 @@ in
         - For debugging claims, use the evidence states observed, candidate, reproduced,
           and confirmed. A candidate becomes confirmed only after a counterfactual
           check.
+        - Kanban unit identity, board routing and dispatch doctrine: owning skill `sks-task`.
 
         ${hermes.orchestrationSoul}
       '';
-
       settings =
         peers.mkHermesA2aSettings {
           a2aTargets = peers.a2aTargets {
             inherit (fleet) hosts;
             inherit (osConfig.networking) hostName;
           };
-
           otherPeers = peers.otherPeers {
             inherit (fleet) hosts;
             inherit (osConfig.networking) hostName;
@@ -210,7 +194,6 @@ in
           };
         };
     };
-
     sops = {
       age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
       defaultSopsFile = ../../../secrets/shikanime.enc.yaml;
@@ -230,7 +213,6 @@ in
       };
     };
   };
-
   sops = {
     secrets = {
       shikanime-age-keys = {
@@ -244,30 +226,13 @@ in
       sopsFile = ../../../secrets/machine.enc.yaml;
     }
     // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/machine.enc.yaml; };
-    templates =
-      peers.mkSopsA2aTemplates {
-        inherit (config.networking) hostName;
-        inherit (config.sops) placeholder;
-        a2aTargets = peers.a2aTargets {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        hubTrust = peers.hubTrust {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        otherPeers = peers.otherPeers {
-          inherit (config.networking) hostName;
-          inherit (fleet) hosts;
-        };
-        owner = "shikanimedeva";
-      }
-      // peers.mkSopsGatewayTemplates {
-        inherit (config.sops) placeholder;
-        owner = "shikanimedeva";
-      };
+    templates = peers.mkHermesGatewayEnvTemplates {
+      inherit (config.networking) hostName;
+      inherit (config.sops) placeholder;
+      inherit (fleet) hosts;
+      owner = "shikanimedeva";
+    };
   };
-
   users.users.shikanimedeva = {
     home = "/Users/shikanimedeva";
     name = "shikanimedeva";
