@@ -61,7 +61,11 @@
   };
 
   networking = {
-    bridges.br0.interfaces = [ "lan0" ];
+    # Until each node has rebooted, its card is still called lan0.
+    bridges.br0.interfaces = [
+      "enp2s0"
+      "lan0"
+    ];
     useNetworkd = true;
   };
 
@@ -75,10 +79,5 @@
       # The AMD GPU driver cannot report device health; the kubelet retries every 5 s.
       "feature-gates=ResourceHealthStatus=false,ResourceHealthStatusMessage=false"
     ];
-  };
-
-  systemd.network.links."10-um880-plus-lan" = {
-    linkConfig.Name = "lan0";
-    matchConfig.Driver = "r8169";
   };
 }
