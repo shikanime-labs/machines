@@ -187,11 +187,6 @@ in
         owner = "shikanimedeva";
         sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       };
-      shikanime-age-keys = {
-        group = "staff";
-        mode = "0400";
-        owner = "shikanimedeva";
-      };
     }
     // identities.mkGouvSecrets { owner = "shikanimedeva"; }
     // identities.mkShikanimeSecrets { owner = "shikanimedeva"; }
