@@ -52,20 +52,6 @@
             kirvesh = [ "age1s04jts35dq6xws7czxz7mamppdfszhft8p7h75ufpkm6zzvws3xsnkaqy9" ];
             tulvash = [ "age1kx4u2pletaeycqxph9jtelrgfr0ykc3y8e7gcvl07c33lqd32c2qtx5rkn" ];
             hermesUser = [ "age1tqvj3mczqkknanvapxvxy8n56ek6p4a0awekhvfknnaz0aq6lyssyp63p8" ];
-            operatorUsers = [
-              "age15q0p74hfmaytga0a3akyedvf8k9fl7kltc9232qs99d8ewdqeu3sq3zqa2"
-              "age1y5d3pplv57ys3ryxnttenqec3a4k7ge9zs4x4l7vrclcq0xegclq9yrchp"
-              "age1n5vcq3yuhj7c2fyn20xc8xe5e0lyqyefawaa3uqxsdhfd8lssghqwq5wtt"
-              "age1u08wvuxrg5d4l0ac04jwyxy9647cuehj9spsxkvgwafngjtunacq2rk9a9"
-              "age1nj7vhvrqj9hvqc72lapy7m0qfvrw87kpn3vhym2ln6tmqc3huc2szr0y99"
-              "age1ym333vjgl8atclgxau2alugt2j4agl4yachawygdq4nnewuxjcuqu6ullw"
-              "age1vm6rs34qztgkn095n5gjjyezx2yn8k7yz8s5cu0q2v7kcejetsnq9u7ha2"
-              "age1j06hm00uxqynnc3gpzdzju8rr6e320gcp246rusuxjs2aeukjprssgdgy3"
-              "age1q5406vkjstzpr5xvawsc2maz45dhlwuq4xxefujjm8n6gtam3yysy75qqj"
-              "age1kk6e3c3knr8swmxpuy2r2ykhhlfapy7meg56r5rp5ufjtu3ztuqs443rvu"
-              "age1ydqa8g8gs53zf3dstvv6xfvwkznfkgl4mu3p6xxhyrzgujyyd5psz4v2ud"
-              "age1wywjeq6q09yvu4nv73xqq7yhgefejg6csy9dnehrylssfv4nzcrsutu8x4"
-            ];
             shikanimeUser = [ "age1vn5a6cluts3ul6ssyfajewyr58htmlqlvfjryd6y9kpjsyvk93cq5p5y73" ];
             nishir = ashira ++ manash ++ nalsha ++ sashina ++ kushira ++ krensha ++ kirvesh ++ tulvash;
             kishar = fushi ++ minish ++ nemishi;
@@ -150,7 +136,7 @@
               path_regex = "secrets/identities/(gouv|shikanime).enc.yaml";
             }
             {
-              age = identities ++ operatorUsers;
+              age = identities ++ kishar ++ nishir ++ nixtar;
               path_regex = "secrets/identities/automata.enc.yaml";
             }
             {

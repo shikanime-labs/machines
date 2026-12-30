@@ -72,8 +72,8 @@ file means moving its rule in the same commit.
 
    For a file that a user reads, declare the secret and its template in the
    user's system module with `owner = "<user>"`, and link to it from Home
-   Manager with `osConfig.sops.templates.<name>.path`. Only the operators still
-   declare theirs in Home Manager.
+   Manager with `osConfig.sops.templates.<name>.path`. Home Manager has no
+   sops of its own.
 
 5. Pass the path, `config.sops.secrets.<name>.path`, never the value. To put a
    secret inside a larger file, use `sops.templates` and
@@ -104,10 +104,8 @@ file means moving its rule in the same commit.
 
 ## Pitfalls
 
-- A user without any secret gets no sops service, so a home template of that
-  user never appears.
-- When one secret of a user can't be read, the whole user service fails, and
-  the deployment is reported as failed.
+- When a host can't read one of its files, none of its new secrets are
+  installed, for any account. Compare the recipients before a deployment.
 - A value that needs `neededForUsers = true` is a password hash. It is set
   before the accounts are created.
 - Changing a value restarts only the units in `restartUnits`.

@@ -68,7 +68,39 @@ let
   withOwner = owner: mapAttrs (_: template: template // { inherit owner; });
 in
 {
-  inherit mkGitConfigTemplate mkJujutsuConfigTemplate;
+  mkAutomataSecrets =
+    { owner }:
+    mkSecrets {
+      inherit owner;
+      names = [
+        "automata-email"
+        "automata-gpg-key"
+        "automata-name"
+        "automata-ssh-signing-key"
+        "automata-username"
+      ];
+      sopsFile = ../../secrets/identities/automata.enc.yaml;
+    };
+  mkAutomataTemplates =
+    {
+      owner,
+      placeholder,
+      secrets,
+    }:
+    withOwner owner {
+      automata-git-config = mkGitConfigTemplate {
+        email = placeholder.automata-email;
+        name = placeholder.automata-name;
+        signingKey = secrets.automata-ssh-signing-key.path;
+        username = placeholder.automata-username;
+      };
+      automata-jj-config = mkJujutsuConfigTemplate {
+        email = placeholder.automata-email;
+        name = placeholder.automata-name;
+        signingKey = secrets.automata-ssh-signing-key.path;
+        username = placeholder.automata-username;
+      };
+    };
   mkGouvSecrets =
     { owner }:
     mkSecrets {

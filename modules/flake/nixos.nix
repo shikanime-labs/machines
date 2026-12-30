@@ -1,14 +1,7 @@
 { inputs, ... }:
 
 let
-  baseHomeModules = [
-    {
-      home-manager.sharedModules = [
-        inputs.colemak.homeModules.default
-        inputs.sops-nix.homeModules.default
-      ];
-    }
-  ];
+  baseHomeModules = [ { home-manager.sharedModules = [ inputs.colemak.homeModules.default ]; } ];
   catppuccinModules = [
     inputs.catppuccin.nixosModules.default
     {
