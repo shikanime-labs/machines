@@ -40,7 +40,9 @@ grep -rn "<option or name>" modules pkgs
 ```
 
 Read the file, the files it imports, and the same setting on the other hosts.
-Host lists are not in the host files: check `modules/lib/fleet.nix`.
+Find which hosts a profile reaches with
+`grep -rln "profiles/<profile>.nix" modules`: that is also how a cluster lists
+its nodes (`nishir.nix`, `kishar.nix`).
 
 ## 3. Edit
 
@@ -98,8 +100,12 @@ repository goes into the matching skill here.
   options, and Nix then says "defined multiple times". Do not use `mkForce`.
   Change the value in `knix`, then raise the input here. When it must differ
   for one cluster only, ask: `knix` needs an option for it.
-- **Host files don't list everything.** Find which hosts a profile reaches with
-  `grep -rln "<profile>.nix" modules`.
+- **Memory reservations have three owners.** One Kubernetes control plane part,
+  such as the API server, is RKE2's `control-plane-resource-requests` in
+  `services.knix.extraConfig`. `kube-reserved` is for the kubelet and the
+  container runtime, and `system-reserved` for the rest of the host. The first
+  restarts `rke2-server`, so it goes to one server at a time.
+- **`nix eval --raw` prints strings only.** Use `--json` for a list or a set.
 - **A local check is not a deployment.** Never write that something is live
   before you read it on the host.
 
