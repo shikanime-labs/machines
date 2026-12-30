@@ -40,6 +40,11 @@ const repositories: Record<
 
 const operatorRepositories = ["manifests"];
 
+const trustedRefs = {
+  customBranchPolicies: ["gh-readonly-queue/main/*", "main", "release-*"],
+  customTagPolicies: ["[0-9]*", "v*"],
+};
+
 const members = {
   "roles/editor": ["group:shikanime-studio-cloud@googlegroups.com"],
   "roles/owner": ["user:shikalegend@gmail.com"],
@@ -82,8 +87,6 @@ export default Alchemy.Stack(
   Effect.gen(function* () {
     const secrets = {
       CACHIX_AUTH_TOKEN: yield* Config.Redacted("CACHIX_AUTH_TOKEN"),
-      GPG_PASSPHRASE: yield* Config.Redacted("GPG_PASSPHRASE"),
-      GPG_PRIVATE_KEY: yield* Config.Redacted("GPG_PRIVATE_KEY"),
       OPERATOR_PRIVATE_KEY: yield* Config.Redacted("OPERATOR_PRIVATE_KEY"),
     };
 
@@ -136,18 +139,32 @@ export default Alchemy.Stack(
         requiredLinearHistory: true,
         requiredSignatures: true,
       });
-    }
 
-    for (const repository of operatorRepositories) {
+      const trusted = yield* GitHub.Environment(`${repository}-trusted`, {
+        deploymentBranchPolicy: trustedRefs,
+        name: "trusted",
+        owner,
+        repository,
+      });
+
+      yield* GitHub.Environment(`${repository}-untrusted`, {
+        name: "untrusted",
+        owner,
+        repository,
+      });
+
       for (const [name, value] of Object.entries(secrets)) {
-        yield* GitHub.Secret(`${repository}-${name}`, {
+        yield* GitHub.Secret(`${repository}-trusted-${name}`, {
+          environment: trusted,
           name,
           owner,
           repository,
           value,
         });
       }
+    }
 
+    for (const repository of operatorRepositories) {
       yield* GitHub.Variable(`${repository}-OPERATOR_APP_ID`, {
         name: "OPERATOR_APP_ID",
         owner,

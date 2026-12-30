@@ -85,8 +85,12 @@ in
     '';
     settings = {
       experimental-features = "flakes nix-command";
-      substituters = [ "https://shikanime-studio.cachix.org" ];
+      substituters = [
+        "https://shikanime-labs.cachix.org"
+        "https://shikanime-studio.cachix.org"
+      ];
       trusted-public-keys = [
+        "shikanime-labs.cachix.org-1:ZaVsINKHNJYGzOvNLqwQn3siqkGiFmHyZB5ywqUqpcU="
         "shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0="
       ];
     };
