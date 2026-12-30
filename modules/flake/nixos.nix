@@ -44,11 +44,7 @@ let
   hermesAgentModules = [
     { home-manager.sharedModules = [ inputs.hermes-agent.homeManagerModules.default ]; }
   ];
-  mkAiModules =
-    system:
-    [ { home-manager.sharedModules = [ ../home/identities/default.nix ]; } ]
-    ++ hermesAgentModules
-    ++ (mkCuaDriverModules system);
+  mkAiModules = system: hermesAgentModules ++ (mkCuaDriverModules system);
   mkBeelinkClusterModules =
     system:
     [
@@ -90,14 +86,7 @@ let
     system:
     (mkAiModules system)
     ++ (mkBaseModules system)
-    ++ [
-      {
-        home-manager.sharedModules = [
-          inputs.devlib.homeModules.default
-          ../home/identities/default.nix
-        ];
-      }
-    ];
+    ++ [ { home-manager.sharedModules = [ inputs.devlib.homeModules.default ]; } ];
   mkAshiraNixosConfiguration =
     system:
     inputs.nixpkgs.lib.nixosSystem {

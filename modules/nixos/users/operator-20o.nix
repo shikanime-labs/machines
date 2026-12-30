@@ -10,13 +10,10 @@ in
     imports = [
       ../../home/base.nix
       ../../home/gateway.nix
+      ../../home/identities/automata.nix
       ../../home/vcs.nix
       ../../home/workstation.nix
     ];
-    identities = {
-      automata.enable = true;
-      enable = true;
-    };
     services.hermes-agent = {
       hermesHomeFiles."SOUL.md" = ''
         # Operator 20O

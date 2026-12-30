@@ -21,7 +21,6 @@ let
         inputs.colemak.homeModules.default
         inputs.devlib.homeModules.default
         inputs.hermes-agent.homeManagerModules.default
-        ../home/identities/default.nix
         inputs.sops-nix.homeModules.default
       ];
     }

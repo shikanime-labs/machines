@@ -21,31 +21,15 @@ in
       ../../../modules/home/ghostty.nix
       ../../../modules/home/graphical.nix
       ../../../modules/home/helix.nix
+      ../../../modules/home/identities/automata-repos.nix
+      ../../../modules/home/identities/gouv.nix
+      ../../../modules/home/identities/shikanime.nix
       ../../../modules/home/starship.nix
       ../../../modules/home/vcs.nix
       ../../../modules/home/workstation.nix
       ../../../modules/home/zed-editor.nix
     ];
     home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
-    identities = {
-      automata = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/yorha-automata"
-        ];
-      };
-      enable = true;
-      glab.enable = true;
-      gouv = {
-        enable = true;
-        git.condition = "gitpath:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native";
-        jj.extraConfig."--when".repositories = [
-          "${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native"
-        ];
-      };
-      shikanime.enable = true;
-    };
     nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
     programs.hermes-agent = {
       desktop.enable = true;

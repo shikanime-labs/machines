@@ -7,43 +7,28 @@ enable the tools themselves.
 
 ## Usage
 
-`modules/flake/nixos.nix` and `modules/flake/darwin.nix` import
-`modules/home/identities` next to the sops-nix Home Manager module. A user then
-enables what they need:
+Importing a module turns it on. There are no options. The modules are in
+`modules/home/identities/`, and a user in `modules/nixos/users/` or
+`modules/darwin/users/` lists the ones it needs in its Home Manager `imports`:
 
-```nix
-identities = {
-  enable = true;
-  shikanime.enable = true;
-  gouv = {
-    enable = true;
-    git.condition = "gitpath:/home/shika/Source/Repos/github.com/cloud-pi-native";
-  };
-};
-```
+- `automata.nix`: commits as automata everywhere. The `operator-*` users import
+  it.
+- `automata-repos.nix`: commits as automata only in checkouts under
+  `~/Source/Repos/github.com/yorha-automata`. Don't import it with
+  `automata.nix`.
+- `automata-gh.nix`: signs `gh` in as automata, which replaces the user's own
+  login. It needs `automata.nix`. No user imports it yet.
+- `gouv.nix`: commits as gouv only in checkouts under
+  `~/Source/Repos/github.com/cloud-pi-native`, and signs glab in.
+- `shikanime.nix`: commits as shikanime everywhere else, and signs glab in.
 
-`identities.enable` is off by default, and no identity loads without it.
-
-## Options
-
-- `identities.enable`: switch for all identities
-- `identities.<name>.enable`: one identity (`shikanime`, `gouv`, `automata`)
-- `identities.<name>.git.enable` and `.jj.enable`: output per tool, on when the
-  matching program is enabled
-- `identities.<name>.git.condition`: Git include condition
-- `identities.<name>.git.extraConfig` and `.jj.extraConfig`: extra settings;
-  signing is fixed by the module
-- `identities.gh.enable` and `identities.automata.gh.enable`: sign `gh` in as
-  automata by writing `gh/hosts.yml`; off by default, since it replaces the
-  user's own login
-- `identities.shikanime.glab` and `identities.gouv.glab`: CLI credentials, off by
-  default
+The templates they share are functions in `modules/lib/identities.nix`.
 
 ## Secrets
 
 The encrypted values live in `secrets/identities/<name>.enc.yaml`. The files in
 `secrets/` can have the same name but hold different values: for example,
-`secrets/shikanime.enc.yaml` holds the Nix settings secrets of `shika` and
+`secrets/shikanime.enc.yaml` holds the Nix settings secrets of `shikanime` and
 `shikanimedeva`.
 
 Each file needs its own creation rule in `modules/flake/devenv.nix`. When a
