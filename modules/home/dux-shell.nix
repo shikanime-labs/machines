@@ -117,18 +117,20 @@ let
   };
 in
 {
-  sops.templates = {
-    dms-session = {
-      content = builtins.toJSON session;
-      mode = "0600";
-      path = "${config.xdg.stateHome}/dms/session.json";
-    };
-    dms-settings = {
-      content = builtins.toJSON settings;
-      mode = "0600";
-      path = "${config.xdg.configHome}/dms/settings.json";
-    };
-  };
+  systemd.user.tmpfiles.rules =
+    let
+      group = osConfig.users.users.${config.home.username}.group;
+    in
+    [
+      "r ${config.xdg.stateHome}/dms/session.json"
+      "C ${config.xdg.stateHome}/dms/session.json 0600 ${config.home.username} ${group} - ${
+        config.xdg.dataFile."dux-shell/session.json".source
+      }"
+      "r ${config.xdg.configHome}/dms/settings.json"
+      "C ${config.xdg.configHome}/dms/settings.json 0600 ${config.home.username} ${group} - ${
+        config.xdg.dataFile."dux-shell/settings.json".source
+      }"
+    ];
   xdg = {
     configFile = {
       "dms/.changelog-${lib.versions.majorMinor osConfig.programs.dux-shell.package.version}".text = "";
@@ -140,6 +142,8 @@ in
       };
     };
     dataFile = {
+      "dux-shell/session.json".text = builtins.toJSON session;
+      "dux-shell/settings.json".text = builtins.toJSON settings;
       "wallpapers/dark.svg".source = ../../wallpapers + "/${config.catppuccin.accent}-dark.svg";
       "wallpapers/light.svg".source = ../../wallpapers + "/${config.catppuccin.accent}-light.svg";
     };

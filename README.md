@@ -169,9 +169,8 @@ and its wallpaper from `wallpapers/`: `red` for Kurumi and `green` for Mobius.
 To use your own picture, run `dms ipc call wallpaper set <file>`.
 
 The bar and other settings start from `modules/home/dux-shell.nix` and can then
-be changed in the shell's settings window. Rebuilds keep those changes. To start
-again from the repository's settings, delete `~/.config/dms/settings.json` and
-log in again.
+be changed in the shell's settings window. The next login brings the
+repository's settings back.
 
 ### Bitwarden biometric unlock
 
