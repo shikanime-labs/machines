@@ -8,6 +8,7 @@
 with lib;
 
 let
+  identities = pkgs.callPackage ../../lib/identities.nix { };
   peers = pkgs.callPackage ../../lib/peers.nix { };
   toDhall = generators.toDhall { };
 in
@@ -90,11 +91,23 @@ in
         neededForUsers = true;
         sopsFile = ../../../secrets/users/shikanime/login.enc.yaml;
       };
-    };
-    templates = peers.mkHermesEnvTemplates {
-      inherit (config.sops) placeholder;
-      owner = "shikanime";
-    };
+    }
+    // identities.mkGouvSecrets { owner = "shikanime"; }
+    // identities.mkShikanimeSecrets { owner = "shikanime"; };
+    templates =
+      identities.mkGouvTemplates {
+        inherit (config.sops) placeholder secrets;
+        homeDirectory = config.users.users.shikanime.home;
+        owner = "shikanime";
+      }
+      // identities.mkShikanimeTemplates {
+        inherit (config.sops) placeholder secrets;
+        owner = "shikanime";
+      }
+      // peers.mkHermesEnvTemplates {
+        inherit (config.sops) placeholder;
+        owner = "shikanime";
+      };
   };
   users.users.shikanime = {
     extraGroups = [

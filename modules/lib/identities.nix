@@ -6,8 +6,6 @@ let
   gitIni = pkgs.formats.gitIni { };
   toml = pkgs.formats.toml { };
   yaml = pkgs.formats.yaml { };
-in
-{
   mkGitConfigTemplate =
     {
       email,
@@ -57,5 +55,102 @@ in
           user = { inherit email name; };
         } extraConfig
       );
+    };
+  mkSecrets =
+    {
+      names,
+      owner,
+      sopsFile,
+    }:
+    genAttrs names (_: {
+      inherit owner sopsFile;
+    });
+  withOwner = owner: mapAttrs (_: template: template // { inherit owner; });
+in
+{
+  inherit mkGitConfigTemplate mkJujutsuConfigTemplate;
+  mkGouvSecrets =
+    { owner }:
+    mkSecrets {
+      inherit owner;
+      names = [
+        "gouv-cpin-gitlab-host"
+        "gouv-cpin-gitlab-token"
+        "gouv-cpin-hp-gitlab-host"
+        "gouv-cpin-hp-gitlab-token"
+        "gouv-email"
+        "gouv-gpg-key"
+        "gouv-name"
+        "gouv-ssh-signing-key"
+        "gouv-username"
+      ];
+      sopsFile = ../../secrets/identities/gouv.enc.yaml;
+    };
+  mkGouvTemplates =
+    {
+      homeDirectory,
+      owner,
+      placeholder,
+      secrets,
+    }:
+    withOwner owner {
+      gouv-git-config = mkGitConfigTemplate {
+        email = placeholder.gouv-email;
+        name = placeholder.gouv-name;
+        signingKey = secrets.gouv-ssh-signing-key.path;
+        username = placeholder.gouv-username;
+      };
+      gouv-glab-config = mkGlabConfigTemplate {
+        hosts = {
+          ${placeholder.gouv-cpin-gitlab-host} = placeholder.gouv-cpin-gitlab-token;
+          ${placeholder.gouv-cpin-hp-gitlab-host} = placeholder.gouv-cpin-hp-gitlab-token;
+        };
+        username = placeholder.gouv-username;
+      };
+      gouv-jj-config = mkJujutsuConfigTemplate {
+        email = placeholder.gouv-email;
+        extraConfig."--when".repositories = [ "${homeDirectory}/Source/Repos/github.com/cloud-pi-native" ];
+        name = placeholder.gouv-name;
+        signingKey = secrets.gouv-ssh-signing-key.path;
+        username = placeholder.gouv-username;
+      };
+    };
+  mkShikanimeSecrets =
+    { owner }:
+    mkSecrets {
+      inherit owner;
+      names = [
+        "shikanime-email"
+        "shikanime-gitlab-token"
+        "shikanime-gpg-key"
+        "shikanime-name"
+        "shikanime-ssh-signing-key"
+        "shikanime-username"
+      ];
+      sopsFile = ../../secrets/identities/shikanime.enc.yaml;
+    };
+  mkShikanimeTemplates =
+    {
+      owner,
+      placeholder,
+      secrets,
+    }:
+    withOwner owner {
+      shikanime-git-config = mkGitConfigTemplate {
+        email = placeholder.shikanime-email;
+        name = placeholder.shikanime-name;
+        signingKey = secrets.shikanime-ssh-signing-key.path;
+        username = placeholder.shikanime-username;
+      };
+      shikanime-glab-config = mkGlabConfigTemplate {
+        hosts."gitlab.com" = placeholder.shikanime-gitlab-token;
+        username = placeholder.shikanime-username;
+      };
+      shikanime-jj-config = mkJujutsuConfigTemplate {
+        email = placeholder.shikanime-email;
+        name = placeholder.shikanime-name;
+        signingKey = secrets.shikanime-ssh-signing-key.path;
+        username = placeholder.shikanime-username;
+      };
     };
 }
