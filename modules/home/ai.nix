@@ -123,7 +123,9 @@ in
       security
     ];
     settings = {
+      agent.reasoning_effort = "high";
       bot_desktop.auto_start = true;
+      compression.threshold_tokens = 100000;
       curator = {
         consolidate = true;
         prune_builtins = true;
@@ -131,6 +133,11 @@ in
       dashboard.oauth.self_hosted = {
         client_id = "hermes-agent";
         issuer = "https://accounts.i.shikanime.studio";
+      };
+      delegation = {
+        compression_threshold_tokens = 60000;
+        max_concurrent_children = 2;
+        max_iterations = 30;
       };
       display = {
         bell_on_complete = true;
@@ -150,6 +157,8 @@ in
       kanban = {
         auto_decompose = false;
         auto_promote_children = false;
+        max_in_progress = 3;
+        max_in_progress_per_profile = 2;
         orchestrator_profile = "orchestrator";
       };
       local_runtime.enabled = true;
