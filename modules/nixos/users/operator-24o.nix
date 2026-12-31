@@ -4,6 +4,7 @@ let
   peers = pkgs.callPackage ../../lib/peers.nix { };
   fleet = pkgs.callPackage ../../lib/fleet.nix { };
   hermes = pkgs.callPackage ../../lib/hermes.nix { };
+  identities = pkgs.callPackage ../../lib/identities.nix { };
 in
 {
   home-manager.users.operator-24o = { osConfig, ... }: {
@@ -87,30 +88,30 @@ in
         };
       };
     };
-    sops.age.keyFile = osConfig.sops.secrets.operator-24o-age-key.path;
   };
   sops = {
-    secrets = {
-      operator-24o-age-key = {
-        mode = "0400";
+    secrets =
+      identities.mkAutomataSecrets { owner = "operator-24o"; }
+      // peers.mkSopsA2aSecrets {
+        inherit (fleet) hosts;
+        restartUnits = [ "home-manager-operator\\x2d24o.service" ];
+        sopsFile = ../../../secrets/shared/machine.enc.yaml;
+      }
+      // peers.mkSopsGatewaySecrets {
+        restartUnits = [ "home-manager-operator\\x2d24o.service" ];
+        sopsFile = ../../../secrets/shared/machine.enc.yaml;
+      };
+    templates =
+      identities.mkAutomataTemplates {
+        inherit (config.sops) placeholder secrets;
+        owner = "operator-24o";
+      }
+      // peers.mkHermesGatewayEnvTemplates {
+        inherit (config.networking) hostName;
+        inherit (config.sops) placeholder;
+        inherit (fleet) hosts;
         owner = "operator-24o";
       };
-    }
-    // peers.mkSopsA2aSecrets {
-      inherit (fleet) hosts;
-      restartUnits = [ "home-manager-operator\\x2d24o.service" ];
-      sopsFile = ../../../secrets/shared/machine.enc.yaml;
-    }
-    // peers.mkSopsGatewaySecrets {
-      restartUnits = [ "home-manager-operator\\x2d24o.service" ];
-      sopsFile = ../../../secrets/shared/machine.enc.yaml;
-    };
-    templates = peers.mkHermesGatewayEnvTemplates {
-      inherit (config.networking) hostName;
-      inherit (config.sops) placeholder;
-      inherit (fleet) hosts;
-      owner = "operator-24o";
-    };
   };
   users.users.operator-24o = {
     extraGroups = [
