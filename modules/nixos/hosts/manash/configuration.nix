@@ -34,12 +34,12 @@
       }
     ];
   };
-  services.knix = {
-    labels = {
-      "beta.kubernetes.io/instance-type" = "beelink-eq14";
-      "node.kubernetes.io/instance-type" = "beelink-eq14";
-    };
+  services.rke2 = {
     nodeIP = "192.168.1.28,2a02:8424:7899:f201:b826:88ff:fe22:8b20";
+    nodeLabel = [
+      "beta.kubernetes.io/instance-type=beelink-eq14"
+      "node.kubernetes.io/instance-type=beelink-eq14"
+    ];
   };
   sops = {
     defaultSopsFile = ../../../../secrets/hosts/manash.enc.yaml;

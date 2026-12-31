@@ -29,7 +29,7 @@ let
       platforms = pkgs.bun.meta.platforms;
     };
     nativeBuildInputs = [ pkgs.bun ];
-    npmDepsHash = "sha256-ZCQruTg8yTVg00oDenz0PYBMw26XIxqH9xpiUAxipyU=";
+    npmDepsHash = "sha256-XG7tcT3E5bsVSDsYaOKoJDXrc1GSTDuSdaGDa/N+9rk=";
     npmFlags = [
       "--no-audit"
       "--no-fund"

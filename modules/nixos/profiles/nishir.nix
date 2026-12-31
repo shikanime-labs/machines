@@ -14,163 +14,197 @@ let
 in
 {
   services = {
-    knix = {
-      addons.flux.instance.extraConfig.instance.sync = {
-        interval = "1m";
-        kind = "GitRepository";
-        path = "clusters/nishir/overlays/tailnet";
-        ref = "refs/heads/main";
-        url = "https://github.com/shikanime-labs/manifests.git";
-      };
-      coredns.extraConfig = {
-        nodelocal.extraClusterDomains = [
-          "ts.net"
-          "i.shikanime.studio"
-        ];
-        servers = [
+    rke2 = mkIf (config.services.rke2.role == "server") {
+      autoDeployCharts.flux.values.instance = {
+        cluster.networkPolicy = true;
+        distribution = {
+          registry = "ghcr.io/fluxcd";
+          version = "2.8.8";
+        };
+        kustomize.patches = [
           {
-            plugins = [
-              { name = "errors"; }
+            patch = builtins.toJSON [
               {
-                configBlock = "lameduck 10s";
-                name = "health";
-              }
-              { name = "ready"; }
-              {
-                configBlock = ''
-                  pods insecure
-                  fallthrough in-addr.arpa ip6.arpa
-                  ttl 30
-                '';
-                name = "kubernetes";
-                parameters = "in-addr.arpa ip6.arpa";
-              }
-              {
-                name = "prometheus";
-                parameters = "0.0.0.0:9153";
-              }
-              {
-                name = "forward";
-                parameters = ". /etc/resolv.conf";
-              }
-              {
-                name = "cache";
-                parameters = 30;
-              }
-              { name = "loop"; }
-              { name = "reload"; }
-              { name = "loadbalance"; }
-            ];
-            port = 53;
-            zones = [
-              {
-                use_tcp = true;
-                zone = ".";
+                op = "add";
+                path = "/spec/decryption";
+                value = {
+                  provider = "sops";
+                  secretRef.name = "sops-age";
+                };
               }
             ];
-          }
-          {
-            plugins = [
-              { name = "errors"; }
-              {
-                configBlock = ''
-                  match \.i\.shikanime\.studio\.taila659a\.ts\.net\.$
-                  rcode NXDOMAIN
-                  fallthrough
-                '';
-                name = "template";
-                parameters = "ANY ANY";
-              }
-              {
-                configBlock = ''
-                  success 1024
-                  denial 1024
-                  serve_stale 10m
-                  prefetch 1 1m 10%
-                '';
-                name = "cache";
-                parameters = 30;
-              }
-              {
-                name = "kubernetes";
-                parameters = "cluster.local";
-              }
-              {
-                configBlock = ''
-                  max_fails 3
-                  expire 10m
-                  health_check 5s
-                '';
-                name = "forward";
-                parameters = ". 10.96.99.99";
-              }
-              { name = "loop"; }
-            ];
-            port = 53;
-            zones = [ { zone = "ts.net"; } ];
-          }
-          {
-            plugins = [
-              { name = "errors"; }
-              {
-                name = "rewrite";
-                parameters = "name exact accounts.i.shikanime.studio authelia.envoy-gateway-system.svc.cluster.local";
-              }
-              {
-                name = "rewrite";
-                parameters = "name regex ^((a2a|api)\\.)?automata\\.i\\.shikanime\\.studio\\.$ hermes-agent.envoy-gateway-system.svc.cluster.local answer auto";
-              }
-              {
-                name = "rewrite";
-                parameters = "name exact dns.i.shikanime.studio blocky.envoy-gateway-system.svc.cluster.local";
-              }
-              {
-                name = "rewrite";
-                parameters = "name exact flux.i.shikanime.studio flux-operator.envoy-gateway-system.svc.cluster.local";
-              }
-              {
-                name = "rewrite";
-                parameters = "name exact logs.i.shikanime.studio victoria-logs.envoy-gateway-system.svc.cluster.local";
-              }
-              {
-                name = "rewrite";
-                parameters = "name exact metrics.i.shikanime.studio grafana.envoy-gateway-system.svc.cluster.local";
-              }
-              {
-                name = "rewrite";
-                parameters = "name regex ^(media\\.discord\\.)?matrix\\.i\\.shikanime\\.studio\\.$ synapse.envoy-gateway-system.svc.cluster.local answer auto";
-              }
-              {
-                name = "rewrite";
-                parameters = "name regex ^(copyparty|forgejo|gitea-mirror|grafana|inference|lldap|qbittorrent|syncthing)\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
-              }
-              {
-                name = "rewrite";
-                parameters = "name regex ^[a-z0-9-]+(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ nishir.envoy-gateway-system.svc.cluster.local answer auto";
-              }
-              {
-                name = "cache";
-                parameters = 30;
-              }
-              {
-                name = "kubernetes";
-                parameters = "cluster.local";
-              }
-              {
-                name = "forward";
-                parameters = ". /etc/resolv.conf";
-              }
-              { name = "loop"; }
-            ];
-            port = 53;
-            zones = [ { zone = "i.shikanime.studio"; } ];
+            target.kind = "Kustomization";
           }
         ];
+        sync = {
+          interval = "1m";
+          kind = "GitRepository";
+          path = "clusters/nishir/overlays/tailnet";
+          ref = "refs/heads/main";
+          url = "https://github.com/shikanime-labs/manifests.git";
+        };
       };
-      extraConfig = mkIf (config.services.knix.role == "server") {
-        control-plane-resource-requests = [ "kube-apiserver-memory=3Gi" ];
-        etcd-s3 = true;
-        etcd-s3-config-secret = "rke2-etcd-snapshot-s3-config";
+      extraFlags = [
+        "--control-plane-resource-requests=kube-apiserver-memory=3Gi"
+        "--etcd-s3"
+        "--etcd-s3-config-secret=rke2-etcd-snapshot-s3-config"
+      ];
+      manifests.rke2-coredns-config.content = {
+        apiVersion = "helm.cattle.io/v1";
+        kind = "HelmChartConfig";
+        metadata = {
+          name = "rke2-coredns";
+          namespace = "kube-system";
+        };
+        spec.valuesContent = builtins.toJSON {
+          nodelocal = {
+            enabled = true;
+            extraClusterDomains = [
+              "ts.net"
+              "i.shikanime.studio"
+            ];
+          };
+          prometheus.service.enabled = true;
+          servers = [
+            {
+              plugins = [
+                { name = "errors"; }
+                {
+                  configBlock = "lameduck 10s";
+                  name = "health";
+                }
+                { name = "ready"; }
+                {
+                  configBlock = ''
+                    pods insecure
+                    fallthrough in-addr.arpa ip6.arpa
+                    ttl 30
+                  '';
+                  name = "kubernetes";
+                  parameters = "in-addr.arpa ip6.arpa";
+                }
+                {
+                  name = "prometheus";
+                  parameters = "0.0.0.0:9153";
+                }
+                {
+                  name = "forward";
+                  parameters = ". /etc/resolv.conf";
+                }
+                {
+                  name = "cache";
+                  parameters = 30;
+                }
+                { name = "loop"; }
+                { name = "reload"; }
+                { name = "loadbalance"; }
+              ];
+              port = 53;
+              zones = [
+                {
+                  use_tcp = true;
+                  zone = ".";
+                }
+              ];
+            }
+            {
+              plugins = [
+                { name = "errors"; }
+                {
+                  configBlock = ''
+                    match \.i\.shikanime\.studio\.taila659a\.ts\.net\.$
+                    rcode NXDOMAIN
+                    fallthrough
+                  '';
+                  name = "template";
+                  parameters = "ANY ANY";
+                }
+                {
+                  configBlock = ''
+                    success 1024
+                    denial 1024
+                    serve_stale 10m
+                    prefetch 1 1m 10%
+                  '';
+                  name = "cache";
+                  parameters = 30;
+                }
+                {
+                  name = "kubernetes";
+                  parameters = "cluster.local";
+                }
+                {
+                  configBlock = ''
+                    max_fails 3
+                    expire 10m
+                    health_check 5s
+                  '';
+                  name = "forward";
+                  parameters = ". 10.96.99.99";
+                }
+                { name = "loop"; }
+              ];
+              port = 53;
+              zones = [ { zone = "ts.net"; } ];
+            }
+            {
+              plugins = [
+                { name = "errors"; }
+                {
+                  name = "rewrite";
+                  parameters = "name exact accounts.i.shikanime.studio authelia.envoy-gateway-system.svc.cluster.local";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name regex ^((a2a|api)\\.)?automata\\.i\\.shikanime\\.studio\\.$ hermes-agent.envoy-gateway-system.svc.cluster.local answer auto";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name exact dns.i.shikanime.studio blocky.envoy-gateway-system.svc.cluster.local";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name exact flux.i.shikanime.studio flux-operator.envoy-gateway-system.svc.cluster.local";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name exact logs.i.shikanime.studio victoria-logs.envoy-gateway-system.svc.cluster.local";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name exact metrics.i.shikanime.studio grafana.envoy-gateway-system.svc.cluster.local";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name regex ^(media\\.discord\\.)?matrix\\.i\\.shikanime\\.studio\\.$ synapse.envoy-gateway-system.svc.cluster.local answer auto";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name regex ^(copyparty|forgejo|gitea-mirror|grafana|inference|lldap|qbittorrent|syncthing)\\.i\\.shikanime\\.studio\\.$ {1}.envoy-gateway-system.svc.cluster.local answer auto";
+                }
+                {
+                  name = "rewrite";
+                  parameters = "name regex ^[a-z0-9-]+(\\.matrix)?\\.i\\.shikanime\\.studio\\.$ nishir.envoy-gateway-system.svc.cluster.local answer auto";
+                }
+                {
+                  name = "cache";
+                  parameters = 30;
+                }
+                {
+                  name = "kubernetes";
+                  parameters = "cluster.local";
+                }
+                {
+                  name = "forward";
+                  parameters = ". /etc/resolv.conf";
+                }
+                { name = "loop"; }
+              ];
+              port = 53;
+              zones = [ { zone = "i.shikanime.studio"; } ];
+            }
+          ];
+        };
       };
     };
     tailscale.serve.services.nishir = {
@@ -194,35 +228,35 @@ in
   };
   sops = {
     secrets = {
-      etcd-s3-access-key = mkIf (config.services.knix.role == "server") {
+      etcd-s3-access-key = mkIf (config.services.rke2.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      etcd-s3-bucket = mkIf (config.services.knix.role == "server") {
+      etcd-s3-bucket = mkIf (config.services.rke2.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      etcd-s3-endpoint = mkIf (config.services.knix.role == "server") {
+      etcd-s3-endpoint = mkIf (config.services.rke2.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      etcd-s3-region = mkIf (config.services.knix.role == "server") {
+      etcd-s3-region = mkIf (config.services.rke2.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      etcd-s3-secret-key = mkIf (config.services.knix.role == "server") {
+      etcd-s3-secret-key = mkIf (config.services.rke2.role == "server") {
         restartUnits = [ "systemd-tmpfiles-setup.service" ];
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      flux-age-key = mkIf (config.services.knix.role == "server") {
+      flux-age-key = mkIf (config.services.rke2.role == "server") {
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
-      flux-operator-web-client-secret = mkIf (config.services.knix.role == "server") {
+      flux-operator-web-client-secret = mkIf (config.services.rke2.role == "server") {
         sopsFile = ../../../secrets/clusters/nishir/server.enc.yaml;
       };
       rke2-token.sopsFile = ../../../secrets/clusters/nishir/node.enc.yaml;
     };
-    templates."rke2-etcd-snapshot-s3-config.json" = mkIf (config.services.knix.role == "server") {
+    templates."rke2-etcd-snapshot-s3-config.json" = mkIf (config.services.rke2.role == "server") {
       file = json.generate "rke2-etcd-snapshot-s3-config.json" {
         apiVersion = "v1";
         kind = "Secret";
@@ -242,7 +276,7 @@ in
     };
   };
   systemd.tmpfiles = {
-    rules = mkIf (config.services.knix.role == "server") [
+    rules = mkIf (config.services.rke2.role == "server") [
       "L+ /var/lib/rancher/rke2/server/manifests/rke2-etcd-snapshot-s3-config.json - - - - ${
         config.sops.templates."rke2-etcd-snapshot-s3-config.json".path
       }"

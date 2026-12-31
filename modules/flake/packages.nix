@@ -23,15 +23,11 @@
       }
       // lib.optionalAttrs (system == "aarch64-linux") (
         let
-          mkSdImage = host: self.nixosConfigurations.${host}.config.system.build.sdImage;
           mkToplevel = host: self.nixosConfigurations.${host}.config.system.build.toplevel;
         in
         {
-          fushi-sd-image = mkSdImage "fushi";
           fushi-toplevel = mkToplevel "fushi";
-          minish-sd-image = mkSdImage "minish";
           minish-toplevel = mkToplevel "minish";
-          nemishi-sd-image = mkSdImage "nemishi";
           nemishi-toplevel = mkToplevel "nemishi";
         }
       )
@@ -41,9 +37,12 @@
         in
         {
           ashira-toplevel = mkToplevel "ashira";
+          cluster-test = pkgs.testers.runNixOSTest ../../tests/cluster.nix;
+          firewall-test = pkgs.testers.runNixOSTest ../../tests/firewall.nix;
           kirvesh-toplevel = mkToplevel "kirvesh";
           krensha-toplevel = mkToplevel "krensha";
           kushira-toplevel = mkToplevel "kushira";
+          longhorn-test = pkgs.testers.runNixOSTest ../../tests/longhorn.nix;
           manash-toplevel = mkToplevel "manash";
           nalsha-toplevel = mkToplevel "nalsha";
           nixtar-toplevel = mkToplevel "nixtar";
