@@ -21,8 +21,8 @@ importers:
         specifier: 4.2.2
         version: 4.2.2(effect@4.2.2)(redis@6.4.0)
       '@effect/platform-node-shared':
-        specifier: 4.2.0
-        version: 4.2.0(effect@4.2.2)
+        specifier: 4.2.2
+        version: 4.2.2(effect@4.2.2)
       alchemy:
         specifier: 2.0.0-beta.88
         version: 2.0.0-beta.88(@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.4.0))(effect@4.2.2)(ws@8.23.4)
@@ -249,12 +249,6 @@ packages:
     resolution: {integrity: sha512-CKyBlzzVj2PIwbHDUwNpFQdBwizlqiQQNZ6zoqGBMtfoZV73JHRkPUpB8Oyyh5aAVr7Nfm9iYnUHSET0GxGq5w==}
     peerDependencies:
       effect: ~4.1.7
-
-  '@effect/platform-node-shared@4.2.0':
-    resolution: {integrity: sha512-jDUwIMXXv+K0cGVg/3P/rFeDNbmPZw1gMwLBXIl8YWo4tExNtE2BI6fSpiFG2ivF8vQ80ee9IZZ0D2YMoTXIEg==}
-    engines: {node: '>=22.19.0'}
-    peerDependencies:
-      effect: ^4.2.0
 
   '@effect/platform-node-shared@4.2.2':
     resolution: {integrity: sha512-Q61yhwkWlxfDVQnkl32talb9ZXkeE+Y9TL3l/3iOrpeaSyAz+s2m3HBKlcj9dREdtcaXc4C2IXmWpWkXw3HC5A==}
@@ -1001,15 +995,6 @@ snapshots:
       '@distilled.cloud/aws4signer': 1.0.0-rc.23(effect@4.2.2)
       '@distilled.cloud/core': 1.0.0-rc.23(effect@4.2.2)
       effect: 4.2.2
-
-  '@effect/platform-node-shared@4.2.0(effect@4.2.2)':
-    dependencies:
-      '@types/ws': 8.18.2
-      effect: 4.2.2
-      ws: 8.23.4
-    transitivePeerDependencies:
-      - bufferutil
-      - utf-8-validate
 
   '@effect/platform-node-shared@4.2.2(effect@4.2.2)':
     dependencies:
