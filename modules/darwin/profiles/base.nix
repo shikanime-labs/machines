@@ -120,7 +120,17 @@ in
       extra-access-tokens = github.com=${config.sops.placeholder.nix-github-access-token}
     '';
   };
-  # home-manager activates before sops-nix installs the secrets, and Hermes
-  # copies the rendered templates during that activation. Install them first.
-  system.activationScripts.postActivation.text = mkBefore config.launchd.daemons.sops-install-secrets.command;
+  system.activationScripts = {
+    # home-manager activates before sops-nix installs the secrets, and Hermes
+    # copies the rendered templates during that activation. Install them first.
+    postActivation.text = mkBefore config.launchd.daemons.sops-install-secrets.command;
+    preActivation.text = ''
+      if [[ "$(/bin/ps -o comm= -p "$PPID")" == *comin* ]]; then
+        set -m
+        "$systemConfig/activate" > /var/log/comin-activation.log 2>&1 &
+        wait "$!"
+        exit
+      fi
+    '';
+  };
 }

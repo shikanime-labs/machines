@@ -13,17 +13,7 @@ let
   ];
   mkCominModules = system: [
     inputs.comin.darwinModules.comin
-    {
-      services.comin.package = inputs.comin.packages.${system}.comin.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [
-          (inputs.nixpkgs.legacyPackages.${system}.fetchpatch {
-            hash = "sha256-+GiqoF+M5riOBd3KMUpEfin/tGtUKD0CvsB7nOscjDs=";
-            name = "comin-darwin-activation.patch";
-            url = "https://github.com/nlewo/comin/compare/f875e767d31b365e7e01067b92dd63ff3cc7e1c6...2169fe5457954789fe5fa423f266493d37f0a1fb.diff";
-          })
-        ];
-      });
-    }
+    { services.comin.package = inputs.comin.packages.${system}.comin; }
   ];
   baseHomeModules = [
     {
