@@ -29,7 +29,6 @@ const repositories: Record<
 > = {
   devlib: { checks: nixChecks },
   dotfiles: { checks: nixChecks },
-  knix: { checks: nixChecks },
   machines: {
     checks: [...nixChecks, "Integration"],
     checkResponseTimeoutMinutes: 360,
