@@ -1696,7 +1696,7 @@
           "hex": "0002",
           "value": 2
         },
-        "unix_device_names": ["lan0"],
+        "unix_device_names": ["enp2s0"],
         "vendor": { "hex": "10ec", "value": 4332 }
       }
     ],
@@ -1707,7 +1707,7 @@
           { "type": "phwaddr", "address": 51 }
         ],
         "index": 77,
-        "sysfs_id": "/class/net/lan0",
+        "sysfs_id": "/class/net/enp2s0",
         "sysfs_device_link": "/devices/pci0000:00/0000:00:02.1/0000:02:00.0",
         "driver": "r8169",
         "driver_module": "r8169",
@@ -1722,7 +1722,7 @@
           "hex": "0107",
           "value": 263
         },
-        "unix_device_names": ["lan0"]
+        "unix_device_names": ["enp2s0"]
       },
       {
         "attached_to": 0,

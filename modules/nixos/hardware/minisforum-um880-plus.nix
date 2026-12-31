@@ -54,11 +54,7 @@
     enableRedistributableFirmware = true;
   };
   networking = {
-    # Until each node has rebooted, its card is still called lan0.
-    bridges.br0.interfaces = [
-      "enp2s0"
-      "lan0"
-    ];
+    bridges.br0.interfaces = [ "enp2s0" ];
     useNetworkd = true;
   };
   services = {
