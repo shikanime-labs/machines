@@ -2,7 +2,7 @@
 
 {
   imports = [ ./node.nix ];
-  services.knix = {
+  services.rke2 = {
     role = "agent";
     tokenFile = config.sops.secrets.rke2-token.path;
   };

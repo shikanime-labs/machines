@@ -37,9 +37,12 @@
         in
         {
           ashira-toplevel = mkToplevel "ashira";
+          cluster-test = pkgs.testers.runNixOSTest ../../tests/cluster.nix;
+          firewall-test = pkgs.testers.runNixOSTest ../../tests/firewall.nix;
           kirvesh-toplevel = mkToplevel "kirvesh";
           krensha-toplevel = mkToplevel "krensha";
           kushira-toplevel = mkToplevel "kushira";
+          longhorn-test = pkgs.testers.runNixOSTest ../../tests/longhorn.nix;
           manash-toplevel = mkToplevel "manash";
           nalsha-toplevel = mkToplevel "nalsha";
           nixtar-toplevel = mkToplevel "nixtar";

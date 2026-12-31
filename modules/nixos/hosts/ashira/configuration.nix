@@ -34,12 +34,12 @@
       }
     ];
   };
-  services.knix = {
-    labels = {
-      "beta.kubernetes.io/instance-type" = "beelink-eq14";
-      "node.kubernetes.io/instance-type" = "beelink-eq14";
-    };
+  services.rke2 = {
     nodeIP = "192.168.1.60,2a02:8424:7899:f201:f4a2:28ff:fef1:a1d2";
+    nodeLabel = [
+      "beta.kubernetes.io/instance-type=beelink-eq14"
+      "node.kubernetes.io/instance-type=beelink-eq14"
+    ];
     serverAddr = "https://192.168.1.28:9345";
   };
   sops = {

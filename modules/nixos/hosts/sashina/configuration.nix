@@ -18,12 +18,12 @@
       }
     ];
   };
-  services.knix = {
-    labels = {
-      "beta.kubernetes.io/instance-type" = "minisforum-ms-s1";
-      "node.kubernetes.io/instance-type" = "minisforum-ms-s1";
-    };
+  services.rke2 = {
     nodeIP = "192.168.1.79,2a02:8424:7899:f201:e49a:eff:fea8:2c2e";
+    nodeLabel = [
+      "beta.kubernetes.io/instance-type=minisforum-ms-s1"
+      "node.kubernetes.io/instance-type=minisforum-ms-s1"
+    ];
     serverAddr = "https://192.168.1.28:9345";
   };
   sops = {

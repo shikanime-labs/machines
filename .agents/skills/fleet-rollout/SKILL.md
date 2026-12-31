@@ -95,7 +95,7 @@ suspended, or it goes forward again.
   `rke2-server` starts. After a restart, check that cluster DNS still answers.
 - A rebuild from a flake address can use a copy downloaded within the last
   hour. Add `--refresh`.
-- A change in `knix`, `devlib` or another input reaches no host until this
+- A change in `devlib` or another input reaches no host until this
   repository raises it: `nix flake update <input>`, as its own PR.
 - A change of settings only does not restart every service. Check the start
   time: `systemctl show <unit> -p ActiveEnterTimestamp`.

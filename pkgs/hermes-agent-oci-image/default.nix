@@ -7,6 +7,7 @@
 }:
 
 let
+  agentBrowser = pkgs.callPackage ../agent-browser { };
   builders = pkgs.callPackage ../../modules/lib/builders.nix { };
   fleet = pkgs.callPackage ../../modules/lib/fleet.nix { };
   bravePolicies = pkgs.linkFarm "brave-policies" {
@@ -191,7 +192,7 @@ pkgs.dockerTools.buildLayeredImage {
   contents = [
     pkgs.dockerTools.caCertificates
     pkgs.dockerTools.usrBinEnv
-    pkgs.agent-browser
+    agentBrowser
     pkgs.bash
     pkgs.bitwarden-cli
     pkgs.brave
