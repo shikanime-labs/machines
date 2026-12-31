@@ -9,7 +9,7 @@ let
     while true; do
       name=$(${getExe pkgs.tailscale} status --self --json | grep -m1 '"DNSName"' | cut -d'"' -f4 || true)
       name="''${name%.}"
-      if [ -n "$name" ] && ! ${getExe pkgs.tailscale} serve status | grep -q "^https://$name:$port "; then
+      if [ -n "$name" ] && ! ${getExe pkgs.tailscale} serve status | grep "^https://$name:$port " >/dev/null; then
         ${getExe pkgs.tailscale} serve --yes --bg --https="$port" http://127.0.0.1:$port
       fi
       sleep 60
