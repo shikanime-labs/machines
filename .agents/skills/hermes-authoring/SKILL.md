@@ -60,7 +60,8 @@ deletes a key. A setting removed from Nix therefore stays on each host.
 - A change to settings alone may not restart the gateway. Check its start time.
 - `~/.hermes/.env` is written anew when Nix sets `environment` or
   `environmentFiles` for that user. Lines added by hand are lost.
-- Installed profiles are copies. Changing the source does not change them.
+- A switch replaces each profile's `config.yaml` with the one from the `skills`
+  input. To change a profile, change it there and update `flake.lock`.
 - Set `HERMES_HOME` correctly before any `hermes` command on a host, even one
   that only reads: it also cleans up files.
 - The desktop user and the operators do not have the same settings on purpose.

@@ -21,6 +21,10 @@ let
         inputs.colemak.homeModules.default
         inputs.devlib.homeModules.default
         inputs.hermes-agent.homeManagerModules.default
+        inputs.skills.homeModules.coder-profile
+        inputs.skills.homeModules.designer-profile
+        inputs.skills.homeModules.orchestrator-profile
+        inputs.skills.homeModules.reviewer-profile
       ];
     }
   ];

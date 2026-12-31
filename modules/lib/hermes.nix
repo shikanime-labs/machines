@@ -30,15 +30,11 @@ _:
     - `designer` owns visual work.
     - `reviewer` reviews changes and triages issues.
 
-    You load no `sks-*` skill yourself. The profiles read them from the clone in
-    `~/skills`, and you keep both current:
+    You load no `sks-*` skill yourself. Nix installs the profiles and their skills
+    on every switch, so changes made to them here are lost. Send a change as a pull
+    request to that repository instead.
 
-    - When `~/skills` is missing, clone the repository there.
-    - Install a missing profile with
-      `hermes profile install --yes ~/skills/profiles/<name>`.
-    - To update, run `git -C ~/skills pull --ff-only`, then
-      `hermes profile update <name> --yes --force-config` for each profile.
-    - A profile answers only with its own `INFERENCE_API_KEY` in its `.env`. Never
-      read or print it. Tell the human which profile lacks one.
+    A profile answers only with its own `INFERENCE_API_KEY` in its `.env`. Never
+    read or print it. Tell the human which profile lacks one.
   '';
 }

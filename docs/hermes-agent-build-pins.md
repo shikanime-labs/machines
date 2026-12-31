@@ -40,9 +40,10 @@ the honcho plugin needs, and seven plugins. For `obsidian` and `proof-finder`
 that is all `ai.nix` installs: `obsidian` registers skills only, and the
 `proof-finder` package ships its own `mathPython`, built on the Hermes
 interpreter with `mpmath`, `numpy`, `scipy`, `sympy` and `z3-solver`. Neither
-plugin gets a program from `home.packages`. The profiles live in
-`shikanime-labs/skills` and the other plugins in Hermes's catalog. Each agent
-installs and updates both with the `sks-curate` skill.
+plugin gets a program from `home.packages`. The profiles come
+from the `skills` flake input and change when `flake.lock` does. The other
+plugins are in Hermes's catalog, and each agent installs and updates them with
+the `sks-curate` skill.
 
 Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
 plugin that asks for a minimum version. Nix packages the ones we use: ten in
