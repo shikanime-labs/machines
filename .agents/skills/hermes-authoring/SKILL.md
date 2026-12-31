@@ -28,7 +28,7 @@ metadata:
 | Shared config of the workstations | `roles/dotfiles/files` in `dotfiles` |
 | Agent profiles and skills | `shikanime-labs/skills` |
 
-Search all four repositories when you rename or remove something.
+Search all these repositories when you rename or remove something.
 
 ## Models
 

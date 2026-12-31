@@ -8,10 +8,10 @@ one-line change once upstream recovers.
 ## Why hermes-agent is pinned
 
 `hermes-agent`'s Python stack patches `patchelf` through a `fetchpatch`
-written against post-0.18 master (`patchelf 59acc3d9`, NixOS/patchelf#672).
-The `patchelf` attribute nixpkgs ships is still 0.15.2, where the patch
-context does not exist: 4 of 6 hunks fail, the `patchelf` build fails, and
-every host toplevel that depends on the stack fails with it.
+written against a newer `patchelf` master (NixOS/patchelf#672). The `patchelf`
+that nixpkgs ships is older and lacks the patch context: hunks fail, the
+`patchelf` build fails, and every host toplevel that depends on the stack fails
+with it.
 
 The fix (PR #1866) pins the `hermes-agent` flake input to the last upstream
 revision before that broken `patchelf` overlay. The live pin lives in
@@ -36,18 +36,17 @@ ignored revs and delete the ignore entries.
 
 Hosts use the upstream package. `modules/home/ai.nix` lists the enabled plugins
 and adds Python packages with `extraPythonPackages`: the `honcho-ai` SDK, which
-the honcho plugin needs, and seven plugins. For `obsidian` and `proof-finder`
-that is all `ai.nix` installs: `obsidian` registers skills only, and the
-`proof-finder` package ships its own `mathPython`, built on the Hermes
+the honcho plugin needs, and the plugins that Nix packages. For `obsidian` and
+`proof-finder` that is all `ai.nix` installs: `obsidian` registers skills only,
+and the `proof-finder` package ships its own `mathPython`, built on the Hermes
 interpreter with `mpmath`, `numpy`, `scipy`, `sympy` and `z3-solver`. Neither
-plugin gets a program from `home.packages`. The profiles come
-from the `skills` flake input and change when `flake.lock` does. The other
-plugins are in Hermes's catalog, and each agent installs and updates them with
-the `sks-curate` skill.
+plugin gets a program from `home.packages`. The profiles come from the `skills`
+flake input and change when `flake.lock` does. The other plugins are in Hermes's
+catalog, and each agent installs and updates them with the `sks-curate` skill.
 
-Upstream's Nix build reports version `0.0.0`, so it refuses every catalog
-plugin that asks for a minimum version. Nix packages the ones we use: ten in
-the container image and seven of them on the hosts.
+Upstream's Nix build reports version `0.0.0`, so it refuses every catalog plugin
+that asks for a minimum version. Nix packages the ones we use: all of them in
+the container image, and some on the hosts.
 
 `pkgs/hermes-agent` is the upstream package with one fix. It points the Discord
 audio adapter at an absolute `libopus` path, because

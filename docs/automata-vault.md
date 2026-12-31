@@ -8,7 +8,7 @@ How the Hermes credential vault is stored and operated in the automata pod
 ## Key storage
 
 The vault key lives in **file mode**: an AES-GCM key at
-`/var/hermes/vault/vault.key` (0600, 44 bytes), beside the
+`/var/hermes/vault/vault.key` (mode 0600), beside the
 encrypted vault database in the same directory. This is the default
 (`vault.key_storage = file`); nothing in the Nix config sets a different
 mode.
