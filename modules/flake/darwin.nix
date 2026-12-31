@@ -12,7 +12,7 @@ let
     }
   ];
   mkCominModules = system: [
-    inputs.comin.darwinModules.comin
+    (import ../darwin/profiles/comin.nix { inherit inputs; })
     { services.comin.package = inputs.comin.packages.${system}.comin; }
   ];
   baseHomeModules = [
