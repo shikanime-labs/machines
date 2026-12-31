@@ -64,6 +64,10 @@
           in
           [
             {
+              age = identities ++ shikanimeUser;
+              path_regex = "secrets/alchemy.enc.yaml";
+            }
+            {
               age = kishar ++ identities;
               path_regex = "secrets/clusters/kishar/node.enc.yaml";
             }

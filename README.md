@@ -137,18 +137,23 @@ They are the packages `cluster-test`, `firewall-test`, `longhorn-test` and
 Google Cloud projects, with its state in Cloudflare. It is deployed by hand:
 
 - `pnpm install`
-- `pnpm alchemy plan --stage prod` previews the changes
-- `pnpm alchemy deploy --stage prod` applies them
+- `sops exec-env secrets/alchemy.enc.yaml 'pnpm alchemy plan --stage prod'`
+  previews the changes
+- `sops exec-env secrets/alchemy.enc.yaml 'pnpm alchemy deploy --stage prod'`
+  applies them
 
 Add `--adopt` on the first run to take over resources that already exist.
-The stack reads `CACHIX_AUTH_TOKEN`, `GPG_PASSPHRASE`, `GPG_PRIVATE_KEY` and
-`OPERATOR_PRIVATE_KEY` from the environment.
+`secrets/alchemy.enc.yaml` holds `CACHIX_AUTH_TOKEN` and
+`OPERATOR_PRIVATE_KEY`, which the stack stores in the `trusted` environment of
+each repository. Only `main`, the merge queue, release branches and version
+tags can read them. Pull requests run in `untrusted`, which holds no secrets.
 
 ### `secrets/`
 
 Encrypted secrets managed by `sops-nix`.
 
 - files use the `*.enc.yaml` naming convention
+- `alchemy.enc.yaml` - the CI secrets that `alchemy.run.ts` deploys
 - `clusters/<cluster>/` - `node.enc.yaml` for every node of the cluster,
   `server.enc.yaml` for its servers only
 - `hosts/<host>.enc.yaml` - one machine
