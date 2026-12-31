@@ -154,7 +154,7 @@ _: {
         "darwin"
       ];
       hostName = "telsha";
-      machineType = "apple-m4-mac-mini";
+      machineType = "apple-m4-macbook";
       publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILmwLQTOTFjUWdmuvCvWP4/gULGZRNvBQEytBpSj79ig";
       role = "workstation";
     }

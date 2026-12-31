@@ -54,7 +54,7 @@ Current hosts:
 - `tulvash` - NixOS inference node (Minisforum UM880 Plus, Radeon 780M)
 - `nixtar` - NixOS GUI workstation (Razer Blade 17 (2019), Hyprland on Wayland +
   NVIDIA)
-- `telsha` - nix-darwin host
+- `telsha` - nix-darwin workstation (MacBook with an M4, 2024)
 
 ### `modules/`
 
