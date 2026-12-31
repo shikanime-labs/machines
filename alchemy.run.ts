@@ -27,8 +27,8 @@ const repositories: Record<
   string,
   { checks: string[]; checkResponseTimeoutMinutes?: number }
 > = {
-  devlib: { checks: nixChecks },
-  dotfiles: { checks: nixChecks },
+  devlib: { checks: [...nixChecks, "Integration"] },
+  dotfiles: { checks: [...nixChecks, "Integration"] },
   machines: {
     checks: [...nixChecks, "Integration"],
     checkResponseTimeoutMinutes: 360,
