@@ -200,6 +200,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.claude-code
     pkgs.codex
     pkgs.coreutils
+    cuaDriver
     pkgs.curl
     pkgs.defuddle
     pkgs.diffutils
@@ -217,6 +218,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.himalaya
     pkgs.jq
     pkgs.kubectl
+    pkgs.nix
     pkgs.nodejs
     sshConf
     pkgs.openssh
@@ -244,6 +246,7 @@ pkgs.dockerTools.buildLayeredImage {
     chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
   '';
+  includeNixDB = true;
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
     platforms = [
