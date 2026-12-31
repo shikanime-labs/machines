@@ -126,10 +126,10 @@ hermes-agent build and the OCI images.
 
 ### `tests/`
 
-Virtual machine tests of the cluster profiles: the firewall, a two-node cluster
-and the host programs of Longhorn. They are the packages `cluster-test`,
-`firewall-test` and `longhorn-test`, on x86_64 Linux only. They need KVM, and the
-merge queue runs them.
+Virtual machine tests of the cluster profiles: the firewall, a two-node cluster,
+the host programs of Longhorn, and a nishir agent and server with fake secrets.
+They are the packages `cluster-test`, `firewall-test`, `longhorn-test` and
+`node-test`, on x86_64 Linux only. They need KVM, and the merge queue runs them.
 
 ### `alchemy.run.ts`
 

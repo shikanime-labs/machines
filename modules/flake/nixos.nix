@@ -253,4 +253,17 @@ in
     sashina = mkSashinaNixosConfiguration "x86_64-linux";
     tulvash = mkTulvashNixosConfiguration "x86_64-linux";
   };
+  perSystem = { lib, system, ... }: {
+    packages = lib.optionalAttrs (system == "x86_64-linux") {
+      node-test =
+        (import inputs.nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        }).testers.runNixOSTest
+          {
+            imports = [ ../../tests/node.nix ];
+            _module.args.modules = mkBeelinkClusterModules system;
+          };
+    };
+  };
 }

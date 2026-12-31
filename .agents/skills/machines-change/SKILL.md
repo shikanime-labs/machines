@@ -70,6 +70,10 @@ nix eval --raw --accept-flake-config --no-pure-eval \
   same on every host.
 - For a real change, build it when you can, or look at what changes:
   `nix store diff-closures <old> <new>`.
+- `nix build .#node-test` starts `tests/node.nix`: a nishir agent and server in
+  virtual machines, with fake secrets. It needs x86_64 Linux with KVM. Without
+  it, let the merge queue run the test. Add a service there when you add one to
+  every node.
 - The merge queue builds the NixOS hosts. Nothing builds the Mac, `telsha`:
   evaluate `.#darwinConfigurations.telsha.system.drvPath` yourself, and say in
   the PR that it was not built.
