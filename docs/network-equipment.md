@@ -13,6 +13,10 @@ on the nodes on 31 December 2026, after new network hardware was installed.
 An unmanaged switch has no settings and can't do LACP. The nodes with two
 network ports therefore share the load themselves, as described below.
 
+Not documented yet: the model of the hardware installed on 31 December 2026,
+whether the MS308 is still in use since then, and which node plugs into which
+switch. The nishir nodes use 13 switch ports, more than one MS308 has.
+
 ## Links of the nishir nodes
 
 | Node | Machine | LAN ports | Port maximum | Link |
@@ -26,7 +30,6 @@ network ports therefore share the load themselves, as described below.
 | kirvesh | Minisforum UM880 Plus | `enp2s0` | 2.5 Gbit/s | 2.5 Gbit/s |
 | tulvash | Minisforum UM880 Plus | `enp2s0` | 2.5 Gbit/s | 2.5 Gbit/s |
 
-- The eight nodes use 13 switch ports in total.
 - kushira and sashina are limited by the switch ports, which offer 2.5 Gbit/s at
   most.
 - krensha, kirvesh and tulvash have a single cable. Unplugging it takes the node
