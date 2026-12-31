@@ -269,6 +269,12 @@ in
         api = "https://inference.i.shikanime.studio/v1";
         default_model = "shikanime/flash-auto";
         key_env = "INFERENCE_API_KEY";
+        # No model catalog lists the routers. Without this, Hermes sends them a
+        # description of an image instead of the image.
+        models = {
+          "shikanime/flash-auto".supports_vision = true;
+          "shikanime/pro-auto".supports_vision = true;
+        };
         session_affinity_header = "x-session-id";
         transport = "chat_completions";
       };
