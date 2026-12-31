@@ -13,6 +13,7 @@ let
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugin-advanced-delegation
       { };
+  agentBrowser = pkgs.callPackage ../../pkgs/agent-browser { };
   claudeSubscription =
     config.services.hermes-agent.package.python.pkgs.callPackage
       ../../pkgs/hermes-agent-plugin-claude-subscription
@@ -95,7 +96,7 @@ in
     extraPackages =
       with pkgs;
       [
-        agent-browser
+        agentBrowser
         bitwarden-cli
         curl
         dart

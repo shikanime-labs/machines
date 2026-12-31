@@ -67,12 +67,12 @@
     ];
   };
   nix.settings.build-dir = "/mnt/reimu/nix/builds";
-  services.knix = {
-    labels = {
-      "beta.kubernetes.io/instance-type" = "rpi4-model-b";
-      "node.kubernetes.io/instance-type" = "rpi4-model-b";
-    };
+  services.rke2 = {
     nodeIP = "192.168.1.77,fd7a:115c:a1e0::962b:ed55";
+    nodeLabel = [
+      "beta.kubernetes.io/instance-type=rpi4-model-b"
+      "node.kubernetes.io/instance-type=rpi4-model-b"
+    ];
     serverAddr = "https://192.168.1.27:9345";
   };
   sops = {

@@ -67,12 +67,12 @@
     ];
   };
   nix.settings.build-dir = "/mnt/data/nix/builds";
-  services.knix = {
-    labels = {
-      "beta.kubernetes.io/instance-type" = "rpi5";
-      "node.kubernetes.io/instance-type" = "rpi5";
-    };
+  services.rke2 = {
     nodeIP = "192.168.1.27,fd7a:115c:a1e0::b22b:8042";
+    nodeLabel = [
+      "beta.kubernetes.io/instance-type=rpi5"
+      "node.kubernetes.io/instance-type=rpi5"
+    ];
   };
   sops = {
     defaultSopsFile = ../../../../secrets/hosts/nemishi.enc.yaml;
