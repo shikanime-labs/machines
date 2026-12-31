@@ -130,7 +130,7 @@ let
           { };
       obsidian = package.python.pkgs.callPackage ../hermes-agent-plugin-obsidian { };
       proofFinder = package.python.pkgs.callPackage ../hermes-agent-plugin-proof-finder { };
-      rea = package.python.pkgs.callPackage ../hermes-agent-plugin-rea { };
+      rea = package.python.pkgs.callPackage ../hermes-agent-plugin-rea { inherit (pkgs) nodejs; };
       security = package.python.pkgs.callPackage ../hermes-agent-plugin-security { };
     in
     [
