@@ -24,18 +24,13 @@ jobs:
     permissions:
       checks: read
     outputs:
-      built: ${{ steps.integration.outputs.built }}
+      built: ${{ steps.status.outputs.passed }}
     steps:
-      - id: integration
+      - id: status
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        continue-on-error: true
-        run: |
-          built="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=Integration" \
-            --jq 'any(.check_runs[]; .app.slug == "github-actions" and .conclusion == "success")')"
-          echo "built=$built" >> "$GITHUB_OUTPUT"
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: shikanime-labs/actions/status@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        with:
+          names: Integration
   nix:
     if: ${{ needs['merge-queue'].outputs.built != 'true' }}
     needs:
