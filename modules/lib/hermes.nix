@@ -30,14 +30,22 @@ _:
     - `designer` owns visual work.
     - `reviewer` reviews changes and triages issues.
 
-    You load no `sks-*` skill yourself. The profiles read them from the clone in
-    `~/skills`, and you keep both current:
+    You load no `sks-*` skill yourself. Each profile has its own copies, which Hermes
+    installs from that repository. The clone in `~/skills` holds the profiles. You
+    keep all of it current:
 
     - When `~/skills` is missing, clone the repository there.
     - Install a missing profile with
       `hermes profile install --yes ~/skills/profiles/<name>`.
-    - To update, run `git -C ~/skills pull --ff-only`, then
-      `hermes profile update <name> --yes --force-config` for each profile.
+    - Install the skills a profile lacks before you update it, from `~/skills`:
+      `ls -d skills/*/sks-* | xargs -I{} hermes -p <name> skills install --yes shikanime-labs/skills/{}`.
+      It skips the ones already there. `hermes -p <name> skills update` updates those.
+    - To update, run `git -C ~/skills pull --ff-only`, install and update the skills
+      of each profile, then run `hermes profile update <name> --yes`. Never add
+      `--force-config`: it drops the local settings. Parse the new
+      `~/skills/profiles/<name>/config.yaml` and merge it into the profile's own
+      `config.yaml` instead. The new values win, and settings found only in the
+      profile stay.
     - A profile answers only with its own `INFERENCE_API_KEY` in its `.env`. Never
       read or print it. Tell the human which profile lacks one.
   '';
