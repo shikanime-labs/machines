@@ -29,9 +29,9 @@ let
           systemPackages = [ config.services.comin.package ];
         };
         launchd.daemons.comin = {
-          command = "/nix/var/nix/profiles/system/sw/bin/comin run --config /nix/var/nix/profiles/system/etc/comin.yaml";
+          command = "${config.system.profile}/sw/bin/comin run --config ${config.system.profile}/etc/comin.yaml";
           serviceConfig = {
-            EnvironmentVariables.PATH = "/nix/var/nix/profiles/system/sw/bin:/usr/bin:/bin";
+            EnvironmentVariables.PATH = "${config.system.profile}/sw/bin:/usr/bin:/bin";
             KeepAlive = true;
             Label = "com.github.nlewo.comin";
             RunAtLoad = true;
