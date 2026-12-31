@@ -1,21 +1,20 @@
 # Network equipment
 
 The devices and links that connect the cluster nodes at home. Speeds were read
-on the nodes on 31 December 2026, after new network hardware was installed.
+on the nodes on 31 December 2026.
 
 ## Devices
 
 | Device | Role | Notes |
 | --- | --- | --- |
 | SFR box | Router, `192.168.1.1` | Default gateway of every node |
-| NETGEAR MS308 | Switch | 8 ports of 2.5 Gbit/s, unmanaged |
+| 3 × NETGEAR MS308 | Switches | 8 ports of 2.5 Gbit/s each, unmanaged |
 
 An unmanaged switch has no settings and can't do LACP. The nodes with two
 network ports therefore share the load themselves, as described below.
 
-Not documented yet: the model of the hardware installed on 31 December 2026,
-whether the MS308 is still in use since then, and which node plugs into which
-switch. The nishir nodes use 13 switch ports, more than one MS308 has.
+The nishir nodes use 13 of the 24 switch ports. Not documented yet: which node
+plugs into which switch, and how the switches connect to each other.
 
 ## Links of the nishir nodes
 
