@@ -38,6 +38,20 @@ const repositories: Record<
   skills: { checks: [...nixChecks, "Integration"] },
 };
 
+const environmentRepositories = [
+  ...Object.keys(repositories),
+  ".github",
+  "actions",
+  "colemak",
+  "dashboards",
+  "enhancements",
+  "minishells",
+  "tailnet",
+  "template",
+  "wharf",
+  "xqbit",
+];
+
 const operatorRepositories = ["manifests"];
 
 const trustedRefs = {
@@ -139,7 +153,9 @@ export default Alchemy.Stack(
         requiredLinearHistory: true,
         requiredSignatures: true,
       });
+    }
 
+    for (const repository of environmentRepositories) {
       const trusted = yield* GitHub.Environment(`${repository}-trusted`, {
         deploymentBranchPolicy: trustedRefs,
         name: "trusted",
