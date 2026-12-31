@@ -245,7 +245,10 @@ pkgs.dockerTools.buildLayeredImage {
     mkdir -p ./tmp ./var/hermes
     chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
+    chown -R 65532:65532 ./nix
   '';
+  # Hermes owns the store, so that nix can write to it.
+  gid = 65532;
   includeNixDB = true;
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
@@ -256,4 +259,5 @@ pkgs.dockerTools.buildLayeredImage {
   };
   name = "hermes-agent";
   tag = "latest";
+  uid = 65532;
 }
