@@ -157,11 +157,11 @@ in
       };
       fallback_providers = [
         {
-          model = "shikanime/mesh-auto";
+          model = "shikanime/mesh-auto:vision";
           provider = "shikanime";
         }
         {
-          model = "shikanime/free-auto";
+          model = "shikanime/free-auto:vision";
           provider = "shikanime";
         }
       ];
@@ -235,7 +235,7 @@ in
       };
       model = {
         base_url = "https://inference.i.shikanime.studio/v1";
-        default = "shikanime/flash-auto";
+        default = "shikanime/flash-auto:vision";
         provider = "custom:shikanime";
       };
       platform_toolsets = {
@@ -267,11 +267,12 @@ in
       privacy.redact_pii = true;
       providers.shikanime = {
         api = "https://inference.i.shikanime.studio/v1";
-        default_model = "shikanime/flash-auto";
+        default_model = "shikanime/flash-auto:vision";
         key_env = "INFERENCE_API_KEY";
         models = {
-          "shikanime/flash-auto".supports_vision = true;
-          "shikanime/pro-auto".supports_vision = true;
+          "shikanime/flash-auto:vision".supports_vision = true;
+          "shikanime/free-auto:vision".supports_vision = true;
+          "shikanime/mesh-auto:vision".supports_vision = true;
         };
         session_affinity_header = "x-session-id";
         transport = "chat_completions";

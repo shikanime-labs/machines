@@ -38,16 +38,16 @@ in
     services.hermes-agent.settings = {
       fallback_providers = [
         {
-          model = "shikanime/mesh-auto";
+          model = "shikanime/mesh-auto:vision";
           provider = "shikanime";
         }
         {
-          model = "shikanime/free-auto";
+          model = "shikanime/free-auto:vision";
           provider = "shikanime";
         }
       ];
       local_runtime.enabled = true;
-      model.default = "shikanime/flash-auto";
+      model.default = "shikanime/flash-auto:vision";
       terminal.cwd = config.home.homeDirectory;
     };
     xdg.configFile."cachix/cachix.dhall".source =

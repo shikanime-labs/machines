@@ -32,8 +32,10 @@ Search all four repositories when you rename or remove something.
 
 ## Models
 
-Use `shikanime/flash-auto` for the main agent and light profiles, and
-`shikanime/pro-auto` for profiles that do hard work. Name a single model only
+Use `shikanime/flash-auto:vision` for the main agent and light profiles, and
+`shikanime/pro-auto:vision` for profiles that do hard work. Every `:vision` name
+also needs `supports_vision` under `providers.shikanime.models`, or Hermes
+describes images instead of showing them. Name a single model only
 with a stated reason.
 
 ## Add a plugin
