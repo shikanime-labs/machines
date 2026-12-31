@@ -116,8 +116,8 @@ Shared module layers.
 ### `docs/`
 
 Canonical in-repo documentation: `a2a-mesh.md`, `automata-vault.md`,
-`hermes-agent-build-pins.md`, `identities.md`, and `nix-build-dirs.md`. The
-repository wiki mirrors these pages.
+`hermes-agent-build-pins.md`, `identities.md`, `network-equipment.md`, and
+`nix-build-dirs.md`. The repository wiki mirrors these pages.
 
 ### `pkgs/`
 
