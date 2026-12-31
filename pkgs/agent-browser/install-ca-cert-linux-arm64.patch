@@ -1,0 +1,13 @@
+--- a/src/install.rs
++++ b/src/install.rs
+@@ -470,6 +470,10 @@
+ 
+ pub fn run_install(with_deps: bool) {
+     if cfg!(all(target_os = "linux", target_arch = "aarch64")) {
++        if let Err(e) = http_client() {
++            eprintln!("{} {}", color::error_indicator(), e);
++            exit(1);
++        }
+         eprintln!(
+             "{} Chrome for Testing does not provide Linux ARM64 builds.",
+             color::error_indicator()

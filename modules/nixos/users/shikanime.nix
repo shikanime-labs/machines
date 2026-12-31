@@ -30,7 +30,7 @@ in
       ../../../modules/home/zed-editor.nix
     ];
     home.sessionVariables.SSH_AUTH_SOCK = "${config.home.homeDirectory}/.bitwarden-ssh-agent.sock";
-    nix.extraOptions = "!include ${config.sops.templates.nix-user-config.path}";
+    nix.extraOptions = "!include ${osConfig.sops.templates.nix-user-config.path}";
     programs.hermes-agent = {
       desktop.enable = true;
       enable = true;
@@ -50,41 +50,32 @@ in
       model.default = "shikanime/flash-auto";
       terminal.cwd = config.home.homeDirectory;
     };
-    sops = {
-      age.keyFile = osConfig.sops.secrets.shikanime-age-keys.path;
-      defaultSopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
-      defaultSopsFormat = "yaml";
-      secrets = {
-        cachix-token = { };
-        nix-github-token = { };
-      };
-      templates = {
-        cachix-config.content = toDhall {
-          authToken = config.sops.placeholder.cachix-token;
-          hostname = "https://cachix.org";
-        };
-        nix-user-config.content = ''
-          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
-        '';
-      };
-    };
     xdg.configFile."cachix/cachix.dhall".source =
-      config.lib.file.mkOutOfStoreSymlink config.sops.templates.cachix-config.path;
+      config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.cachix-config.path;
   };
   services.displayManager.dux-greeter.configFiles = [
-    "${pkgs.writeTextDir "session.json" config.home-manager.users.shikanime.sops.templates.dms-session.content}/session.json"
-    "${pkgs.writeTextDir "settings.json" config.home-manager.users.shikanime.sops.templates.dms-settings.content}/settings.json"
+    "${
+      pkgs.writeTextDir "session.json"
+        config.home-manager.users.shikanime.xdg.dataFile."dux-shell/session.json".text
+    }/session.json"
+    "${
+      pkgs.writeTextDir "settings.json"
+        config.home-manager.users.shikanime.xdg.dataFile."dux-shell/settings.json".text
+    }/settings.json"
   ];
   sops = {
     secrets = {
+      cachix-token = {
+        owner = "shikanime";
+        sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
+      };
       hermes-agent-inference-api-key = {
         restartUnits = [ "home-manager-shikanime.service" ];
         sopsFile = ../../../secrets/shared/machine.enc.yaml;
       };
-      shikanime-age-keys = {
-        group = "users";
-        mode = "0400";
+      nix-github-token = {
         owner = "shikanime";
+        sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
       };
       shikanime-hashed-password = {
         key = "hashed-password";
@@ -94,20 +85,34 @@ in
     }
     // identities.mkGouvSecrets { owner = "shikanime"; }
     // identities.mkShikanimeSecrets { owner = "shikanime"; };
-    templates =
-      identities.mkGouvTemplates {
-        inherit (config.sops) placeholder secrets;
-        homeDirectory = config.users.users.shikanime.home;
-        owner = "shikanime";
-      }
-      // identities.mkShikanimeTemplates {
-        inherit (config.sops) placeholder secrets;
-        owner = "shikanime";
-      }
-      // peers.mkHermesEnvTemplates {
-        inherit (config.sops) placeholder;
+    templates = {
+      cachix-config = {
+        content = toDhall {
+          authToken = config.sops.placeholder.cachix-token;
+          hostname = "https://cachix.org";
+        };
         owner = "shikanime";
       };
+      nix-user-config = {
+        content = ''
+          extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
+        '';
+        owner = "shikanime";
+      };
+    }
+    // identities.mkGouvTemplates {
+      inherit (config.sops) placeholder secrets;
+      homeDirectory = config.users.users.shikanime.home;
+      owner = "shikanime";
+    }
+    // identities.mkShikanimeTemplates {
+      inherit (config.sops) placeholder secrets;
+      owner = "shikanime";
+    }
+    // peers.mkHermesEnvTemplates {
+      inherit (config.sops) placeholder;
+      owner = "shikanime";
+    };
   };
   users.users.shikanime = {
     extraGroups = [

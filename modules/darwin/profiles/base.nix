@@ -83,7 +83,13 @@ in
     extraOptions = ''
       !include ${config.sops.templates.nix-config.path}
     '';
-    settings.experimental-features = "flakes nix-command";
+    settings = {
+      experimental-features = "flakes nix-command";
+      substituters = [ "https://shikanime-studio.cachix.org" ];
+      trusted-public-keys = [
+        "shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0="
+      ];
+    };
   };
   services.comin = {
     enable = true;

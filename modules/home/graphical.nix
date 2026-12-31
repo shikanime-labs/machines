@@ -43,16 +43,23 @@
     platformTheme.name = "kvantum";
     style.name = "kvantum";
   };
-  sops.templates.flatpak-overrides = {
-    content = lib.generators.toINI { } {
-      Context.filesystems = lib.concatStringsSep ";" [
-        "/nix/store:ro"
-        "xdg-config/gtk-3.0:ro"
-        "xdg-config/gtk-4.0:ro"
-      ];
-    };
-    mode = "0600";
-    path = "${config.xdg.dataHome}/flatpak/overrides/global";
-  };
+  systemd.user.tmpfiles.rules =
+    let
+      overrides = pkgs.writeText "flatpak-overrides" (
+        lib.generators.toINI { } {
+          Context.filesystems = lib.concatStringsSep ";" [
+            "/nix/store:ro"
+            "xdg-config/gtk-3.0:ro"
+            "xdg-config/gtk-4.0:ro"
+          ];
+        }
+      );
+    in
+    [
+      "r ${config.xdg.dataHome}/flatpak/overrides/global"
+      "C ${config.xdg.dataHome}/flatpak/overrides/global 0600 ${config.home.username} ${
+        osConfig.users.users.${config.home.username}.group
+      } - ${overrides}"
+    ];
   xdg.configFile."obs-studio/themes".source = config.catppuccin.sources.obs;
 }

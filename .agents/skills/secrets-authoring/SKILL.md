@@ -72,8 +72,8 @@ file means moving its rule in the same commit.
 
    For a file that a user reads, declare the secret and its template in the
    user's system module with `owner = "<user>"`, and link to it from Home
-   Manager with `osConfig.sops.templates.<name>.path`. The operators and a part
-   of nixtar still declare theirs in Home Manager.
+   Manager with `osConfig.sops.templates.<name>.path`. Only the operators still
+   declare theirs in Home Manager.
 
 5. Pass the path, `config.sops.secrets.<name>.path`, never the value. To put a
    secret inside a larger file, use `sops.templates` and

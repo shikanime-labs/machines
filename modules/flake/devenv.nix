@@ -170,7 +170,7 @@
               path_regex = "secrets/users/meika/login.enc.yaml";
             }
             {
-              age = identities ++ shikanimeUser ++ telsha;
+              age = identities ++ nixtar ++ shikanimeUser ++ telsha;
               path_regex = "secrets/users/shikanime/home.enc.yaml";
             }
             {
