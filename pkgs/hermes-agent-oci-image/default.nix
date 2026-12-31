@@ -117,6 +117,38 @@ let
   graphicsDrivers = pkgs.linkFarm "hermes-agent-graphics-drivers" {
     "run/opengl-driver" = pkgs.mesa;
   };
+  nixConf = pkgs.writeTextDir "etc/nix/nix.conf" ''
+    cores = 4
+    experimental-features = nix-command flakes
+    extra-substituters = https://shikanime.cachix.org https://shikanime-labs.cachix.org https://shikanime-studio.cachix.org
+    extra-trusted-public-keys = shikanime.cachix.org-1:OrpjVTH6RzYf2R97IqcTWdLRejF6+XbpFNNZJxKG8Ts= shikanime-labs.cachix.org-1:ZaVsINKHNJYGzOvNLqwQn3siqkGiFmHyZB5ywqUqpcU= shikanime-studio.cachix.org-1:KxV6aDFU81wzoR9u6pF1uq0dQbUuKbodOSP8/EJHXO0=
+    max-free = 25769803776
+    max-jobs = 2
+    min-free = 8589934592
+    # The pod may not mount anything, which the sandbox needs.
+    sandbox = false
+  '';
+  # Copies the store of the image to a volume, which then replaces the read-only
+  # /nix. What the image needs is protected from garbage collection.
+  nixStoreSeed = pkgs.writeShellApplication {
+    name = "nix-store-seed";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.nix
+    ];
+    text = ''
+      root=$1
+      nix copy --all --no-check-sigs \
+        --extra-experimental-features read-only-local-store \
+        --from 'local?read-only=true' --to "local?root=$root"
+      roots=$root/nix/var/nix/gcroots
+      rm -rf "$roots/docker.new"
+      cp -r /nix/var/nix/gcroots/docker "$roots/docker.new"
+      chmod u+w "$roots/docker.new"
+      rm -rf "$roots/docker"
+      mv "$roots/docker.new" "$roots/docker"
+    '';
+  };
   plugins =
     let
       advancedDelegation = package.python.pkgs.callPackage ../hermes-agent-plugin-advanced-delegation { };
@@ -200,6 +232,7 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.claude-code
     pkgs.codex
     pkgs.coreutils
+    cuaDriver
     pkgs.curl
     pkgs.defuddle
     pkgs.diffutils
@@ -217,6 +250,9 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.himalaya
     pkgs.jq
     pkgs.kubectl
+    pkgs.nix
+    nixConf
+    nixStoreSeed
     pkgs.nodejs
     sshConf
     pkgs.openssh
@@ -244,6 +280,7 @@ pkgs.dockerTools.buildLayeredImage {
     chmod 1777 ./tmp
     chown 65532:65532 ./var/hermes
   '';
+  includeNixDB = true;
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
     platforms = [
