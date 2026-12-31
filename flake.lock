@@ -684,6 +684,7 @@
         "nix-darwin": "nix-darwin",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
+        "skills": "skills",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix_3",
         "wharf": "wharf"
@@ -707,6 +708,41 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "skills": {
+      "inputs": {
+        "devenv": [
+          "devenv"
+        ],
+        "devlib": [
+          "devlib"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "git-hooks"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798724290,
+        "narHash": "sha256-6h8j2oNd8QZYGs7aGJQcnbwZkeBEtmsPdlvoy5Em4uQ=",
+        "owner": "shikanime-labs",
+        "repo": "skills",
+        "rev": "c69997ba91fb293765cae42fb3641b528da61f76",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shikanime-labs",
+        "repo": "skills",
         "type": "github"
       }
     },

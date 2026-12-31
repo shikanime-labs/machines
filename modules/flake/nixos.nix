@@ -32,7 +32,15 @@ let
     { services.cua-driver.package = inputs.cua.packages.${system}.default; }
   ];
   hermesAgentModules = [
-    { home-manager.sharedModules = [ inputs.hermes-agent.homeManagerModules.default ]; }
+    {
+      home-manager.sharedModules = [
+        inputs.hermes-agent.homeManagerModules.default
+        inputs.skills.homeModules.coder-profile
+        inputs.skills.homeModules.designer-profile
+        inputs.skills.homeModules.orchestrator-profile
+        inputs.skills.homeModules.reviewer-profile
+      ];
+    }
   ];
   mkAiModules = system: hermesAgentModules ++ (mkCuaDriverModules system);
   mkBeelinkClusterModules =
