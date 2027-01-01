@@ -37,28 +37,31 @@ const repositories: Record<
   skills: { checks: [...nixChecks, "Integration"] },
 };
 
-const environmentRepositories = {
-  "shikanime-labs": [
-    ...Object.keys(repositories),
-    ".github",
-    "actions",
-    "colemak",
-    "dashboards",
-    "enhancements",
-    "minishells",
-    "tailnet",
-    "template",
-    "wharf",
-    "xqbit",
-  ],
-  "shikanime-studio": [".github", "hakurei", "websites"],
-  "shikanime-x": [
-    ".github",
-    "curriculum-vitae",
-    "dsh-plugins",
-    "enhancements",
-    "prlint",
-  ],
+const organizations = {
+  "shikanime-labs": {
+    cachixToken: "CACHIX_AUTH_TOKEN",
+    repositories: [
+      ...Object.keys(repositories),
+      ".github",
+      "actions",
+      "colemak",
+      "dashboards",
+      "enhancements",
+      "minishells",
+      "tailnet",
+      "template",
+      "wharf",
+      "xqbit",
+    ],
+  },
+  "shikanime-studio": {
+    cachixToken: "SHIKANIME_STUDIO_CACHIX_AUTH_TOKEN",
+    repositories: [".github", "hakurei", "websites"],
+  },
+  "shikanime-x": {
+    cachixToken: "SHIKANIME_CACHIX_AUTH_TOKEN",
+    repositories: [".github", "dsh-plugins", "prlint"],
+  },
 };
 
 const operatorRepositories = ["manifests"];
@@ -108,11 +111,6 @@ export default Alchemy.Stack(
     state: Cloudflare.state({ workerName: "alchemy-state-store-machines" }),
   },
   Effect.gen(function* () {
-    const secrets = {
-      CACHIX_AUTH_TOKEN: yield* Config.Redacted("CACHIX_AUTH_TOKEN"),
-      OPERATOR_PRIVATE_KEY: yield* Config.Redacted("OPERATOR_PRIVATE_KEY"),
-    };
-
     const bypassActors: GitHub.RulesetProps["bypassActors"] = [
       { actorId: roles.maintain, actorType: "RepositoryRole" },
     ];
@@ -164,9 +162,15 @@ export default Alchemy.Stack(
       });
     }
 
-    for (const [organization, names] of Object.entries(
-      environmentRepositories,
-    )) {
+    for (const [
+      organization,
+      { cachixToken, repositories: names },
+    ] of Object.entries(organizations)) {
+      const secrets = {
+        CACHIX_AUTH_TOKEN: yield* Config.Redacted(cachixToken),
+        OPERATOR_PRIVATE_KEY: yield* Config.Redacted("OPERATOR_PRIVATE_KEY"),
+      };
+
       for (const repository of names) {
         const id =
           organization === owner ? repository : `${organization}-${repository}`;

@@ -143,10 +143,11 @@ Google Cloud projects, with its state in Cloudflare. It is deployed by hand:
   applies them
 
 Add `--adopt` on the first run to take over resources that already exist.
-`secrets/alchemy.enc.yaml` holds `CACHIX_AUTH_TOKEN` and
-`OPERATOR_PRIVATE_KEY`, which the stack stores in the `trusted` environment of
-each repository. Only `main`, the merge queue, release branches and version
-tags can read them. Pull requests run in `untrusted`, which holds no secrets.
+`secrets/alchemy.enc.yaml` holds `OPERATOR_PRIVATE_KEY` and one Cachix token per
+organization, each for that organization's cache. The stack stores them in the
+`trusted` environment of each repository. Only `main`, the merge queue, release
+branches and version tags can read them. Pull requests run in `untrusted`, which
+holds no secrets.
 
 ### `secrets/`
 
