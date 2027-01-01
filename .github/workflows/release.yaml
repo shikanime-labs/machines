@@ -14,8 +14,8 @@ permissions:
   workflow_call:
   workflow_dispatch: {}
 jobs:
-  merge-queue:
-    name: Merge Queue
+  status:
+    name: Status
     runs-on: ubuntu-slim
     permissions:
       checks: read
@@ -28,9 +28,9 @@ jobs:
         with:
           names: Integration
   nix:
-    if: ${{ needs['merge-queue'].outputs.built != 'true' }}
+    if: ${{ needs.status.outputs.built != 'true' }}
     needs:
-      - merge-queue
+      - status
     permissions:
       contents: read
       packages: write
@@ -43,7 +43,7 @@ jobs:
   promote:
     if: ${{ github.ref == 'refs/heads/main' && !failure() && !cancelled() }}
     needs:
-      - merge-queue
+      - status
       - nix
       - skaffold
     permissions:
@@ -83,9 +83,9 @@ jobs:
           ref: ${{ github.ref_name }}
           repo: ${{ github.repository }}
   skaffold:
-    if: ${{ needs['merge-queue'].outputs.built != 'true' }}
+    if: ${{ needs.status.outputs.built != 'true' }}
     needs:
-      - merge-queue
+      - status
       - nix
     permissions:
       contents: read
