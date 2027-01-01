@@ -49,11 +49,11 @@ let
   };
   etcPasswd = pkgs.writeTextDir "etc/passwd" ''
     root:x:0:0::/root:${pkgs.runtimeShell}
-    hermes:x:65532:65532::/var/hermes:${pkgs.runtimeShell}
+    hermes:x:1000:1000::/var/hermes:${pkgs.runtimeShell}
   '';
   etcGroup = pkgs.writeTextDir "etc/group" ''
     root:x:0:
-    hermes:x:65532:
+    hermes:x:1000:
   '';
   etcShadow = pkgs.writeTextDir "etc/shadow" ''
     root:!x:::::::
@@ -187,7 +187,7 @@ pkgs.dockerTools.buildLayeredImage {
       "HERMES_HOME=/var/hermes"
     ];
     ExposedPorts."8644/tcp" = { };
-    User = "65532:65532";
+    User = "1000:1000";
   };
   contents = [
     pkgs.dockerTools.caCertificates
@@ -242,7 +242,7 @@ pkgs.dockerTools.buildLayeredImage {
   fakeRootCommands = ''
     mkdir -p ./tmp ./var/hermes
     chmod 1777 ./tmp
-    chown 65532:65532 ./var/hermes
+    chown 1000:1000 ./var/hermes
   '';
   meta = with lib; {
     description = "Hermes agent gateway (brain) container";
