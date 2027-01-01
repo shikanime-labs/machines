@@ -8,14 +8,14 @@ How the Hermes credential vault is stored and operated in the automata pod
 ## Key storage
 
 The vault key lives in **file mode**: an AES-GCM key at
-`/var/hermes/vault/vault.key` (mode 0600), beside the
+`/var/lib/hermes/vault/vault.key` (mode 0600), beside the
 encrypted vault database in the same directory. This is the default
 (`vault.key_storage = file`); nothing in the Nix config sets a different
 mode.
 
 ```console
 $ hermes vault key
-Vault key: file /var/hermes/vault/vault.key (0600, beside the
+Vault key: file /var/lib/hermes/vault/vault.key (0600, beside the
 encrypted vault)
 New vaults use: vault.key_storage = file
 OS keychain here: unavailable: the keychain feature is not installed (`hermes pm
@@ -43,7 +43,7 @@ Do not re-add keychain wiring without solving both problems upstream.
 
 ## Persistence
 
-`/var/hermes` is the pod's persistent volume and survives image updates; only
+`/var/lib/hermes` is the pod's persistent volume and survives image updates; only
 the root filesystem is ephemeral. The vault database and key live there, so
 they survive every roll.
 
@@ -92,7 +92,7 @@ list` truncates handles for display, and `vault rm` needs the full one.
 
 The agent sees handles and identifiers (metadata). Passwords, TOTP seeds and
 generated codes never enter the conversation; values are injected by the
-desktop browser integration on the exact saved origin. Two probe items
+`browser_vault` tool on the exact saved origin. Two probe items
 (`probe-test`, `totp-probe`) from the machines#1775/#1776 rigs remain in the
 vault as reference entries; `hermes vault rm` them when no longer wanted.
 
@@ -100,8 +100,11 @@ vault as reference entries; `hermes vault rm` them when no longer wanted.
 
 - Gateway sessions (Discord, cron) have no interactive prompts. A login
   that is not in the vault cannot be requested mid-flow; seed it first.
-- `browser_vault` (value injection) is desktop-only. This gateway build
-  does not ship it; fills happen on a desktop session.
+- `browser_vault` fills saved logins and generates their codes in gateway and
+  cron sessions too. Without a saved authenticator key, someone has to give the
+  code.
+- Each profile has its own vault. The coder, designer, reviewer and orchestrator
+  profiles can't use the main agent's logins.
 - Unlock prompts from external managers (`bw unlock`) cannot be answered
   headless; the session reports the manager unavailable (see above).
 
