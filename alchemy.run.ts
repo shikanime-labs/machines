@@ -58,7 +58,6 @@ const mergeQueues: Record<
     },
   },
   "shikanime-x": {
-    ".github": {},
     "dsh-plugins": {},
     ghvfs: { checks: ["checks"] },
     prlint: { checks: ["rust", ...nixChecks, "Integration"] },
