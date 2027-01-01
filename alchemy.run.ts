@@ -37,7 +37,14 @@ const repositories: Record<
   skills: { checks: [...nixChecks, "Integration"] },
 };
 
-const organizations = {
+const organizations: Record<
+  string,
+  {
+    cachixToken: string;
+    privateRepositories?: string[];
+    repositories: string[];
+  }
+> = {
   "shikanime-labs": {
     cachixToken: "CACHIX_AUTH_TOKEN",
     repositories: [
@@ -60,6 +67,7 @@ const organizations = {
   },
   "shikanime-x": {
     cachixToken: "SHIKANIME_CACHIX_AUTH_TOKEN",
+    privateRepositories: ["curriculum-vitae", "enhancements"],
     repositories: [".github", "dsh-plugins", "prlint"],
   },
 };
@@ -164,7 +172,7 @@ export default Alchemy.Stack(
 
     for (const [
       organization,
-      { cachixToken, repositories: names },
+      { cachixToken, privateRepositories = [], repositories: names },
     ] of Object.entries(organizations)) {
       const secrets = {
         CACHIX_AUTH_TOKEN: yield* Config.Redacted(cachixToken),
@@ -191,6 +199,18 @@ export default Alchemy.Stack(
         for (const [name, value] of Object.entries(secrets)) {
           yield* GitHub.Secret(`${id}-trusted-${name}`, {
             environment: trusted,
+            name,
+            owner: organization,
+            repository,
+            value,
+          });
+        }
+      }
+
+      // GitHub Free has no environments for private repositories.
+      for (const repository of privateRepositories) {
+        for (const [name, value] of Object.entries(secrets)) {
+          yield* GitHub.Secret(`${organization}-${repository}-${name}`, {
             name,
             owner: organization,
             repository,
