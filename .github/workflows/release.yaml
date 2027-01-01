@@ -26,7 +26,7 @@ jobs:
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         uses: shikanime-labs/actions/status@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
-          names: Integration
+          names: Full tests
   nix:
     if: ${{ needs.status.outputs.built != 'true' }}
     needs:

@@ -3,7 +3,9 @@ permissions:
   contents: read
 jobs:
   nix:
-    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || github.event.pull_request.draft == false }}
+    if: ${{ !cancelled() && !failure() && (github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' || github.event.pull_request.draft == false) }}
+    needs:
+      - risk
     permissions:
       contents: read
       packages: write
@@ -13,10 +15,55 @@ jobs:
     uses: $/.github/workflows/nix.yaml
     with:
       cachix-name: shikanime-labs
+      heavy: ${{ needs.risk.outputs.low != 'true' }}
+  # Whether the triage found the pull request to be low risk: then `main` builds
+  # the images and runs the virtual machines instead of the queue. The label
+  # counts only from Hermes, on a change of someone else that has no newer push.
+  risk:
+    name: Risk
+    if: ${{ github.event_name == 'merge_group' }}
+    runs-on: ubuntu-slim
+    permissions:
+      actions: read
+      pull-requests: read
+    outputs:
+      low: ${{ steps.risk.outputs.low }}
+    steps:
+      - id: risk
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIAGE: yorha-operator
+        run: |
+          [[ "$GITHUB_REF" =~ /pr-([0-9]+)-[0-9a-f]+$ ]]
+          number="${BASH_REMATCH[1]}"
+          pull="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number")"
+          jq -e '
+            .user.login != env.TRIAGE
+            and ([.labels[].name | select(startswith("risk:"))] == ["risk:low"])
+          ' <<< "$pull" || exit 0
+          labeled="$(
+            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/events?per_page=100" \
+              --jq '.[] | select(.event == "labeled" and .label.name == "risk:low")
+                | [.actor.login, .created_at] | @tsv' | tail -n 1
+          )"
+          pushed="$(
+            gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs" \
+              --raw-field event=pull_request \
+              --raw-field head_sha="$(jq -r .head.sha <<< "$pull")" \
+              --jq '[.workflow_runs[].created_at] | min // empty'
+          )"
+          IFS=$'\t' read -r actor time <<< "$labeled"
+          echo "risk:low from $actor at $time, last push at $pushed"
+          if [ "$actor" = "$TRIAGE" ] && [ -n "$pushed" ] && [[ "$time" > "$pushed" ]]; then
+            echo "low=true" >> "$GITHUB_OUTPUT"
+          fi
+        shell: bash
   skaffold:
-    if: ${{ github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group' }}
+    if: ${{ !cancelled() && !failure() && needs.risk.outputs.low != 'true' && (github.event_name == 'workflow_call' || github.event_name == 'workflow_dispatch' || github.event_name == 'merge_group') }}
     needs:
       - nix
+      - risk
     permissions:
       contents: read
       packages: write
@@ -30,11 +77,27 @@ jobs:
     runs-on: ubuntu-latest
     needs:
       - nix
+      - risk
       - skaffold
     env:
       NEEDS_JSON: ${{ toJSON(needs) }}
     steps:
-      - run: jq -e 'all(.result == "success")' <<< "$NEEDS_JSON"
+      - run: |
+          jq -e '
+            if .risk.outputs.low == "true" then del(.skaffold) end
+            | all(.result == "success")
+          ' <<< "$NEEDS_JSON"
+  # Release looks for this one. Without it, `main` runs everything before
+  # `release-unstable` moves.
+  full-tests:
+    name: Full tests
+    if: ${{ needs.risk.outputs.low != 'true' }}
+    runs-on: ubuntu-slim
+    needs:
+      - integration
+      - risk
+    steps:
+      - run: echo "Everything ran and passed."
 "on":
   merge_group:
     types:

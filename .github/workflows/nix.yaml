@@ -7,6 +7,10 @@ permissions:
       cachix-name:
         type: string
         default: ""
+      heavy:
+        type: boolean
+        default: true
+        description: Whether to build the images and the virtual machine tests
     secrets:
       CACHIX_AUTH_TOKEN:
         required: false
@@ -135,8 +139,8 @@ jobs:
     needs:
       - checks
     outputs:
-      continue: ${{ steps.setup-packages-jobs.outputs.continue }}
-      matrix: ${{ steps.setup-packages-jobs.outputs.matrix }}
+      continue: ${{ steps.light.outputs.continue || steps.setup-packages-jobs.outputs.continue }}
+      matrix: ${{ steps.light.outputs.matrix || steps.setup-packages-jobs.outputs.matrix }}
     steps:
       - id: createGithubAppToken
         if: ${{ github.event_name != 'pull_request' }}
@@ -154,3 +158,13 @@ jobs:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-packages-jobs
         uses: shikanime-labs/actions/nix/setup-packages-jobs@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - id: light
+        if: ${{ github.event_name == 'merge_group' && !inputs.heavy }}
+        env:
+          MATRIX: ${{ steps.setup-packages-jobs.outputs.matrix }}
+        run: |
+          jq -r '
+            map(select(.name | test("-(image|test)$") | not))
+            | "matrix=\(tojson)", "continue=\(length > 0)"
+          ' <<< "$MATRIX" >> "$GITHUB_OUTPUT"
+        shell: bash
