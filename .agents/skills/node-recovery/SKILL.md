@@ -79,8 +79,8 @@ to choose well. Do not restart the agents meanwhile.
    When the old host key was saved and is safe, put it back instead, and skip
    this step.
 
-5. Let it join, and check: the node is `Ready`, `comin status` shows `main`, and
-   its disks are in Longhorn.
+5. Let it join, and check: the node is `Ready`, `comin status` shows
+   `release-unstable`, and its disks are in Longhorn.
 
 6. A database instance whose volume was on the old node stays `Pending`. Delete
    its pod and its claim, after checking the other instance, and the operator

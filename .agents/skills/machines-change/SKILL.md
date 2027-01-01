@@ -19,8 +19,9 @@ metadata:
 
 # Change This Repo Safely
 
-A merge to `main` reaches the cluster nodes by itself: comin on each node pulls
-it, builds it and switches to it. There is no other approval step. Follow the
+A merge to `main` reaches the cluster nodes by itself. Once its checks passed,
+the branch `release-unstable` moves to it, and comin on each node pulls that
+branch, builds it and switches to it. There is no other approval step. Follow the
 steps in order. Stop where a step says stop.
 
 ## 1. Find the skill or the file

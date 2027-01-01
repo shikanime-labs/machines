@@ -8,8 +8,9 @@ full directory layout.
 
 ## Start here
 
-A merge to `main` reaches the cluster nodes by itself: each one builds it and
-switches to it. A mistake here can cut a machine off.
+A merge to `main` reaches the cluster nodes by itself: once its checks passed,
+`release-unstable` moves to it, and each node builds and switches to that. A
+mistake here can cut a machine off.
 
 1. Start from the newest `main`:
 
