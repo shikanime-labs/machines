@@ -43,6 +43,7 @@ const organizations: Record<
     cachixToken: string;
     privateRepositories?: string[];
     repositories: string[];
+    restrictReleases?: boolean;
   }
 > = {
   "shikanime-labs": {
@@ -69,6 +70,7 @@ const organizations: Record<
     cachixToken: "SHIKANIME_CACHIX_AUTH_TOKEN",
     privateRepositories: ["curriculum-vitae", "enhancements"],
     repositories: [".github", "dsh-plugins", "prlint"],
+    restrictReleases: true,
   },
 };
 
@@ -123,6 +125,11 @@ export default Alchemy.Stack(
       { actorId: roles.maintain, actorType: "RepositoryRole" },
     ];
 
+    const releaseActors: GitHub.RulesetProps["bypassActors"] = [
+      { actorId: apps.operator, actorType: "Integration" },
+      { actorType: "OrganizationAdmin" },
+    ];
+
     for (const [
       repository,
       { checks, checkResponseTimeoutMinutes = 60 },
@@ -172,7 +179,12 @@ export default Alchemy.Stack(
 
     for (const [
       organization,
-      { cachixToken, privateRepositories = [], repositories: names },
+      {
+        cachixToken,
+        privateRepositories = [],
+        repositories: names,
+        restrictReleases = false,
+      },
     ] of Object.entries(organizations)) {
       const secrets = {
         CACHIX_AUTH_TOKEN: yield* Config.Redacted(cachixToken),
@@ -182,6 +194,29 @@ export default Alchemy.Stack(
       for (const repository of names) {
         const id =
           organization === owner ? repository : `${organization}-${repository}`;
+
+        if (restrictReleases) {
+          yield* GitHub.Ruleset(`${id}-trusted-branches`, {
+            bypassActors: releaseActors,
+            conditions: { include: ["refs/heads/release-*"] },
+            creation: true,
+            name: "Release branch protections",
+            owner: organization,
+            repository,
+            update: true,
+          });
+
+          yield* GitHub.Ruleset(`${id}-trusted-tags`, {
+            bypassActors: releaseActors,
+            conditions: { include: ["refs/tags/[0-9]*", "refs/tags/v*"] },
+            creation: true,
+            name: "Release tag protections",
+            owner: organization,
+            repository,
+            target: "tag",
+            update: true,
+          });
+        }
 
         const trusted = yield* GitHub.Environment(`${id}-trusted`, {
           deploymentBranchPolicy: trustedRefs,
