@@ -37,21 +37,41 @@ const repositories: Record<
   skills: { checks: [...nixChecks, "Integration"] },
 };
 
-const environmentRepositories = {
-  "shikanime-labs": [
-    ...Object.keys(repositories),
-    ".github",
-    "actions",
-    "colemak",
-    "dashboards",
-    "enhancements",
-    "minishells",
-    "tailnet",
-    "template",
-    "wharf",
-    "xqbit",
-  ],
-  "shikanime-studio": [".github", "hakurei", "websites"],
+const organizations: Record<
+  string,
+  {
+    privateRepositories?: string[];
+    repositories: string[];
+    restrictReleases?: boolean;
+    secretPrefix: string;
+  }
+> = {
+  "shikanime-labs": {
+    repositories: [
+      ...Object.keys(repositories),
+      ".github",
+      "actions",
+      "colemak",
+      "dashboards",
+      "enhancements",
+      "minishells",
+      "tailnet",
+      "template",
+      "wharf",
+      "xqbit",
+    ],
+    secretPrefix: "",
+  },
+  "shikanime-studio": {
+    repositories: [".github", "hakurei", "websites"],
+    secretPrefix: "SHIKANIME_STUDIO_",
+  },
+  "shikanime-x": {
+    privateRepositories: ["curriculum-vitae", "enhancements"],
+    repositories: [".github", "dsh-plugins", "prlint"],
+    restrictReleases: true,
+    secretPrefix: "SHIKANIME_",
+  },
 };
 
 const operatorRepositories = ["manifests"];
@@ -101,13 +121,13 @@ export default Alchemy.Stack(
     state: Cloudflare.state({ workerName: "alchemy-state-store-machines" }),
   },
   Effect.gen(function* () {
-    const secrets = {
-      CACHIX_AUTH_TOKEN: yield* Config.Redacted("CACHIX_AUTH_TOKEN"),
-      OPERATOR_PRIVATE_KEY: yield* Config.Redacted("OPERATOR_PRIVATE_KEY"),
-    };
-
     const bypassActors: GitHub.RulesetProps["bypassActors"] = [
       { actorId: roles.maintain, actorType: "RepositoryRole" },
+    ];
+
+    const releaseActors: GitHub.RulesetProps["bypassActors"] = [
+      { actorId: apps.operator, actorType: "Integration" },
+      { actorType: "OrganizationAdmin" },
     ];
 
     for (const [
@@ -157,12 +177,50 @@ export default Alchemy.Stack(
       });
     }
 
-    for (const [organization, names] of Object.entries(
-      environmentRepositories,
-    )) {
+    for (const [
+      organization,
+      {
+        privateRepositories = [],
+        repositories: names,
+        restrictReleases = false,
+        secretPrefix,
+      },
+    ] of Object.entries(organizations)) {
+      const secrets = {
+        CACHIX_AUTH_TOKEN: yield* Config.Redacted(
+          `${secretPrefix}CACHIX_AUTH_TOKEN`,
+        ),
+        OPERATOR_PRIVATE_KEY: yield* Config.Redacted(
+          `${secretPrefix}OPERATOR_PRIVATE_KEY`,
+        ),
+      };
+
       for (const repository of names) {
         const id =
           organization === owner ? repository : `${organization}-${repository}`;
+
+        if (restrictReleases) {
+          yield* GitHub.Ruleset(`${id}-trusted-branches`, {
+            bypassActors: releaseActors,
+            conditions: { include: ["refs/heads/release-*"] },
+            creation: true,
+            name: "Release branch protections",
+            owner: organization,
+            repository,
+            update: true,
+          });
+
+          yield* GitHub.Ruleset(`${id}-trusted-tags`, {
+            bypassActors: releaseActors,
+            conditions: { include: ["refs/tags/[0-9]*", "refs/tags/v*"] },
+            creation: true,
+            name: "Release tag protections",
+            owner: organization,
+            repository,
+            target: "tag",
+            update: true,
+          });
+        }
 
         const trusted = yield* GitHub.Environment(`${id}-trusted`, {
           deploymentBranchPolicy: trustedRefs,
@@ -180,6 +238,18 @@ export default Alchemy.Stack(
         for (const [name, value] of Object.entries(secrets)) {
           yield* GitHub.Secret(`${id}-trusted-${name}`, {
             environment: trusted,
+            name,
+            owner: organization,
+            repository,
+            value,
+          });
+        }
+      }
+
+      // GitHub Free has no environments for private repositories.
+      for (const repository of privateRepositories) {
+        for (const [name, value] of Object.entries(secrets)) {
+          yield* GitHub.Secret(`${organization}-${repository}-${name}`, {
             name,
             owner: organization,
             repository,
