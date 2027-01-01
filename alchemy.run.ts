@@ -23,19 +23,55 @@ const nixChecks = [
   "nix / Checks (aarch64-linux, ubuntu-24.04-arm)",
 ];
 
-const repositories: Record<
+const mergeQueues: Record<
   string,
-  { checks: string[]; checkResponseTimeoutMinutes?: number }
+  Record<string, { checks?: string[]; checkResponseTimeoutMinutes?: number }>
 > = {
-  devlib: { checks: [...nixChecks, "Integration"] },
-  dotfiles: { checks: [...nixChecks, "Integration"] },
-  machines: {
-    checks: [...nixChecks, "Integration"],
-    checkResponseTimeoutMinutes: 360,
+  "shikanime-labs": {
+    ".github": {},
+    actions: {},
+    colemak: {},
+    dashboards: {},
+    devlib: {},
+    dotfiles: {},
+    enhancements: {},
+    machines: { checkResponseTimeoutMinutes: 360 },
+    manifests: { checks: ["Validate", "Integration"] },
+    minishells: {},
+    skills: {},
+    tailnet: {},
+    template: {},
+    wharf: {},
+    xqbit: {},
   },
-  manifests: { checks: ["Validate", "Integration"] },
-  skills: { checks: [...nixChecks, "Integration"] },
+  "shikanime-studio": {
+    ".github": {},
+    hakurei: { checkResponseTimeoutMinutes: 360 },
+    websites: {
+      checks: [
+        "Browser / Result",
+        "Integration",
+        "JavaScript / Build",
+        "JavaScript / Build (Workspace)",
+      ],
+      checkResponseTimeoutMinutes: 360,
+    },
+  },
+  "shikanime-x": {
+    ".github": {},
+    "dsh-plugins": {},
+    ghvfs: { checks: ["checks"] },
+    prlint: { checks: ["rust", ...nixChecks, "Integration"] },
+  },
 };
+
+const protectedRepositories = [
+  "devlib",
+  "dotfiles",
+  "machines",
+  "manifests",
+  "skills",
+];
 
 const organizations: Record<
   string,
@@ -48,13 +84,17 @@ const organizations: Record<
 > = {
   "shikanime-labs": {
     repositories: [
-      ...Object.keys(repositories),
       ".github",
       "actions",
       "colemak",
       "dashboards",
+      "devlib",
+      "dotfiles",
       "enhancements",
+      "machines",
+      "manifests",
       "minishells",
+      "skills",
       "tailnet",
       "template",
       "wharf",
@@ -130,30 +170,40 @@ export default Alchemy.Stack(
       { actorType: "OrganizationAdmin" },
     ];
 
-    for (const [
-      repository,
-      { checks, checkResponseTimeoutMinutes = 60 },
-    ] of Object.entries(repositories)) {
-      yield* GitHub.Ruleset(`${repository}-gates`, {
-        bypassActors,
-        conditions: { include: ["~DEFAULT_BRANCH"] },
-        mergeQueue: {
-          checkResponseTimeoutMinutes,
-          groupingStrategy: "ALLGREEN",
-          maxEntriesToBuild: 5,
-          maxEntriesToMerge: 5,
-          mergeMethod: "SQUASH",
-          minEntriesToMerge: 1,
-          minEntriesToMergeWaitMinutes: 5,
-        },
-        name: "Auto-merge gates",
-        owner,
+    for (const [organization, queues] of Object.entries(mergeQueues)) {
+      for (const [
         repository,
-        requiredStatusChecks: {
-          checks: checks.map((context) => ({ context })),
+        {
+          checks = [...nixChecks, "Integration"],
+          checkResponseTimeoutMinutes = 60,
         },
-      });
+      ] of Object.entries(queues)) {
+        const id =
+          organization === owner ? repository : `${organization}-${repository}`;
 
+        yield* GitHub.Ruleset(`${id}-gates`, {
+          bypassActors,
+          conditions: { include: ["~DEFAULT_BRANCH"] },
+          mergeQueue: {
+            checkResponseTimeoutMinutes,
+            groupingStrategy: "ALLGREEN",
+            maxEntriesToBuild: 5,
+            maxEntriesToMerge: 5,
+            mergeMethod: "SQUASH",
+            minEntriesToMerge: 1,
+            minEntriesToMergeWaitMinutes: 5,
+          },
+          name: "Auto-merge gates",
+          owner: organization,
+          repository,
+          requiredStatusChecks: {
+            checks: checks.map((context) => ({ context })),
+          },
+        });
+      }
+    }
+
+    for (const repository of protectedRepositories) {
       yield* GitHub.Ruleset(`${repository}-landing`, {
         bypassActors,
         conditions: { include: ["refs/heads/main"] },

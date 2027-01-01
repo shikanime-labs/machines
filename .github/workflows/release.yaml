@@ -1,6 +1,6 @@
 name: Release
 concurrency:
-  group: release-${{ github.event.inputs.ref_name || github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -12,11 +12,7 @@ permissions:
     tags:
       - v?[0-9]+.[0-9]+.[0-9]+*
   workflow_call:
-  workflow_dispatch:
-    inputs:
-      ref_name:
-        description: Tag or branch to release
-        required: true
+  workflow_dispatch: {}
 jobs:
   merge-queue:
     name: Merge Queue
@@ -45,7 +41,7 @@ jobs:
     with:
       cachix-name: shikanime-labs
   release:
-    if: (startsWith(github.ref, 'refs/tags/v')) || (github.event_name == 'workflow_dispatch' && startsWith(github.event.inputs.ref_name, 'v'))
+    if: startsWith(github.ref, 'refs/tags/v')
     needs:
       - skaffold
       - nix
@@ -64,16 +60,16 @@ jobs:
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/checkout@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-      - uses: shikanime-labs/actions/release@eafde1aca18b2d47465b8b26cac718809bcc14b2 # v10.0.1
+      - uses: shikanime-labs/actions/release@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
-          ref: ${{ github.ref_name || github.event.inputs.ref_name }}
+          ref: ${{ github.ref_name }}
           repo: ${{ github.repository }}
   skaffold:
     if: ${{ needs['merge-queue'].outputs.built != 'true' }}
