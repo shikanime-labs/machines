@@ -37,19 +37,22 @@ const repositories: Record<
   skills: { checks: [...nixChecks, "Integration"] },
 };
 
-const environmentRepositories = [
-  ...Object.keys(repositories),
-  ".github",
-  "actions",
-  "colemak",
-  "dashboards",
-  "enhancements",
-  "minishells",
-  "tailnet",
-  "template",
-  "wharf",
-  "xqbit",
-];
+const environmentRepositories = {
+  "shikanime-labs": [
+    ...Object.keys(repositories),
+    ".github",
+    "actions",
+    "colemak",
+    "dashboards",
+    "enhancements",
+    "minishells",
+    "tailnet",
+    "template",
+    "wharf",
+    "xqbit",
+  ],
+  "shikanime-studio": [".github", "hakurei", "websites"],
+};
 
 const operatorRepositories = ["manifests"];
 
@@ -154,28 +157,35 @@ export default Alchemy.Stack(
       });
     }
 
-    for (const repository of environmentRepositories) {
-      const trusted = yield* GitHub.Environment(`${repository}-trusted`, {
-        deploymentBranchPolicy: trustedRefs,
-        name: "trusted",
-        owner,
-        repository,
-      });
+    for (const [organization, names] of Object.entries(
+      environmentRepositories,
+    )) {
+      for (const repository of names) {
+        const id =
+          organization === owner ? repository : `${organization}-${repository}`;
 
-      yield* GitHub.Environment(`${repository}-untrusted`, {
-        name: "untrusted",
-        owner,
-        repository,
-      });
-
-      for (const [name, value] of Object.entries(secrets)) {
-        yield* GitHub.Secret(`${repository}-trusted-${name}`, {
-          environment: trusted,
-          name,
-          owner,
+        const trusted = yield* GitHub.Environment(`${id}-trusted`, {
+          deploymentBranchPolicy: trustedRefs,
+          name: "trusted",
+          owner: organization,
           repository,
-          value,
         });
+
+        yield* GitHub.Environment(`${id}-untrusted`, {
+          name: "untrusted",
+          owner: organization,
+          repository,
+        });
+
+        for (const [name, value] of Object.entries(secrets)) {
+          yield* GitHub.Secret(`${id}-trusted-${name}`, {
+            environment: trusted,
+            name,
+            owner: organization,
+            repository,
+            value,
+          });
+        }
       }
     }
 
