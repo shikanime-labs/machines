@@ -27,7 +27,7 @@ in
           interval = "1m";
           kind = "GitRepository";
           path = "clusters/anshar/overlays/local";
-          ref = "refs/heads/main";
+          ref = "refs/heads/release-unstable";
           url = "https://github.com/shikanime-labs/manifests.git";
         };
       };

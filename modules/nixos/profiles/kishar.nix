@@ -38,7 +38,7 @@ in
           interval = "1m";
           kind = "GitRepository";
           path = "clusters/kishar/overlays/tailnet";
-          ref = "refs/heads/main";
+          ref = "refs/heads/release-unstable";
           url = "https://github.com/shikanime-labs/manifests.git";
         };
       };
