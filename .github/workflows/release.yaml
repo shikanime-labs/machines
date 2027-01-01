@@ -40,6 +40,17 @@ jobs:
     uses: $/.github/workflows/nix.yaml
     with:
       cachix-name: shikanime-labs
+  promote:
+    if: ${{ github.ref == 'refs/heads/main' && !failure() && !cancelled() }}
+    needs:
+      - merge-queue
+      - nix
+      - skaffold
+    permissions:
+      contents: write
+    runs-on: ubuntu-slim
+    steps:
+      - uses: shikanime-labs/actions/promote@f74d23f45d2b249da391b14b54738d4f168d6fbc # v11.0.0
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs:
