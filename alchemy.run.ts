@@ -199,6 +199,18 @@ export default Alchemy.Stack(
             checks: checks.map((context) => ({ context })),
           },
         });
+
+        yield* GitHub.Ruleset(`${id}-release-unstable`, {
+          bypassActors: releaseActors,
+          conditions: { include: ["refs/heads/release-unstable"] },
+          creation: true,
+          deletion: true,
+          name: "Release-unstable protections",
+          nonFastForward: true,
+          owner: organization,
+          repository,
+          update: true,
+        });
       }
     }
 
