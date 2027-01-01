@@ -12,7 +12,6 @@ let
   hermes = pkgs.callPackage ../../lib/hermes.nix { };
   identities = pkgs.callPackage ../../lib/identities.nix { };
   peers = pkgs.callPackage ../../lib/peers.nix { };
-  toDhall = generators.toDhall { };
 in
 {
   home-manager.users.shikanimedeva = { config, osConfig, ... }: {
@@ -172,15 +171,9 @@ in
           };
         };
     };
-    xdg.configFile."cachix/cachix.dhall".source =
-      config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.cachix-config.path;
   };
   sops = {
     secrets = {
-      cachix-token = {
-        owner = "shikanimedeva";
-        sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
-      };
       nix-github-token = {
         owner = "shikanimedeva";
         sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
@@ -194,13 +187,6 @@ in
     }
     // peers.mkSopsGatewaySecrets { sopsFile = ../../../secrets/shared/machine.enc.yaml; };
     templates = {
-      cachix-config = {
-        content = toDhall {
-          authToken = config.sops.placeholder.cachix-token;
-          hostname = "https://cachix.org";
-        };
-        owner = "shikanimedeva";
-      };
       nix-user-config = {
         content = ''
           extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
