@@ -52,6 +52,13 @@ const environmentRepositories = {
     "xqbit",
   ],
   "shikanime-studio": [".github", "hakurei", "websites"],
+  "shikanime-x": [
+    ".github",
+    "curriculum-vitae",
+    "dsh-plugins",
+    "enhancements",
+    "prlint",
+  ],
 };
 
 const operatorRepositories = ["manifests"];
