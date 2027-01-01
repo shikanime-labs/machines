@@ -845,18 +845,25 @@ in
                 "clone3"
               ];
             }
+            # Hermes mounts a writable layer over /nix in a mount namespace of its own.
             {
               action = "SCMP_ACT_ALLOW";
               args = [
                 {
                   index = 0;
                   op = "SCMP_CMP_MASKED_EQ";
-                  value = 235012096;
+                  value = 234881024;
                 }
               ];
               names = [
                 "clone"
                 "unshare"
+              ];
+            }
+            {
+              action = "SCMP_ACT_ALLOW";
+              names = [
+                "mount"
               ];
             }
             {
