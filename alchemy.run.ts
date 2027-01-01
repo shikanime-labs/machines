@@ -40,14 +40,13 @@ const repositories: Record<
 const organizations: Record<
   string,
   {
-    cachixToken: string;
     privateRepositories?: string[];
     repositories: string[];
     restrictReleases?: boolean;
+    secretPrefix: string;
   }
 > = {
   "shikanime-labs": {
-    cachixToken: "CACHIX_AUTH_TOKEN",
     repositories: [
       ...Object.keys(repositories),
       ".github",
@@ -61,16 +60,17 @@ const organizations: Record<
       "wharf",
       "xqbit",
     ],
+    secretPrefix: "",
   },
   "shikanime-studio": {
-    cachixToken: "SHIKANIME_STUDIO_CACHIX_AUTH_TOKEN",
     repositories: [".github", "hakurei", "websites"],
+    secretPrefix: "SHIKANIME_STUDIO_",
   },
   "shikanime-x": {
-    cachixToken: "SHIKANIME_CACHIX_AUTH_TOKEN",
     privateRepositories: ["curriculum-vitae", "enhancements"],
     repositories: [".github", "dsh-plugins", "prlint"],
     restrictReleases: true,
+    secretPrefix: "SHIKANIME_",
   },
 };
 
@@ -180,15 +180,19 @@ export default Alchemy.Stack(
     for (const [
       organization,
       {
-        cachixToken,
         privateRepositories = [],
         repositories: names,
         restrictReleases = false,
+        secretPrefix,
       },
     ] of Object.entries(organizations)) {
       const secrets = {
-        CACHIX_AUTH_TOKEN: yield* Config.Redacted(cachixToken),
-        OPERATOR_PRIVATE_KEY: yield* Config.Redacted("OPERATOR_PRIVATE_KEY"),
+        CACHIX_AUTH_TOKEN: yield* Config.Redacted(
+          `${secretPrefix}CACHIX_AUTH_TOKEN`,
+        ),
+        OPERATOR_PRIVATE_KEY: yield* Config.Redacted(
+          `${secretPrefix}OPERATOR_PRIVATE_KEY`,
+        ),
       };
 
       for (const repository of names) {
