@@ -14,13 +14,19 @@
     exporter.listen_address = "127.0.0.1";
     remotes = [
       {
-        branches.testing.name = "";
+        branches = {
+          main.name = "release-unstable";
+          testing.name = "";
+        };
         name = "github";
         poller.period = 600;
         url = "https://github.com/shikanime-labs/machines.git";
       }
       {
-        branches.testing.name = "";
+        branches = {
+          main.name = "release-unstable";
+          testing.name = "";
+        };
         name = "forgejo";
         url = "https://forgejo.i.shikanime.studio/shikanime-labs/machines.git";
       }

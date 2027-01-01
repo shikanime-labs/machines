@@ -17,7 +17,7 @@ metadata:
 
 | Machine | How it gets a merge |
 | --- | --- |
-| Cluster nodes | comin, by itself, within minutes of the merge |
+| Cluster nodes | comin, by itself, from `release-unstable`, minutes after the checks on `main` passed |
 | A node with comin suspended | not until somebody resumes it |
 | `nixtar` | the maintainer runs `nixos-rebuild` there |
 | `telsha` (Mac) | comin, or the maintainer runs `darwin-rebuild` |
@@ -32,6 +32,9 @@ readlink /run/current-system
 comin status
 systemctl --failed
 ```
+
+comin follows `release-unstable`, not `main`. When a merge doesn't arrive, look
+first whether the `promote` job of its Release run on `main` passed.
 
 `/run/current-system` is the truth. comin can say "failed" while the system was
 switched, because one user service failed. It can also say nothing new when the

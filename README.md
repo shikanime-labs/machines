@@ -81,8 +81,8 @@ Shared module layers.
     audit policy, Multus, metrics and the Flux charts
   - `longhorn.nix` - what Longhorn needs on the host
   - `network.nix` - the LAN bridge of the server nodes: firewall and IPv6
-  - `node.nix` - what every server node adds: comin auto-deploy,
-    wifi and remote builds
+  - `node.nix` - what every server node adds: comin auto-deploy from
+    `release-unstable`, wifi and remote builds
   - `nishir.nix` - what only nishir has: CoreDNS zones, Flux sync, token file,
     Tailscale Service and metrics label
   - `kishar.nix` - what only kishar has: Flux sync, token file, Tailscale
