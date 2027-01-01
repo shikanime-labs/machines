@@ -10,7 +10,6 @@ with lib;
 let
   identities = pkgs.callPackage ../../lib/identities.nix { };
   peers = pkgs.callPackage ../../lib/peers.nix { };
-  toDhall = generators.toDhall { };
 in
 {
   home-manager.users.shikanime = { config, osConfig, ... }: {
@@ -50,8 +49,6 @@ in
       model.default = "shikanime/flash-auto";
       terminal.cwd = config.home.homeDirectory;
     };
-    xdg.configFile."cachix/cachix.dhall".source =
-      config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.cachix-config.path;
   };
   services.displayManager.dux-greeter.configFiles = [
     "${
@@ -65,10 +62,6 @@ in
   ];
   sops = {
     secrets = {
-      cachix-token = {
-        owner = "shikanime";
-        sopsFile = ../../../secrets/users/shikanime/home.enc.yaml;
-      };
       hermes-agent-inference-api-key = {
         restartUnits = [ "home-manager-shikanime.service" ];
         sopsFile = ../../../secrets/shared/machine.enc.yaml;
@@ -86,13 +79,6 @@ in
     // identities.mkGouvSecrets { owner = "shikanime"; }
     // identities.mkShikanimeSecrets { owner = "shikanime"; };
     templates = {
-      cachix-config = {
-        content = toDhall {
-          authToken = config.sops.placeholder.cachix-token;
-          hostname = "https://cachix.org";
-        };
-        owner = "shikanime";
-      };
       nix-user-config = {
         content = ''
           extra-access-tokens = github.com=${config.sops.placeholder.nix-github-token}
