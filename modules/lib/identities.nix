@@ -122,7 +122,7 @@ in
     {
       owner,
       placeholder,
-      projectsDirectory,
+      directory,
       secrets,
     }:
     withOwner owner {
@@ -141,7 +141,7 @@ in
       };
       gouv-jj-config = mkJujutsuConfigTemplate {
         email = placeholder.gouv-email;
-        extraConfig."--when".repositories = [ "${projectsDirectory}/Repos/github.com/cloud-pi-native" ];
+        extraConfig."--when".repositories = [ "${directory}/Repos/github.com/cloud-pi-native" ];
         name = placeholder.gouv-name;
         signingKey = secrets.gouv-ssh-signing-key.path;
         username = placeholder.gouv-username;

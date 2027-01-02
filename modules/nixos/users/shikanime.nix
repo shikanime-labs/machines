@@ -88,7 +88,7 @@ in
     }
     // identities.mkGouvTemplates {
       inherit (config.sops) placeholder secrets;
-      projectsDirectory = config.home-manager.users.shikanime.xdg.userDirs.projects;
+      directory = config.home-manager.users.shikanime.xdg.userDirs.projects;
       owner = "shikanime";
     }
     // identities.mkShikanimeTemplates {
