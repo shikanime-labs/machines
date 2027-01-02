@@ -39,7 +39,7 @@ sops = {
   templates =
     identities.mkGouvTemplates {
       inherit (config.sops) placeholder secrets;
-      homeDirectory = config.users.users.<user>.home;
+      projectsDirectory = config.home-manager.users.<user>.xdg.userDirs.projects;
       owner = "<user>";
     }
     // identities.mkShikanimeTemplates {
