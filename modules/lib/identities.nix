@@ -120,9 +120,9 @@ in
     };
   mkGouvTemplates =
     {
+      directory,
       owner,
       placeholder,
-      directory,
       secrets,
     }:
     withOwner owner {
