@@ -33,7 +33,7 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/checkout@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
@@ -41,7 +41,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
           registry: ghcr.io
           username: ${{ github.actor }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/setup@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           cachix-auth-token: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
           cachix-name: shikanime-labs
@@ -51,8 +51,8 @@ jobs:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        uses: shikanime-labs/actions/direnv@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
       - id: skaffold
-        uses: shikanime-labs/actions/skaffold/integration@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        uses: shikanime-labs/actions/skaffold/integration@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           push: ${{ inputs.push }}
