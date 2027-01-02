@@ -218,7 +218,9 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.bash
     pkgs.bitwarden-cli
     pkgs.brave
+    pkgs.brave-origin
     pkgs.bubblewrap
+    pkgs.chromium
     pkgs.claude-code
     pkgs.codex
     pkgs.coreutils
@@ -237,12 +239,14 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.gnupg
     pkgs.gnused
     pkgs.gnutar
+    pkgs.google-chrome
     pkgs.gzip
     pkgs.himalaya
     pkgs.imagemagick
     pkgs.jq
     pkgs.kubectl
     pkgs.mediainfo
+    pkgs.microsoft-edge
     pkgs.nodejs
     sshConf
     pkgs.openssh

@@ -167,7 +167,6 @@ in
       ];
       kanban = {
         auto_decompose = false;
-        auto_promote_children = false;
         max_in_progress = 3;
         max_in_progress_per_profile = 2;
         orchestrator_profile = "orchestrator";
