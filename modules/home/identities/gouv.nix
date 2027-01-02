@@ -3,7 +3,7 @@
 {
   programs.git.includes = [
     {
-      condition = "gitdir:${config.home.homeDirectory}/Source/Repos/github.com/cloud-pi-native/";
+      condition = "gitdir:${config.xdg.userDirs.projects}/Repos/github.com/cloud-pi-native/";
       path = config.lib.file.mkOutOfStoreSymlink osConfig.sops.templates.gouv-git-config.path;
     }
   ];

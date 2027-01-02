@@ -120,7 +120,7 @@ in
     };
   mkGouvTemplates =
     {
-      homeDirectory,
+      directory,
       owner,
       placeholder,
       secrets,
@@ -141,7 +141,7 @@ in
       };
       gouv-jj-config = mkJujutsuConfigTemplate {
         email = placeholder.gouv-email;
-        extraConfig."--when".repositories = [ "${homeDirectory}/Source/Repos/github.com/cloud-pi-native" ];
+        extraConfig."--when".repositories = [ "${directory}/Repos/github.com/cloud-pi-native" ];
         name = placeholder.gouv-name;
         signingKey = secrets.gouv-ssh-signing-key.path;
         username = placeholder.gouv-username;
