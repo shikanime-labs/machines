@@ -40,10 +40,7 @@ let
 in
 {
   home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
-  xdg.userDirs = {
-    enable = true;
-    projects = config.home.homeDirectory + "/Projects";
-  };
+  xdg.userDirs.enable = true;
   programs = {
     claude-code.enable = true;
     codex = {
