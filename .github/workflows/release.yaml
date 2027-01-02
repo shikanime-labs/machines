@@ -58,7 +58,7 @@ jobs:
           permission-contents: write
           permission-workflows: write
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/promote@f74d23f45d2b249da391b14b54738d4f168d6fbc # v11.0.0
+      - uses: shikanime-labs/actions/promote@876de1a9b69f879e558cc64ee33f7d9888f8fa06 # v11.3.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token }}
   release:
