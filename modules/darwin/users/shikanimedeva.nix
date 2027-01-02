@@ -196,7 +196,7 @@ in
     }
     // identities.mkGouvTemplates {
       inherit (config.sops) placeholder secrets;
-      homeDirectory = config.users.users.shikanimedeva.home;
+      directory = config.home-manager.users.shikanimedeva.xdg.userDirs.projects;
       owner = "shikanimedeva";
     }
     // identities.mkShikanimeTemplates {

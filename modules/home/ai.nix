@@ -291,4 +291,5 @@ in
       webapp.enabled = true;
     };
   };
+  xdg.userDirs.enable = true;
 }
