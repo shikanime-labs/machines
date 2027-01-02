@@ -40,6 +40,10 @@ let
 in
 {
   home.sessionVariables.DISABLE_ERROR_REPORTING = "1";
+  xdg.userDirs = {
+    enable = true;
+    projects = config.home.homeDirectory + "/Projects";
+  };
   programs = {
     claude-code.enable = true;
     codex = {
@@ -285,7 +289,7 @@ in
         enabled = false;
         send = false;
       };
-      terminal.cwd = config.home.homeDirectory + "/Projects";
+      terminal.cwd = config.home.homeDirectory;
       tts.provider = "piper";
       vault.key_storage = "file";
       webapp.enabled = true;
