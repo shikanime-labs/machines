@@ -285,7 +285,7 @@ in
         enabled = false;
         send = false;
       };
-      terminal.cwd = config.home.homeDirectory;
+      terminal.cwd = config.home.homeDirectory + "/Projects";
       tts.provider = "piper";
       vault.key_storage = "file";
       webapp.enabled = true;

@@ -47,7 +47,7 @@ in
       ];
       local_runtime.enabled = true;
       model.default = "shikanime/flash-auto";
-      terminal.cwd = config.home.homeDirectory;
+      terminal.cwd = config.home.homeDirectory + "/Projects";
     };
   };
   services.displayManager.dux-greeter.configFiles = [

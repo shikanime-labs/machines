@@ -14,7 +14,7 @@ Importing a module turns it on. There are no options. The modules are in
 - `automata.nix`: commits as automata everywhere. Only the `operator-*` users
   import it.
 - `gouv.nix`: commits as gouv only in checkouts under
-  `~/Source/Repos/github.com/cloud-pi-native`, and writes a glab login.
+  `~/Projects/Repos/github.com/cloud-pi-native`, and writes a glab login.
 - `shikanime.nix`: commits as shikanime everywhere else, and writes a glab login.
 
 glab reads only one config folder and doesn't pick these logins up by itself.
