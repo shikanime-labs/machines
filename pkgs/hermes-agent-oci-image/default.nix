@@ -23,8 +23,11 @@ let
     paths = [
       pkgs.adwaita-icon-theme
       pkgs.dbus
+      pkgs.gimp
       pkgs.gnome-themes-extra
       pkgs.hicolor-icon-theme
+      pkgs.inkscape
+      pkgs.libreoffice
       pkgs.setxkbmap
       pkgs.tigervnc
       pkgs.xauth
@@ -92,7 +95,14 @@ let
     });
   };
   fontsConf = pkgs.linkFarm "hermes-agent-fonts-conf" {
-    "etc/fonts/fonts.conf" = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
+    "etc/fonts/fonts.conf" = pkgs.makeFontsConf {
+      fontDirectories = [
+        pkgs.caladea
+        pkgs.carlito
+        pkgs.dejavu_fonts
+        pkgs.liberation_ttf
+      ];
+    };
   };
   gh = pkgs.symlinkJoin {
     name = "hermes-agent-gh";
@@ -168,10 +178,22 @@ let
   python = package.python.withPackages (ps: [
     ps.mpmath
     ps.numpy
+    ps.openpyxl
+    ps.pdfplumber
+    ps.pypdf
+    ps.python-docx
+    ps.python-pptx
+    ps.reportlab
     ps.scipy
     ps.sympy
     ps.z3-solver
   ]);
+  tesseract = pkgs.tesseract.override {
+    enableLanguages = [
+      "eng"
+      "fra"
+    ];
+  };
 in
 pkgs.dockerTools.buildLayeredImage {
   config = {
@@ -203,7 +225,9 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.curl
     pkgs.defuddle
     pkgs.diffutils
+    pkgs.duckdb
     pkgs.elan
+    pkgs.exiftool
     pkgs.ffmpeg-headless
     pkgs.findutils
     pkgs.gawk
@@ -215,16 +239,23 @@ pkgs.dockerTools.buildLayeredImage {
     pkgs.gnutar
     pkgs.gzip
     pkgs.himalaya
+    pkgs.imagemagick
     pkgs.jq
     pkgs.kubectl
+    pkgs.mediainfo
     pkgs.nodejs
     sshConf
     pkgs.openssh
+    pkgs.pandoc
     pkgs.poppler-utils
     python
+    pkgs.qpdf
     pkgs.ripgrep
+    pkgs.sqlite
     pkgs.tectonic
+    tesseract
     pkgs.yarn
+    pkgs.yq-go
     pkgs.busybox
     bravePolicies
     dbusConf
