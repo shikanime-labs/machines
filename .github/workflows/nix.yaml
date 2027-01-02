@@ -41,7 +41,7 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/setup@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           cachix-auth-token: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
           cachix-name: ${{ inputs['cachix-name'] }}
@@ -49,7 +49,7 @@ jobs:
           extra-config: |
             extra-system-features = kvm
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/checkout@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - name: Run flake check
@@ -80,7 +80,7 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/setup@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           cachix-auth-token: ${{ github.event_name != 'pull_request' && secrets.CACHIX_AUTH_TOKEN || '' }}
           cachix-name: ${{ inputs['cachix-name'] }}
@@ -90,12 +90,12 @@ jobs:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
           purge-level: rampage
           compression: zstd:1
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/checkout@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: direnv
-        uses: shikanime-labs/actions/direnv@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
-      - uses: shikanime-labs/actions/nix/integration@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        uses: shikanime-labs/actions/direnv@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
+      - uses: shikanime-labs/actions/nix/integration@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           name: ${{ matrix.name }}
           system: ${{ matrix.system }}
@@ -117,14 +117,14 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/setup@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/checkout@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-checks-jobs
-        uses: shikanime-labs/actions/nix/setup-checks-jobs@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+        uses: shikanime-labs/actions/nix/setup-checks-jobs@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
   setup-packages-jobs:
     name: Setup Packages Jobs
     if: ${{ github.event_name == 'merge_group' || github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
@@ -147,14 +147,14 @@ jobs:
           client-id: ${{ vars.OPERATOR_APP_CLIENT_ID }}
           permission-contents: read
           private-key: ${{ secrets.OPERATOR_PRIVATE_KEY }}
-      - uses: shikanime-labs/actions/nix/setup@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/nix/setup@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           extra-platforms: arm64
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
-      - uses: shikanime-labs/actions/checkout@07bbb0110c87a969e68342f6696ae98a2106219b # v10.1.0
+      - uses: shikanime-labs/actions/checkout@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           github-token: ${{ steps.createGithubAppToken.outputs.token || secrets.GITHUB_TOKEN }}
       - id: setup-packages-jobs
-        uses: shikanime-labs/actions/nix/setup-packages-jobs@876de1a9b69f879e558cc64ee33f7d9888f8fa06 # v11.3.0
+        uses: shikanime-labs/actions/nix/setup-packages-jobs@bd402c3052b7cf5ebee8f8f8c37cad64bb8fde2e # v12.0.0
         with:
           cachix-name: ${{ inputs['cachix-name'] }}
